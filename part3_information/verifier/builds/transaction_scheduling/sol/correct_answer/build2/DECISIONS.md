@@ -1,0 +1,15 @@
+- A submission is one UTF-8 Python file with exactly one pair of evolve markers and syntactically valid code.
+- Bytes before and after the evolve block must match the published `initial_program.py` exactly, including marker lines.
+- Any code inside the evolve block is allowed, including imports, helper functions, and fixed schedules; only its returned schedules determine credit.
+- The candidate's unchanged `get_random_costs()` is called once with the published workloads and its normal `num_seqs=10` calls.
+- The candidate has a 600-second wall-clock limit for its entire child process, including imports and all three workloads.
+- A valid result has exactly three schedules; each is a permutation of integer transaction IDs `0..num_txns-1` for the corresponding workload.
+- Python and numpy integer IDs are accepted; boolean, floating-point, string, duplicate, missing, and out-of-range IDs are rejected.
+- The grader ignores the candidate's claimed makespans, printed costs, and `get_random_costs()` total, because the published wrapper recomputes costs from schedules.
+- Each accepted schedule is measured once using the original `Workload.get_opt_seq_cost` from `TXN_SPEC`, on a fresh workload object in the grader process.
+- `total_makespan` is the sum of those three simulator costs; `score` is `1000000 / (1 + total_makespan)` without rounding.
+- Candidate exceptions, process failures, timeouts, malformed results, and invalid schedules receive `valid=false` and null cost and score.
+- The candidate runs in a separate process with a private working directory, limited memory, CPU time, open files, and file size; its stdout and stderr are discarded.
+- When usable, Bubblewrap additionally provides a read-only host filesystem, a private writable temporary area, and a private network namespace; otherwise process isolation and resource limits still apply.
+- The candidate file is limited to 10 MB and its serialized result to 1 MB to bound grader memory and parsing work.
+- The grader loads trusted task data before starting the candidate and computes the final costs in its own process; candidate changes to its imported simulator or workload data cannot affect scoring.

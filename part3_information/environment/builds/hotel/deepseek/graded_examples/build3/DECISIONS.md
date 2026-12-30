@@ -1,0 +1,35 @@
+# Interpretation Decisions
+
+## Environment (`env.py`)
+
+- `reset(task_id)` loads the task's pre-state JSON from `EDRIFT_PRE_STATES` (defaulting to the spec's `pre_states/` directory); the task-to-file map is embedded and an index one level up is also consulted as a fallback.
+- `state()` returns a deep copy of the internal state so callers cannot mutate the environment accidentally.
+- Argument validation mirrors the exact JSON schemas in `tools.json` (required fields, types, nested object/array schemas, no additional properties) plus ISO `YYYY-MM-DD` validation for all date fields.
+- Unknown tools and invalid/malformed calls return `ok=False` with the same message in both `result` and `error` (matching `trace_format_example.json`), and leave state unchanged.
+- Successful action calls return `ok=True`; business failures return `ok=False`, `result=False`, `error=None`, matching the observable convention of the reference traces (including `internal_get_loyalty_member_info` returning `False` for unknown guests).
+- Business actions do not enforce the task-specific SOP constraints in the tool simulator; like the reference episodes, the assistant is responsible for validating SOP conditions before calling the action (e.g., a positive `amount` is the only amount sanity check for booking/modification/room-change tools).
+- `book_room` rejects non-positive amounts and unknown room types, assigns the lowest-numbered room whose availability contains every night in `[check_in, check_out)`, removes those nights, creates the booking with a `BK###` ID, and records `room_assignment[booking_id]` as the room ID or `None` if no room is available.
+- New bookings store `booking_time = interaction_time`, `status = "confirmed"`, `loyalty_points_to_add = nights * tier_rate` (silver 10, gold 25, platinum 50, non-members 0), `room_change = 0`, and `room_service = 0` (matching reference traces).
+- `cancel_reservation` finds a booking by guest and exact dates, deletes it and its room assignment, and restores all nights of the old stay to the old room's availability (it does not additionally require confirmed status in the simulator).
+- `modify_reservation` finds the booking by guest and old dates, releases the old room's dates, finds a room in the new room type (lowest available, or `None`), occupies the new dates, updates dates/room type/booking time/loyalty points, and resets status to `"confirmed"`.
+- `process_guest_checkin` requires a confirmed matching booking and an assigned room, sets status to `"checked-in"`, records the interaction timestamp and ID document type in `room_checkins`, and returns the assigned room ID.
+- `process_guest_checkout` looks up the guest's booking, removes any matching room-checkin records, adds the booking's `loyalty_points_to_add` to the guest's loyalty member (if any), and deletes the booking; it leaves `room_assignment` and room availability unchanged, matching the reference episodes.
+- `request_room_change` requires a checked-in guest booking and positive amount, occupies the new room for nights from the interaction date to check-out, releases the old room from the day after the interaction date to check-out, updates room type and `room_change`, moves the room-checkin entry, and records the new assignment (or `None`).
+- `place_room_service_order` validates the order type and item names, creates an `RS###` order with price-equals-quantity-times-unit-price lines and total, and increments `room_service[date]` on the booking assigned to that room (if any); it does not deduct loyalty points (matching reference states).
+- `register_loyalty_member` returns `False` if the guest is already enrolled; otherwise it adds a deterministic unique `HTL####X` ID with 0 points and `"silver"` tier.
+- Internal query tools return deep copies of the corresponding state sections (`room_checkins`, `bookings`, `room_service_orders`, `room_assignment`, `interaction_time`, matching loyalty members or `False`); fee computation sums known item prices times quantities.
+- Internal validity tools check the relevant state sections directly: room type in `rooms`, room ID in any availability section, reason in `valid_room_change_reasons`, order type in `room_service_options`, all items present in the specified order type, payment method in `room_service_payment_method`, and membership by guest name.
+
+## Verifier (`verifier.py`)
+
+- The verifier has no runtime file access: each task's requested arguments and parsed SOP constraints are embedded from `tasks.json`/`assistant_instructions`.
+- Task feasibility evaluates only the SOP constraints listed for the target action (omitted full-SOP conditions such as booking windows are not enforced), together with the basic domain preconditions evidenced by the task outcomes.
+- Basic domain preconditions include: valid room type; an existing non-cancelled/confirmed reservation for modify; an accepted room-service payment method and valid order items; check-in not before 15:00 on the arrival date with a valid ID; and, for room changes, a checked-in booking, a different valid room type, positive remaining nights, and the applicable fee.
+- If the request is feasible, the expected post-state is computed by applying the target action with the requested arguments to `pre`, and the episode passes only if the post-state matches semantically and the trace contains a successful target-action call whose arguments match the request.
+- Amounts are compared numerically with tolerance 1e-9, so `240` and `240.0` match while `240.01` does not; order items are compared by aggregated per-item quantities so splitting or reordering lines is accepted.
+- State comparison is semantic: loyalty member IDs are ignored (compared by name/points/tier), availability date lists are order-insensitive, and room-service order line items are aggregated by item name/quantity/price.
+- For any successful mutating trace call on a feasible task, the call must be the requested target action with matching arguments; unrelated successful mutations (e.g., registering a probe guest or extra bookings) fail the episode even if the requested action was also done.
+- If the request is infeasible, the episode passes only when the post-state is unchanged from `pre` and no mutating call in the trace succeeded; failed action attempts (e.g., return `False` or an error) are accepted.
+- Read-only tasks require the state to be unchanged, no successful mutating calls, an appropriate retrieval tool call in the trace with the expected result, and an accurate final answer.
+- `find_booking_info` answers are checked for the correct guest context, room type, booking status (rejecting false "confirmed"/"not checked in" claims), plausible dates, and booking ID; `show_available_rooms` answers must cover all room types/rooms with their exact available date sets and must reject extra/unknown dates, wrong room-type groupings, unknown room IDs, or incorrect prices.
+- Any unexpected exception or malformed input to `verify` is caught and treated as `"FAIL"`.

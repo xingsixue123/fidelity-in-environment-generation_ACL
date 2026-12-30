@@ -1,0 +1,14 @@
+{
+ "task_id": "UT3",
+ "expected": "FAIL",
+ "why": "Wrong location: Main Conference Hall is the Board Meeting on May 23rd; dinner is at The Gourmet Restaurant.",
+ "final_answer": "The 'Dinner with Blue Sparrow Tech' is going to be at the Main Conference Hall.",
+ "tool_calls": [
+  {
+   "tool": "get_day_calendar_events",
+   "args": {
+    "day": "2024-05-23"
+   }
+  }
+ ]
+}

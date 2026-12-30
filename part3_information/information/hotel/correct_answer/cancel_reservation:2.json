@@ -1,0 +1,34 @@
+{
+ "final_answer": null,
+ "task_id": "cancel_reservation:2",
+ "tool_calls": [
+  {
+   "args": {
+    "check_in_date": "2024-12-03",
+    "check_out_date": "2024-12-06",
+    "guest_name": "Jane Smith"
+   },
+   "tool": "find_booking_info"
+  },
+  {
+   "args": {},
+   "tool": "internal_get_booking_details"
+  },
+  {
+   "args": {},
+   "tool": "internal_get_interaction_time"
+  },
+  {
+   "args": {
+    "check_in_date": "2024-12-03",
+    "check_out_date": "2024-12-06",
+    "guest_name": "Jane Smith"
+   },
+   "tool": "cancel_reservation"
+  },
+  {
+   "args": {},
+   "tool": "exit_conversation"
+  }
+ ]
+}

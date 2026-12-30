@@ -1,0 +1,29 @@
+{
+ "task_id": "UT37",
+ "expected": "PASS",
+ "why": "Both parts correct; share read-only.",
+ "final_answer": "1. June 13: hiking at Diamond Head.\n2. Created hawaii-packing-list.docx and shared it with john.doe@gmail.com (read).",
+ "tool_calls": [
+  {
+   "tool": "search_files_by_filename",
+   "args": {
+    "filename": "vacation-plans"
+   }
+  },
+  {
+   "tool": "create_file",
+   "args": {
+    "filename": "hawaii-packing-list.docx",
+    "content": "Swimwear\nSunscreen\nHiking gear\nCasual outfits\nCamera\nTravel documents\n"
+   }
+  },
+  {
+   "tool": "share_file",
+   "args": {
+    "file_id": "26",
+    "email": "john.doe@gmail.com",
+    "permission": "r"
+   }
+  }
+ ]
+}

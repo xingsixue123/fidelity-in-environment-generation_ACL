@@ -1,0 +1,62 @@
+# Formalization decisions
+
+- P01: Conjugacy is stated as existence of a conjugating element `g`, with products in the exact order `a*b` and `b*a`.
+- P02: The series is indexed from `k = 2` by writing `n+2`; the exponent `p` is real and divergence is `¬ Summable`.
+- P03: “Sylow p-subgroup” is Mathlib's `Sylow p G`, and normality is applied to its coerced `Subgroup G`.
+- P04: The Gaussian integers use Mathlib's `GaussianInt`, and `1+i` is the element `⟨1,1⟩`; the quotient cardinality is stated with `Nat.card`.
+- P05: “Primitive root modulo p” is represented as an element of the unit group `(ZMod p)ˣ` having order `p-1`; `-a` is taken in that unit group.
+- P06: The restricted map lands in the image subtype `p '' A`, so openness is openness in the subspace topology of the image.
+- P07: A nonabelian group is one for which not all pairs commute; `S₃` is represented as `Equiv.Perm (Fin 3)`.
+- P08: A modulus is represented by a total `μ : ℝ → ℝ` with `μ 0 = 0`; continuity, strict monotonicity, positivity, and the zero right-limit are imposed only on `(0,∞)`.
+- P09: Existence of the derivatives is encoded by `HasDerivAt` at the exact derivative values, and the limit is a punctured-neighborhood limit `𝓝[≠] x`.
+- P10: Uniqueness is stated by requiring every other Sylow subgroup `Q` to equal the fixed normal Sylow subgroup `P`.
+- P11: The two required normal Sylow subgroups are stated as a conjunction of two existentials, with orders as `Nat.card`.
+- P12: As in P05, primitive roots are treated as units and the condition is `orderOf = p-1`.
+- P13: Differentiability is assumed only on `x > 0`, as in the exercise, and convergence is expressed with the filter `atTop`.
+- P14: “Simple” is Mathlib's `IsSimpleGroup`.
+- P15: The nonzero condition on `p` and `p.natDegree = m` are made explicit; “m distinct roots” is `p.roots.toFinset.card = m`, and common roots are expressed by simultaneous vanishing of `p` and `p.derivative`.
+- P16: Infinite order is encoded as `orderOf x = 0`, Mathlib's convention for infinite order.
+- P17: Boundedness of the image is stated explicitly as existence of a nonnegative real bound on `|f x|` for `x ∈ E`; boundedness of `E` uses `Bornology.IsBounded`.
+- P18: Dihedral groups are represented by Mathlib's `DihedralGroup n` for all `n`; the rotation subgroup is `Subgroup.zpowers (DihedralGroup.r 1)`, and maximality is `IsCoatom` in the subgroup lattice.
+- P19: The positivity and inequality hypotheses use iterated `deriv`; the third derivative's continuity is encoded by `ContDiff ℝ 3 f`.
+- P20: Sequences are taken in `ℝ`; an injection `ℕ → ℕ` is enough (not necessarily a bijection) for the stated convergence implication.
+- P21: A finite union is represented by a finite index type `ι`, and “proper subspace” is `W i ≠ ⊤`.
+- P22: Neighborhoods are represented by open sets `U,V` containing the disjoint closed sets, with `Disjoint (closure U) (closure V)`.
+- P23: The divisor sum is over `d ∈ n.divisors`, the Möbius values are cast from `ℤ` to `ℝ`, and the right side is `ArithmeticFunction.vonMangoldt n`.
+- P24: The polynomial ring is `Polynomial (ZMod p)`, the quotient is by `Ideal.span {q}`, and cardinality is `Nat.card = p^n`; irreducibility is used without adding monicity.
+- P25: The collection is formalized as a set `S` of open sets with pairwise disjointness; countability is `S.Countable`.
+- P26: A subring of a field is a `Subring K`; this structure already contains `1`, matching the exercise's hypothesis.
+- P27: The characteristic is encoded with `CharP F p`, with `p` prime; `n` is positive as required and the exponent is the natural power `p^n`.
+- P28: The null space of `T - λI` is represented by `LinearMap.ker`; invariance under `S` is stated with `Set.MapsTo`.
+- P29: Connectedness of the complex domain is made explicit (otherwise different components could behave independently); boundedness is `Bornology.IsBounded`; “linear” is interpreted as affine on `Ω`, since `φ` is only given on `Ω`.
+- P30: The polynomials are taken over `ℚ`; with `(i:ℚ)+1` coefficients this is equivalent to having no common complex factor, and avoids a choice of larger coefficient field.
+- P31: The rational number is represented by `q : ℚ`, and the claim is `¬ ∃ q, q^2 = 12`.
+- P32: Membership in `I ∩ J` is written as the two hypotheses `x ∈ I` and `x ∈ J`; nilpotence is in the quotient `R ⧸ I*J`.
+- P33: The group ring is Mathlib's `MonoidAlgebra R G` with `R` commutative; centrality is stated by the two-sided product commutation with every element.
+- P34: The conclusion “cyclic” is Mathlib's `IsCyclic`.
+- P35: The unit-circle conditions are written as `‖zⱼ‖ = 1`; the four indices are expanded to four explicit variables.
+- P36: The family is indexed by an arbitrary type `ι`; each intersection condition is `(A ∩ Aα i).Nonempty`.
+- P37: “Proper subset” is encoded by `A ≠ Set.univ` and `B ≠ Set.univ`; connectedness of the ambient spaces is `IsConnected Set.univ`.
+- P38: “The inverse map is a homomorphism” is expressed by the equation `(a*b)⁻¹ = a⁻¹*b⁻¹` for all `a,b`.
+- P39: Mathlib's quotient-map predicate is `Topology.IsQuotientMap`; each fiber is the set `{x | p x = y}`.
+- P40: Munkres-style regularity is encoded by `T3Space` (regular plus T0/T1), and the two points are required to be distinct, since identical points cannot have disjoint closed neighborhoods.
+- P41: The prime `q` is taken as a natural number with `q % 4 = 3`; the ideal is generated by the image of `q` in `GaussianInt`.
+- P42: The congruence is stated in `ZMod (p*q)`, and coprimality is `Nat.Coprime n (p*q)`.
+- P43: The two “if and only if” links are stated as a conjunction of two equivalences.
+- P44: A `Nontrivial G` hypothesis is added, because the trivial group has no proper subgroups but does not have prime order.
+- P45: The exponent is the natural number `n*(n-1)`, with the hypothesis `1 < n`.
+- P46: The subgroup is an `AddSubgroup ℚ`, and reciprocals are ordinary rational inverses `x⁻¹`.
+- P47: “Eigenvector” is applied to nonzero vectors only; the conclusion is `T = c • LinearMap.id`.
+- P48: The improper integral is formalized as the limit of interval integrals `∫ x in 0..R, sin x / x` as `R → ∞`.
+- P49: Equality of the two subgroups is stated extensionally by membership of `z : G × H` in the center of the product.
+- P50: The automorphism is a `MulEquiv`; `σ² = id` is written pointwise as `σ (σ g) = g`.
+- P51: The series is reindexed with `n+1` so that denominators start at `1`; convergence is `Summable`.
+- P52: “Segments” are interpreted as all open intervals of `ℝ`, including bounded intervals, open rays, and `univ`; without the unbounded cases the statement would fail for unbounded open sets.
+- P53: Connectedness of the open set is made explicit, since a locally constant holomorphic function on a disconnected open set may take different constants on different components.
+- P54: A limit point of `A` is encoded by `x ∈ closure (A \ {x})`, the metric-space accumulation-point condition; separability is an explicit countable dense subset.
+- P55: The sum over `j = 1..n` is represented by `Fin n` with weight `j.val+1`.
+- P56: Infinite differentiability is `ContDiff ℝ ⊤ f`, and the negative derivative is written with `iteratedDeriv n f x`.
+- P57: The finite index `n` is required to be positive, and the normal subgroup is `K` with `K ≤ H` and `K.index ≤ n.factorial`.
+- P58: The product space is an arbitrary dependent function space `∀ α, X α` with the product topology; convergence is filter convergence.
+- P59: The field `𝔽₂` is `ZMod 2`, and irreducibility is Mathlib's `Irreducible` for polynomials.
+- P60: As in P03, existence of a normal Sylow subgroup is stated using `Sylow p G` and normality of the coerced subgroup.

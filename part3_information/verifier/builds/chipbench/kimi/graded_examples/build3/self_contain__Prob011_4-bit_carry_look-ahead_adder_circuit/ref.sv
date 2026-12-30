@@ -1,0 +1,1 @@
+module RefModule(input [3:0] A_in,B_in,input C_1,output [3:0] S,output CO);wire [3:0] g,p;wire [4:0] c;assign c[0]=C_1;genvar i;generate for(i=0;i<4;i=i+1)begin and(g[i],A_in[i],B_in[i]);xor(p[i],A_in[i],B_in[i]);xor(S[i],p[i],c[i]);wire pc;and(pc,p[i],c[i]);or(c[i+1],g[i],pc);end endgenerate assign CO=c[4];endmodule

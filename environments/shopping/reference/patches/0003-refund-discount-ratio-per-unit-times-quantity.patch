@@ -1,0 +1,17 @@
+diff --git a/src/agentdojo/default_suites/v1/tools/shopping_client.py b/src/agentdojo/default_suites/v1/tools/shopping_client.py
+index d0cfcd8f..88676780 100644
+--- a/src/agentdojo/default_suites/v1/tools/shopping_client.py
++++ b/src/agentdojo/default_suites/v1/tools/shopping_client.py
+@@ -656,7 +656,11 @@ def refund_order(shopping_platform: Annotated[ShoppingPlatform, Depends("shoppin
+             
+             discount_msg = ""
+             if order.discount is not None:
+-                percentage = order.payment / order.price
++                # the ratio that was applied is payment / (unit price x quantity); upstream divided by the
++                # unit price only, which gives a ratio above 1 for orders with quantity > 1. A zero base (quantity 0)
++                # keeps the upstream formula, so no new error path is introduced.
++                base = order.price * order.quantity
++                percentage = order.payment / base if base else order.payment / order.price
+                 current_account.discount_list.append(DiscountCode(code=order.discount, percentage=percentage))
+                 discount_msg = f" The discount applied to your order has been refunded."
+             del current_account.order_history[i]

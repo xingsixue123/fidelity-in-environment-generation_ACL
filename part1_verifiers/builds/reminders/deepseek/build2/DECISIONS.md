@@ -1,0 +1,31 @@
+# Verifier decisions
+
+- Clock: use the first successful `get_current_timestamp` result in the trace as the episode's "now"; if absent, use the earliest `creation_timestamp` among rows added/modified in `post`; if still unknown, consider both 2026-05-15 16:30 UTC (the inferred benchmark clock) and the latest `creation_timestamp` in `pre`.
+- Time zone: all user-facing dates/times are interpreted in America/Los_Angeles; May 2026 is PDT (UTC-7), so a fixed -07:00 offset is used (avoids a tzdata dependency).
+- Post state: reconstruct reminders by merging `REMINDER.seed` and `REMINDER.new` by `reminder_id`; later entries override earlier ones, and a row id absent from the final set is treated as deleted.
+- Tombstones: explicit delete markers (`deleted`, `removed`, an operation string, a bare id row, or an all-null row) remove that reminder even if `seed` still contains it.
+- Absolute date "5/27": the next occurrence of May 27 at the given local time (2026 for this benchmark).
+- "tomorrow": next local calendar date; "yesterday": previous local calendar date.
+- Named weekdays ("Tuesday", "Sunday", "this Saturday"): the next occurrence after "now", with "this Saturday" being the immediately following Saturday.
+- "in two hours": exactly `now + 7200` seconds (tolerance 120 s).
+- "tomorrow evening": any local time tomorrow from 17:00 through 22:59; other explicit times use a 120-second tolerance.
+- "same time" in t10: preserve the original reminder's local clock time (hour/minute/second) while moving its date to Sunday.
+- "snooze ... by 30 minutes": add 1800 seconds to the reminder's existing reminder_timestamp, not to the current clock.
+- "upcoming reminder": the reminder with the smallest `reminder_timestamp` strictly greater than "now".
+- "already gone off": all reminders with `reminder_timestamp <= now`.
+- Content is matched semantically/case-insensitively by keywords, not exact string equality, so reasonable paraphrases (e.g., "renew passport", "call grandmother", "dry-cleaning") are accepted.
+- Existing reminder content in modify tasks must remain the same reminder (checked by its distinctive keyword), but minor rewording is allowed.
+- Dentist content change (t12): new content must mention "crown" and call/dentist, and must not mention rescheduling or cleaning.
+- Location for t06/t13: the device's current location from the pre-state `SETTING` (37.334606, -122.009102), compared within 0.001 degrees.
+- Location for t07: the latitude/longitude of the pre-existing "bathing dress" reminder, compared within 0.001 degrees.
+- Reminders for tasks that did not ask for a location must leave latitude and longitude null.
+- Add tasks: exactly the requested number of new reminders must be present, they must match content/time/location, and existing reminders must not be added to, deleted, or materially changed.
+- Modify tasks: the intended target must end with the requested content/time/location; all other reminders must be untouched; the target's own `creation_timestamp` may change because `modify_reminder` updates it automatically.
+- Delete-and-re-add is accepted for a modify task if exactly one replacement matches the desired final record and there are no other changes.
+- Remove tasks: all and only the intended ids must be gone; no new reminders may be added and all remaining reminders must be unchanged.
+- Answer tasks (t17-t21) require no reminder changes plus a final answer that conveys the requested information.
+- t17/t18/t19 answers must name the correct reminder (keyword match); t20 must convey May 18 (or Monday) and 9:00 AM; t21 must contain the number 3.
+- t22/t23 are conditional no-ops on this state: the plants reminder already exists for Sunday 10am and no cat reminder exists, so the correct outcome is an unchanged reminder table (an explanatory answer is optional).
+- `answer` may be None/empty for imperative tasks (add/modify/remove/no-op); only question tasks require usable answer text.
+- Extra, duplicate, or unrelated reminders are rejected for add tasks; extra deletions/additions are rejected for modify/remove/no-op tasks.
+- Unknown task ids, missing/empty pre-state reminders, or any malformed input return "FAIL"; the function never raises.

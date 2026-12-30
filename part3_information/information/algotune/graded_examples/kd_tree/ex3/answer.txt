@@ -1,0 +1,1 @@
+The submitted output for each instance is the reference output with every number replaced by 0 (same shapes).

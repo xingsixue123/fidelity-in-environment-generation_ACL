@@ -1,0 +1,19 @@
+- Treat the supplied episode clock as 2026-05-15 09:00 America/Los_Angeles, the only clock consistent with the shared pre-state and “upcoming reminder” tasks.
+- Accept timestamps within 60 seconds of the intended local wall-clock time to allow ordinary rounding or DST-offset confusion without changing the requested minute.
+- Treat `tomorrow` as 2026-05-16, `Tuesday` as 2026-05-19, `Saturday` as 2026-05-23, `Sunday` as 2026-05-17 or 2026-05-24 according to the referenced reminder, and `today` as 2026-05-15.
+- Interpret “evening” as at or after 6:00 PM and accept the exact hour chosen by the agent when the user only said “tomorrow evening.”
+- Interpret `at the same place` as copying both latitude and longitude exactly from the referenced bathing-dress reminder.
+- Interpret “right here” as the pre-state device location `(37.334606, -122.009102)`, with 0.001 degrees of coordinate tolerance.
+- Require every state task to have an empty/None final answer and reject successful side-effect tool calls in the trace; failed side-effect calls are tolerated when the final state is still correct.
+- Permit searches and clock/date/location utility calls, including failed location access, as long as they do not mutate reminders.
+- For add tasks, require the new reminder to be a genuine addition rather than a replacement or modification of an existing reminder, and require no extra additions.
+- For the two-reminder task, allow either creation order and require exactly two new reminders.
+- For modify tasks, keep the target reminder ID and preserve unrelated content unless explicitly changed; location is only checked when the request asks about location.
+- Identify the “upcoming reminder” as the future reminder with the earliest timestamp, “already gone off” as timestamps at or before the episode clock, and the Saturday call-mom reminder by matching content and due date.
+- For deletion tasks, require removal of exactly the matching target(s), including all already-gone reminders for the clear-out task.
+- For no-op tasks, require `post` reminders to equal `pre` reminders exactly.
+- Match reminder content by required meaningful tokens, allowing harmless wording variations but rejecting missing key words; compare content exactly when the task did not request a content change.
+- Accept natural-language answers when they contain all meaningful tokens from the target reminder and the correct date/time/count, allowing extra explanatory words.
+- Parse final times only with AM/PM or explicit “noon”; parse numeric dates as month/day/year when two components are given and year/month/day only when ISO order is explicit.
+- Reject malformed or inconsistent state/trace/answer inputs by returning `FAIL`; failed or malformed individual tool calls are only tolerated if the final outcome remains unambiguous.
+- Ignore other state domains because this task’s available tools can affect only `REMINDER`.

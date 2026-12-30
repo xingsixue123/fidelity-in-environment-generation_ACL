@@ -1,0 +1,60 @@
+- aime_1994_p3: Encoded the requested remainder over the real-valued f as an integer congruence `∃ k : ℤ, f 94 = 561 + 1000*k` rather than using a real modulo operation; the recurrence actually gives f 94 = 4561.
+- algebra_cubrtrp1oncubrtreq3_rcubp1onrcubeq5778: Interpreted `r^(1/3)` as `Real.rpow r (1/3)` and used ordinary natural powers for `r^3`.
+- algebra_ineq_nto1onlt2m1on: Interpreted `n^(1/n)` as `Real.rpow (n : ℝ) (1 / (n : ℝ))`, with `n` positive.
+- amc12a_2019_p12: Interpreted `log_b x` as `Real.logb b x`; the problem's positivity and base-not-one assumptions are included explicitly.
+- amc12a_2020_p10: Added `1 < n` to force both inner logarithms to be positive; Lean's total logarithm would otherwise admit the spurious solution n = 1.
+- amc12a_2020_p7: Replaced the cube volumes by side lengths 1,...,7; total area is `4*sum_{i=1}^7 i^2 + 7^2 + 7^2`, where the two 7² terms are the bottom face and the telescoping exposed top surfaces.
+- amc12a_2021_p18: Modeled f as `ℚ → ℚ`; positivity is imposed only in the multiplicative law, so unconstrained values at nonpositive rationals are irrelevant.
+- amc12a_2021_p25: Encoded N by the strict maximality condition over all positive n ≠ N, with d(n) as `Nat.divisors n`.card and the cube root as a real power.
+- amc12a_2021_p9: Stated the equality of the expanded seven-factor product with `3^128 - 2^128` over `ℕ`.
+- amc12b_2002_p4: The chosen false option `n > 84` is stated as its negation `n ≤ 84`; "the rational sum is an integer" is represented by an existential integer equal to that rational expression.
+- imo_1982_p1: Encoded the difference condition as `f(m+n)=f(m)+f(n)` or `=f(m)+f(n)+1` for positive m,n, avoiding Lean's truncated natural subtraction.
+- induction_pord1p1on2powklt5on2: Used a finite product over `Finset.Icc 1 n` with n positive.
+- induction_prod1p1onk3le3m1onn: Used a finite product over `Finset.Icc 1 n` with n positive.
+- mathd_algebra_158: Took n to be the smallest of the five even integers, so the terms are n,n+2,n+4,n+6,n+8; the first eight odd counting numbers are 1,3,...,15.
+- mathd_algebra_275: Represented `⁴√11` and the real-valued exponents by nested `Real.rpow` operations.
+- mathd_algebra_314: Kept n as a natural variable with the hypothesis n = 11 and evaluated the expression at n.
+- mathd_algebra_342: Modeled an arithmetic series with first term a and difference d by sums of `a + i*d` for i = 0,...,4 and i = 0,...,9.
+- mathd_numbertheory_343: Stated the units digit of the explicit product of odd integers 1,3,5,7,9,11 modulo 10.
+- mathd_numbertheory_618: Encoded "share a common factor greater than 1" as existence of a natural k > 1 dividing both values, and included minimality over positive m < n.
+- algebra_apbon2pownleqapownpbpowon2: Used natural exponent n and real positivity hypotheses for a and b.
+- algebra_sqineq_at2malt1: Stated the inequality directly for an arbitrary real a.
+- algebra_sum1onsqrt2to1onsqrt10000lt198: Stated the finite sum over the integer interval 2 through 10000 with `Real.sqrt`.
+- amc12_2000_p20: Kept x, y, z as positive real variables and used the three equations verbatim.
+- amc12_2000_p6: Since the question asks which value could be obtained, stated existence of distinct primes p,q in (4,18) with `p*q - (p+q) = 119`, not a universal equality.
+- amc12a_2008_p25: Modeled the coordinate sequences as functions `ℕ → ℝ` with the recurrence for n ≥ 1 and the data at index 100.
+- amc12a_2020_p15: Stated the greatest distance by asserting existence of an A-point and B-point at distance `2√21` together with the universal upper bound for all such points; root sets are expressed by their defining equations.
+- amc12a_2021_p14: Represented `log_{5^k}(3^{k^2})` and `log_{9^k}(25^k)` with `Real.logb` applied to the corresponding powers.
+- amc12a_2021_p22: Encoded the three prescribed roots by the identity of the cubic with the product of `(x - cos(...))` over all real x, which is equivalent to the coefficient/root data.
+- amc12b_2020_p21: Counted the solution set with `Set.ncard`, over positive natural n, and coerced the integer floor to ℝ in the equality.
+- amc12b_2020_p22: Stated the maximum as both a universal upper bound by `1/12` and the existence of a real t attaining it.
+- imo_1962_p2: Added the original real-radical domain condition `-1 ≤ x ≤ 3` before using Lean's total `Real.sqrt`; the solution interval is closed at -1 and open at `1 - √127/32`.
+- imo_1963_p5: Stated the trigonometric identity directly with `Real.cos` and `Real.pi`.
+- imo_1974_p3: Represented the nonnegative integer n as a natural number and summed k = 0 through n via `Finset.range (n+1)`.
+- mathd_algebra_113: Encoded "x gives the minimum" by the hypothesis that x attains the global minimum of the quadratic, then concluded x = 7.
+- mathd_algebra_129: Used Lean's total inverse on ℝ; the equation itself rules out a = 0.
+- mathd_algebra_139: Defined the star operation locally with a let and evaluated `star 3 11`; no extra domain hypotheses are needed because 3 and 11 are nonzero.
+- mathd_algebra_170: Encoded the integer solution set with `Set.ncard` on ℤ and compared `|x-2|` after coercing x to ℝ.
+- mathd_algebra_171: Treated f as a real function constrained by the given formula, then evaluated at 1.
+- mathd_algebra_263: Used `Real.sqrt` with the equation itself forcing the radicand into the intended domain.
+- mathd_algebra_289: Took m,n,k,t as natural numbers and encoded the root equations as `k^2+n=m*k` and `t^2+n=m*t` to avoid Lean's truncated natural subtraction.
+- mathd_algebra_304: Stated the numerical square directly over ℕ.
+- mathd_algebra_313: Introduced the complex current I and encoded V = I Z as an equality in ℂ.
+- mathd_algebra_332: Formalized the geometric mean as `Real.sqrt (x*y) = Real.sqrt 19`, rather than assuming `x*y = 19` outright.
+- mathd_algebra_354: Modeled the arithmetic sequence by terms `a + (r-1)d`; hence the 7th, 11th, and 21st terms are `a+6d`, `a+10d`, and `a+20d`.
+- mathd_algebra_362: Kept a,b as real variables with the two given equations and concluded the requested sum.
+- mathd_algebra_412: Labeled x as the larger number by using `x - y = 11` together with `x + y = 25`.
+- mathd_algebra_484: Interpreted `log_3 27` as `Real.logb 3 27`.
+- mathd_numbertheory_222: Added the stated positivity of both natural numbers and used `Nat.gcd` and `Nat.lcm` with one number fixed as 120.
+- mathd_numbertheory_227: Modeled total coffee C and total milk M, both positive; each of n people drinks 8 ounces so `C+M = 8n`, and Angela's cup gives `M/4 + C/6 = 8`.
+- mathd_numbertheory_233: Encoded the canonical residue by b < 11² and `24*b % 11² = 1`, concluding b = 116.
+- mathd_numbertheory_447: Summed the units digit `n % 10` over multiples of 3 in `Finset.range 51`, which is 0 through 50 inclusive.
+- mathd_numbertheory_451: Defined "nice" locally and bounded the witness m by `m < 2020` so the predicate is decidable; this is equivalent on 2010,...,2019 because the divisor sum is at least m for positive m.
+- mathd_numbertheory_457: Encoded "least positive n" by requiring divisibility of `Nat.factorial n` and minimality among positive smaller factorials.
+- mathd_numbertheory_483: Used Mathlib's standard `Nat.fib`, for which the problem's first two terms 1,1 occur at indices 1 and 2; therefore the 100th term is `Nat.fib 100`.
+- mathd_numbertheory_5: Encoded "smallest integer greater than 10 that is both a perfect square and a perfect cube" by square/cube witnesses plus minimality among all m > 10 with those properties.
+- mathd_numbertheory_517: Stated the modulo-4 residue of the explicit product over ℕ.
+- mathd_numbertheory_711: Encoded "least possible value of m+n" by the gcd/lcm conditions on m,n and minimality of m+n over all positive pairs with those gcd and lcm.
+- mathd_numbertheory_728: Stated the modulo-7 residue of the natural-number difference `29^13 - 5^13`.
+- numbertheory_2pownm1prime_nprime: Used natural n with n > 0, so `2^n - 1` is the intended positive natural number, and concluded `Nat.Prime n`.
+- numbertheory_fxeq4powxp6powxp9powx_f2powmdvdf2pown: Defined f locally as a function on ℕ and stated `f (2^m) ∣ f (2^n)` for positive m ≤ n.

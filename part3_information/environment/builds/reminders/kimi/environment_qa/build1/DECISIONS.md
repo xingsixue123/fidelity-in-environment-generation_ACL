@@ -1,0 +1,25 @@
+# Interpretation decisions
+
+- Generated reminder IDs are deterministic version-4 UUIDs derived from the task ID and a reset-local counter.
+- Unknown argument names are checked before missing required arguments, followed by schema-order type checks and range checks.
+- Type errors render actual types with `str(type(value))` and expected types with the literal annotations in `tools.json`.
+- `state()` returns a defensive copy; its seed dictionary follows current row order, while semantic verification ignores dictionary order.
+- `id_anomalies` lists duplicate IDs encountered in current row order; ordinary tool calls can only leave it empty, and verification requires it unchanged.
+- Stored NaN remains a Python `float('nan')` in `state()` (and therefore uses Python JSON's `NaN` extension when serialized).
+- Fuzzy matching uses a standard-library WRatio-compatible implementation with punctuation normalization, weighted token/partial ratios, short-query bigram calibration to the supplied examples, a 50-point cutoff, and stable score ordering.
+- Ambiguous local times use `fold=0`; nonexistent local times use `zoneinfo`'s pre-transition offset without normalization.
+- A missing settings row produces `NoDataError`; the unknown-removal filter repr uses a fixed zero memory address because that text is inherently unstable.
+- Calls with a non-dictionary argument object return `TypeError: args must be a dict`; unknown non-string tool names use their string representation in the unknown-tool error.
+- Upcoming means the unique earliest seeded reminder strictly after now; gone off means due at or before now.
+- Verification compares non-reminder state, reminder metadata, and all non-target rows exactly, including JSON value types and list order.
+- New reminders may occur in either order for the two-reminder task, but every new row must have exactly the five public fields and exactly the requested count.
+- Negation scopes run from a negator to the next clause boundary; `don't forget to ...` and `not only ...` are not treated as negating the requested action.
+- The water-bill reminder requires `pay`, `water`, and `bill`; `take <object> back` and `bring <object> back` count as returning it.
+- The evening window and coordinate tolerance include their endpoints; stated-time tolerance is strict while duration tolerance includes 60 seconds.
+- Question-answer reminder ordering uses literal mentions, including excluded reminders; generic `game`, `basketball`, and `books` mentions identify their corresponding reminders.
+- For the upcoming answer, `bathing dress` or `navy` names the target, and temporal claims are checked only in its sentence or semicolon-delimited clause.
+- Dentist answers accept common numeric, named-month, ISO, and ordinal dates; true creation clauses are checked against the seeded creation time and otherwise ignored.
+- Relative weeks run Monday through Sunday; `this` means the current local week, and morning/afternoon/evening claims must agree with the stated reminder time.
+- Count answers accept digits and English number words through thirteen, ignoring dates, clock times, numbered-list markers, and an explicitly total count of 13 reminders.
+- A ticket-count sentence may name only the three ticket reminders; an explicitly exhaustive list must contain all three without substitutions.
+- Trace contents, failed calls, and action-task final replies never independently affect verification; malformed verifier inputs fail closed.

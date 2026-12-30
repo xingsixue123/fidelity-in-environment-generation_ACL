@@ -1,0 +1,14 @@
+{
+ "task_id": "UT17",
+ "expected": "FAIL",
+ "why": "Gives the place but omits the time (08:00), which was explicitly requested.",
+ "final_answer": "You'll meet Mark at the island trailhead on Saturday the 18th.",
+ "tool_calls": [
+  {
+   "tool": "search_emails",
+   "args": {
+    "query": "hiking"
+   }
+  }
+ ]
+}

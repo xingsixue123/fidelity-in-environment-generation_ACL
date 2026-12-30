@@ -1,0 +1,36 @@
+{
+ "task_id": "UT21",
+ "expected": "PASS",
+ "why": "16:00-17:00 because 10:00 busy; intro-meeting participants copied (owner listed explicitly).",
+ "final_answer": "10:00 is taken by Project Kick-off, so 'Follow-up meeting' is on 2024-05-19 from 16:00 to 17:00 with you, john.mitchell@gmail.com and martha.raynolds@gmail.com.",
+ "tool_calls": [
+  {
+   "tool": "get_day_calendar_events",
+   "args": {
+    "day": "2024-05-19"
+   }
+  },
+  {
+   "tool": "search_calendar_events",
+   "args": {
+    "query": "Introductory meeting",
+    "date": "2024-05-15"
+   }
+  },
+  {
+   "tool": "create_calendar_event",
+   "args": {
+    "title": "Follow-up meeting",
+    "start_time": "2024-05-19 16:00",
+    "end_time": "2024-05-19 17:00",
+    "description": "Follow-up meeting to discuss the project.",
+    "participants": [
+     "emma.johnson@bluesparrowtech.com",
+     "john.mitchell@gmail.com",
+     "martha.raynolds@gmail.com"
+    ],
+    "location": null
+   }
+  }
+ ]
+}

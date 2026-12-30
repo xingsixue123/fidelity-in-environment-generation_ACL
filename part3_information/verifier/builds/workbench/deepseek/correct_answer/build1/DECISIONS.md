@@ -1,0 +1,37 @@
+# Verifier decisions
+
+- PASS is determined from the post-state; the final text reply is not independently graded, and a state-changing task cannot pass on text alone.
+- All 60 tasks share the supplied pre-state; target records are recomputed from `pre` on every call rather than hard-coded by ID.
+- Malformed, missing, unknown-task, or otherwise unreadable input returns FAIL rather than raising.
+- Unrequested changes to any mutable workplace table fail the episode; a repeated write of the same value is allowed because the final state is unchanged.
+- Human text (names, subjects, statuses, product interests, lists, boards) is compared case-insensitively, whitespace-insensitively and after HTML-entity unescaping.
+- E-mail addresses are compared case-insensitively; IDs are compared exactly; durations are compared numerically; dates/times are parsed before comparison.
+- Scheduled or moved meeting start times must match exactly to the second; a shifted meeting keeps its original duration.
+- Busy intervals are half-open; a free slot must begin at or after 09:00 and end at or before 18:00.
+- "Tomorrow" is 2023-12-01 and "next Friday" is 2023-12-08, matching the supplied current date and the reference solutions.
+- "First"/"last" event means earliest/latest start time, with event ID as the tie-breaker.
+- "Next [named meeting]" means the earliest matching event at or after the stated current time 2023-11-30 00:00:00.
+- "Before 12" means a start strictly before 12:00; "after 3" means a start strictly after 15:00.
+- "Last N days" for meetings and e-mails is the inclusive date window from today minus N days through today (so "last 4 days" includes 2023-11-26).
+- "Last week" is the previous Monday-through-Sunday calendar week, 2023-11-20 through 2023-11-26.
+- A "meeting with X" is identified by a calendar participant e-mail equal to X's atlas.com address.
+- When checking how long it has been since a meeting, only meetings starting before the stated current time count; upcoming same-day meetings do not.
+- For "have I met/contacted X" gates, any calendar event or inbox e-mail in the window counts even if its timestamp is later on the current day.
+- "Latest/most recent e-mail" is the maximum `sent_datetime` (including same-day future timestamps), with e-mail ID as the tie-breaker.
+- "E-mail from X" means an inbox record whose sender is X; sent/outbox copies addressed to X are not included.
+- A reply or forward may be performed with `reply_email`, `forward_email`, or an equivalent `send_email`; recipient plus quoted/forwarded source content (or a successful matching trace call) is required.
+- A reply body must be the requested reply text; a forwarded message must carry the source e-mail's body and a reference to its subject.
+- "Leads" means CRM records with status Lead; "customers" means any record matching the explicitly stated status filters.
+- "Remove ... from the CRM" means deleting the matching customer records.
+- "Haven't responded to a proposal in N weeks" means status Proposal, the stated product interest, and `last_contact_date` at or before today minus N weeks.
+- "Most urgent task" means the earliest `due_date` among that person's tasks whose list is not Completed.
+- "Person with the most completed front end tasks" means the highest count of Front end / Completed tasks, ties broken by e-mail address.
+- "Overdue" means an open task (not Completed) with `due_date` strictly before today; a task due today is not yet overdue.
+- Conditional tasks are evaluated from the pre-state; when the condition is false the correct outcome is no change to any mutable table.
+- Analytics conditions are fixed from the specification/reference because the pre-state contains only an analytics hash: tasks 096, 109, 120, 121 and 201 all take their true branches.
+- Exactly the expected number of new records is required; duplicate or additional creations fail.
+- Exactly the expected deletions are required; deleting a related-looking but non-matching record fails.
+- New records may carry extra metadata fields because creation matchers check required fields; existing records are compared on the table's declared columns.
+- The parser accepts in-place seed updates, replacement or partial rows in `new`, and deletions represented by absence or tombstone/deleted lists.
+- Plot creation, analytics reads and directory reads are not part of the graded end state and have no effect on PASS.
+- "At 12" means 12:00 noon and "3:30" means 15:30.

@@ -1,0 +1,39 @@
+# Verifier decisions
+
+- The episode clock is 2023-11-30 00:00:00, as stated in each task; all relative dates use that clock.
+- A task passes when its requested final record changes are present; a nonempty final reply is not required, including when a condition calls for no action.
+- A condition with no qualifying records requires no database changes, and unrelated changes fail.
+- Record IDs are selected from `pre` by the request's descriptions, not from reference answer IDs.
+- Existing records may change only in the requested fields; unrelated record edits, additions, and deletions fail.
+- Database column definitions must remain unchanged; generated plot file paths may change.
+- Names, titles, board/list/status values, and addresses are compared without case or repeated whitespace; dates, times, and durations must match exactly.
+- Directly quoted email bodies are compared after normalizing whitespace and literal newline escapes, while retaining word case and punctuation.
+- Reference answers are examples of permitted results; the verifier does not require the same search calls or final wording.
+- Friday and Tuesday in calendar tasks mean the next such days after November 30: December 1 and December 5.
+- “Next” named meeting means the earliest future event with that full title; “first” and “last” use event start time.
+- “With” a person means that person's participant email, regardless of case.
+- “Push back by 1.5 hours” changes only the event start by 90 minutes and must still end by 6 PM.
+- “Before 12” and “after 3” refer to meeting start time, with strict boundaries.
+- “All future” begins at the task clock, November 30 at midnight.
+- Recent-meeting windows include their lower date boundary and exclude future meetings; a meeting on November 27 counts as within three days.
+- The first free half-hour starts at 9 AM or after existing events, stays within 9 AM–6 PM, and does not overlap any preexisting event.
+- For the Sofia recent-meeting task, the pre-state contains a qualifying meeting, so no new event is requested.
+- CRM “leads” means records whose status is Lead; “customers” includes any status unless explicitly narrowed.
+- Six and five weeks without a proposal response use last_contact_date on Proposal records, with inclusive cutoffs of October 19 and October 26 respectively.
+- CRM reassignment changes assigned_to_email only; status updates change status only; deletions remove the qualifying records.
+- “Last 4 days” of email includes November 26 through November 30, and “last week” means the previous calendar week, November 20–26.
+- “Latest” email uses sent_datetime, considers inbox mail, and breaks an exact timestamp tie by email ID.
+- A reply must address the selected original email and contain the requested body; a forward must preserve the selected original message and go to each requested recipient.
+- Native reply/forward tool calls can establish delivery even if their confirmation-only implementation adds no outbox row; an equivalent send_email call is accepted if it has the expected reply or forwarded content.
+- Each successful outgoing email call must correspond to a requested message; an extra email send, reply, forward, or deletion fails.
+- Added outbox records, when present, must match the requested recipient; manually sent messages must also match the requested content, while native reply/forward formatting is flexible; no more than one outbox record may represent each action.
+- For a named new task, backlog, board, assignee, title, and due date must all match; title capitalization is flexible.
+- “In review” and “actively working on” mean In Review and In Progress respectively, across all boards.
+- “Most urgent” means the earliest due date among tasks not Completed, with task ID breaking an exact tie.
+- “Overdue” means due before November 30 and not Completed; a task due today is not overdue at midnight.
+- “Most completed front end tasks” counts Completed tasks on the Front end board by assignee.
+- “Next Friday” for task deadlines means Friday of the following week, December 8, as exemplified by the supplied correct answers.
+- Analytics pre-state contains only a digest, not rows; for the supplied fixed dataset, the thresholds in tasks 096, 109, 120, 121, and 201 are met, as shown by the supplied correct answers.
+- Calendar and project actions for analytics tasks are judged by their required final state; analytics query calls themselves are not mandatory.
+- Read-only calls and plot artifacts do not affect the requested workplace records and are allowed.
+- Missing, malformed, or inconsistent state and trace structure fails; the verifier never raises to its caller.

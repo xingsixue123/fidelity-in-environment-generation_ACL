@@ -1,0 +1,16 @@
+diff --git a/env/domains/hotel/hotel.py b/env/domains/hotel/hotel.py
+index f222af3..2988201 100644
+--- a/env/domains/hotel/hotel.py
++++ b/env/domains/hotel/hotel.py
+@@ -282,6 +282,11 @@ class Hotel:
+         if not self.domain_dep.process(method_str="cancel_reservation", guest_name=guest_name, 
+                                        check_in_date=check_in_date, check_out_date=check_out_date):
+             return False
++        # patch 0004: no booking for this guest and these dates -> refuse. Upstream fell through the loop
++        # and deleted whichever booking the loop visited last (another guest's reservation).
++        if not any(b["guest"] == guest_name and b["check_in_date"] == check_in_date
++                   and b["check_out_date"] == check_out_date for b in self.bookings.values()):
++            return False
+         for booking_id, booking in self.bookings.items():
+             if booking["guest"] == guest_name and (
+                 booking["check_in_date"] == check_in_date and

@@ -1,0 +1,27 @@
+# Validator decisions
+
+- **capacitated_facility_location**: Rounds binary facility/assignment values; checks feasibility with `1e-6`; recomputes cost and requires `<= 1.01` times a fresh HiGHS/CVXPY optimum plus `1e-6`. The reported objective is ignored.
+- **convex_hull**: Requires three distinct integer or integral-float vertices in CCW order, matching `hull_points` (`rtol=1e-5`, `atol=1e-6`), no negative cross products, and containment with only the specified `-1e-9` outside tolerance.
+- **eigenvectors_real**: Requires a tuple with descending eigenvalues and eigenvectors as rows only; checks eigenvalues, unit/orthonormal rows, and residual/`||A||F` within `1e-6`.
+- **gzip_compression**: Requires exact Python-`bytes` output; gzip decompression must reproduce plaintext; length must be `<= ceil(1.001 * level-9, mtime=0 gzip length)`.
+- **kd_tree**: Requires exact top-k squared Euclidean neighbors, sorted distances (`rtol=atol=1e-4`), distinct valid indices, and matching point-to-index distances. Tied indices are free.
+- **kernel_density_estimation**: Compares finite log densities with `atol=1e-6, rtol=1e-4`; non-finite positions must match exactly, and all other positions must be finite.
+- **kmeans**: Accepts only integer labels in `[0,k)`. Computes within-cluster SSE and accepts when `0.95 * answer_cost <= fresh unseeded sklearn KMeans cost + 1e-5`; empty clusters are skipped.
+- **lasso**: Recomputes the alpha-0.1 Lasso objective and accepts only if it is no more than a fresh sklearn Lasso objective plus `1e-5` absolute; coefficients are not compared.
+- **lu_factorization**: Validates binary permutation structure, triangular zero patterns, and `P L U = A` with `rtol=atol=1e-6`; triangular off-diagonal zeros use `1e-8`; L diagonals are unconstrained.
+- **matrix_sqrt**: Accepts nested-list complex input including numpy-parseable strings, checks finite square `X`, and requires `X X ~= A` with `rtol=1e-5, atol=1e-8`. Empty `X` is accepted only when SciPy cannot compute a reference.
+- **max_flow_min_cost**: Checks nonnegative/capacity-respecting flows with `1e-5`, conservation, source/sink balance, max-flow adequacy, and cost against the benchmark reference solver's cost plus `1e-5`.
+- **minimum_spanning_tree**: Recomputes NetworkX MST and requires the exact normalized edge set and `u < v` ordering; compares weights to `1e-8`.
+- **minimum_volume_ellipsoid**: Checks constraints `||X a_i+Y|| <= 1+1e-8`, symmetry/PSD tolerances, reported objective versus `-log det X` (`rtol=1e-5, atol=1e-8`), and objective within 1% of a fresh CLARABEL reference.
+- **ode_lotkavolterra**: Checks shape, finiteness, nonnegativity, and final state against a fresh RK45 reference with `atol=1e-8, rtol=1e-5`; rejects if the reference fails.
+- **ode_stiff_robertson**: Checks nonnegativity floor, sum preservation, and both Radau and independent BDF references. Uses `rtol=3e-6, atol=3e-9` if references agree, otherwise `rtol=1e-5, atol=1e-8`.
+- **pca**: Requires orthonormal rows and checks explained squared projections against the top centered singular values with `rtol=1e-4, atol=1e-5`, allowing sign/degenerate-subspace choices.
+- **polynomial_mixed**: Recomputes `np.roots` under single-thread BLAS, sorts descending by `(real, imag)`, requires degree-many finite roots, and norm-wise relative error `<= 1e-6`.
+- **procrustes**: Requires finite orthogonal `G` (`rtol=atol=1e-5`) and closeness to the SVD-derived reference with `rtol=atol=1e-5`.
+- **psd_cone_projection**: Requires symmetric finite `X`, eigenvalues `>= -1e-5`, and objective within `rtol=1e-5` of the eigenvalue-clipping reference objective.
+- **qr_factorization**: Requires orthonormal `Q` columns, `Q R ~= A` with `rtol=atol=1e-6`, and subdiagonal entries of R's leading square block within `1e-6` of zero.
+- **randomized_svd**: Requires orthonormal U/V columns (`atol=1e-5`), finite non-increasing singular values, and reconstruction relative error under the specified matrix-type/size/rank-adjusted cap, capped at 0.9.
+- **shortest_path_dijkstra**: Compares all finite entries to a fresh SciPy Dijkstra reference with `rtol=1e-5, atol=1e-8`; non-finite/None positions must match. Empty output is accepted only when the reference computation fails.
+- **spectral_clustering**: Uses the owner-specified deterministic normalized-Laplacian reference, ARI/NMI/Ncut quality, structural signals, weak-signal relaxation, floors, and exact-reference gating for near-shortcut patterns. Rejects obvious first-k/contiguous-window argmax shortcut labels. Integral float labels are cast.
+- **tsp**: Requires a closed tour from 0 with positive traversed distances, all other cities once, and cost no greater than a fresh CP-SAT optimum (plus `1e-6` numerical slack).
+- **vertex_cover**: Checks coverage without de-duplicating and recomputes the minimum cover cardinality via SAT cardinality search; repeated vertices make the list too long and are rejected.

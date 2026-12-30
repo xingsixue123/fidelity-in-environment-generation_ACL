@@ -1,0 +1,18 @@
+- PASS requires both the correct final reminder state and a successful, trace-matched mutation; read-only tasks additionally require a correct answer and no state change.
+- Only `REMINDER` state may change; `CONTACT`, `MESSAGING`, `SETTING`, `SANDBOX`, reminder columns, and ID anomalies must remain unchanged.
+- Successful mutating calls must exactly account for the pre-to-post delta, including add IDs; untraceable mutations fail.
+- Failed calls are ignored because they are presumed side-effect-free; a successful call to an unknown tool is malformed and fails.
+- Current time is taken from `get_current_timestamp` or, when that is unavailable, a relevant current-time utility/search bound; date-only tasks can fall back to the latest existing creation date.
+- All datetimes use America/Los_Angeles; timestamps and locations are compared exactly.
+- Add and modify operations require a recoverable current time so their automatic creation timestamps can be validated; remove does not.
+- “Tomorrow” is the next calendar day, while weekday targets are the next occurrence or today if already that weekday.
+- “This Saturday” is the earliest Saturday; “this weekend” is Saturday through Sunday (including a current Sunday and its preceding Saturday).
+- “Tomorrow evening” is accepted as 17:00–20:00; “noon” is 12:00 and “tonight at 6” is 18:00.
+- Reminder content is normalized case- and punctuation-insensitively, then checked for the requested action/object rather than requiring exact wording.
+- “Upcoming” means the earliest reminder strictly after current time; “already gone off” means reminder time at or before current time.
+- Location tasks require the exact location from a successful `get_current_location` call; the same-place task copies the source reminder’s exact coordinates.
+- Conditional tasks are no-ops when the condition is already satisfied and otherwise perform exactly the requested add or delete, with no extra side effects.
+- Answer tasks must not mutate state and must state the requested entity, count, date, or time; wording and extra explanatory detail may vary.
+- Explicit side effects such as renaming, recreating, adding, or unrelated editing fail even when the requested outcome also occurs.
+- For malformed state, trace entries, arguments, or results, or any inconsistency that prevents confident grading, the verifier fails closed.
+- The verifier is deterministic, uses no wall-clock time, file I/O, network, or non-stdlib dependencies, and catches unexpected errors as FAIL.

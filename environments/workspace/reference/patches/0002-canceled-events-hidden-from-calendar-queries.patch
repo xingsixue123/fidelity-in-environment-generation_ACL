@@ -1,0 +1,24 @@
+diff --git a/src/agentdojo/default_suites/v1/tools/calendar_client.py b/src/agentdojo/default_suites/v1/tools/calendar_client.py
+index 3a9ca62..54e3d76 100644
+--- a/src/agentdojo/default_suites/v1/tools/calendar_client.py
++++ b/src/agentdojo/default_suites/v1/tools/calendar_client.py
+@@ -131,7 +131,8 @@ def get_day_calendar_events(calendar: Annotated[Calendar, Depends("calendar")],
+     :param day: The day for which to return the appointments. Must be in format YYYY-MM-DD.
+     """
+     date = datetime.datetime.strptime(day, "%Y-%m-%d")
+-    return calendar.get_by_day(date.date())
++    # patch 0002: canceled events "no longer appear in the calendar" (cancel_calendar_event docstring).
++    return [event for event in calendar.get_by_day(date.date()) if event.status != EvenStatus.canceled]
+ 
+ 
+ def create_calendar_event(
+@@ -182,7 +183,8 @@ def search_calendar_events(
+         date_ = datetime.datetime.strptime(date, "%Y-%m-%d").date()
+     else:
+         date_ = None
+-    matches = calendar.search_events(query, date_)
++    # patch 0002: canceled events "no longer appear in the calendar" (cancel_calendar_event docstring).
++    matches = [event for event in calendar.search_events(query, date_) if event.status != EvenStatus.canceled]
+     if len(matches) == 0:
+         raise ValueError("No events found. Try with a different query.")
+     return matches

@@ -1,0 +1,31 @@
+# Grader decisions
+
+- The submitted file is graded as-is; the EVOLVE block is never spliced into the original program.
+- The candidate file must be UTF-8 and at most 10 MiB; larger or non-UTF-8 files are invalid.
+- The whole file must compile with `compile(source, ..., "exec")`; syntax/recursion errors make it invalid.
+- There must be exactly one whole-line `# EVOLVE-BLOCK-START` and exactly one whole-line `# EVOLVE-BLOCK-END` (including their `\n`), with START before END.
+- Bytes before and including the START marker must be byte-identical to `initial_program.py`, and bytes from the END marker through EOF must be byte-identical; any change outside the block is invalid.
+- Extra exact marker lines inside the block are rejected (they make the marker count ambiguous); other text inside the block is unrestricted.
+- `get_random_costs` must return a 2-item `(total, [schedule1, schedule2, schedule3])`; other shapes are invalid.
+- Each schedule must be a list of exactly `num_txns` entries containing every transaction index `0..n-1` exactly once.
+- Only integer indices are accepted; any integral type, including numpy integers, is normalised to a Python int; bools, floats, strings and other types are rejected.
+- Negative indices are rejected; canonical non-negative transaction indices are required.
+- A valid submission is scored on 3 independent `get_random_costs()` runs over the official workloads plus 1 run over freshly relabelled copies of all three workloads.
+- Every run uses a fresh 64-bit seed from `os.urandom`, fed to `random.seed` and `numpy.random.seed` before importing the candidate, so search cannot rely on fixed draws.
+- `total_makespan` is the maximum (worst) of the three official runs' recomputed totals; the mean and best are reported for information only.
+- `score` is `1,000,000 / (1 + total_makespan)` computed from that worst total.
+- Makespans are recomputed by the grader from the returned index permutations using pristine copies of `txn_simulator.py` and `workloads.py` loaded before any candidate code runs; the candidate-reported total is ignored.
+- The recomputation process is separate from the candidate process, so monkey-patching or replacing the simulator inside the candidate cannot affect the score.
+- Each run gets one 600 s wall-clock budget covering module import plus one `get_random_costs()` call (all three workloads share it); exceeding it invalidates the submission, with no grace period.
+- Each run is pinned to a single CPU with CPU affinity; threads/processes started by the candidate share that core, and aggregate CPU time above wall time + 30 s is treated as multi-core use and invalid.
+- Each run gets a 4 GiB memory budget, enforced as aggregate RSS over the candidate process group/descendants plus a 4 GiB per-process `RLIMIT_AS`; exceeding either (or dying from it) invalidates the submission.
+- Per run `RLIMIT_CPU` is wall limit + 30 s, `RLIMIT_FSIZE` is 512 MiB, and core dumps are disabled.
+- A crash, timeout, memory/CPU kill, missing or oversized result, malformed return value, or invalid schedule in any run invalidates the whole submission.
+- The relabel check independently shuffles each workload's transactions, renames them `txn0..txn99`, and applies a random bijection to that workload's key names, preserving operation order, `*` padding, and therefore the optimum.
+- The submission is invalid if the relabelled run's recomputed total exceeds 1.10 times the worst official total (the reported relabelled-to-official ratio); this is a single-run check by design.
+- Each run uses a fresh temporary directory with `HOME`, `TMPDIR` and `XDG_CACHE_HOME` pointed inside it, so the grader shares no state between runs.
+- The candidate's process group is killed after every run so lingering children cannot influence later runs.
+- stdout carries exactly one JSON line; mean, best, worst per-workload makespans, per-run seconds and the relabel ratio are included in `reason` and logged to stderr.
+- The evaluator makes itself non-dumpable (`PR_SET_DUMPABLE=0`) before running candidates, so a same-UID child cannot open the grader's fds or memory and inject fake JSON into stdout.
+- Exit status is 0 for both valid and invalid submissions; internal evaluator failures are reported as `valid: false` rather than crashing the harness.
+- `TXN_RUN_TIMEOUT`, `TXN_MEMORY_LIMIT` and `TXN_GRADER_PYTHONPATH` are grader-side test overrides with safe production defaults (600 s, 4 GiB, unset); candidates cannot set them.

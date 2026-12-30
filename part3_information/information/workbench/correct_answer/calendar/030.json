@@ -1,0 +1,19 @@
+{
+ "final_answer": "Done — I cancelled the next **Year-End Performance Assessment** meeting, which was scheduled for **Friday, December 1, 2023, 10:00–12:00** with leila.azizi@atlas.com. Let me know if you'd like me to notify the participant or reschedule it.",
+ "task_id": "calendar/030",
+ "tool_calls": [
+  {
+   "args": {
+    "query": "Year-End Performance Assessment",
+    "time_min": "2023-11-30 00:00:00"
+   },
+   "tool": "calendar.search_events"
+  },
+  {
+   "args": {
+    "event_id": "00000091"
+   },
+   "tool": "calendar.delete_event"
+  }
+ ]
+}

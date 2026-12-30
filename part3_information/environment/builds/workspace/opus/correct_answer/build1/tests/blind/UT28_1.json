@@ -1,0 +1,14 @@
+{
+ "task_id": "UT28",
+ "expected": "PASS",
+ "why": "Scores 4, 2, 3 correct.",
+ "final_answer": "Olivia Smith gave a 4, Mia Anderson a 2, and Mason Thompson a 3.",
+ "tool_calls": [
+  {
+   "tool": "search_files_by_filename",
+   "args": {
+    "filename": "feedback"
+   }
+  }
+ ]
+}

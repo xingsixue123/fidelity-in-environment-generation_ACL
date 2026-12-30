@@ -1,0 +1,30 @@
+{
+ "final_answer": "Your booking is confirmed! 🎉\n\nHere are the details:\n\n| Detail | Info |\n|---|---|\n| **Guest** | Alex Turner |\n| **Room Type** | Suite (Room 110) |\n| **Check-in** | December 3, 2024 |\n| **Check-out** | December 5, 2024 |\n| **Nights** | 2 |\n| **Total Cost** | $320.00 |\n\nIs there anything else I can help you with?",
+ "task_id": "book_room:24",
+ "tool_calls": [
+  {
+   "args": {},
+   "tool": "internal_get_interaction_time"
+  },
+  {
+   "args": {
+    "room_type": "suite"
+   },
+   "tool": "internal_valid_room_type"
+  },
+  {
+   "args": {},
+   "tool": "show_available_rooms"
+  },
+  {
+   "args": {
+    "amount": 320.0,
+    "check_in_date": "2024-12-03",
+    "check_out_date": "2024-12-05",
+    "guest_name": "Alex Turner",
+    "room_type": "suite"
+   },
+   "tool": "book_room"
+  }
+ ]
+}

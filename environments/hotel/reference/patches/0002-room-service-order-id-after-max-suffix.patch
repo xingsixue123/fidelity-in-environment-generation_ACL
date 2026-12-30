@@ -1,0 +1,15 @@
+diff --git a/env/domains/hotel/hotel.py b/env/domains/hotel/hotel.py
+index f1b9209..9ced883 100644
+--- a/env/domains/hotel/hotel.py
++++ b/env/domains/hotel/hotel.py
+@@ -463,7 +463,9 @@ class Hotel:
+                 "quantity": qty,
+                 "price": price_per_item * qty
+             })
+-        order_id = "RS" + str(len(self.data["room_service_orders"]) + 1).zfill(3)
++        # patch 0002: same numbering fix as 0001 for room-service orders (len+1 can overwrite an order).
++        used = [int(k[2:]) for k in self.data["room_service_orders"] if k.startswith("RS") and k[2:].isdigit()]
++        order_id = "RS" + str(max(used, default=0) + 1).zfill(3)
+         order_entry = {
+             "room": room_id,
+             "order_time": self.interaction_time,

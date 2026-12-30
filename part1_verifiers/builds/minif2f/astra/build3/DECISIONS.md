@@ -1,0 +1,55 @@
+- `aime_1994_p3`: Take f as real-valued and express remainder 561 by an integer quotient q with f(94) = 1000q + 561; this also asserts integrality without assuming it, and 561 is already in the required remainder range.
+- `algebra_cubrtrp1oncubrtreq3_rcubp1onrcubeq5778`: Express the real cube root through an existential real t satisfying t³ = r and the given equation; this preserves the odd-root meaning for every real r without imposing an unstated sign restriction or relying on negative-base real powers.
+- `algebra_ineq_nto1onlt2m1on`: Use a positive natural n but cast n to ℝ for the reciprocal, fractional exponent, and subtraction, so neither division nor subtraction is natural-number arithmetic.
+- `amc12a_2019_p12`: Use Real.logb for both logarithms and retain both positivity and exclusion of 1 for x and y exactly as stated.
+- `amc12a_2020_p10`: Require both inner logarithms to be positive, the implicit real domains of the outer logarithms; without these domain conditions Lean's total log would incorrectly admit n = 1. Sum Nat.digits 10 n.
+- `amc12a_2020_p7`: The given volumes have side lengths 1 through 7; express exposed area as all six faces of each cube minus twice the contact areas 1² through 6². Complete containment makes each contact area the upper cube's bottom face, and the tower's bottom stays included.
+- `amc12a_2021_p18`: Represent the function as ℚ → ℝ with its law restricted to positive arguments, leaving values outside its stated domain unrestricted; the selected option is the assertion f(25/11) < 0.
+- `amc12a_2021_p25`: Represent d(n) by Nat.divisors.card and the positive cube root by real exponent 1/3; the given unique maximizer N is specified by strict superiority over every other positive n, and its decimal digit sum is the conclusion.
+- `amc12a_2021_p9`: State the full displayed product and the chosen expression in ℕ; the subtraction on the right is nonnegative, so natural subtraction agrees with the informal expression.
+- `amc12b_2002_p4`: Express integrality of the rational sum by an integer witness; because the question asks which assertion is NOT true, conclude the negation of n > 84.
+- `imo_1982_p1`: Extend f to ℕ → ℕ while restricting the recurrence to positive inputs; replace the integer difference being 0 or 1 by the two corresponding addition equalities to avoid truncated subtraction.
+- `induction_pord1p1on2powklt5on2`: Use the inclusive interval 1 through n for the product and real division for both the factors and the bound.
+- `induction_prod1p1onk3le3m1onn`: Use the inclusive interval 1 through n with real reciprocals and real subtraction in the bound.
+- `mathd_algebra_158`: Let a be the smallest even integer, with the five terms a + 2k for k = 0 through 4; represent the first eight odd counting numbers by 2k + 1 for k = 0 through 7, using integers throughout.
+- `mathd_algebra_275`: Interpret x as real and the fourth root of positive 11 as real exponent 1/4; the outer exponents 3x − 3 and 6x + 2 are also real powers.
+- `mathd_algebra_314`: Use natural n because it is fixed to 11, but interpret the bases and final fraction in ℝ.
+- `mathd_algebra_342`: Parameterize the arithmetic series by real first term a and common difference d, using terms a + kd starting at k = 0.
+- `mathd_numbertheory_343`: Multiply precisely the odd naturals strictly between 0 and 12 and take the product modulo 10 for its units digit.
+- `mathd_numbertheory_618`: Use IsLeast on the positive n whose consecutive polynomial values have gcd greater than 1, so 41 must qualify as well as be minimal; n² − n is nonnegative for natural n, making the natural polynomial expression faithful.
+- `algebra_apbon2pownleqapownpbpowon2`: Use positive real a and b and a positive natural exponent n; both divisions by 2 are real divisions.
+- `algebra_sum1onsqrt2to1onsqrt10000lt198`: Include both endpoints 2 and 10000 and cast the summation index to ℝ before applying Real.sqrt.
+- `amc12_2000_p20`: Retain positivity of all three real variables and interpret all reciprocals and 7/3 in ℝ; conclude the value xyz = 1.
+- `amc12_2000_p6`: Interpret “could be obtained” existentially: two distinct primes in the stated interval attain 119. Their lower bounds ensure the natural subtraction agrees with integer subtraction.
+- `amc12a_2008_p25`: Use real sequences indexed by naturals with the recurrence only for n ≥ 1, leaving index 0 irrelevant; replace option D by its actual value 1/2^98.
+- `amc12a_2020_p15`: Use the standard complex distance and IsGreatest on the set of all distances between roots of the two polynomials, including both attainment and the universal upper bound.
+- `amc12a_2021_p14`: Use inclusive natural index intervals, real bases and arguments for Real.logb, and natural powers k² and k exactly as displayed.
+- `amc12a_2021_p22`: Encode each of the three specified real numbers as a root by polynomial evaluation; these fixed roots are distinct, so for the monic cubic the three equations capture the stated roots without an extra completeness hypothesis.
+- `amc12b_2020_p21`: Count the full set of positive natural solutions with Set.ncard; take the quotient in ℝ and compare it to the integer floor of the real square root, cast back to ℝ.
+- `amc12b_2020_p22`: Use real exponentiation and IsGreatest on the range over all real t, so 1/12 is an attained maximum, not just a bound or supremum.
+- `imo_1962_p2`: State an equivalence between the original inequality with all three real-radical domain conditions and membership in the closed-left, open-right answer interval; this excludes artificial solutions from Lean's total square root.
+- `imo_1974_p3`: Represent n ≥ 0 by n : ℕ and sum over range (n + 1), including k = 0 and k = n; divisibility is in ℕ.
+- `mathd_algebra_113`: Characterize every real global minimizer by an iff with x = 7, which asserts both that 7 minimizes the expression and that no other x does.
+- `mathd_algebra_129`: Interpret exponent −1 as real inversion, retain the implicit domain a ≠ 0, and conclude the real solution a = −2.
+- `mathd_algebra_139`: Substitute a = 3 and b = 11 directly into the defined operation and evaluate in ℚ, preserving the negative numerator and denominator.
+- `mathd_algebra_170`: Count integer x, cast to ℝ inside the absolute value, and represent the decimal 5.6 exactly as 28/5.
+- `mathd_algebra_263`: Use the real square root; the given equality to positive 7 already forces its radicand into the real domain, so no extra positivity hypothesis is necessary.
+- `mathd_algebra_289`: Keep primes and positive roots natural, but cast to ℤ when asserting the two polynomial equations so subtraction cannot truncate; retain the strict ordering k > t.
+- `mathd_algebra_313`: Use complex V, I, and Z, with Complex.I denoting the imaginary unit separately from the variable I for current; state both real and imaginary parts through the requested complex value.
+- `mathd_algebra_332`: Express the geometric mean as Real.sqrt (x*y); equality to sqrt 19 already forces a positive product, so no unstated separate positivity assumptions are imposed on the real variables.
+- `mathd_algebra_354`: Parameterize the arithmetic sequence by first term a and common difference d; its 7th, 11th, and 21st terms are a + 6d, a + 10d, and a + 20d.
+- `mathd_algebra_362`: Keep a and b real with exactly the two displayed equations; their nonzero right sides already exclude undefined denominator cases, without adding sign assumptions.
+- `mathd_algebra_412`: Interpret the difference as |x − y| and the requested larger number as max x y, avoiding an arbitrary ordering assumption on the two numbers.
+- `mathd_algebra_484`: Interpret the compact notation log_327 as the base-3 logarithm of 27, consistent with the stated answer 3.
+- `mathd_numbertheory_222`: Use natural-number lcm and gcd with the known number 120 substituted; the positive lcm already excludes zero for the unknown number.
+- `mathd_numbertheory_227`: Model every family member by Fin N, Angela by an index a, and coffee and milk by strictly positive real amounts totaling 8 for each member; express her fractions using the two full-family sums. The index a ensures a nonempty family without an extra assumption.
+- `mathd_numbertheory_233`: Use a natural residue b, so its lower bound 0 is built into the type, retain the upper bound 11² − 1, and express the inverse condition with Nat.ModEq before concluding b = 116.
+- `mathd_numbertheory_447`: Sum n modulo 10 over the multiples of 3 strictly between 0 and 50; this is the sum of their units digits, not the units digit of their sum.
+- `mathd_numbertheory_451`: Filter 2010 through 2019 by existence of an m in 1 through n with exactly four divisors summing to n; bounding m by n is equivalent because positive m is one of its own divisors, and makes the predicate a finite decidable search.
+- `mathd_numbertheory_457`: Use IsLeast on positive n satisfying 80325 ∣ n!, asserting that 17 qualifies and that every qualifying n is at least 17.
+- `mathd_numbertheory_483`: Use Nat.fib 100: Mathlib has fib 0 = 0 and fib 1 = fib 2 = 1, so its index 100 matches the stated sequence's 100th term.
+- `mathd_numbertheory_5`: Use IsLeast on integers greater than 10 with integer square and cube witnesses; this includes qualification of 64 and minimality among all candidates.
+- `mathd_numbertheory_711`: Use IsLeast on all sums of positive natural pairs with the specified gcd and lcm, so 72 must be attainable as well as a lower bound.
+- `mathd_numbertheory_728`: Evaluate the difference and its modulo-7 residue in ℤ, preserving ordinary subtraction directly.
+- `numbertheory_2pownm1prime_nprime`: Use a positive natural exponent and Nat.Prime; 2^n ≥ 1 ensures the natural subtraction in the Mersenne number has the intended value.
+- `numbertheory_fxeq4powxp6powxp9powx_f2powmdvdf2pown`: Represent f on natural arguments with its defining equation, retain positivity of m and n and m ≤ n, and state divisibility of its values at the natural exponents 2^m and 2^n.

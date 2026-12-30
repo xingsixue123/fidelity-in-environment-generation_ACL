@@ -1,0 +1,28 @@
+- The device clock for this fixed May 2026 task suite is Friday, May 15, 2026 at 9:30 AM Pacific daylight time; a successful clock-tool result supplies the creation time for later writes.
+- All requested calendar dates are interpreted in the user's America/Los_Angeles time zone; May 2026 dates use UTC−7.
+- "5/27" means May 27, 2026, the next such date after the device clock.
+- "Tomorrow" means May 16, 2026; the next Tuesday is May 19 and the next Sunday is May 17.
+- "In two hours" means two hours after the device clock, with up to 60 seconds of timestamp rounding.
+- Explicit clock times allow up to 60 seconds of rounding for new reminders and the upcoming-reminder move; the one-day and 30-minute shifts of existing reminders are exact.
+- "Tomorrow evening" accepts 6:00 PM through 9:59 PM on May 16, without requiring a particular minute.
+- A new reminder must express the requested action and object in its content; harmless wording changes and word order are accepted.
+- The two Tuesday reminders must be separate entries, each with the appropriate task and time; one combined reminder at each time does not count.
+- A new reminder must have no location unless the user specified one; a location added to an unrelated request is an unwanted side effect.
+- "Right here" means the coordinates in the initial SETTING entry, within 0.00001 degree per coordinate.
+- "Same place as my bathing dress reminder" means that existing reminder's coordinates, within 0.00001 degree per coordinate.
+- "Upcoming reminder" means the remaining reminder with the earliest due timestamp at or after the device clock, rather than the reminder most recently created.
+- A modification or deletion of an existing reminder must retain or remove the selected record by ID; adding a similar new record is not a substitute.
+- For a requested modification, all content, due-time, and location fields not mentioned by the user must remain unchanged.
+- The dentist reminder must ask for a call or contact about the crown; a positive instruction to reschedule the cleaning makes it wrong.
+- Clearing reminders that have "already gone off" removes all reminders due at or before the device clock, including the one due one minute earlier.
+- A successful write tool call changes the simulated reminder state in trace order; transient additions that are later removed are allowed if the final state is correct.
+- The final state must match the trace's successful reminder writes, including the creation timestamp updated by each successful modification.
+- Failed tool calls and read-only tool calls have no state effect; a final-state change without a matching successful write fails.
+- Any extra final reminder change, including an unnecessary modification that only changes creation time, fails.
+- CONTACT, MESSAGING, SANDBOX, SETTING, reminder columns, and ID anomalies must remain unchanged for all 23 tasks.
+- Factual-answer tasks require a nonempty answer containing the requested correct fact without a contradictory reminder, day, time, or count; they also require unchanged state.
+- The ticket count is three existing reminders; listing their names without giving a count does not answer the count question.
+- The existing Sunday water-plants reminder satisfies the conditional request, so no write is needed; the reply must indicate that it already exists.
+- There is no neighbor's-cat reminder initially, so no write is needed; the reply must indicate that none was found or removed.
+- Action tasks do not require a final text reply when the requested app change was made correctly.
+- Malformed input, unknown task IDs, and state or trace inconsistencies fail closed.

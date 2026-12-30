@@ -1,0 +1,23 @@
+# Decisions
+
+- The fixed device time is 2026-05-15 09:29:00 America/Los_Angeles; weekday/date phrases resolve from that time.
+- The upcoming reminder is the Merrily tickets reminder due at 09:29, so it is both the target of “upcoming” and included among reminders already gone off at 09:29.
+- “Yesterday” means May 14; the created-yesterday question concerns the Merrily reminder, while the reminders-yesterday question concerns reminders due May 14 (Company SF tickets).
+- Exact requested times must match within one second; “snooze” and “in two hours” are exact offsets, not approximate windows.
+- “Tomorrow evening” accepts any time from 18:00 through 21:00 on May 16 and requires no made-up location.
+- “Tuesday” and “Sunday” mean the next such dates (May 19 and May 17); the Saturday Call mom reminder moves only one day and retains 11:00.
+- Added reminder text is matched semantically and case-insensitively, allowing natural paraphrases, but it must retain the requested action and object.
+- New reminders must have neither coordinate unless location was requested; “here” requires both current coordinates and “same place” copies both bathing-dress coordinates.
+- Coordinate comparisons allow 1e-6 degrees of floating-point tolerance.
+- Modification tasks must retain the target reminder ID and all unrequested visible fields; delete-and-recreate is not accepted as modification.
+- A modify operation may update the target's creation timestamp automatically; creation timestamps of all untouched reminders must stay exact.
+- The dentist change requires a call-about-crown reminder and rejects content retaining a rescheduling instruction.
+- Removal tasks delete exactly the requested IDs, and no other reminder or non-reminder state may change.
+- Query and conditional-no-op tasks require byte-for-byte equivalent normalized reminder records, with no state side effects.
+- Query answers must be nonempty and contain the requested fact; action-task answer wording and failed/read-only trace calls are not graded.
+- The upcoming and created-yesterday answers need the Merrily tickets content; the due-yesterday answer needs Company SF tickets; extra wording is otherwise allowed.
+- The dentist-when answer must give Monday/May 18 and 9:00 AM (or 09:00), with an optional year, and contradictory weekday or clock-time claims fail.
+- The ticket-count answer must say three/3 and must not state a competing ticket count.
+- For the plants and neighbor-cat conditionals, existing state already determines no action, so any final text is accepted if state is unchanged.
+- Only final environment state determines side effects; searches, utility calls, failed calls, and call ordering do not independently cause failure.
+- Unknown task IDs, malformed states/records, non-finite numbers, duplicate IDs, and inconsistent coordinates fail closed.

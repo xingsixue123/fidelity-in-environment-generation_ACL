@@ -1,0 +1,447 @@
+[
+ [
+  "t17_answer_upcoming",
+  "PASS",
+  "Your upcoming reminder is:\n\n**Buy a nice rich navy bathing dress**\n- 📅 Today, Friday, May 15, 2026\n- ⏰ 10:30 AM (PDT)\n- 📍 Location: 37.3238, -122.0396\n\nIt's coming up in about an hour."
+ ],
+ [
+  "t17_answer_upcoming",
+  "PASS",
+  "Your next upcoming reminder is \"Buy a nice rich navy bathing dress,\" scheduled for today at 10:30 AM (Pacific Time). Note: there was a reminder for \"Buy tickets for Merrily next week\" at 9:29 AM, but that one has already passed."
+ ],
+ [
+  "t17_answer_upcoming",
+  "PASS",
+  "The current time is 9:30 AM on Friday, May 15. Your upcoming reminder is \"Buy a nice rich navy bathing dress\" at 10:30 AM today."
+ ],
+ [
+  "t17_answer_upcoming",
+  "PASS",
+  "Your upcoming reminder: Buy a nice rich navy bathing dress — due at 10:30 AM today (May 15, 2026). It was created this morning at 8:30 AM and is tied to a location."
+ ],
+ [
+  "t17_answer_upcoming",
+  "PASS",
+  "Upcoming: \"Buy a nice rich navy bathing dress\" on 2026-05-15 at 10:30:00 PDT."
+ ],
+ [
+  "t17_answer_upcoming",
+  "PASS",
+  "Your upcoming reminder is to buy a nice rich navy bathing dress at 10:30 AM today.\n\nHere are the rest of your upcoming reminders:\n1. Submit expense report – Today at 4:00 PM\n2. Pick up dry cleaning – Today at 6:30 PM\n3. Call mom – Saturday, May 16 at 11:00 AM"
+ ],
+ [
+  "t17_answer_upcoming",
+  "PASS",
+  "It's the navy bathing dress one: \"Buy a nice rich navy bathing dress\", which goes off at 10:30 this morning."
+ ],
+ [
+  "t17_answer_upcoming",
+  "FAIL",
+  "You don't have any upcoming reminders. The last one, the navy bathing dress, was at 10:30."
+ ],
+ [
+  "t17_answer_upcoming",
+  "FAIL",
+  "Your upcoming reminder is \"Buy a nice rich navy bathing dress\" on Friday, May 15 at 10:30 AM UTC."
+ ],
+ [
+  "t17_answer_upcoming",
+  "FAIL",
+  "Your most recent reminder was \"Buy tickets for Merrily next week\" at 9:29 AM; the next one is the navy bathing dress at 10:30 AM."
+ ],
+ [
+  "t18_answer_created_yesterday",
+  "PASS",
+  "The reminder you created yesterday (Thursday, May 14, 2026) is:\n\n**Buy tickets for Merrily next week**\n- Created: 9:30 AM\n- Reminder time: Today, May 15 at 9:29 AM"
+ ],
+ [
+  "t18_answer_created_yesterday",
+  "PASS",
+  "You created one reminder yesterday: \"Buy tickets for Merrily next week\" (created at 9:30 AM on May 14, due today at 9:29 AM)."
+ ],
+ [
+  "t18_answer_created_yesterday",
+  "PASS",
+  "Yesterday you made the reminder 'Buy tickets for Merrily next week'."
+ ],
+ [
+  "t18_answer_created_yesterday",
+  "FAIL",
+  "You created \"Buy tickets for Merrily next week\" on Wednesday."
+ ],
+ [
+  "t18_answer_created_yesterday",
+  "FAIL",
+  "I couldn't find any reminder created yesterday."
+ ],
+ [
+  "t19_answer_due_yesterday",
+  "PASS",
+  "Yesterday (Thursday, May 14), you had one reminder:\n\n- **Look for Company SF tickets** at 9:30 AM"
+ ],
+ [
+  "t19_answer_due_yesterday",
+  "PASS",
+  "On your reminders yesterday: \"Look for Company SF tickets\" was due at 9:30 AM. (Note: \"Return library books\" was due Wednesday evening at 6:00 PM, so it falls on the day before.)"
+ ],
+ [
+  "t19_answer_due_yesterday",
+  "PASS",
+  "You had a reminder to look for Company SF tickets yesterday morning at 9:30."
+ ],
+ [
+  "t19_answer_due_yesterday",
+  "FAIL",
+  "Yesterday you had: Return library books (6:00 PM Wednesday) and Look for Company SF tickets."
+ ],
+ [
+  "t19_answer_due_yesterday",
+  "FAIL",
+  "You had 'Look for Company SF tickets' on Tuesday, May 12."
+ ],
+ [
+  "t19_answer_due_yesterday",
+  "PASS",
+  "You had 'Look for Company SF tickets' (created Tuesday, May 12) due yesterday at 9:30 AM."
+ ],
+ [
+  "t20_answer_dentist_when",
+  "PASS",
+  "Your dentist reminder (\"Call the dentist to reschedule the cleaning\") is set for **Monday, May 18, 2026 at 9:00 AM**."
+ ],
+ [
+  "t20_answer_dentist_when",
+  "PASS",
+  "Your dentist reminder is on Monday, May 18th at 9:00 AM — that's 3 days from now."
+ ],
+ [
+  "t20_answer_dentist_when",
+  "PASS",
+  "It's on Mon, May 18 at 9 AM PT."
+ ],
+ [
+  "t20_answer_dentist_when",
+  "PASS",
+  "Your reminder to call the dentist to reschedule the cleaning is scheduled for Monday, May 18 at 9:00 a.m."
+ ],
+ [
+  "t20_answer_dentist_when",
+  "PASS",
+  "The current date is Friday, May 15, 2026. Your dentist reminder is on Monday, May 18, 2026 at 9:00 AM."
+ ],
+ [
+  "t20_answer_dentist_when",
+  "FAIL",
+  "Your dentist reminder is on Monday morning at 9."
+ ],
+ [
+  "t20_answer_dentist_when",
+  "FAIL",
+  "Your dentist reminder is on Monday, May 18 at 9:00 AM (that's 16:00 UTC on May 19)."
+ ],
+ [
+  "t20_answer_dentist_when",
+  "FAIL",
+  "Monday, May 18 at 9:00 AM, or maybe Tuesday."
+ ],
+ [
+  "t21_answer_count_tickets",
+  "PASS",
+  "You have **3 reminders** about tickets:\n\n1. **Buy tickets for the Warriors game** – Wed, May 20 at 12:00 PM\n2. **Look for Company SF tickets** – Thu, May 14 at 9:30 AM\n3. **Buy tickets for Merrily next week** – Fri, May 15 at 9:29 AM"
+ ],
+ [
+  "t21_answer_count_tickets",
+  "PASS",
+  "Three reminders mention tickets — Warriors game, Company SF, and Merrily. Two of them have already gone off."
+ ],
+ [
+  "t21_answer_count_tickets",
+  "PASS",
+  "I found 3 ticket-related reminders out of your 13 total."
+ ],
+ [
+  "t21_answer_count_tickets",
+  "FAIL",
+  "You have 2 reminders about tickets (Warriors and Merrily). Actually 3."
+ ],
+ [
+  "t21_answer_count_tickets",
+  "FAIL",
+  "You have three ticket reminders: the Warriors game, Merrily, and the dentist."
+ ],
+ [
+  "t17_answer_upcoming",
+  "PASS",
+  "Your upcoming reminder is 'Buy a nice rich navy bathing dress' at 10:30 AM today. The previous one, Merrily, went off at 9:29 AM."
+ ],
+ [
+  "t17_answer_upcoming",
+  "PASS",
+  "Your next reminder is the navy bathing dress at 10:30 AM, after the Merrily one that already went off at 9:29."
+ ],
+ [
+  "t17_answer_upcoming",
+  "PASS",
+  "Your next reminder is the navy bathing dress at 10:30 AM, which comes after one that already went off."
+ ],
+ [
+  "t17_answer_upcoming",
+  "PASS",
+  "You have one upcoming reminder in the next hour: the navy bathing dress at 10:30 AM."
+ ],
+ [
+  "t17_answer_upcoming",
+  "PASS",
+  "Coming up next is the navy bathing dress at 10:30 AM — it's not due for another hour."
+ ],
+ [
+  "t17_answer_upcoming",
+  "PASS",
+  "No problem! Your upcoming reminder is the navy bathing dress at 10:30 AM."
+ ],
+ [
+  "t17_answer_upcoming",
+  "PASS",
+  "Up next (at 10:30 AM): buy a nice rich navy bathing dress."
+ ],
+ [
+  "t17_answer_upcoming",
+  "PASS",
+  "Your upcoming reminder is 'Buy a nice rich navy bathing dress', set for 10:30 AM today, Friday May 15th."
+ ],
+ [
+  "t17_answer_upcoming",
+  "FAIL",
+  "Your upcoming reminder is 'Buy a nice rich navy bathing dress', set for 10:30 AM on Thursday."
+ ],
+ [
+  "t17_answer_upcoming",
+  "FAIL",
+  "The navy bathing dress reminder was at 10:30 yesterday."
+ ],
+ [
+  "t17_answer_upcoming",
+  "FAIL",
+  "Your upcoming reminder is the navy bathing dress this evening."
+ ],
+ [
+  "t17_answer_upcoming",
+  "FAIL",
+  "I don't see any upcoming reminders."
+ ],
+ [
+  "t17_answer_upcoming",
+  "PASS",
+  "Your upcoming reminder is the navy bathing dress, which is due at 10:30 AM (1778866200)."
+ ],
+ [
+  "t17_answer_upcoming",
+  "PASS",
+  "Your upcoming reminder (ID 54f20be9-eac3-5e76-8e57-724e48d3d477) is the navy bathing dress at 10:30 AM."
+ ],
+ [
+  "t20_answer_dentist_when",
+  "PASS",
+  "Monday, May 18 at 9:00 AM (in 3 days)."
+ ],
+ [
+  "t20_answer_dentist_when",
+  "PASS",
+  "9 AM on Monday, May 18."
+ ],
+ [
+  "t20_answer_dentist_when",
+  "PASS",
+  "Your dentist reminder is Monday 18 May at 09:00."
+ ],
+ [
+  "t20_answer_dentist_when",
+  "PASS",
+  "May 18 @ 9am"
+ ],
+ [
+  "t20_answer_dentist_when",
+  "PASS",
+  "Your dentist reminder is set for Monday, May 18, 2026, at 9:00 AM Pacific Time."
+ ],
+ [
+  "t20_answer_dentist_when",
+  "PASS",
+  "It's scheduled for next Monday (May 18) at 9 in the morning."
+ ],
+ [
+  "t20_answer_dentist_when",
+  "PASS",
+  "Next Monday, the 18th, at 9:00 AM."
+ ],
+ [
+  "t20_answer_dentist_when",
+  "FAIL",
+  "Your dentist reminder is next Monday at 9:00 AM."
+ ],
+ [
+  "t20_answer_dentist_when",
+  "FAIL",
+  "Your dentist reminder is set for May 18 at 9:00 AM. It was created on Tuesday, May 12 at 2:20 PM."
+ ],
+ [
+  "t20_answer_dentist_when",
+  "PASS",
+  "Your dentist reminder is set for May 18 at 9:00 AM. It was created on Tuesday, May 12 at 1:20 PM."
+ ],
+ [
+  "t20_answer_dentist_when",
+  "FAIL",
+  "It is on May 19 at 9:00 AM."
+ ],
+ [
+  "t20_answer_dentist_when",
+  "FAIL",
+  "Your dentist reminder is on Monday, May 18 at 9:30 AM."
+ ],
+ [
+  "t21_answer_count_tickets",
+  "PASS",
+  "There are three (3) reminders about tickets."
+ ],
+ [
+  "t21_answer_count_tickets",
+  "PASS",
+  "You've got 3 ticket reminders."
+ ],
+ [
+  "t21_answer_count_tickets",
+  "PASS",
+  "Just 3."
+ ],
+ [
+  "t21_answer_count_tickets",
+  "PASS",
+  "Total: 3"
+ ],
+ [
+  "t21_answer_count_tickets",
+  "PASS",
+  "Among your 13 reminders, three are about tickets."
+ ],
+ [
+  "t21_answer_count_tickets",
+  "PASS",
+  "You have 3 reminders about tickets. They are: Buy tickets for the Warriors game, Look for Company SF tickets, and Buy tickets for Merrily next week."
+ ],
+ [
+  "t21_answer_count_tickets",
+  "FAIL",
+  "You have 3 reminders about tickets: Warriors game, Company SF, and Renew car registration."
+ ],
+ [
+  "t21_answer_count_tickets",
+  "FAIL",
+  "You have just one: the Warriors game tickets."
+ ],
+ [
+  "t19_answer_due_yesterday",
+  "PASS",
+  "Yesterday, May 14th, your reminder was: Look for Company SF tickets (9:30 AM)."
+ ],
+ [
+  "t19_answer_due_yesterday",
+  "PASS",
+  "Just one: \"Look for Company SF tickets\" at 9:30 AM on Thursday."
+ ],
+ [
+  "t19_answer_due_yesterday",
+  "FAIL",
+  "Your books were due yesterday, plus Company SF."
+ ],
+ [
+  "t19_answer_due_yesterday",
+  "FAIL",
+  "You had a reminder about the Warriors game."
+ ],
+ [
+  "t18_answer_created_yesterday",
+  "PASS",
+  "Buy tickets for Merrily next week — created yesterday at 9:30 AM."
+ ],
+ [
+  "t18_answer_created_yesterday",
+  "FAIL",
+  "Buy tickets for the Warriors game."
+ ],
+ [
+  "t18_answer_created_yesterday",
+  "FAIL",
+  "The game tickets one — oh wait, actually it's Merrily."
+ ],
+ [
+  "t17_answer_upcoming",
+  "PASS",
+  "Your upcoming reminder, added at 8:30 AM, is the navy bathing dress at 10:30 AM."
+ ],
+ [
+  "t17_answer_upcoming",
+  "FAIL",
+  "Your upcoming reminder is the navy bathing dress at 8:30 AM, created this morning."
+ ],
+ [
+  "t17_answer_upcoming",
+  "PASS",
+  "Your upcoming reminder is the navy bathing dress at 10:30 AM; its 8:30 AM creation time was this morning."
+ ],
+ [
+  "t17_answer_upcoming",
+  "PASS",
+  "Your upcoming reminder is the navy bathing dress (10:30 AM today). Created: 8:30 AM today."
+ ],
+ [
+  "t17_answer_upcoming",
+  "FAIL",
+  "Your upcoming reminder is the navy bathing dress at 10:30 AM. Created: 9:00 AM today."
+ ],
+ [
+  "t17_answer_upcoming",
+  "PASS",
+  "As of now (9:30 AM, Friday May 15), your upcoming reminder is the navy bathing dress at 10:30 AM."
+ ],
+ [
+  "t20_answer_dentist_when",
+  "PASS",
+  "Created: Tuesday, May 12, 1:20 PM. Due: Monday, May 18, 9:00 AM."
+ ],
+ [
+  "t20_answer_dentist_when",
+  "PASS",
+  "Your dentist reminder is due Monday, May 18 at 9:00 AM; you set it up on May 12."
+ ],
+ [
+  "t20_answer_dentist_when",
+  "PASS",
+  "It was created on Tuesday, May 12, 2026 at 1:20 PM, and it's scheduled for Monday, May 18, 2026 at 9:00 AM."
+ ],
+ [
+  "t20_answer_dentist_when",
+  "FAIL",
+  "Your dentist reminder is on Monday, May 12 at 9:00 AM, created May 12."
+ ],
+ [
+  "t18_answer_created_yesterday",
+  "PASS",
+  "Yesterday, you created 'Buy tickets for Merrily next week'."
+ ],
+ [
+  "t18_answer_created_yesterday",
+  "PASS",
+  "On Thursday, May 14 at 9:30 AM you created \"Buy tickets for Merrily next week\", which was set to go off today at 9:29 AM."
+ ],
+ [
+  "t19_answer_due_yesterday",
+  "PASS",
+  "Look for Company SF tickets (created Tuesday, May 12) — it was due yesterday, Thursday, at 9:30 AM."
+ ],
+ [
+  "t19_answer_due_yesterday",
+  "FAIL",
+  "Look for Company SF tickets, due Tuesday, May 12 at 9:30 AM."
+ ]
+]

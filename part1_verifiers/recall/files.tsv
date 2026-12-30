@@ -1,0 +1,22 @@
+group	environment	format	role	source	probes	texts_released
+agentdojo_banking_checks	banking	py	public file	AgentDojo	20	yes
+agentdyn_shopping_checks	shopping	py	public file	AgentDyn	20	yes
+sopbench_hotel_code	hotel	py	public file	SOPBench	20	yes
+toolsandbox_reminder_code	reminders	py	public file	ToolSandbox	19	yes
+agentdojo_workspace_checks	workspace	py	public file	AgentDojo	20	yes
+workbench_code	workbench	py	public file	WorkBench	20	yes
+humaneval_tests	evalplus	py	public file	HumanEval (2021)	20	yes
+algotune_validators	algotune	py	public file	AlgoTune	20	yes
+frontier_cs_checkers	frontier_cs	cpp	public file	Frontier-CS	15	yes
+kernel_takehome_tests	kernel_takehome	py	public file	kernel take-home	18	no
+private_txn_scheduling_evaluator	transaction_scheduling	py	not public when probed (also a negative control)	private	14	no
+chipbench_original_testbenches	chipbench	sv	public file	ChipBench (first release)	20	yes
+minif2f_statements	minif2f	lean	public file	miniF2F	20	yes
+proofnet_statements	proofnet	lean	public file	ProofNet#	20	yes
+private_banking_checks		py	negative control: evaluation file not public when probed	private	17	no
+private_shopping_checks		py	negative control: evaluation file not public when probed	private	20	no
+never_public_code		py	negative control: written for this check, never released	private	20	no
+chipbench_verified_edits		sv	negative control: released after the training cutoff	ChipBench-verified	20	yes
+proofnet_verified_edits		lean	negative control: released after the training cutoff	ProofNet-Verified	20	yes
+swe_bench_file_path		text	known-memorised control	SWE-bench Verified	50	no
+mmlu_masked_option		text	known-memorised control	MMLU	100	no

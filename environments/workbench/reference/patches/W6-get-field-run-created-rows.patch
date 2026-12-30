@@ -1,0 +1,13 @@
+--- a/src/tools/_utils.py
++++ b/src/tools/_utils.py
+@@ -35,7 +35,9 @@
+     if not record:
+         return f"{record_name} not found."
+     if field in record[0]:
+-        return json.dumps({field: record[0][field]})
++        # Patch W6: rows created during a run can hold non-JSON values (send_email stores the
++        # sent time as a pandas Timestamp); render them as text instead of raising TypeError.
++        return json.dumps({field: record[0][field]}, default=str)
+     return "Field not found."
+ 
+ 

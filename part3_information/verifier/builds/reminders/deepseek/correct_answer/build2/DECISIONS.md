@@ -1,0 +1,28 @@
+# Verifier interpretation decisions
+
+- The verdict is based primarily on the final `REMINDER` table; the final text answer is additionally checked for the "what/where/when/how many" tasks and the two conditional no-op tasks.
+- The device clock is taken from the first successful `get_current_timestamp` result in the trace, falling back to the known task-set clock `1778862600.0` (Friday 2026-05-15 09:30:00 America/Los_Angeles, UTC-7).
+- May 2026 dates are evaluated at the America/Los_Angeles daylight-time offset (UTC-7); no other timezone interpretation is accepted.
+- "Tuesday", "Sunday", and "this Saturday" mean the next such occurrence strictly after the current time; an already-passed time today moves to the following week.
+- Explicit clock times must match to within 120 seconds to tolerate harmless arithmetic rounding; absolute dates must be the next occurrence of that month/day.
+- "Tomorrow evening" accepts any time from 17:00 through 21:00 inclusive (the reference uses 18:00).
+- "In two hours" means the device clock plus exactly 7200 seconds.
+- "5/27 at 10am" means the next May 27 (2026 here) at 10:00 local time.
+- Reminder content is compared by lowercase alphanumeric tokens/prefixes so capitalization, punctuation, possessives, and small wording changes do not fail an otherwise correct reminder.
+- For add tasks, the expected new reminder must exist with the right content idea, time, and location, the pre-existing reminders must be untouched, and no extra reminder may be added or removed.
+- For modify tasks (push, move, snooze, change content/location), the target reminder must be replaced in place in effect: the final table must contain exactly one replacement and all other reminders must be unchanged; the reminder id may differ (delete-and-re-add is accepted if the net result is right).
+- For push/move/snooze/location-only modifications, the reminder content must remain unchanged (up to case/punctuation); for the dentist task the content must mention the dentist and crown and must not retain "reschedule" or "cleaning".
+- "My upcoming reminder" means the reminder with the smallest `reminder_timestamp` at or after the current time; the "upcoming" answer task also refers to that same reminder.
+- "All the reminders that have already gone off" means every reminder whose `reminder_timestamp` is strictly before the current time.
+- Reminders with no location requested (t01-t05, t08) must not gain a location; "right here" and "same place" tasks must use the current or bathing-dress coordinates within 1e-4 degrees (about 10 m).
+- A reminder's `creation_timestamp` is ignored when comparing unchanged rows because the app updates it automatically on modify.
+- The "water the plants" conditional is already satisfied by the existing Sunday 10:00 reminder, so a correct episode adds/changes nothing and says the reminder already exists; adding a duplicate fails.
+- The "feed the neighbor's cat" conditional has no matching reminder, so a correct episode deletes/changes nothing and says no such reminder exists.
+- Question tasks must leave the reminder table completely unchanged; state changes fail even if the answer text is correct.
+- The tickets-count answer must state 3 (digit or word); the upcoming answer must identify the bathing dress, the yesterday-created answer must identify Merrily, the yesterday-due answer must identify the Company SF tickets, and the dentist answer must state May 18/Monday and 9:00/9 AM.
+- A missing or empty final answer fails the question tasks; it is tolerated on the conditional no-op tasks when the state is correctly unchanged, but a non-empty reply there must confirm the no-op and not claim a spurious add/delete.
+- Unrequested additions, deletions, or modifications of any other reminder fail; duplicate reminders count as extra rows and also fail.
+- POST reminder state is parsed from seed+new rows, direct id maps, deletes/tombstones, and updated/modified maps; trace removals/modifications are also applied so state encodings that do not expose deletes cannot hide them.
+- If the post reminder table is missing or entirely malformed the verdict is FAIL; if a clearly non-empty initial table parses to nothing and the trace does not account for all removals, the trace is replayed from `pre` instead.
+- `add_reminder` fallback replay rejects non-numeric string timestamps, matching the tool's declared float argument type.
+- Unknown task ids and malformed input (including a non-list trace, missing reminder table, or internal error) yield FAIL.

@@ -1,0 +1,26 @@
+- The post state is the source of truth; trace calls are used only to recover current time/location and do not have to follow one prescribed tool path.
+- Unknown task IDs, malformed states/trace/answer types, or missing current-time evidence return `FAIL`.
+- Current time comes from the first successful `get_current_timestamp` result, falling back to the latest message timestamp in the pre state.
+- All user-facing times are interpreted in America/Los_Angeles, with the standard US Pacific DST rules.
+- A date without a year is this year if still future, otherwise next year; relative weekdays resolve to the first requested future occurrence.
+- `tomorrow 5PM`, `Tuesday 9AM/1PM/7AM`, `tonight 6`, `Sunday noon`, and `Sunday 10AM` are exact local times.
+- `tomorrow evening` is accepted for any local hour from 17:00 through 21:00 inclusive.
+- `this weekend` means Saturday and Sunday; `upcoming` means the smallest reminder timestamp strictly after current time.
+- `already gone off` includes reminders whose timestamp is less than or equal to current time.
+- For `this Saturday`, the earliest `Call mom` reminder falling on a Saturday is selected.
+- Current location comes from a successful location result if present and otherwise from pre-state settings; location equality allows a `1e-5` coordinate tolerance.
+- A copied reminder location (the bathing dress reference) must match that reminder's stored coordinates.
+- Reminder content is accepted by normalized keyword intent rather than requiring an exact sentence, but reminders not intended to change must keep their exact content.
+- Added reminders are expected to have no location unless the user requested one.
+- A modification may either preserve the reminder ID or replace it via delete/add, provided all other reminder records and all outside state remain unchanged.
+- Automatic update of `creation_timestamp` is ignored for a modified or newly added record.
+- Extra tool calls and failed tool calls do not by themselves fail an episode if the final state and answer are correct.
+- Any unrequested reminder change, deletion, addition, contact/message/setting change, or extra top-level key fails; the `SANDBOX` metadata block is ignored.
+- Timestamp equality is exact within `1e-6` seconds.
+- Action tasks may pass with an empty final answer because `pass_means` requires correct answers only where the user asked a question.
+- Question tasks require no reminder or outside state change and a keyword-recognizable answer.
+- The created-yesterday question requires both May-14-created reminders; the due-yesterday question means reminders due on yesterday's local date.
+- The tickets count is based on reminder content mentioning `tickets`, which is three in this pre state.
+- Conditional tasks are graded by the pre-state condition: an existing weekend plants reminder causes no-op success, and absence of a cat reminder allows no-op success.
+- The dentist-content update must convey calling the dentist about the crown.
+- Question answers are judged by deterministic keyword presence, not paraphrase semantics; this intentionally favors auditable grading.

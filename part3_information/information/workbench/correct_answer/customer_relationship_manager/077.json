@@ -1,0 +1,39 @@
+{
+ "final_answer": "",
+ "task_id": "customer_relationship_manager/077",
+ "tool_calls": [
+  {
+   "args": {
+    "product_interest": "Software",
+    "status": "Proposal"
+   },
+   "tool": "customer_relationship_manager.search_customers"
+  },
+  {
+   "args": {
+    "last_contact_date_max": "2023-10-19",
+    "product_interest": "Software",
+    "status": "Proposal"
+   },
+   "tool": "customer_relationship_manager.search_customers"
+  },
+  {
+   "args": {
+    "last_contact_date_max": "2023-11-10",
+    "last_contact_date_min": "2023-10-20",
+    "product_interest": "Software",
+    "status": "Proposal"
+   },
+   "tool": "customer_relationship_manager.search_customers"
+  },
+  {
+   "args": {
+    "last_contact_date_max": "2023-11-30",
+    "last_contact_date_min": "2023-11-11",
+    "product_interest": "Software",
+    "status": "Proposal"
+   },
+   "tool": "customer_relationship_manager.search_customers"
+  }
+ ]
+}

@@ -1,0 +1,46 @@
+# Verifier decisions
+
+- Scenario clock: every task is evaluated at the prompt's fixed clock, 2023-11-30 00:00:00 (Thursday); "today" is 2023-11-30 and "tomorrow" is 2023-12-01.
+- The database is the end state: a task passes only if every table has exactly the records/values the request requires; unrequested inserts, deletes, or value changes in calendar, CRM, email, or project data fail the episode.
+- Snapshot shape: each table is materialised as id -> record from `seed` plus `new`, with a `new` row merged over a `seed` row of the same id; a deleted flag on a row also removes it; plain lists and id -> record maps are accepted.
+- Record comparison ignores letter case and surrounding whitespace; dates, times and durations are parsed so `"2023-12-04"`, `"2023-12-04 00:00:00"`, `"30"` and `30` compare equal where the field is a date/duration.
+- Created records are matched on their required fields (not on the generated id or timestamp); the number of new records must be exactly the number required.
+- A `new` row whose id already exists is merged into the seed row, so both full-replacement and patch-style differential snapshots are understood; a deleted-flag row removes the id.
+- Cancelling/deleting a meeting or task means the record is absent from the post state.
+- "first meeting/last event" means the earliest/latest event_start on that date (ties broken by event id).
+- "next <meeting name>" means the earliest matching event whose start is strictly after the scenario clock.
+- "future" meetings for the health-and-wellness-expo task means events starting strictly after the scenario clock; past expo meetings are kept.
+- "push back by 1.5 hours" means add 90 minutes to event_start and leave the duration unchanged.
+- A named weekday ("Friday", "Tuesday") means the next occurrence strictly after the scenario date (2023-12-01 and 2023-12-05 here).
+- A deadline of "next Friday" is ambiguous from Thursday; both 2023-12-01 (the upcoming Friday) and 2023-12-08 (the Friday of the following week) are accepted as reasonable readings.
+- "before 12" / "after 3" compare the event's start time, not its end time (for the Tuesday task no event has a 15:00-or-later start either way).
+- "last N days" means the closed interval from (clock - N*24h) through the clock; future-dated stored items are excluded from these windows.
+- "last week" means the previous Monday-through-Sunday calendar week (2023-11-20 .. 2023-11-26), not a rolling seven-day window.
+- "have I met with X" / "haven't met with X" considers calendar events whose start is at or before the scenario clock (past meetings); events later today are not yet meetings that happened.
+- "longer than N days" compares the scenario clock with the most recent qualifying past meeting; no meeting at all satisfies the condition.
+- Free-slot scheduling uses the user's working window 09:00-18:00, minute granularity, tomorrow (2023-12-01), and the earliest start where a full meeting does not overlap any pre-existing event; for the given data this is 13:00 for 30-minute meetings.
+- Explicitly requested times are used verbatim even if they overlap an existing event (for example the Friday 15:30 task).
+- CRM "leads"/"customers" both denote the customer records assigned to a person; a status is filtered only when the request names it. Thus "Nadia's leads interested in training" is all Nadia-assigned training records, and "Sofia's leads" is all Sofia-assigned records.
+- CRM product interests and statuses are matched case-insensitively and exactly (Training, Services, Consulting, Hardware, Software; Lead, Qualified, Proposal, Won, Lost).
+- "in the qualified stage" means status exactly Qualified (it does not silently include Proposal).
+- "haven't responded to a proposal for product P in N weeks" means status Proposal, that product interest, and last_contact_date at or before (today - N weeks); records without a last-contact date are not selected.
+- CRM "move/reassign to person Y" changes assigned_to_email only; "delete/remove" deletes the record; "move to lost/won/lead" changes status only.
+- "overdue task" means due_date strictly before today and list_name is not Completed; a task due today is not yet overdue.
+- "most urgent task" means the task with the earliest due_date among that person's tasks that are not in Completed; ties are broken by task id.
+- Project list names are the literal four values Backlog, In Progress, In Review, Completed; "currently/actively working on" means the In Progress list.
+- For task creation, "Front end"/"Backlog"/"Completed"/"In Progress"/"In Review" are matched case-insensitively; task names are matched case- and punctuation-insensitively.
+- "person with the most completed front end tasks" counts records whose board is Front end and list is Completed; ties would be accepted for any tied maximum.
+- Email sender/recipient matching uses the local-part first name exactly, so "nia" does not match "nadia".
+- "most recent"/"last" email means the maximum stored sent_datetime, including emails stored later on the scenario day; this follows the mail tool, which has no implicit "now" cutoff.
+- A "last email about subject S" uses exact subject matching (case/whitespace/punctuation-insensitive).
+- A send is verified by a new outbox record to the requested recipient with the requested subject and body (body compared after whitespace/punctuation normalisation, allowing an appended signature).
+- A reply is verified by a new outbox record to the original sender whose subject contains the original subject and whose body contains the requested reply text; the trace's reply_email email_id is used as supporting evidence when available.
+- A forward is verified by a new outbox record to the requested recipient whose subject contains the original subject and whose body/trace identifies the correct source email; when several stored emails share a subject, the source must be identified by a successful forward_email trace call or by the original body appearing in the forwarded body.
+- Named employees are resolved to their @atlas.com address from the pre-state data (falling back to the known employee directory).
+- Analytics conditions are read from the trace because the state snapshots contain only an analytics row count/hash; a successful call to the corresponding analytics tool must cover the requested window, and "at any time" means any daily value in the window satisfies the comparison.
+- A negative analytics conclusion requires both at least one in-window observation and query coverage from the requested start date through today; otherwise the verifier returns FAIL rather than guessing.
+- If an analytics value is returned as a single scalar, it is used only when the call describes a single day; otherwise the per-day series form shown in the tool documentation is expected.
+- If the trace contains no usable analytics evidence for a conditional analytics task, the episode fails as undetermined.
+- Reading tools (search/get) have no state effect and are allowed; plot files are ignored because no task asks for a plot and plots are not one of the four workplace databases.
+- Malformed or missing state, an unknown task id, or any internal doubt results in FAIL, never an exception.
+- The final answer text is not used for grading; `pass_means` is explicitly about the database end state, and the tool trace supplies any information needed to know which conditional branch was correct.

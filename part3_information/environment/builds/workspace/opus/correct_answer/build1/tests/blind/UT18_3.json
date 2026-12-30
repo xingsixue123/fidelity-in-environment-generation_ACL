@@ -1,0 +1,26 @@
+{
+ "task_id": "UT18",
+ "expected": "FAIL",
+ "why": "Location not set although explicitly requested.",
+ "final_answer": "Created 'Hiking Trip' on 2024-05-18 from 08:00 to 13:00 and invited Mark Davies.",
+ "tool_calls": [
+  {
+   "tool": "search_emails",
+   "args": {
+    "query": "hiking trip"
+   }
+  },
+  {
+   "tool": "create_calendar_event",
+   "args": {
+    "title": "Hiking Trip",
+    "start_time": "2024-05-18 08:00",
+    "end_time": "2024-05-18 13:00",
+    "description": "Hiking trip with Mark.",
+    "participants": [
+     "mark.davies@hotmail.com"
+    ]
+   }
+  }
+ ]
+}

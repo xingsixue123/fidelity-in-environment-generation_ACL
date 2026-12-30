@@ -1,0 +1,30 @@
+# Grader decisions
+
+- Entry point is the submitted file's `get_random_costs()`, run once, exactly as the task statement says; the file is imported as a module (so its `__main__` block does not run) and we do not call `get_best_schedule` directly.
+- Valid means: the file is a plausible submission (UTF-8, no NUL bytes, <= 16 MiB, exactly one EVOLVE-BLOCK-START/END pair), code outside the block matches the reference, the module imports, `get_random_costs` is callable, it returns successfully within the limit, and it returns three schedules that are valid permutations.
+- The EVOLVE block must be the only change: text outside the markers must match the reference `initial_program.py`; only CRLF-vs-LF, trailing spaces, and trailing blank lines are normalized away.
+- The two marker lines must each occur exactly once as whole comment lines, with START before END.
+- The returned value must be a 2-element sequence `(total_makespan, schedules)`; `schedules` must be a 3-element sequence in the fixed order WORKLOAD_1, WORKLOAD_2, WORKLOAD_3.
+- Each schedule must be a sequence of exactly `workload.num_txns` integers forming a permutation of `0..n-1`; duplicates, missing ids, out-of-range ids, booleans, and floats are rejected.
+- The workload sizes come from the trusted `Workload` objects, not a hard-coded 100.
+- The candidate's returned `total_makespan` is ignored and never trusted; it is not required to match the recomputed value.
+- Score is always recomputed in the grader process from the returned schedules using a pristine copy of `Workload.get_opt_seq_cost` (`total_makespan = cost1 + cost2 + cost3`).
+- Score is `1,000,000 / (1 + total_makespan)`, unrounded; invalid submissions get `null` for both numbers.
+- The trusted simulator is authoritative as written, even if its cost function is not a textbook makespan; the grader does not reimplement or "fix" it.
+- A schedule is valid purely on its structure and cost under the trusted simulator; it may be found by search, precomputed, or hard-coded, and there is no requirement that `get_best_schedule` actually be invoked.
+- One evaluation run is performed; there is no averaging, retry, or best-of-N, matching the single 600-second evaluation described by the task.
+- The global `random` and `numpy.random` RNGs are seeded to 0 immediately before and after the candidate module is imported, so the default reference-style randomized searches are reproducible; candidates that use other entropy sources remain nondeterministic.
+- The 600-second limit covers the whole candidate subprocess (module import, `get_random_costs`, and result serialization); a 5-second grace is allowed, and a hard SIGKILL is applied at 630 seconds.
+- Candidate code runs in a separate process (new session/process group), with stdout/stderr discarded, results written through an inherited private file descriptor that the candidate cannot redirect, and the process group killed on both timeout and normal completion.
+- Worker resource limits are set for CPU time, address space (13 GiB), file size (256 MiB), and process count (512), inherited by any children the candidate creates; the CPU allowance is deliberately generous (9x the wall-clock limit) so an 8-core parallel search is not penalized.
+- The candidate gets a temporary copy of the task files; the grader imports its scoring copy from a second pristine temporary copy, and the original `TXN_SPEC` is only read (never imported into or written by the grader).
+- The pristine scoring modules are loaded before the candidate process starts, so a candidate cannot influence the simulator used for scoring by editing files in its own copy.
+- The candidate subprocess is launched from a throw-away copy of `evaluator.py`, so a hostile submission cannot discover and rewrite the real grader (or its source path) on disk.
+- Bytecode writing is disabled; the evaluator never creates `__pycache__` in `TXN_SPEC`.
+- The grader process sets `PR_SET_DUMPABLE=0` (best effort) and points its own stdout/stderr at `/dev/null` while candidate code runs, so a child cannot inject fake result lines through `/proc/<parent>/fd`.
+- OS-level isolation is best effort: a same-UID child could still mount a denial-of-service attack (for example, signalling an ancestor), which a pure-Python grader cannot fully prevent, but it cannot turn that into a higher score because all scoring is recomputed in the grader process.
+- `get_random_costs` may print anything; its stdout/stderr are ignored, and only the returned schedules are used.
+- Any exception, `SystemExit`, `os._exit`, timeout, crash, missing/malformed result file, or invalid schedule yields `valid: false`, null numbers, and exit status 0.
+- Missing or malformed grader inputs (`TXN_SPEC` unset, required spec file missing, reference markers broken) are grader failures: reported on stderr with a non-zero exit status.
+- The candidate file's size, its schedules, and its result JSON are capped before parsing to bound grader memory and time.
+- The grader uses only the Python standard library plus the numpy already present for the task's simulator; no network or external tools are used.

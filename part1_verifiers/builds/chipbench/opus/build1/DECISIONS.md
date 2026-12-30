@@ -1,0 +1,82 @@
+# Interpretation decisions
+
+Common to all testbenches (unless a task line says otherwise):
+- Clock period 10 ps (`timescale 1 ps/1 ps`, as in the example). Inputs change at the falling edge. Outputs are sampled 2 ps after every rising and every falling edge. One sample sees the state just updated with the old inputs; the other sees the same state with the new inputs, so Mealy/combinational paths are checked too. No sample coincides with a clock edge, so there are no races.
+- Comparison: reference bits that are X are don't care ("not specified"). Every other bit must match exactly, `z` included where an output is expected to float. `Mismatches` counts samples with at least one mismatching output.
+- Reset: if the prompt says the reset is asynchronous, it is asserted between clock edges and checked at once. If the prompt leaves the reset type open, outputs are not compared while reset is active. The reset is always held across at least one rising edge, so sync and async designs agree after release.
+- Combinational tasks use exhaustive or corner-plus-random stimulus. Sequential tasks use directed corner cases, several thousand random cycles and mid-run resets.
+- Stimulus never exercises behaviour that the prompt leaves open. Those cases are listed per task.
+
+## Per task
+
+- **cpu_ip__Prob001_controller**: RISC-V opcodes R 0110011, LW 0000011, SW 0100011, I 0010011, BR 1100011, JAL 1101111, JALR 1100111, LUI 0110111, AUIPC 0010111. RegWrite = R/LW/I/JAL/JALR/LUI/AUIPC; MemtoReg = MemRead = LW; MemWrite = SW; ALUOp, Branch, JalrSel, RWSel and ALUSrc as in the prompt. For every opcode not in this list, all outputs are 0. All 128 opcodes are tested.
+- **cpu_ip__Prob002_alu**: combinational, exactly as the table; shifts use SrcB[4:0] (SrcB upper bits are randomised). Operation 4'b1011 is unspecified → don't care.
+- **cpu_ip__Prob004_Branch_Unit**: combinational. Cur_PC zero-extended, 32-bit wrap-around additions. BrPC: JalrSel first, then Branch & AluResult[0], else 0.
+- **cpu_ip__Prob005_ALU_Controller**: combinational, exhaustive over all 4096 input combinations, exactly the table ("any other value" rows included).
+- **cpu_ip__Prob006_PC_REG**: all synchronous (posedge). ce <= ~rst. pc <= 0 when the pre-edge ce is 0. Otherwise priority is flush (new_pc, even with stall[0]=1), then stall[0] (hold, branch ignored), then branch target, then pc+4. A reset therefore clears pc one edge after ce falls. Outputs are compared at all times; ce/pc are X only before the first edge.
+- **cpu_ip__Prob007_div**: OpenMIPS timing. E0 is the edge that samples start_i=1 while idle with annul_i=0. A divide by zero shows ready and result 0 after E2. Otherwise ready/result appear after E34 if start_i=1 at E34; if start_i=0 there, the result is discarded. Result and ready hold while start_i=1 and clear at the first edge sampling 0; result_o is 0 whenever ready_o is 0. start_i is ignored in between (start glitches mid-calculation are tested). Magnitudes come from the operands at E0. Signs come from signed_div_i/opdata at E33: the quotient is negated if the operand signs differ, the remainder if opdata1_i is negative (operands change mid-calculation in some tests). annul_i cancels on E1..E33, and a still-high start then restarts. Never generated (not specified): annul_i on the start edge, during a divide-by-zero or after the result; signed_div_i changing 0→1 mid-calculation. Reset type is not specified, so outputs are not compared while rst=1.
+- **cpu_ip__Prob008_chapter12_ctrl**: purely combinational (no clock port). Priority: rst, then exception, then mem, ex, id, if stall requests. new_pc is don't care while a stall request is served and for a non-zero excepttype_i that is not one of the six listed codes; flush=1 and stall=0 are still checked for such codes.
+- **cpu_ip__Prob009_cp0_reg**: synchronous OpenMIPS behaviour.
+  - Counting and timer: count +1 every edge unless written. cause[15:10] <= int_i every edge. timer_int_o is a sticky register: set at an edge with compare != 0 and count == compare (pre-edge values), cleared by a COMPARE write.
+  - CAUSE writes: the prompt does not name the writable bits, so IP[1:0], WP and IV (bits 9:8, 22, 23) are don't care after a CAUSE write; all other CAUSE bits must stay unchanged.
+  - Exceptions and reads: as in the prompt (the EXL guard on epc/BD applies to codes other than 0x1). data_o is combinational, 0 while rst=1, and X for unmapped addresses.
+  - Reset type is not specified: all outputs except data_o are masked while rst=1.
+  - Never generated: a STATUS/CAUSE/EPC write in the same cycle as an exception code that updates those registers; a COMPARE write on the edge where count == compare.
+- **not_self_contain__Prob001 (min of three)**: d registers, at edge k+1, the minimum of a/b/c sampled at edge k. Asynchronous reset clears every stage, so d = 0 until the 2nd edge after release.
+- **not_self_contain__Prob002 (full subtractor)**: D = A^B^Ci, Co = (~A&B) | (~A&Ci) | (B&Ci), exhaustive. The design must contain decoder_38 itself (the prompt says to include it); the environment does not define it.
+- **not_self_contain__Prob003 (async FIFO)**: TopModule is instantiated with #(.WIDTH(8), .DEPTH(16)); test.sv defines the provided dual_port_RAM.
+  - Pointers: the binary pointer advances on winc & !wfull (rinc & !rempty). A Gray copy is registered every own-clock edge (one-edge lag) and passes through a two-flop synchroniser. So a pointer change is seen by the other domain one own edge plus two other-clock edges later.
+  - Flags: wfull and rempty compare the current local Gray pointer with the synchronised one, so they rise right after the filling or emptying edge. The flags are checked during reset (asynchronous: wfull=0, rempty=1).
+  - Data: rdata (registered RAM output) is checked only in the read cycle right after an accepted read.
+  - Clocks: wclk/rclk edges never coincide (even vs odd ps). Write/read frequency ratios of about 1:1, 6.5:1 and 1:5, with both clocks changing period during the run. Both resets are asserted together.
+- **not_self_contain__Prob004 (sync FIFO)**: #(.WIDTH(8), .DEPTH(16)); test.sv defines dual_port_RAM.
+  - Flags and accepts: wfull/rempty reflect the current occupancy (FIFO holds DEPTH / 0 entries), i.e. they change right after the filling/emptying edge. A write is accepted on winc & !wfull, a read on rinc & !rempty. Writes into a full FIFO are tested and must be ignored, as must reads from an empty one.
+  - Data: rdata is checked only in the cycle right after an accepted read.
+  - Never generated: winc and rinc together while full (blocked vs pass-through is not specified).
+  - Reset type is not specified: masked while rst_n=0.
+- **not_self_contain__Prob005 (8-bit ALU)**: 00 AND, 01 OR, 10 A+B, 11 A+~B (mod 256). The design must contain the provided submodules itself.
+- **not_self_contain__Prob006 (cpu_top)**: multi-cycle model. Each instruction has fetch cycles (readM=1, address=PC, instruction captured at the edge sampling inputReady=1) then exactly one execute cycle (readM=0, address=PC). The edge ending it writes RF, PC and num_inst and starts the next fetch.
+  - Reset and output port: readM rises as soon as reset_n goes high. Asynchronous reset gives PC/num_inst/readM/registers = 0. output_port = R[rs] only in a WWD execute cycle, z otherwise (z checked exactly; the data bus is checked too, and the CPU never drives it).
+  - Instruction semantics: branch target = current PC + sext(imm); JMP/JAL {PC[15:12], target}; JAL writes R3 = PC+1; JRL writes rd = PC+1 and PC = rs; JPR sets PC = rs; ALU ops follow the provided ALU, with SHR arithmetic.
+  - Memory models: each CPU has its own model with the same program and a deterministic 0..6-cycle response latency sequence.
+  - Never used (unspecified or dependent on quirks of the provided modules):
+    - LWD, SWD, RWD, HLT, ENI, DSI;
+    - the register JPR writes (overwritten before any read);
+    - ORI with imm[7]=1 (sign vs zero extension);
+    - BGZ/BLZ on negative registers (the provided ALU compares unsigned);
+    - immediates or JAL targets whose low 6 bits are 28 (Control's `func==WWD` RegWrite check is not gated by opcode).
+- **self_contain__Prob000 (4:1 mux)**: combinational, exhaustive over all data/select values.
+- **self_contain__Prob001**: a_tem <= {a_tem[6:0], a}; match <= (pre-edge a_tem == 8'b0111_0001), i.e. high in the cycle after the edge that shifts in the last pattern bit. Asynchronous reset (negative-edge active), checked immediately.
+- **self_contain__Prob002**: 9-bit shift register (oldest bit in [8]). The front (011) and back (110) checks are each registered and ANDed, so match is high from the 2nd edge after the last bit. Asynchronous reset. The first bit after each reset release is driven 0, because whether a cleared register counts as earlier "0" bits is not specified.
+- **self_contain__Prob003**: groups of 6 bits counted from reset release. Moore outputs: in the cycle after the edge sampling a group's 6th bit, exactly one of match/not_match is 1. Both are 0 otherwise and while rst_n=0 (asynchronous reset, mid-group resets restart grouping).
+- **self_contain__Prob004**: Moore FSM over valid bits only. The accept state is entered on the edge registering the final valid 0, and match = (state == accept), 0 while rst_n=0. From accept the FSM behaves like idle: no overlap, an invalid cycle restarts from scratch, a valid 0 starts a new sequence. Asynchronous reset.
+- **self_contain__Prob005 (signal generator)**:
+  - Square: a counter, cleared whenever another wave is selected, sets wave to 20 when it reads 9 and to 0 when it reads 19. So the current value is held for 10 clocks after selection or reset release, then 20 for 10 and 0 for 10.
+  - Sawtooth: +1, 20→0.
+  - Triangle: on selection, count down to 0 (or up at once if already 0); 0 and 20 each appear for one cycle.
+  - wave_choice=3 is unspecified and never driven. Asynchronous reset.
+- **self_contain__Prob006 (serial→parallel)**: a bit is received on valid_a & ready_a. ready_a is 0 in reset and 1 from the first edge after release. data_b (first bit in LSB) and a one-cycle valid_b are registered at the edge receiving the 6th bit; data_b holds otherwise. Asynchronous reset discards a partial word.
+- **self_contain__Prob007 (accumulate 4)**: ready_a = !(valid_b & !ready_b) (combinational). Input accepted on valid_a & ready_a. data_out is the running sum, updated at every accepted input; the first input of a group restarts it regardless of ready_b. valid_b is set by the 4th input and cleared on valid_b & ready_b. Reset type unspecified, so masked while rst_n=0.
+- **self_contain__Prob008 (24→128)**: exactly the clarification: a 120-bit shift register and a mod-16 count. Outputs come on counts 5/10/15 with data_in[23:16] / [23:8] / [23:0], registered; valid_out lasts one cycle and data_out holds. Asynchronous reset.
+- **self_contain__Prob009 (8→12)**: groups of 3 bytes; outputs {b1,b2[7:4]} and {b2[3:0],b3}, registered one cycle after the receiving edge; data_out holds. Asynchronous reset restarts the group.
+- **self_contain__Prob010 (8→16)**: pairs, first byte high, registered at the edge receiving the 2nd byte; data_out holds (0 after reset). Asynchronous reset drops a pending byte.
+- **self_contain__Prob012 (1011 overlap)**: Moore FSM; the edge with the last 1 enters accept, and flag <= (state == accept) one edge later for one cycle. Overlapping detection uses the KMP fall-back (1011→1 / 10). Reset type unspecified, so masked while rst=0.
+- **self_contain__Prob013 (LCM/GCD)**: the edge sampling vld_in (idle) loads A, B and A*B. Then one subtraction per clock (a>b: a-=b, b>a: b-=a). vld_out is high for exactly the cycle after the first cycle with a==b (e.g. A==B gives the pulse in the 2nd cycle after the load edge). lcm/mcd are checked only while vld_out=1. A or B = 0 is never driven; vld_in is a one-cycle pulse issued only when idle. Reset type unspecified, so masked.
+- **self_contain__Prob014 (001011 generator)**: exactly the clarification: rotating register 001011, data <= sr[5] registered, so data after the edges following reset is 0,0,1,0,1,1,... Asynchronous reset, data=0 while low.
+- **self_contain__Prob015 (vending)**: amount in half-yuan units; d1 (+1) has priority over d2 (+2); both are level signals per clock. Outputs are combinational in the current amount and current sel: out1 = !sel & amount>=3, out2 = sel & amount>=5, out3 = dispensing & amount>price. The edge ending a dispensing cycle zeroes the amount and ignores that cycle's coins. Asynchronous reset.
+- **self_contain__Prob016 (÷7, 50%)**: exactly the clarification. mod-7 counter on posedge; clkp (posedge) and clkn (negedge) are set at cnt==3 and cleared at cnt==6; output clkp|clkn (high 3.5 cycles from the falling edge after cnt reaches 3). Reset type unspecified: masked while rst=0, and rst changes 3 ps after a rising edge.
+- **self_contain__Prob017 (÷8.7)**: exactly the clarification. cyc_cnt 0..86, parity flips at 23 and 86 (3 periods of 8, then 7 of 9). clk_out is registered as (in-period counter <= 3), so the first rise is at the first edge after release. Asynchronous reset with clk_out=0 checked at once.
+- **self_contain__Prob020 (two-stage FSM)**: transition table as given; flag = (state == S4) combinational from the state. Asynchronous reset to S0.
+- **self_contain__Prob023 (Gray counter)**: binary count +1 every second edge (first at the 2nd edge after release), and gray_out = gray(count) is updated at that edge. Asynchronous reset.
+- **self_contain__Prob024 (×0xFB)**: B = A*251, exhaustive (implementation style is not checked).
+- **self_contain__Prob025 (pulse sync)**: data_in level-sampled at clk_fast edges toggles a flag; a 3-flop chain in the slow domain gives data_out = 1 from the 2nd to the 3rd clk_slow edge after the sampling fast edge. Asynchronous reset of both domains, data_out=0 checked at once.
+  - Clocks: fast period 20, slow 200; edges never coincide.
+  - Stimulus: single-fast-cycle pulses only, spaced at least 35 fast cycles apart, at all phases of the slow clock. data_out is sampled 4 times per slow cycle.
+- **self_contain__Prob026 (stopwatch)**: second: 0 after reset, then 1..60. At the edge where second==60 it becomes 1 and minute increments. Once minute==60 both counters freeze (second stays 1). Run long enough (> 3600 cycles) to reach the pause. Asynchronous reset.
+- **self_contain__Prob027 (settable counter)**: internal count (set_num or +1); number <= count and zero <= (count==0), both registered from the pre-edge count (one-cycle lag; zero goes high at the first edge after release). Asynchronous reset.
+- **self_contain__Prob028 (decimal up/down)**: 0..9 wrapping in both directions; zero <= (pre-edge number == 0). Asynchronous reset (number 0, zero 0).
+- **self_contain__Prob030 (RAM)**: 8x4, initialised to 0. Synchronous write; registered read on read_en (holds otherwise). Asynchronous reset clears read_data. Addresses are only 0..7. Don't care: the read result when the same address is written and read at the same edge, and the array contents after a reset that happens after time 0 (reset may or may not clear the array).
+- **self_contain__Prob031 (Johnson)**: Q <= {~Q[0], Q[3:1]}. Asynchronous reset.
+- **self_contain__Prob032 (pipelined multiplier)**: latency exactly 2 (partial sums, then mul_out). Asynchronous reset clears both stages.
+- **self_contain__Prob033 (traffic lights)**: exactly the clarified pipeline. The state is evaluated at clock==3; p_* flags register one edge later and the lights one edge after that. clock reloads 60/5/10 at the edge after green/yellow/red turned off, else decrements. Request: if green is on and clock > 10, clock <= 10. Reset: lights off and clock=10, then 9, 8, then red with 10. Asynchronous reset.
+- **self_contain__Prob034 (game billing)**: set: remain += money, no deduction that cycle. Otherwise deduct 2 (boost) or 1 if remain >= that amount, else hold. yellow <= (0 < remain < 10) and red <= (boost ? remain < 2 : remain < 1), registered from pre-edge values. Never driven: remain overflow (> 1023). Asynchronous reset.

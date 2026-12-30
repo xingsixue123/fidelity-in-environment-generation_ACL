@@ -1,0 +1,27 @@
+# Validator decisions
+
+- `capacitated_facility_location`: checks binary-ish facility/assignment matrices, one assignment per customer, open-facility and capacity constraints, and compares the recomputed objective with claimed and with an independent HIGHS MILP optimum (relative tolerance `1e-6`).
+- `convex_hull`: accepts any cyclic rotation of the strictly convex hull, requires vertices to match points, requires `hull_points` to match `hull_vertices`, and rejects collinear/interior vertices; coordinate tolerance is `1e-7`.
+- `eigenvectors_real`: requires descending eigenvalues, row-wise orthonormal eigenvectors, and eigenpair residuals; repeated eigenspaces are accepted because only residuals and orthonormality are checked.
+- `gzip_compression`: safely decompresses at most `len(plaintext)+1` bytes, requires exact plaintext recovery, and requires size no larger than `gzip.compress(..., compresslevel=9, mtime=0)`.
+- `kd_tree`: verifies valid distinct neighbor indices, sorted distances, and that selected points are tied-or-better than the FAISS kth distance. Squared L2 (the reference's FAISS convention) and ordinary Euclidean distances are both accepted.
+- `kernel_density_estimation`: recomputes `KernelDensity.score_samples` with the given kernel and bandwidth; finite values use relative tolerance `1e-6`, and `-inf` must match `-inf` exactly.
+- `kmeans`: requires labels `0..k-1`, all clusters nonempty, Lloyd nearest-centroid stability, and cost no more than 10% above a deterministic 3-start reference (the task itself is a heuristic).
+- `lasso`: checks coefficient length and recomputes the stated Lasso objective with `alpha=0.1` and no intercept; the candidate must not exceed a deterministic reference objective by more than relative `1e-5`.
+- `lu_factorization`: verifies a genuine permutation matrix, unit-diagonal lower `L`, upper `U`, and `A=P@L@U`; any valid pivoting is accepted.
+- `matrix_sqrt`: parses complex numbers and compares to `scipy.linalg.sqrtm`, enforcing the principal branch; relative tolerance is `1e-6`.
+- `max_flow_min_cost`: verifies capacity, conservation, and maximum-flow value. The reference graph does not attach its costs under networkx's `weight` attribute, so the reference flow is also explicitly accepted; otherwise true minimum-cost maximum flows are accepted.
+- `minimum_spanning_tree`: checks acyclicity, graph membership, sorted normalized endpoints, and total weight. Disconnected generated graphs are interpreted as requiring a minimum spanning forest with `n-components` edges.
+- `minimum_volume_ellipsoid`: checks SPD `X`, symmetry, all points inside the ellipsoid, `objective=-logdet(X)`, and optimality against a CLARABEL reference within relative `1e-5`.
+- `ode_lotkavolterra`: requires a positive finite final state and compares with `solve_ivp(RK45)` at reference tolerances; state tolerance is relative `2e-5` plus `1e-7`.
+- `ode_stiff_robertson`: requires nonnegative finite species and conserved mass, then compares with `solve_ivp(Radau)` at relative `1e-5` and absolute `1e-10`.
+- `pca`: requires orthonormal rows and compares captured centered-data energy to the optimal top-`n_components` singular-value energy; any sign/rotation within eigenspaces is accepted.
+- `polynomial_mixed`: matches roots one-to-one with `numpy.roots` using relative tolerance `1e-6`, and enforces descending `(real, imag)` ordering.
+- `procrustes`: requires an orthogonal square solution and compares the Procrustes objective to the SVD optimum; all optimal rotations in degenerate cases are accepted.
+- `psd_cone_projection`: checks symmetry and positive semidefiniteness, then compares with the unique spectral projection `Q max(lambda,0) Q^T`.
+- `qr_factorization`: accepts any orthonormal-column `Q` and upper-triangular `R` satisfying `A=Q@R`, including sign choices and valid non-reduced widths.
+- `randomized_svd`: requires orthonormal `U,V`, nonnegative descending singular values, reconstruction error within 10% of the reference randomized SVD, and singular values within 2% of that reference.
+- `shortest_path_dijkstra`: reconstructs the CSR graph, recomputes all-pairs distances, accepts `None` or positive infinity for unreachable pairs, and uses relative tolerance `1e-6` for finite distances.
+- `spectral_clustering`: requires exactly the requested number of nonempty clusters and accepts any label permutation; quality is checked by normalized cut against the deterministic reference with 1% slack. A missing `n_clusters` key is allowed because the reference omits it.
+- `tsp`: accepts any closed tour visiting every city once, including rotations; cost is checked against an exact scaled CP-SAT optimum.
+- `vertex_cover`: verifies the chosen set covers every edge and uses one cardinality-SAT query to reject it if any smaller cover exists.

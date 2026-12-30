@@ -1,0 +1,46 @@
+# Formalization Decisions
+
+- **P02**: Typed `p : ℝ`, parenthesized the denominator as `(k : ℝ) * (Real.log k) ^ p`, and expressed divergence of this nonnegative series as `¬ Summable` over `ℕ` (the `k = 0, 1` terms evaluate to finite values via Lean's total `/` and `Real.log`, which does not affect summability).
+- **P03**: Used `[Fintype G]` with `Fintype.card G = 351` and included `p ∣ Fintype.card G` (otherwise any prime not dividing `351` trivially has normal Sylow subgroup `⊥`).
+- **P04**: Modeled `ℤ[i]` as `GaussianInt`, `1 + i` as `1 + Zsqrtd.sqrtd`, and "field of order 2" as `IsField ... ∧ Nat.card ... = 2` (avoiding data-valued `Field` and non-canonical `Fintype` instances).
+- **P05**: Modeled residues modulo `p` as `a : ZMod p`, `t : ℕ` (including `t = 0`, `p = 3`), and primitive root modulo `p` as `IsPrimitiveRoot a (p - 1)`; the equivalence holds for all `a : ZMod p`, including `a = 0` where both sides are false.
+- **P07**: Expressed "nonabelian" as `¬ ∀ a b : G, a * b = b * a` and `G ≃ S_3` as `Nonempty (G ≃* Equiv.Perm (Fin 3))` so the theorem type is in `Prop`.
+- **P08**: Modeled `f` and `μ` as total functions `ℝ → ℝ` restricted via `UniformContinuousOn`, `ContinuousOn`, `StrictMonoOn`, and `Set.Ioi 0`; used the right-hand limit `𝓝[>] 0` for `s → 0`, and added `s ≠ t` to `|f s - f t| ≤ μ |s - t|` so `μ` is only evaluated on its stated domain `(0, ∞)`.
+- **P09**: Modeled `f, g : ℝ → ℝ` and used the punctured neighborhood filter `𝓝[≠] x` for `lim_{t → x}` (required because `f x / g x = 0 / 0 = 0` in Lean).
+- **P10**: Included `[Finite G]` and `p.Prime` (standard standing assumptions of textbook Sylow theory, enabling the intended proof via Sylow conjugacy).
+- **P12**: Used the same conventions as P05 (`a : ZMod p`, `t : ℕ`, `IsPrimitiveRoot a (p - 1)`).
+- **P13**: Modeled `f : ℝ → ℝ` with differentiability assumed only on `x > 0`, and inlined `g(x) = f(x + 1) - f(x)`.
+- **P15**: Used `p.degree = (m : WithBot ℕ)` rather than `p.natDegree = m` to exclude the zero polynomial when `m = 0`; distinct root count is expressed as `p.roots.toFinset.card = m`.
+- **P16**: Expressed "infinite order" as `¬ IsOfFinOrder x` (equivalent to `orderOf x = 0`, without relying on the `0` convention).
+- **P18**: Modeled dihedral groups as `DihedralGroup n` for all `n : ℕ` (including `n = 0` infinite dihedral group, where rotations still have index 2), the rotation subgroup as `Subgroup.closure (Set.range DihedralGroup.r)`, and maximality as `IsCoatom`.
+- **P19**: Modeled "continuous third derivative" as `ContDiff ℝ 3 f` and derivatives as `deriv f`, `iteratedDeriv 2 f`, and `iteratedDeriv 3 f`.
+- **P20**: Generalized sequence values to an arbitrary `[TopologicalSpace X]` and stated the one-way implication `p → L ⇒ p ∘ f → L` (the converse is false when `f` is only injective and not surjective, e.g., `p_n = (-1)^n`, `f(k) = 2k`).
+- **P22**: Used Mathlib's `[NormalSpace X]` (which does not require `T1Space` and suffices for this theorem) and open neighborhoods (equivalent to `𝓝ˢ` neighborhoods by taking interiors).
+- **P23**: Read OCR typos `∧(n)` and `∑_{A | n}` as `ArithmeticFunction.vonMangoldt n` and `∑ d ∈ n.divisors`, with `ArithmeticFunction.moebius` and natural logarithm `Real.log` (holds for all `n : ℕ`, including `n = 0, 1`).
+- **P24**: Modeled `ℤ_p` as `ZMod p` with `[Fact p.Prime]` and "field having [at] exactly `p^n` elements" as `IsField ... ∧ Nat.card ... = p ^ n` (treating "at exactly" as a typo for "exactly").
+- **P25**: Modeled "has a countable dense subset" as `[TopologicalSpace.SeparableSpace X]` and "collection of disjoint open sets" as `S : Set (Set X)` rather than an indexed family (which could repeat `∅` uncountably many times).
+- **P26**: Used `R : Subring F`, which in Mathlib already includes `1`.
+- **P29**: Added `IsConnected Ω` (required: on disconnected `Ω = B(0, 1) ∪ B(10, 1)`, setting `φ(z) = z` on `B(0, 1)` and `φ(z) = 10 + (z - 10)^2 / 2` on `B(10, 1)` is a counterexample); formalized holomorphicity as `DifferentiableOn ℂ φ Ω` and "linear" as `∃ a b : ℂ, ∀ z ∈ Ω, φ z = a * z + b` (logically equivalent under the hypotheses to `∀ z ∈ Ω, φ z = z`).
+- **P30**: Formalized in `Polynomial ℚ` using `IsCoprime` (equivalent to `ℝ[X]` and `ℂ[X]` and to `IsRelPrime` in `ℤ[X]`; `IsCoprime` in `ℤ[X]` is false for `j = 2, k = 3` because `(1 + 2x, 1 + 2x + 3x^2) ⊆ (3, 1 + 2x)`).
+- **P32**: Assumed `[CommRing R]` because Mathlib's `Ideal` and `Ideal.Quotient` are defined for commutative rings.
+- **P33**: Modeled the group ring `RG` as `MonoidAlgebra R G` over an arbitrary `[Ring R]`, with `N = ∑ g : G, MonoidAlgebra.of R G g` in `Subring.center`.
+- **P38**: Expressed "the map `g ↦ g⁻¹` is a homomorphism" as `∃ f : G →* G, ∀ g : G, f g = g⁻¹` and "`G` is abelian" as `∀ g h : G, g * h = h * g`.
+- **P40**: Used `[T3Space X]` (Munkres's "regular" includes `T_1`; Mathlib's `RegularSpace` alone admits the 2-point indiscrete space as a counterexample) and added `x ≠ y` ("pair of distinct points").
+- **P41**: Typed `q : ℕ` with `q.Prime` and `q % 4 = 3` (taking positive primes, since in `ℤ` a negative prime like `-5` satisfies `-5 ≡ 3 [ZMOD 4]` while `ℤ[i]/(5)` is not a field); used `IsField ... ∧ Nat.card ... = q ^ 2`.
+- **P42**: Typed `p, q : ℕ` (positive odd primes) and `n : ℤ`, expressing `(n, pq) = 1` as `Int.gcd n (p * q) = 1` and the congruence via `Int.ModEq`.
+- **P43**: Formalized the chained biconditional as `(A ↔ B) ∧ (B ↔ C)` rather than right-associative `A ↔ B ↔ C` (which is strictly weaker).
+- **P44**: Interpreted "no proper subgroups" as no proper nontrivial subgroups (`∀ H : Subgroup G, H = ⊥ ∨ H = ⊤`) and added `[Nontrivial G]` to exclude the trivial group of order 1; `[Finite G]` is omitted since finiteness follows from the hypothesis.
+- **P45**: Typed `n : ℕ` with `1 < n` (equivalent to integer `n > 1`, avoiding integer powers and preventing `n - 1` truncation).
+- **P47**: Quantified the eigenvector hypothesis over nonzero vectors (`∀ v : V, v ≠ 0 → ∃ c : F, T v = c • v`), matching the standard definition without vacuously failing at `v = 0` (and equivalent to `∀ v : V, ∃ c : F, T v = c • v`).
+- **P48**: Formalized as the improper integral `Filter.Tendsto (fun b : ℝ => ∫ x in (0 : ℝ)..b, Real.sin x / x) Filter.atTop (𝓝 (Real.pi / 2))` because `sin x / x` is not Lebesgue integrable on `(0, ∞)` (so the Bochner set integral over `Set.Ioi 0` evaluates to `0`).
+- **P49**: Stated as exact subgroup equality `Subgroup.center (G × H) = (Subgroup.center G).prod (Subgroup.center H)`.
+- **P50**: Modeled the automorphism as `σ : MulAut G` with `σ ^ 2 = 1` and abelianness as `∀ a b : G, a * b = b * a`.
+- **P51**: Formalized convergence over `ℕ` with `Summable` (equivalent to partial-sum convergence for nonnegative terms; the `n = 0` term is `0` via Lean's `x / 0 = 0`, which does not affect summability).
+- **P52**: Formalized Rudin's "segments" as nonempty open intervals of `ℝ` including unbounded intervals `Set.Ioi a`, `Set.Iio b`, and `Set.univ` (required because connected unbounded open sets like `ℝ` cannot be disjoint unions of bounded open intervals).
+- **P53**: Added `IsPreconnected Ω` (connectedness is required: otherwise a locally constant function equal to `0` on one component and `1` on another has constant imaginary part `0` without being constant); formalized holomorphicity as `DifferentiableOn ℂ f Ω`.
+- **P54**: Formalized "limit point of `S`" as `AccPt x (Filter.principal S)` (accumulation point, i.e., `x ∈ closure (S \ {x})`, not `ClusterPt` / `x ∈ closure S` which holds trivially in every metric space).
+- **P55**: Indexed over `Finset.Icc 1 n` with `a, b : ℕ → ℝ` so `j ≥ 1` avoids division by zero at `j = 0`.
+- **P56**: Formalized "infinitely differentiable" as `ContDiff ℝ (⊤ : ℕ∞) f` (`C^∞`), not `ContDiff ℝ (⊤ : WithTop ℕ∞) f` (which means real analytic `ω` in this Mathlib version), and `f^{(n)}` as `iteratedDeriv n f`.
+- **P57**: Included `H.FiniteIndex` in the hypothesis and `K.FiniteIndex` in the conclusion because Mathlib's `Subgroup.index` returns `0` for infinite-index subgroups (without `K.FiniteIndex`, `K = ⊥` in any infinite group would trivially satisfy `0 ≤ n!`).
+- **P59**: Interpreted "irreducible in the field `𝔽_2`" as `Irreducible` in `Polynomial (ZMod 2)`.
+- **P60**: Used the same `[Fintype G]` and `p ∣ Fintype.card G` conventions as P03.

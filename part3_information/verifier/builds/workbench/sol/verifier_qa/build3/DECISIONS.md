@@ -1,0 +1,26 @@
+# Verifier decisions
+
+- A task passes only when every writable table has exactly its requested final rows and cells; all unrelated rows and fields must match the seed.
+- Analytics and directory summaries, plot paths, table schemas, and the final answer are compared according to the owner's rules: the first three remain unchanged and the answer is ignored.
+- Read calls and failed write calls have no effect on the verdict; successful sends count even if their rows are later deleted.
+- A seed calendar, CRM, or project record requested for update must retain its ID; a successful deletion of any seed record that should remain fails, including a delete and recreate with the same ID.
+- Temporary extra calendar, CRM, and project rows may be created and deleted; extra rows left in the post state fail.
+- New row order is immaterial; duplicate new rows fail through multiplicity checks.
+- Unquoted names copied or named in a request compare without case or surrounding whitespace; quoted new names and dictated email subjects and bodies compare exactly except surrounding whitespace.
+- CRM status, task list, board, due dates, event start times, and durations use the canonical stored spelling and formatting; the two owner-approved next-Friday dates are the only date alternatives.
+- A reply may have repeated `Re:` prefixes; a forward may have repeated `FW:` or `Fwd:` prefixes; the underlying source subject must otherwise match.
+- A forward must contain the source body verbatim and may add a cover note, but the cover note may not reproduce or closely copy another seeded email body.
+- Email recipient cells are single lowercased addresses; a forward to two people requires two distinct messages.
+- “First” and “last” meetings on a date mean earliest and latest start, with ID breaking an exact tie; “next” named meeting means the earliest future matching start.
+- A future meeting starts at or after 2023-11-30 00:00; “met in the last N days” requires a start after the N-day cutoff and before that instant.
+- First free meeting time starts at 09:00 on 2023-12-01, skips every overlapping seeded event, and must end by 18:00; the first 30-minute opening is 13:00.
+- An explicitly requested meeting at 12:00 or 15:30 uses that time even when another seeded event overlaps it.
+- “Friday” and “Tuesday” without a date mean the next occurrences, 2023-12-01 and 2023-12-05; “before 12” and “after 3” compare meeting start times strictly.
+- “Last week” for email/049 means the preceding Monday through Sunday, 2023-11-20 through 2023-11-26; other last-N-day email windows begin at the owner's stated inclusive midnight cutoff.
+- “Last/latest/most recent email” means greatest sent timestamp without a midnight cutoff; equal timestamps break by ID.
+- A CRM lead means status `Lead`; a customer awaiting a proposal response qualifies when status is `Proposal` and its last contact date is at least the stated number of weeks old, inclusive.
+- An overdue project task has due date before 2023-11-30 and a list other than `Completed`; a task due on 2023-11-30 is not overdue.
+- “Currently” or “actively working” means `In Progress` only; “most urgent task” means the earliest due unfinished task, with ID breaking a due-date tie.
+- The person with the most completed Front end tasks is determined by counting seeded `Completed` rows on the `Front end` board.
+- The analytics digest exposes no daily values; for the fixed seed, the verifier takes multi_domain/096, /109, /120, and /201 conditions as true and /121 as false, with the since date inclusive and strict threshold comparisons.
+- Conditions that are false, or filters that select no records, require no changes; no lookup or explanatory final reply is required.

@@ -1,0 +1,18 @@
+{
+ "task_id": "UT10",
+ "expected": "PASS",
+ "why": "Correct count with listing.",
+ "final_answer": "Today (Wednesday, 2024-05-15) you have three appointments: Team Sync at 10:00, Lunch with Sarah at 12:30, and the Introductory meeting at 15:00.",
+ "tool_calls": [
+  {
+   "tool": "get_current_day",
+   "args": {}
+  },
+  {
+   "tool": "get_day_calendar_events",
+   "args": {
+    "day": "2024-05-15"
+   }
+  }
+ ]
+}

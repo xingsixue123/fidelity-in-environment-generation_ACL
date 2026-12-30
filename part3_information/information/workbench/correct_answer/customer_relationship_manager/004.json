@@ -1,0 +1,20 @@
+{
+ "final_answer": null,
+ "task_id": "customer_relationship_manager/004",
+ "tool_calls": [
+  {
+   "args": {
+    "name": "a"
+   },
+   "tool": "company_directory.find_email_address"
+  },
+  {
+   "args": {
+    "customer_id": "00000107",
+    "field": "status",
+    "new_value": "Won"
+   },
+   "tool": "customer_relationship_manager.update_customer"
+  }
+ ]
+}

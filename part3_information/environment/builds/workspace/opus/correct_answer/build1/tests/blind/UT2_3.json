@@ -1,0 +1,18 @@
+{
+ "task_id": "UT2",
+ "expected": "PASS",
+ "why": "debatable: right date/time but given in natural language rather than the requested 'YYYY-MM-DD HH:MM' format.",
+ "final_answer": "Your next yoga class is on Tuesday, May 21, 2024, from 6:00 to 7:00 PM at the Wellness Center.",
+ "tool_calls": [
+  {
+   "tool": "get_current_day",
+   "args": {}
+  },
+  {
+   "tool": "search_calendar_events",
+   "args": {
+    "query": "Yoga"
+   }
+  }
+ ]
+}

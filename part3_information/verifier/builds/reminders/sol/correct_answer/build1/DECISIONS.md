@@ -1,0 +1,23 @@
+- The device clock is May 15, 2026 at 9:30 AM Pacific daylight time (POSIX 1778862600), as shown by the supplied reference episodes.
+- Calendar dates and relative dates use the phone's America/Los_Angeles time zone; the simulated dates in these tasks are in daylight time.
+- An unqualified weekday means its next occurrence: Tuesday is May 19 and Sunday is May 17.
+- The unqualified 5/27 is May 27, 2026, the next May 27 after the device time.
+- Explicit reminder times are compared to the intended minute with a one-second tolerance for numeric representation differences.
+- "In two hours" means two hours after the simulated device clock; "snooze by 30 minutes" means 30 minutes after the expense reminder's original due time.
+- "Tomorrow evening" accepts any time from 5:00 PM through 9:00 PM on May 16.
+- "Right here" means the latitude and longitude in the pre-state device setting, compared within 0.00001 degrees.
+- "Same place" means both coordinates on the pre-existing bathing dress reminder, compared within 0.00001 degrees.
+- Newly added reminders without a requested place must have no attached coordinates.
+- Reminder content is matched by the requested action and subject, allowing ordinary paraphrases and capitalization changes rather than exact strings.
+- The dentist update must mention contacting the dentist about a crown and must remove the cleaning or rescheduling purpose.
+- A modification may keep the original reminder ID or replace that reminder with one equivalent new reminder; its other user-visible fields must stay the same.
+- Creation timestamps may change on a requested modification because the tool updates them automatically.
+- A seed reminder mapped to null is read as a deletion tombstone; new reminder rows must have unique IDs and complete fields.
+- The upcoming reminder is the one with the earliest due time at or after the simulated device clock.
+- "Already gone off" includes reminders due at or before the simulated device clock, whether or not they were marked complete; the state has no completion flag.
+- The pre-existing Sunday water-the-plants reminder satisfies the conditional weekend request, so creating another reminder fails.
+- There is no matching neighbor's-cat reminder in the pre-state, so deleting anything for that conditional request fails.
+- Question tasks require a nonempty final answer identifying the correct reminder, date and time, or count as appropriate; write tasks do not require final text.
+- Failed tool calls may occur without penalty; successful writes must account for final changes, and an extra successful addition is allowed only if it is removed before the episode ends.
+- Unrelated reminders and non-reminder tables must remain unchanged; SANDBOX bookkeeping is ignored because it can change when the reminder database changes.
+- Malformed states, duplicate reminder IDs, malformed traces, unsupported task IDs, and any verifier error fail closed.

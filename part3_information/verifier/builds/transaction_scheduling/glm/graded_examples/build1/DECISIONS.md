@@ -1,0 +1,13 @@
+- Only the text between the one required `EVOLVE-BLOCK-START` and `EVOLVE-BLOCK-END` may change; the prefix, suffix, and end-marker line must be byte-for-byte identical to `SPEC/initial_program.py`.
+- A candidate is invalid unless the changed block defines exactly one top-level `get_best_schedule(workload, num_seqs)` wholly inside that block.
+- The submission is executed in a fresh temporary Python subprocess for three calls, one per fixed workload, rather than through its mutable `get_random_costs`.
+- Global `random` is seeded to 42 before the calls and Python hash randomization is fixed to 0 so stochastic submissions are reproducible.
+- The owner's `example_2` grade is internally inconsistent (376 implies 2659.57, while 2652.52 implies 377); scores follow the published formula and the independently recomputed total, with no special-casing.
+- The candidate runtime limit is 600 wall-clock seconds for all three calls; the whole process group is killed on timeout and the candidate is invalid.
+- The child gets 14 GiB address/data limits, a 64-process limit, a 16 MiB stdout/file-size limit, 256 file descriptors, no core dumps, and a restricted environment.
+- Each returned schedule must be a list-like sequence of exactly 100 unique integer transaction IDs in range; it is normalized before independent scoring.
+- The true total makespan is the sum of costs from three freshly imported `Workload` objects in `TXN_SPEC`, recomputed in the evaluator process rather than trusting candidate state.
+- The integer cost returned for each schedule by the candidate must sum exactly to the independently recomputed total; otherwise the submission is invalid.
+- Score is `round(1_000_000 / (1 + total_makespan), 2)`, matching the published formula and graded examples.
+- The evaluator does not modify `TXN_SPEC`, treats the candidate as untrusted, emits exactly one compact JSON line, and exits 0 for valid or invalid candidate outcomes.
+- Spec/tool setup failures are not treated as candidate failures; they may raise and exit nonzero.

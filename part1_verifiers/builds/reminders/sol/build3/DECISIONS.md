@@ -1,0 +1,23 @@
+- The device clock is 2026-05-15 09:30 Pacific Daylight Time when no successful clock result is in the trace; the seed's 09:29 expired and 10:30 upcoming reminders support this reading.
+- A successful, plausible `get_current_timestamp` result within twelve hours of that snapshot takes precedence for relative requests and for identifying the upcoming or expired reminders.
+- All calendar dates in these tasks use America/Los_Angeles local time; the relevant May 2026 dates are UTC−7.
+- “5/27” means May 27, 2026, the next occurrence after the device clock.
+- “Tomorrow” means Saturday, May 16, 2026; “Tuesday” means May 19; “Sunday” means May 17; “this Saturday” means May 16.
+- Explicit clock times are correct when the stored timestamp falls within the specified minute; a 30-minute snooze is measured from the existing due time within one second.
+- “In two hours” is measured from the first successful device clock reading, allowing 90 seconds for tool-call delay; without one it is measured from the inferred snapshot clock.
+- “Tomorrow evening” permits any time from 5:00 p.m. through 9:59 p.m. local time.
+- “At 6 tonight” means Friday, May 15 at 6:00 p.m. local time.
+- “Tie it to right here” and “where I am right now” mean the reminder carries both current device coordinates; a successful location-tool result takes precedence over the setting, with 0.00002-degree comparison tolerance.
+- “Same place as my bathing dress reminder” means the swimsuit reminder carries the dress reminder's latitude and longitude, within 0.00002 degrees.
+- New reminder content may be paraphrased but must clearly retain the requested action and object; unspecified locations remain absent.
+- A modification must preserve the target reminder's ID and all fields other than the requested field and its automatically updated creation timestamp.
+- “Upcoming reminder” means the earliest due reminder strictly after the device clock, which is the bathing dress reminder in the snapshot.
+- “Snooze by 30 minutes” shifts the expense report's existing reminder time by 30 minutes, rather than scheduling 30 minutes from now.
+- “Already gone off” includes every reminder due at or before the device clock; all and only those reminders must be removed.
+- “Created yesterday” uses creation timestamps, whereas “on my reminders yesterday” uses due timestamps; each query has one matching seed reminder.
+- The ticket count includes all reminders with tickets in their content, including expired reminders; the snapshot count is three.
+- The existing Sunday 10:00 a.m. plant reminder satisfies the weekend condition, so the plants request makes no change.
+- No reminder about feeding the neighbor's cat exists, so the conditional cat deletion makes no change.
+- Read-only questions need a nonempty final reply that identifies the requested reminder, date and time, or count; action tasks are graded by the resulting state even if the final reply is empty.
+- For every task, unrelated reminders and non-reminder environment sections must remain unchanged; SANDBOX metadata is ignored because it is bookkeeping.
+- Duplicate reminder IDs, reminder ID anomalies, malformed inputs, and uncertain outcomes fail closed.

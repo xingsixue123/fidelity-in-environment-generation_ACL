@@ -1,0 +1,27 @@
+# Verification decisions
+
+- The clock is 2023-11-30 00:00:00 for every task; relative periods are rolling durations ending at that instant, and future meetings start at or after it.
+- “Friday” means 2023-12-01, “Tuesday” means 2023-12-05, and “tomorrow” means 2023-12-01.
+- “Next Friday” in a task deadline accepts 2023-12-01 or 2023-12-08 because both readings are reasonable on a Thursday.
+- “Last week” means Monday 2023-11-20 through Sunday 2023-11-26 inclusive.
+- Calendar “first” and “last” use event start time; “next” means the earliest matching future start time.
+- Calendar “before 12” and “after 3” refer to start times; exactly 15:00 is not after 3.
+- The earliest free half-hour slot starts on a half-hour boundary during 09:00–18:00 and does not overlap an existing event; this is 2023-12-01 13:00 in the supplied state.
+- A requested fixed meeting time is honored even if it overlaps an existing event; all new meetings still must start no earlier than 09:00 and end no later than 18:00.
+- The unnamed Sofia catch-up meeting may have any nonempty title; named meetings compare case-insensitively with whitespace normalization.
+- A recent meeting or email is an incoming event/message within the specified rolling period, excluding future records after the stated current time.
+- “Latest” and “most recent” email selectors use the newest timestamp actually stored in the inbox, even if a fixture record is later on November 30 than the stated midnight clock.
+- A CRM “lead” without an explicit stage means a customer record of any status; an explicit status or stage restricts the matching records.
+- A proposal with no response for five or six weeks means a record in Proposal status whose last_contact_date is on or before the corresponding cutoff date; notes do not override that structured date.
+- Overdue tasks are noncompleted tasks with due_date strictly before 2023-11-30; “actively working” means In Progress and “in review” means In Review.
+- The most urgent task is the noncompleted task with the earliest due date; any tied task is acceptable if exactly one is reassigned.
+- The employee with most completed Front end tasks is determined from initial Completed tasks on that board; the supplied state has a unique leader.
+- Forwarding and replying must reference the correct original inbox email; sending, forwarding, and replying are proved by successful tool calls because their state effects may not be represented as rows.
+- Email bodies compare after whitespace and newline normalization; subject, title, person, and board comparisons ignore case and incidental whitespace.
+- A named employee resolves to that employee's exact Atlas email address from the supplied workplace records; sending to another address does not satisfy the request.
+- Analytics existential conditions need a successful relevant analytics result containing a qualifying daily value; a false condition needs daily coverage through 2023-11-29 because the stated current time is midnight at the start of November 30.
+- Correct no-op branches pass without a tool call when the initial state establishes the condition; the final answer is not graded because the specified pass criterion is the workplace end state.
+- Every requested database row must be created, changed, or deleted as specified, and unrelated rows and fields must stay unchanged.
+- Successful write calls must match the requested actions and targets; a repeated identical field update is harmless, while repeated sends or forwards are extra actions; failed calls and read-only calls do not affect the outcome.
+- Diagnostic analytics plots are allowed as incidental artifacts; analytics data and directory records must remain unchanged.
+- Malformed inputs, unknown task IDs, missing required rows, contradictory trace/state evidence, and uncertainty return FAIL.

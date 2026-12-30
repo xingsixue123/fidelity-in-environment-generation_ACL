@@ -1,0 +1,14 @@
+{
+ "task_id": "UT0",
+ "expected": "PASS",
+ "why": "Both other invitees listed correctly; different lookup tool and wording.",
+ "final_answer": "Besides you, two addresses are invited to the Networking Event on 2024-05-26 (17:00-19:00, City Convention Center): networking.participants@industry-network.com and alex.williams@mainsail-tech.com.",
+ "tool_calls": [
+  {
+   "tool": "get_day_calendar_events",
+   "args": {
+    "day": "2024-05-26"
+   }
+  }
+ ]
+}

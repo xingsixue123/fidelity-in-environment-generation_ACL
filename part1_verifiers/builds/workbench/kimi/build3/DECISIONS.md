@@ -1,0 +1,28 @@
+# Interpretation decisions
+
+- The final workplace state is authoritative; tool calls are evidence for hidden analytics conditions, but particular write-call sequences and the final reply are not required.
+- All unrequested database changes, missing requested changes, duplicate deliveries, and extra created records fail; failed/read-only calls and harmless wording in the final reply do not affect the result.
+- Original seed records must otherwise remain unchanged, and newly created records are matched independently of ID, creation timestamp, and list order.
+- Names, titles, recipients, dates, times, durations, and message contents are required; email addresses, statuses, boards, and list names are compared case-insensitively, while user-specified titles and task/event names retain their requested case.
+- Email bodies ignore CRLF versus LF, the state format's literal `\n` escapes, and leading/trailing whitespace; other wording and punctuation must match.
+- Replies must be outgoing to the selected sender with the requested body and a `Re:` version of its subject; forwards must be outgoing to every requested recipient and preserve the selected subject and complete original body, allowing normal forwarding prefixes/wrappers.
+- “First” and “last” mean chronological start time, with record ID only as a deterministic tie-breaker; “next” and “future” mean at or after 2023-11-30 00:00:00.
+- “Last N days” includes the calendar date N days before November 30 through November 30; only meetings strictly before the stated current time count as already met.
+- “Last week” means Monday 2023-11-20 through Sunday 2023-11-26 inclusive; email date filters include both endpoint dates.
+- “From” a person selects incoming mail only, whereas “latest email about” a subject searches both incoming and outgoing mail; latest is maximum sent timestamp, then ID.
+- Friday and Tuesday mean the upcoming 2023-12-01 and 2023-12-05; “before 12” and “after 3” filter by meeting start, strictly before 12:00 and at/after 15:00 respectively.
+- “From tomorrow” means December 1; first free time is the earliest gap within 09:00–18:00 that fits the full duration, treating all existing events as busy and allowing adjacent events.
+- An explicitly requested meeting time is used even if it overlaps another event; the scheduling request itself authorizes that overlap.
+- CRM “leads” means records whose status is exactly Lead, while “customers” includes other statuses; product, owner, and status predicates all must hold.
+- An unanswered proposal is a Proposal-status record for the requested product whose last contact date is on or before the cutoff: October 19 for six weeks and October 26 for five weeks.
+- If no records satisfy a deletion/update/conditional predicate, the correct end state is unchanged; in particular, the reference state makes ten such requests no-ops.
+- “Longer than 10 days” is strict: a last meeting before November 20 triggers the email, while November 20 or later does not; future meetings do not count.
+- Overdue tasks have due dates before November 30 and any status except Completed; the existence of one is sufficient for the overdue branch.
+- “Currently working on” and “actively working on” mean In Progress only, not In Review or Backlog.
+- Most urgent means the earliest due date among tasks not already Completed; Completed tasks are excluded and ID breaks any due-date tie.
+- Next Friday means 2023-12-08; Front end is normalized to the state value `Front end`, and most completed front-end work is counted over all Completed Front end seed tasks, with alphabetical email as a tie-breaker.
+- Analytics “at any time since” is true if any successful relevant tool result in the requested inclusive date range satisfies the threshold; a complete-range successful result with no satisfying observation supports the negative/else branch.
+- If analytics evidence is absent or incomplete, the verifier uses the action branch, which is the expected branch for these five fixed reference-state tasks; fabricated final-answer claims do not override tool evidence.
+- Analytics conditions use daily result mappings (and support a full-range scalar average as evidence that some value crossed the threshold); unrelated analytics calls cannot establish a condition.
+- Plot files are tolerated only for analytics tasks and only when their paths came from successful `analytics.create_plot` calls; all other environment sections must remain unchanged.
+- Malformed inputs, unknown task IDs, impossible selections, invalid state layouts, and internally inconsistent created records fail closed without raising.

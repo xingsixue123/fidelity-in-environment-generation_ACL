@@ -1,0 +1,37 @@
+- P02: interpreted the divergent series as starting at `k = 2`, where the logarithm is nonzero.
+- P03: stated the conclusion as existence of a normal subgroup in the Mathlib `Sylow` type for some prime divisor.
+- P04: represented Gaussian integers by `GaussianInt` and the generator `1 + i` by `1 + Zsqrtd.sqrtd`.
+- P05: used the unit group of `ZMod p` and Mathlib's `IsPrimitiveRoot` for primitive roots modulo `p`.
+- P06: modeled the restricted map as a map into the subtype `p '' A` and required it to be open.
+- P08: kept `f` on the interval subtype and formulated a modulus as positive, strictly increasing and continuous on `(0, ∞)` with limit `0` at `0+`.
+- P09: used the punctured neighborhood of `x` for the limit of `f/g`.
+- P11: required normal Sylow subgroups for the specific primes `5` and `7`.
+- P12: represented `a` as an element of `(ZMod p)ˣ`, so primitive roots are automatically units.
+- P15: interpreted “`m` distinct roots” as `p.roots` having cardinality `m` over `ℂ`.
+- P16: expressed infinite order as failure of `IsOfFinOrder`.
+- P18: represented the rotation subgroup as the closure of `DihedralGroup.r 1` and maximality by `IsCoatom`.
+- P19: used `ContDiff ℝ 3` and iterated `deriv` for the continuous third derivative.
+- P21: encoded a finite union of proper subspaces by a finite indexed family.
+- P23: used Mathlib's `ArithmeticFunction.moebius`, `ArithmeticFunction.vonMangoldt`, and divisor sums.
+- P24: stated irreducibility in the polynomial ring over `ZMod p` and cardinality of the quotient by its generated ideal.
+- P29: encoded holomorphicity on the open subset by convergence of local difference quotients and mapped `φ` into `ℂ` with image in `Ω`.
+- P30: worked over a field and defined `P_n` by the finite sum `∑_{i<n} (i+1) X^i` in `R[X]`.
+- P32: used `I ⊓ J` for the set-theoretic intersection of ideals.
+- P33: encoded the finite group sum as the sum over all group elements in `MonoidAlgebra R G`.
+- P37: stated connectedness of the full product with a proper factor rectangle removed.
+- P39: used Mathlib's `Topology.IsQuotientMap` and connected fibers.
+- P40: used `T3Space` for regularity and separated distinct points by open neighborhoods with disjoint closures.
+- P42: represented the coprimality hypothesis by `IsCoprime n (p*q)` and the congruence in `ZMod (p*q)`.
+- P45: kept `n` as a natural number and used the group-theoretic commutator `a*b*a⁻¹*b⁻¹`.
+- P46: interpreted reciprocal closure for nonzero elements of the additive rational subgroup.
+- P47: expressed a scalar multiple of the identity by `c • LinearMap.id`.
+- P48: stated the improper integral as the limit of integrals over `[0,b]`.
+- P49: identified centers with the Mathlib product subgroup of the two centers.
+- P52: represented segments as open convex subsets of the real line, indexed by a countable type.
+- P53: stated holomorphicity by local difference quotients on the open subset and constancy of the imaginary part by `Complex.im`.
+- P54: characterized a limit point of `S` by membership of some point in the closure of `S \ {x}`.
+- P56: represented smoothness by `ContDiff ℝ n` for every natural `n` and the `n`th derivative by `deriv^[n]`.
+- P57: used `Subgroup.index` for finite index and bounded the index of the normal core by `n.factorial`.
+- P58: used the product topology on an indexed product and coordinatewise convergence.
+- P59: wrote the polynomial explicitly over `ZMod 2` and used Mathlib's `Irreducible`.
+- P60: stated existence of a normal Sylow subgroup for some prime divisor of the group order.

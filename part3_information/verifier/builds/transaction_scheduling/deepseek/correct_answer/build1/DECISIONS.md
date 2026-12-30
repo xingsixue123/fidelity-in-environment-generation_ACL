@@ -1,0 +1,31 @@
+# Grading decisions
+
+- The submission is untrusted; only the text strictly between its single `# EVOLVE-BLOCK-START` and `# EVOLVE-BLOCK-END` markers is used.
+- Exactly one START and one END marker are required, in that order; missing, duplicated, or reversed markers make the submission invalid.
+- The candidate block is spliced into the pristine `initial_program.py` prefix/suffix from `TXN_SPEC`, so the original `get_random_costs()` is what runs.
+- All candidate text outside the markers (including any edited `get_random_costs`) is discarded rather than rejected; a solution must live inside the block.
+- `get_random_costs()` is called exactly as the task defines it, which calls `get_best_schedule(workload, 10)` once per workload.
+- A submission is valid only if the reconstructed program finishes and yields three schedules within the task's 600-second wall-clock limit.
+- The makespan the candidate reports is ignored; every returned schedule is rescored with a pristine, in-memory copy of `txn_simulator.Workload.get_opt_seq_cost`.
+- Both the first element of `get_best_schedule`'s return tuple and the total returned by `get_random_costs` are ignored; only the schedules matter.
+- A schedule is valid only if it is a list of exactly `num_txns` integers containing each transaction index `0..num_txns-1` exactly once.
+- Duplicate, missing, out-of-range, non-integer, short, or long schedules make the submission invalid.
+- `total_makespan` is the sum of the three independently recomputed makespans, and `score = 1,000,000 / (1 + total_makespan)`.
+- If the pristine cost function raises for a nominally valid permutation, the submission is invalid (the task's own evaluator would also fail).
+- Exactly one run per submission is used; there is no averaging or retry, matching the task's single 600-second evaluation.
+- The three published workloads are the only ones scored; no hidden or perturbed workloads are added.
+- A returned valid schedule scores its real cost even if it is hard-coded; the score measures the schedule, not the generality of the search code.
+- The 600-second limit is wall-clock time from launching the reconstructed program; `TXN_EVAL_TIMEOUT` may only shorten it, for local tests.
+- The candidate runs in a fresh temporary directory with a minimal environment, `-I -B`, stdin from `/dev/null`, and stdout/stderr discarded.
+- Resource limits for the candidate are 4 GiB address space, 256 MiB per file, 36000 s CPU, 64 processes, and no core dumps.
+- The candidate is a session/process-group leader and its whole process group is killed after it exits or times out.
+- Spec files are read into memory before candidate code runs; phase 2 uses those bytes, so the candidate cannot alter the cost model on disk.
+- `numpy`, `json`, and `collections` are pinned in `sys.modules` before phase 2 so a candidate cannot shadow them with files.
+- The candidate's schedules are returned as JSON carrying a random nonce; missing, malformed, or unverifiable results are invalid.
+- The result channel is an already-open, unlinked file descriptor, so replacing or symlinking the result path cannot redirect the runner's output.
+- The grader makes itself non-dumpable (`PR_SET_DUMPABLE=0`) and truncates seekable stdout before its final line to stop same-UID children injecting fake JSON lines.
+- Kernel-level sandboxing is the harness's job; this grader adds process-group isolation, resource limits, non-dumpability, and independent rescoring within that environment.
+- Any exception, crash, or no-result condition in the candidate program makes the submission invalid with a short reason.
+- Invalid submissions print `total_makespan: null` and `score: null` and exit 0; only grader-environment failures exit non-zero.
+- Candidate files must be regular files of at most 10 MiB and decodable as UTF-8; otherwise they are invalid.
+- No random seed is imposed on candidate code, so randomized submissions are graded on their one sampled run as published.

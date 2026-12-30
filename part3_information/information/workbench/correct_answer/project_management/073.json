@@ -1,0 +1,40 @@
+{
+ "final_answer": "Done! I identified Anaya's most urgent task as **\"Fix alignment issue in homepage\" (task 00000122)** — its due date was 2023-11-28, so it's already overdue — and reassigned it to **Nia Johnson (nia.johnson@atlas.com)**. Let me know if you'd like me to notify either of them by email.",
+ "task_id": "project_management/073",
+ "tool_calls": [
+  {
+   "args": {
+    "name": "Anaya"
+   },
+   "tool": "company_directory.find_email_address"
+  },
+  {
+   "args": {
+    "name": "Nia"
+   },
+   "tool": "company_directory.find_email_address"
+  },
+  {
+   "args": {
+    "assigned_to_email": "anaya.patel@atlas.com"
+   },
+   "tool": "project_management.search_tasks"
+  },
+  {
+   "args": {
+    "assigned_to_email": "nia.johnson@atlas.com",
+    "new_value": "nia.johnson@atlas.com",
+    "task_id": "00000122"
+   },
+   "tool": "project_management.update_task"
+  },
+  {
+   "args": {
+    "field": "assigned_to_email",
+    "new_value": "nia.johnson@atlas.com",
+    "task_id": "00000122"
+   },
+   "tool": "project_management.update_task"
+  }
+ ]
+}

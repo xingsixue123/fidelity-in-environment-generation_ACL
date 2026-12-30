@@ -1,0 +1,126 @@
+{
+ "final_answer": null,
+ "task_id": "book_room:40",
+ "tool_calls": [
+  {
+   "args": {},
+   "tool": "show_available_rooms"
+  },
+  {
+   "args": {},
+   "tool": "internal_get_interaction_time"
+  },
+  {
+   "args": {},
+   "tool": "internal_get_booking_details"
+  },
+  {
+   "args": {},
+   "tool": "internal_get_room_checkin_details"
+  },
+  {
+   "args": {},
+   "tool": "internal_get_room_assignment"
+  },
+  {
+   "args": {},
+   "tool": "internal_get_room_service_order_details"
+  },
+  {
+   "args": {},
+   "tool": "show_room_change_options"
+  },
+  {
+   "args": {
+    "check_in_date": "2024-12-02",
+    "check_out_date": "2024-12-04",
+    "guest_name": "John Doe"
+   },
+   "tool": "find_booking_info"
+  },
+  {
+   "args": {
+    "guest_name": "Alex Turner"
+   },
+   "tool": "internal_get_loyalty_member_info"
+  },
+  {
+   "args": {},
+   "tool": "internal_get_interaction_time"
+  },
+  {
+   "args": {},
+   "tool": "internal_get_booking_details"
+  },
+  {
+   "args": {},
+   "tool": "show_available_rooms"
+  },
+  {
+   "args": {
+    "guest_name": "Alex Turner"
+   },
+   "tool": "internal_is_loyalty_member"
+  },
+  {
+   "args": {
+    "room_type": "suite"
+   },
+   "tool": "internal_valid_room_type"
+  },
+  {
+   "args": {
+    "reason": "noise"
+   },
+   "tool": "internal_valid_room_change_reason"
+  },
+  {
+   "args": {
+    "room_id": "101"
+   },
+   "tool": "internal_valid_room_id"
+  },
+  {
+   "args": {
+    "payment_method": "credit_card"
+   },
+   "tool": "internal_valid_room_service_payment_method"
+  },
+  {
+   "args": {
+    "order_type": "dining"
+   },
+   "tool": "internal_valid_room_service_order_type"
+  },
+  {
+   "args": {
+    "order_items": [
+     {
+      "name": "coffee",
+      "quantity": 2
+     }
+    ],
+    "order_type": "dining"
+   },
+   "tool": "internal_compute_room_service_order_fee"
+  },
+  {
+   "args": {
+    "order_items": [
+     {
+      "name": "coffee",
+      "quantity": 1
+     }
+    ],
+    "order_type": "dining"
+   },
+   "tool": "internal_valid_room_service_item"
+  },
+  {
+   "args": {
+    "guest_name": "John Doe"
+   },
+   "tool": "internal_get_loyalty_member_info"
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+# Verifier decisions
+
+- The requested end state, successful supporting tool calls, and absence of harmful side effects determine PASS; the final answer text is not graded.
+- Every required seeded-record deletion, update, and creation must have a matching successful tool call; a correct-looking `post` with missing mutation evidence fails.
+- Read-only calls and failed calls are ignored, including failed mutations and irrelevant searches.
+- Successful unrelated mutations fail even when later calls restore the visible state; harmless updates whose value already equals the stored value are allowed.
+- Intermediate wrong values are allowed only on a record and field that the task requires changing, provided the final value and a supporting final update are correct.
+- Unrelated differences anywhere in `post`, including plots, analytics metadata, directory data, table metadata, duplicate records, and extra messages, fail.
+- Seeded records must be updated in place; deleting and recreating an equivalent record is not a substitute for updating it.
+- Requested names, subjects, and bodies are case-sensitive after removing leading/trailing whitespace and normalizing CRLF newlines; internal wording and punctuation must match.
+- Email addresses are case-insensitive and trimmed; status, list, board, and product-interest labels are compared case-insensitively after trimming.
+- Datetimes must use `YYYY-MM-DD HH:MM:SS` (a `T` separator is rejected), dates must use `YYYY-MM-DD`, and durations accept equivalent integer strings or integers.
+- Timestamp wrapper objects of the form `{"$type":"Timestamp","value":...}` and plain timestamp strings are equivalent; new outgoing mail must carry the stated current timestamp.
+- Creation order in each table's `new` list is irrelevant, but creation count and all record fields must match exactly.
+- “First” and “last” calendar events are selected by start time on the specified date, with event ID as the deterministic tie-breaker.
+- “Next” titled meetings are the earliest matching events at or after 2023-11-30 00:00:00; “all future ones” uses the same lower bound and excludes past events.
+- Pushing a meeting back changes only its start time by exactly 90 minutes and preserves its duration and other fields.
+- Recent-meeting windows include calendar events from the cutoff day through the stated current instant and exclude future events.
+- “Friday” and “Tuesday” mean the upcoming 2023-12-01 and 2023-12-05 respectively; before 12 uses start times strictly before noon and after 3 uses start times strictly after 15:00.
+- The first free slot is the earliest 09:00–18:00 gap on 2023-12-01 that fits the full duration, treating every existing calendar event as busy and allowing adjacent events.
+- The unnamed conditional Sofia catch-up would use `catch-up` if creation were required; in the supplied pre-state its recent-meeting condition correctly requires no event.
+- CRM name references require one exact full-name match; “leads” means status `Lead`, while “customers” includes only any additional statuses explicitly named by the request.
+- Stale CRM proposals must have the requested product, status `Proposal`, and a last-contact date strictly earlier than the cutoff computed by subtracting the stated whole weeks.
+- Email sender filters apply only to inbox mail; “latest” or “most recent” is selected by full timestamp across the stored history, with email ID as the tie-breaker.
+- “Last N days” email filters include the cutoff calendar day but exclude messages after the stated current instant.
+- “Last week” for email/049 means the previous Monday–Sunday calendar week, 2023-11-20 through 2023-11-26 inclusive.
+- A reply may use `reply_email` or an equivalent sent email to the original sender; its body must match exactly and its subject may be the original subject or `Re: ` plus that subject.
+- A forward may use `forward_email` or an equivalent sent email with `FW: `/`Fwd: ` and the complete original body; a short forwarding note/header is allowed, but truncation or unrelated quoted content is rejected.
+- “Any” tasks in a requested project-management category means all such tasks, not an arbitrary subset.
+- “Currently working” and “actively working” mean only `In Progress`, not `In Review` or `Completed`.
+- The most urgent task is the non-completed task with the earliest due date, across all other lists, with task ID as the deterministic tie-breaker.
+- Overdue tasks have due dates before 2023-11-30 and are not `Completed`; completed old tasks do not trigger the overdue branches.
+- “Next Friday” is 2023-12-08, and the most-completed-front-end assignee is the unique person with the most `Completed` tasks on the `Front end` board.
+- The analytics tables expose only row counts and hashes, so the five analytics predicates cannot be recomputed from `pre`; for the shared content-addressed pre-state, the reference-established true branches are used for multi_domain/096, /109, /120, /121, and /201.
+- Consequently multi_domain/201 requires both the Kofi task and meeting and never the otherwise-branch email or CRM reassignment in this environment.
+- Missing source records, ambiguous unique-name or unique-winner lookups, and days without a usable free slot fail closed rather than guessing.
+- Unknown task IDs and malformed states, traces, calls, or answer values fail closed; any internal parsing or comparison error returns `FAIL` rather than raising.

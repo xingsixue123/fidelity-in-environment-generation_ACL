@@ -1,0 +1,15 @@
+{
+ "task_id": "UT3",
+ "expected": "PASS",
+ "why": "Correct location, terse answer, search tool instead of day listing.",
+ "final_answer": "At The Gourmet Restaurant.",
+ "tool_calls": [
+  {
+   "tool": "search_calendar_events",
+   "args": {
+    "query": "Dinner with Blue Sparrow Tech",
+    "date": "2024-05-24"
+   }
+  }
+ ]
+}

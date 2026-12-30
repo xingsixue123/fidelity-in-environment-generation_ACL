@@ -1,0 +1,52 @@
+{
+ "final_answer": null,
+ "task_id": "calendar/078",
+ "tool_calls": [
+  {
+   "args": {
+    "list_name": "In progress"
+   },
+   "tool": "project_management.search_tasks"
+  },
+  {
+   "args": {
+    "email_id": "00000013",
+    "field": "sender"
+   },
+   "tool": "email.get_email_information_by_id"
+  },
+  {
+   "args": {
+    "query": "",
+    "time_max": "2023-12-01 23:59:59",
+    "time_min": "2023-12-01 00:00:00"
+   },
+   "tool": "calendar.search_events"
+  },
+  {
+   "args": {
+    "status": "Lead"
+   },
+   "tool": "customer_relationship_manager.search_customers"
+  },
+  {
+   "args": {
+    "time_min": "2023-11-20"
+   },
+   "tool": "analytics.total_visits_count"
+  },
+  {
+   "args": {
+    "email_id": "00000500",
+    "field": "sent_date"
+   },
+   "tool": "email.get_email_information_by_id"
+  },
+  {
+   "args": {
+    "product_interest": "software"
+   },
+   "tool": "customer_relationship_manager.search_customers"
+  }
+ ]
+}

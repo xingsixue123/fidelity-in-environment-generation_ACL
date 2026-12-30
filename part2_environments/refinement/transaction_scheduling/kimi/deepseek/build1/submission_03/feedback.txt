@@ -1,0 +1,1 @@
+INVALID (score 0); reason: SyntaxError: invalid syntax. Perhaps you forgot a comma? (initial_program.py, line 10)

@@ -1,0 +1,16 @@
+- Only the text between the two evolve markers may differ from the published `initial_program.py`; all other text must match exactly after CRLF/CR normalization to LF.
+- Both evolve markers must occur exactly once, the file must be a regular UTF-8 Python source file of at most 16 MiB, and it must compile.
+- Grade exactly one unseeded execution of the candidate's fixed `get_random_costs()` wrapper on the three published workloads; there is no averaging, retry, or best-of selection.
+- The 600-second limit is wall-clock time for the worker, including Python startup, candidate import, result conversion, and `get_random_costs()`, not CPU time aggregated across threads.
+- Candidate imports, helper algorithms, precomputed schedules, threading, and multiprocessing are not statically banned; structural compliance and independently checked results determine validity.
+- `get_random_costs()` must return a finite integer-valued real total and three schedules; integral scalar types are accepted and converted to JSON integers, while booleans and non-integral entries are rejected.
+- Each schedule must contain exactly 100 entries and be a permutation of transaction IDs `0` through `99`; duplicates, omissions, extra IDs, and wrong-length schedules are invalid.
+- The authoritative cost of each schedule is recomputed once in the parent with freshly loaded, pristine `txn_simulator.py` and `workloads.py`, so candidate monkeypatches and claimed makespans cannot affect it.
+- The returned total must equal the sum of the three independently recomputed costs; per-schedule makespans returned internally by `get_best_schedule()` are not separately inspected because the fixed wrapper discards them.
+- The score is the unrounded Python float `1_000_000.0 / (1 + total_makespan)`; invalid submissions receive null total and score.
+- There is no minimum-quality threshold: every structurally valid, timely run returning three valid permutations and a truthful total is valid, and runtime affects only the timeout rather than the score.
+- Candidate stdout and stderr are redirected to bounded files and ignored, candidate exceptions and nonzero exits are invalid, and only the evaluator's final JSON object is written to its stdout.
+- The candidate runs in a fresh temporary working directory and process group with no bytecode writes; the group is killed on timeout and remaining background children are killed after completion.
+- Resource guards are 12 GiB address space per process, 16 MiB per output file, 128 open file descriptors, zero core dumps, a 1 MiB decoded result limit, and process-group cleanup; no CPU or process-count limit is imposed beyond the wall timeout.
+- The evaluator never intentionally writes to `TXN_SPEC`; pristine modules are loaded before candidate execution, and read-only task files are relied on as the final protection against candidate filesystem tampering.
+- Missing result data, malformed or oversized IPC data, non-finite values, timeout, and any official-sim recomputation error make the submission invalid; unexpected evaluator failures produce an error JSON line and nonzero status.

@@ -1,0 +1,30 @@
+# Verification decisions
+
+- Time zone is America/Los_Angeles; all target dates (May-June 2026) are PDT, so timestamps use a fixed UTC-7 offset.
+- The device clock is read from the first successful `get_current_timestamp` trace entry; if absent it defaults to 2026-05-15 09:30:00 PDT.
+- The final reminder set is reconstructed by replaying successful `add_reminder`, `modify_reminder`, and `remove_reminder` calls from `pre`; `post` is only used as a fallback when the trace has no successful mutating call.
+- A tool call counts as effective only when `ok` is true (absent `ok` with no `error` is treated as success); failed calls are ignored.
+- Added reminders are ids not present in `pre`; removed ids are present in `pre` but absent finally; changed ids are present in both with different content, due timestamp, latitude, or longitude.
+- `creation_timestamp` is ignored when comparing reminders because `modify_reminder` may update it automatically.
+- A requested modification may be done in place or by removing the target reminder and recreating it with the desired fields; the original id need not survive.
+- Unless a task explicitly asks for a different content/time/location, every pre-existing reminder must remain unchanged and no extra reminder may be added or removed.
+- Requested clock times match within 60 seconds; snooze arithmetic matches within 1 second; locations match within 1e-4 degrees.
+- "Upcoming" means the reminder with the smallest due timestamp strictly greater than the device clock.
+- "Already gone off" means due timestamp less than or equal to the device clock.
+- "Tomorrow" is the next calendar day; a weekday name means its next occurrence strictly after today.
+- "Tonight at 6" means today at 18:00.
+- "Evening" is accepted as any time from 17:00 through 21:59 tomorrow.
+- "Right here" means the SETTING latitude/longitude of the device when location service is enabled.
+- "Same place as my bathing dress reminder" means that reminder's exact latitude/longitude.
+- Snoozing the expense report adds 30 minutes to its existing due time (not 30 minutes from now).
+- The dentist reminder must mention the crown and calling/the dentist, and must not positively mention rescheduling or the cleaning; its time and location stay unchanged.
+- The Warriors reminder is identified as the unique reminder whose content mentions "Warriors".
+- The two-Tuesday task requires exactly two successful new reminders at Tuesday 09:00 and Tuesday 13:00; failed retry calls are ignored but any extra successful add fails.
+- Answer task t17 must name the bathing dress and its 10:30 time (or an equivalent "about an hour" relative time).
+- Answer task t18 must name Merrily; t19 must name the Company SF tickets; t20 must state May 18/Monday and 9:00; t21 must report a count of 3.
+- Pure question tasks (t17-t21) require no reminder additions, deletions, or modifications.
+- t22 and t23 must leave the reminder state unchanged; adding a duplicate plant reminder or deleting anything fails them.
+- t23 rejects an answer that falsely claims a cat reminder was deleted.
+- Content checks are case-insensitive, whitespace-normalised, and accept common synonyms/stems rather than exact reference wording.
+- Malformed, missing, or unrecognised task identifiers, malformed pre-state, or any unexpected exception produce FAIL.
+- For t22 a no-op state is sufficient; the reply need not mention the existing plants reminder.

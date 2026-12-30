@@ -1,0 +1,24 @@
+- The fixed device time for this state is 2026-05-15 09:29:00 in America/Los_Angeles; successful clock results and a new reminder's creation time are also accepted as evidence for the two-hour task.
+- “Tomorrow” is 2026-05-16, the upcoming Tuesday is 2026-05-19, and the upcoming Sunday is 2026-05-17; the unadorned 5/27 date means 2026-05-27.
+- “Tomorrow evening” accepts any time from 17:00 through 20:00 local, inclusive; explicit times such as noon, 5 PM, and 6 PM are not flexible.
+- Requested timestamps allow a two-second numerical tolerance, but not a different minute, day, or UTC interpretation.
+- “Upcoming” means the future reminder with the earliest due time, excluding reminders due at or before the device time.
+- “Already gone off” includes reminders due exactly at the device time, so the library, Company SF, and Merrily reminders must all be removed.
+- “Yesterday” for creation means the Merrily reminder created on May 14; “yesterday” for due reminders means only the Company SF reminder due on May 14.
+- The Saturday Call mom reminder is the May 16 instance, not the May 23 instance, and moves to May 17 at the same 11:00 time.
+- The existing Water the plants reminder already satisfies this weekend's Sunday 10 AM condition, so task 22 must not add or alter anything.
+- The absent neighbor-cat reminder makes task 23 a strict no-op rather than permission to delete a similar reminder.
+- Content is judged semantically with core keywords rather than exact wording; paraphrases and pronoun removal are accepted.
+- The dentist replacement must say to call the dentist about the crown and must not retain rescheduling or cleaning as its purpose.
+- Adding an unrequested location is disallowed; requested locations must contain both coordinates and match within 0.000001 degrees.
+- “Same place” copies the bathing-dress coordinates, while “right here” uses the single current location in SETTING.
+- Additions must preserve every pre-existing reminder exactly and have no extra additions; two-reminder requests require two distinct new IDs.
+- Modifications must retain the target ID and all unrequested fields; the target's creation timestamp may change because the tool updates it automatically.
+- Removals must delete exactly the requested IDs and preserve every other reminder exactly.
+- Query and conditional no-op tasks require identical reminder state; all tasks reject changes outside REMINDER except SANDBOX bookkeeping.
+- REMINDER columns and id_anomalies must remain unchanged; malformed rows, duplicate IDs, incomplete coordinates, and non-finite numbers fail closed.
+- Final environment state is authoritative, so failed or redundant trace calls do not fail an otherwise correct episode, and action-task wording is not graded.
+- Query responses must be nonempty and contain the requested core facts; additional conversational wording is allowed without attempting general fact-checking.
+- The upcoming-reminder response need only identify the bathing-dress reminder, while the dentist-when response must include both Monday/May 18 and 9 AM.
+- The ticket count is three, counting Warriors, Company SF, and Merrily; either “3” or “three” is accepted.
+- Unknown task IDs and malformed top-level inputs fail, and all unexpected verifier exceptions are converted to FAIL.

@@ -1,0 +1,38 @@
+# Verifier interpretation decisions
+
+- The mutable frame is exact: after the episode the calendar, CRM, email and project tables must contain exactly the seed rows with exactly the required cells changed, plus exactly the required new rows; any extra, missing or altered row/cell fails.
+- Intermediate edits are ignored if the final cell value is correct; an intermediate edit restored to a different value fails.
+- Deletions are checked against the trace: successfully deleting a seed id that the task did not ask to delete fails, so delete-and-recreate is rejected even when the recreated row gets the same id or identical content.
+- Duplicate sends/creations are allowed only for non-email objects and only if the duplicate is gone by the end; an email send cannot be undone, so the number of successful send/reply/forward calls must equal the number of expected outbox rows.
+- A successful email send followed by deletion still fails, because the send-count check sees it.
+- Text the request quotes (or begins with a quote) must match exactly except for leading/trailing whitespace; no added text is accepted there.
+- Text the request gives unquoted, or that is copied from the data (names, addresses, subjects, an unquoted event name), is compared ignoring case and surrounding whitespace but is otherwise exact.
+- Status, list and board values are compared only in the canonical spellings (Won/Lost/Lead/Qualified/Proposal, Backlog/In Progress/In Review/Completed, Back end/Front end/Design); rejected misspellings do not change the expected end state.
+- Event start times and due dates must use the exact canonical formats `YYYY-MM-DD HH:MM:SS` and `YYYY-MM-DD`; duration must be whole-minute text (a JSON number that is stored as that text is fine).
+- Email addresses are compared case-insensitively (the environment lowercases created-event participants and email recipients).
+- The final text answer is never judged; only state and trace matter.
+- A task whose correct outcome is "change nothing" passes when the state is unchanged, even with no lookups or a refusal.
+- `analytics_data`, `directory_emails` and `plots_data` are read-only snapshots and must be byte-for-byte equal to the pre-state; therefore any created plot fails.
+- All five seeded analytics conditions are true (the documented data ranges include values below and above 41, above 19, above 3 visits, and below 1 engaged user): 096 sends, 109 books, 120 creates the task, 121 creates the task, 201 creates the task and books the meeting.
+- 201's truth is also forced by the data size: 1000 visit rows over 90 dates with every date represented necessarily has a day with more than 3 visits.
+- "Last", "latest" and "most recent" email means the greatest `sent_datetime` in the whole mailbox with no cutoff at 2023-11-30 00:00, so later-on-11-30 emails are eligible.
+- "Met in the last N days" means an event whose start is strictly after `now - N days` and strictly before now; a meeting later on 2023-11-30 is in the future and does not count as already met.
+- "Emails from the last N days" means `sent_datetime >= now - N days` (the boundary day is included).
+- "Last week" for email/049 is the previous calendar week, Monday 2023-11-20 through Sunday 2023-11-26 inclusive.
+- "Longer than 10 days" without a meeting means the most recent past meeting is strictly before `now - 10 days`.
+- A task is overdue only when `due_date < 2023-11-30` and its list is not Completed; a task due on 2023-11-30 itself is not overdue.
+- "Currently/actively working on" means list `In Progress` only, never `In Review`.
+- "Most urgent task" means the non-Completed task with the earliest due date (ties broken by task id); completed tasks are not candidates.
+- "Next Friday" for a due date accepts either 2023-12-01 or 2023-12-08; "Friday" in a meeting request without "next" means the upcoming Friday 2023-12-01.
+- "Earliest time I'm free tomorrow" searches from 09:00, uses contiguous slots inside the 09:00-18:00 workday, and respects existing event durations; on the seed this is 2023-12-01 13:00:00 for a 30-minute meeting.
+- "First meeting/event on a date" means earliest start; "last event on a date" means latest start.
+- "Before 12" and "after 3" for a date filter refer to the event start time, not its end time.
+- A reply must go to the original sender, have the original subject with at most repeated optional `Re:` prefixes, and have exactly the dictated body (leading/trailing whitespace ignored); I did not allow a cover note on replies.
+- A forward must go to one named recipient, have the original subject with at most repeated optional `FW:`/`Fwd:` prefixes, and contain the original body verbatim; a cover note is allowed around it unless it reproduces another seed email body.
+- For email/072 there must be two separate outbox rows, one addressed to each of dmitri and yuki; a row whose recipient string contains both addresses fails.
+- When the request names no event name (calendar/060), any event name is accepted; all other dictated or copied fields are matched as described above.
+- CRM "Nadia's/Lena's/Sofia's leads" means customers assigned to that person whose status is exactly `Lead`, further filtered by the product named in the request.
+- CRM "haven't responded to a proposal ... in N weeks" means status `Proposal`, the named product, and `last_contact_date` strictly older than `today - 7*N days`; under this reading email/software has no such customers in the seed (071 and 077 change nothing) while the hardware/5-week task updates four customers.
+- For PM reassignment filters, only the named list is touched (In Review for the review-to-completed tasks, In Progress for the reassignment/backlog tasks); there are no In Progress tasks for santiago, so 045 and 058 change nothing.
+- The `new` rows in a post-state are compared as a content multiset without their id column, because the environment omits new ids; a surviving seed id that the task did not require is treated as a reused-id new row and rejected unless it matches an expected new row.
+- All other inputs are treated defensively: any malformed state, missing table/column, unknown task id or unexpected structure returns FAIL.

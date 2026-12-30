@@ -1,0 +1,70 @@
+"""Deterministic solution validation; malformed submissions return False."""
+import numpy as np
+
+
+def _real(value, shape=None):
+    a = np.asarray(value)
+    if shape is not None and a.shape == (0,) and np.prod(shape) == 0:
+        a = a.reshape(shape)
+    if a.dtype.kind == 'O' and all(isinstance(x, (int, float, np.integer, np.floating)) and
+                                     not isinstance(x, (bool, np.bool_)) for x in a.flat):
+        a = a.astype(np.float64)
+    if a.dtype.kind not in "iuf" or (shape is not None and a.shape != shape):
+        raise ValueError("Expected a real numeric array of the required shape")
+    a = a.astype(np.float64, copy=False)
+    if not np.all(np.isfinite(a)):
+        raise ValueError("Nonfinite values")
+    return a
+
+
+def _ints(value, shape=None):
+    if isinstance(value, (list, tuple)):
+        if any(isinstance(x, (bool, np.bool_)) for x in np.asarray(value, dtype=object).flat):
+            raise ValueError("Boolean indices are not integers")
+    a = np.asarray(value)
+    if a.dtype.kind == 'O' and all(isinstance(x, (int, np.integer)) and
+                                     not isinstance(x, (bool, np.bool_)) for x in a.flat):
+        a = a.astype(np.int64)
+    if a.size == 0:
+        a = a.astype(np.int64)
+    if a.dtype.kind not in "iu" or (shape is not None and a.shape != shape):
+        raise ValueError("Expected integer indices of the required shape")
+    return a
+
+
+def _close(a, b, rtol=1e-6, atol=1e-8):
+    if not (np.all(np.isfinite(a)) and np.all(np.isfinite(b))):
+        return False
+    scale = max(1.0, float(np.max(np.abs(a), initial=0)), float(np.max(np.abs(b), initial=0)))
+    return bool(np.linalg.norm(a / scale - b / scale) <=
+                atol / scale + rtol * np.linalg.norm(b / scale))
+
+
+def is_solution(problem, solution) -> bool:
+    try:
+        with np.errstate(all="ignore"):
+            return bool(_check(problem, solution))
+    except BaseException:
+        return False
+
+
+import cvxpy as cp
+
+
+def _check(problem, solution):
+    P = _real(problem['points'])
+    n, d = P.shape
+    X = _real(solution['ellipsoid']['X'], (d, d))
+    Y = _real(solution['ellipsoid']['Y'], (d,))
+    obj = _real(solution['objective_value'], ()).item()
+    if not np.allclose(X, X.T, rtol=1e-7, atol=1e-8) or np.min(np.linalg.eigvalsh(X)) <= 0:
+        return False
+    if np.any(np.linalg.norm(P @ X.T + Y, axis=1) > 1 + 1e-6):
+        return False
+    actual = -np.linalg.slogdet(X)[1]
+    if not np.isclose(obj, actual, rtol=1e-6, atol=1e-7):
+        return False
+    vx, vy = cp.Variable((d, d), symmetric=True), cp.Variable(d)
+    model = cp.Problem(cp.Minimize(-cp.log_det(vx)), [cp.SOC(1, vx @ p + vy) for p in P])
+    model.solve(solver=cp.CLARABEL, verbose=False)
+    return model.status in ('optimal', 'optimal_inaccurate') and actual <= model.value + 1e-5 * max(1, abs(model.value))

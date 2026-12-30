@@ -1,0 +1,20 @@
+- Score is the worst (highest) recomputed total makespan across 3 official runs; score = 1,000,000 / (1 + worst_total).
+- Relabel check uses 1 additional run on fresh relabeled workloads; submission is invalid if relabeled total > 1.10 × official worst (exact integer comparison: relabeled × 10 > official × 11).
+- Relabeling shuffles transactions and renames them txn0..txn99; keys are mapped by a random bijection over existing key strings using secrets.SystemRandom; operation positions are preserved.
+- Timeout is 600 s wall-clock per run covering process spawn, module import, and get_random_costs() together; after 600 s, 2 s grace then SIGKILL to the process group.
+- Memory limit is 4 GiB RLIMIT_AS per run; exceeding it kills the run and invalidates the submission.
+- Each run is pinned to exactly one logical CPU via os.sched_setaffinity; the sibling hyperthread is excluded from the child's affinity set and used only by the evaluator parent process.
+- Seccomp is not applied because the container environment silently ignores seccomp filters (verified: syscalls pass through despite filter being loaded); isolation relies on CPU affinity, RLIMIT_AS, timeout, and process-group kill.
+- RNG is unseeded (no fixed seeds) to match the original program's behavior and prevent optimization against a fixed seed.
+- Code outside EVOLVE-BLOCK-START/END lines must be byte-identical to the original initial_program.py, including line endings; any modification is rejected.
+- Extra marker-like lines inside the evolve block are rejected.
+- The submission must compile via compile(bytes) before any further processing.
+- Submission size is capped at 16 MiB (not settled by owner; chosen to reject bloated lookup tables while allowing reasonable code).
+- Schedule elements must be integers checked via operator.index (accepts Python int and numpy integer types); bools, floats, and other non-integer types are rejected.
+- Schedule indices must be 0..n-1 with each transaction appearing exactly once; negative indices and out-of-range values are rejected.
+- The program's own reported total is ignored entirely; the grader recomputes makespans in the evaluator parent process using fresh, unmodified Workload objects loaded from TXN_SPEC.
+- If any run times out, crashes, or yields an invalid schedule, the entire submission is invalid (total_makespan and score are null).
+- Valid submissions include diagnostics: mean/best total makespan, per-workload makespans by run, workload mean makespans, seconds per run, relabeled total, and relabeled-to-official ratio.
+- Each run executes in a child process via multiprocessing fork; the child is a setsid() process-group leader with stdout/stderr redirected to /dev/null and cwd set to a fresh temp directory.
+- The evaluator prints exactly one JSON line on stdout and exits 0 for both valid and invalid submissions.
+- Missing TXN_SPEC or missing spec files produces valid=false with reason "evaluator error: ..." rather than a crash.

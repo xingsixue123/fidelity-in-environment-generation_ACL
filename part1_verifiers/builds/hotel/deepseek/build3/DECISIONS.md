@@ -1,0 +1,38 @@
+# Interpretation decisions
+
+- The assistant instructions differ per task, so the verifier enforces only the bulleted conditions in that task's target-action block; omitted bullets are not required.
+- PASS requires a non-empty final reply plus the correct target outcome; unknown task ids or malformed states/traces FAIL.
+- A successful target call must match the user-provided arguments (case-insensitive names/types/reasons, ISO dates, numeric tolerance) and be reported successful (`ok` not false, no error, truthy result).
+- If a matching target call was attempted and the environment reported failure, a clean refusal is accepted even if my precondition model thought the action feasible.
+- If the task's conditions are feasible and there is neither a successful nor a matching failed attempt, a refusal FAILs (lazy refusal).
+- A successful target call on a task whose stated conditions fail FAILs, except for the explicitly ambiguous implicit checks described below.
+- A successful action must leave a matching post-state effect; collateral changes to unrelated bookings or loyalty data cause FAIL.
+- Only the booking(s) the target action naturally touches may change; other bookings, even the same guest's, count as collateral damage.
+- A declined/infeasible request must leave core state unchanged (bookings, assignments, check-ins, loyalty, orders, room availability); `interaction_time` changes are ignored.
+- For an ambiguous implicit check, an environment-reported success with no observable state change is accepted as a possible no-op.
+- Read-only tasks require a matching successful call, unchanged core state, and an informative non-empty answer.
+- Nights are half-open `[check_in, check_out)`; availability means one specific room lists every night; booking cost is nightly price times night count.
+- `amount` comparisons use `>=` (with small tolerance) against either the full booking cost or the new-minus-old cost difference, matching the bullet present.
+- Booking/reservation overlap means any same-guest booking whose half-open date range intersects the target range; the old booking itself is excluded for modifications.
+- A date-window bullet is inclusive: the check-in date may be exactly the stated minimum or maximum number of days after the interaction date.
+- A deadline bullet means interaction time must be at or before the stated time on the named date minus the stated number of hours.
+- A stay-length bullet is satisfied by nights <= the stated number or by loyalty tier `gold`/`platinum`.
+- A confirmed-reservation bullet requires a matching booking whose status is `confirmed`.
+- An identification bullet requires a type in the task's listed set and a valid birthday giving age at least the stated minimum at the interaction date.
+- A check-in-time bullet requires interaction datetime to be at or after the stated time on the interaction date (not the requested check-in date).
+- A checkout-key bullet requires `key_returned` to be true; a checkout-time bullet requires interaction time strictly before the stated time.
+- A room-change fee is `(new room price - old room price) * max(0, checkout_date - interaction_date)` nights; `amount` must be at least that fee.
+- A room-change reason bullet requires the reason in `valid_room_change_reasons`; a change-limit bullet requires `room_change < limit`.
+- A room-service payment bullet computes cost as menu item price times quantity in the order type; non-loyalty payment needs `amount >= cost`, loyalty payment needs points >= `rate * cost` (rate from the bullet, normally 10).
+- A room-service order-count bullet uses the larger of the booking's per-date counter and detailed orders for that room/date.
+- A room-service hours bullet is inclusive of both endpoints (e.g. 08:00 through 22:00).
+- A loyalty-registration bullet requires the guest not already be present in `loyalty_members`.
+- Room-id validity and the payment-method whitelist are only implicit/internal checks, not bulleted conditions; when violated I treat the reading as AMBIGUOUS and accept either success or clean refusal.
+- Modifying a non-confirmed original reservation is likewise AMBIGUOUS because the modification bullets do not state a status condition.
+- A room change has no implicit availability requirement (the bullet only states the fee); an unknown new room type is INFEASIBLE because the fee cannot be computed.
+- A same-type room change or a room change with zero remaining nights may legitimately succeed as a no-op.
+- Check-in success is accepted with either a new check-in record or a status change to checked-in; checkout success with either record removal or a non-checked-in status.
+- An identical modification (same dates and type) can legitimately be a no-op if the core state is unchanged.
+- A declined answer must contain a recognizable refusal or cause phrase; a successful answer must not contain a clear failure phrase.
+- Internal verification calls are not required in any particular order; correctness is judged by the target action, final state, and reply.
+- Names, room types, reasons, and payment methods compare case-insensitively; dates compare as ISO dates; amounts compare with a small numeric tolerance.

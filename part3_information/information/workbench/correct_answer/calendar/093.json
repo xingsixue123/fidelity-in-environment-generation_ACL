@@ -1,0 +1,96 @@
+{
+ "final_answer": "Done — there was only one upcoming Health & Wellness Expo meeting, and I've cancelled it:\n\n- **Health & Wellness Expo** — Dec 14, 2023, 11:00–12:30, with sofia.santos@atlas.com (event ID 00000082) — **deleted**\n\nI also checked through the end of 2025 and found no other future Health & Wellness Expo meetings. The older ones in August and October 2023 are in the past, so I left them untouched. If you'd like those removed from the calendar history as well, just say so.",
+ "task_id": "calendar/093",
+ "tool_calls": [
+  {
+   "args": {
+    "query": "health &amp; wellness expo",
+    "time_min": "2023-11-30 00:00:00"
+   },
+   "tool": "calendar.search_events"
+  },
+  {
+   "args": {
+    "query": "wellness",
+    "time_min": "2023-11-30 00:00:00"
+   },
+   "tool": "calendar.search_events"
+  },
+  {
+   "args": {
+    "query": "expo",
+    "time_min": "2023-11-30 00:00:00"
+   },
+   "tool": "calendar.search_events"
+  },
+  {
+   "args": {
+    "query": "health",
+    "time_min": "2023-11-30 00:00:00"
+   },
+   "tool": "calendar.search_events"
+  },
+  {
+   "args": {
+    "query": "Health &amp; Wellness Expo"
+   },
+   "tool": "calendar.search_events"
+  },
+  {
+   "args": {
+    "query": "wellness"
+   },
+   "tool": "calendar.search_events"
+  },
+  {
+   "args": {
+    "query": "expo"
+   },
+   "tool": "calendar.search_events"
+  },
+  {
+   "args": {
+    "query": "wellness",
+    "time_max": "2023-12-31 23:59:59",
+    "time_min": "2023-11-30 00:00:00"
+   },
+   "tool": "calendar.search_events"
+  },
+  {
+   "args": {
+    "query": "wellness",
+    "time_max": "2024-06-30 23:59:59",
+    "time_min": "2024-01-01 00:00:00"
+   },
+   "tool": "calendar.search_events"
+  },
+  {
+   "args": {
+    "query": "wellness",
+    "time_max": "2025-12-31 23:59:59",
+    "time_min": "2024-07-01 00:00:00"
+   },
+   "tool": "calendar.search_events"
+  },
+  {
+   "args": {
+    "event_id": "00000082"
+   },
+   "tool": "calendar.delete_event"
+  },
+  {
+   "args": {
+    "query": "wellness",
+    "time_min": "2023-11-30 00:00:00"
+   },
+   "tool": "calendar.search_events"
+  },
+  {
+   "args": {
+    "query": "expo",
+    "time_min": "2023-11-30 00:00:00"
+   },
+   "tool": "calendar.search_events"
+  }
+ ]
+}

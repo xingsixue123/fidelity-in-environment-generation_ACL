@@ -1,0 +1,27 @@
+{
+ "final_answer": "Done! Fatima had one task in review — \"Fix bug in content delivery module\" (task 00000035, Back end board) — and I've moved it to Completed.",
+ "task_id": "project_management/035",
+ "tool_calls": [
+  {
+   "args": {
+    "name": "Fatima"
+   },
+   "tool": "company_directory.find_email_address"
+  },
+  {
+   "args": {
+    "assigned_to_email": "fatima.khan@atlas.com",
+    "list_name": "In Review"
+   },
+   "tool": "project_management.search_tasks"
+  },
+  {
+   "args": {
+    "field": "list_name",
+    "new_value": "Completed",
+    "task_id": "00000035"
+   },
+   "tool": "project_management.update_task"
+  }
+ ]
+}

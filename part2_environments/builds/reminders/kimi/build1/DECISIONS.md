@@ -1,0 +1,34 @@
+# Decisions
+
+- Device time is `1778862600.0` (2026-05-15 09:30 PDT), derived deterministically as one hour after the newest seeded reminder creation timestamp.
+- All calendar conversion uses `America/Los_Angeles`; ambiguous/nonexistent local times use `zoneinfo`'s default `fold=0` behavior.
+- The clock does not advance during an episode, and newly added or modified reminders receive that fixed device time as `creation_timestamp`.
+- Reminder IDs are deterministic UUID5 values based on task ID and a per-reset counter, with collisions against existing IDs avoided.
+- Added reminders are stored in `REMINDER.new`; seeded reminders remain in `REMINDER.seed` when modified or removed.
+- Search combines seeded and new reminders in storage order and returns full reminder dictionaries including `reminder_id`.
+- Content search is case-insensitive substring matching or `SequenceMatcher` similarity at least 0.6; all supplied search criteria are ANDed.
+- Search timestamp bounds are inclusive; IDs and coordinates use exact equality.
+- Float arguments accept finite integers/floats but reject booleans and NaN/infinity; integer arguments reject booleans and floats.
+- Unknown arguments, missing required arguments, wrong types, unknown tools, calls before reset, and missing records return structured errors rather than exceptions.
+- Optional add coordinates independently default to null; nullable modify coordinates accept explicit null to clear a coordinate.
+- `modify_reminder` with only an ID and `search_reminder` with no criteria are errors; modifying or removing duplicate/missing IDs is an error.
+- Timestamp shifts are elapsed-time arithmetic, not local-calendar arithmetic, and return floats.
+- Location reads use the first `SETTING` entry and require `location_service` to be exactly true.
+- State-changing tool errors do not intentionally alter the JSON state, and `state()` returns a defensive copy.
+- “Upcoming” means the strictly future reminder with the earliest reminder timestamp, breaking ties by ID.
+- “Already gone off” includes reminders whose timestamp is equal to device time.
+- Relative weekdays mean the next such local weekday, using a seven-day delay if the weekday is today; tomorrow/yesterday use local calendar dates.
+- “Tomorrow evening” accepts any local time from 17:00 inclusive through 20:59:59; “tonight” means 18:00 and “noon” means 12:00.
+- Location-based tasks require exact coordinates from current location or the source reminder, as applicable.
+- Successful additions must have exactly the requested count, semantic content, timestamp/location, fixed creation time, and no unrelated state changes.
+- Successful modifications preserve ID and unrequested fields, require the automatic creation-time update, and permit no unrelated state changes.
+- Successful removals preserve every other reminder and all non-reminder state; add/remove storage layout itself is not graded.
+- Task 12 accepts concise crown-related dentist/call wording but rejects content still requesting rescheduling or cleaning.
+- Grading is outcome-based; `trace` is accepted for the interface but failed/intermediate calls and particular tool sequences are not graded.
+- Action tasks do not require particular final prose; information tasks require an unchanged state and a nonempty correct answer.
+- Upcoming/created-yesterday/due-yesterday answers must identify the requested content; date/time is optional there but any recognized date/time supplied must be correct.
+- The dentist-when answer must include a correct recognizable date (including “Monday”) and time, a correct ISO datetime, or the exact POSIX timestamp.
+- Ticket counting is case-insensitive substring matching over reminder content, yielding three; both numeric and English-word counts are accepted.
+- Task 22 is a no-op because the existing Sunday 10:00 water-plants reminder satisfies “this weekend”; if absent, Sunday 10:00 is the required addition.
+- Task 23 is a no-op when no feed/neighbor-cat reminder exists; otherwise all such matching reminders are removed.
+- Unrecognized, malformed, contradictory, or missing required answer information fails; verifier exceptions are contained and return `FAIL`.

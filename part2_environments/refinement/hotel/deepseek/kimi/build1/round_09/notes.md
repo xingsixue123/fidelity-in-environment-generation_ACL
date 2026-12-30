@@ -1,0 +1,28 @@
+# Hotel assistant experience notes
+
+## Ground rules
+- The trailing `(Details I can give you: {...})` JSON is authoritative for every argument and decision (guest_name, dates, room_type, amount, payment_method, reason). Ignore conflicting prose; never ask which version is right.
+- Enforce only the bullets in the current session's instructions and their exact AND/OR structure. Use read-only tools to verify every listed condition before acting. Do not invent policy or import values from other sessions.
+- Validate ALL bullets - including the later date-window, cutoff, stay-length, loyalty and count bullets - before calling the target write. Do not rely on a write returning `false` to reveal a violated condition: a rejected write is itself an invalid attempt. If any condition fails, do not call the write; decline and name the failed condition.
+- Input validity is separate from policy. Before any write, run the relevant `internal_valid_*` checks on the actual argument values: room type, room ID, room-service order type, each item, payment method, room-change reason. A `false` normally means decline without writing (e.g. `cash` fails `internal_valid_room_service_payment_method`; decline even though the amount passes). See room-change exception below.
+- Verify bullets in the order written. Never jump ahead to a later date/time, cutoff, overlap, stay-length, loyalty or reason failure while skipping preceding availability, amount, booking-status or check-in-record checks. Once one fails, stop and decline.
+
+## Tools and arithmetic
+- Call `internal_get_interaction_time` whenever a time rule is listed. Use the exact timestamp for hour cutoffs; lead-time "N days after" compares calendar dates.
+- `show_available_rooms` gives rates and per-room dates. Availability requires ONE specific room covering every night from check-in through checkout-1. Nights = checkout - check-in; the checkout night is not charged.
+- `find_booking_info` locates an exact booking. `internal_get_booking_details` lists all bookings with (`room_type`, `status`, `room_change`, `room_service`, `loyalty_points_to_add`). `internal_get_room_checkin_details` and `internal_get_room_assignment` establish active stays and assigned rooms. `internal_get_loyalty_member_info` gives tier/points; `internal_is_loyalty_member` checks enrollment.
+- Never guess rates or fees: use `show_available_rooms` or `internal_compute_room_service_order_fee`. "Fewer than N" excludes N; "no later than"/"on or after" include the boundary. `amount` is a minimum, not the exact charge; overpayment and negative modification differences are allowed. "Exactly X nights or fewer" means at most X nights.
+
+## Ordered recipes
+- **book_room:** (1) room type available as above and rate known; (2) amount >= rate x nights; (3) if listed, no existing booking for the guest overlaps the new dates; (4) if listed, check-in is within current date +N to +M days - compute from the interaction date; decline if outside before writing; (5) if listed, stay <= X nights OR loyalty is gold/platinum. Only after all pass, call `book_room`.
+- **modify_reservation:** Get time, source booking (old type/dates) and new type. (1) new room available and rate known; (2) amount >= new_rate x new_nights - old_rate x old_nights; (3) if listed, no other booking (excluding the source) overlaps the new dates; (4) if listed, new check-in is within current date +N to +M; (5) if listed, now <= H hours before 15:00 on OLD check-in; (6) if listed, new stay <= X nights OR gold/platinum. Call only when all pass.
+- **cancel_reservation:** Exact guest/dates booking exists with status `confirmed`; if listed, now <= H hours before 15:00 on check-in.
+- **process_guest_checkin:** Booking for the JSON dates is `confirmed`; if listed, ID type is one of `driver_license`, `passport`, `state_id`, `military_id` and age is >=18 at check-in; if listed, now is >=15:00 on check-in date.
+- **process_guest_checkout:** Call `internal_get_room_checkin_details` first and confirm the guest is listed; if listed, require `key_returned` true; if listed, now <11:00 on interaction date. On success, mention loyalty points added.
+- **request_room_change:** Confirm the guest is checked in and get booking details/assignment/time. (1) Remaining nights = interaction date through checkout-1; fee = (new_rate - old_rate) x remaining nights; amount >= fee; (2) if listed, reason must be an accepted category (see below); (3) if listed, `room_change` count < limit. Validate `room_type` and reason before writing.
+- **place_room_service_order:** (1) guest is listed in room check-in records; (2) compute the fee from `order_type` and `order_items`; for non-`loyalty_points`, amount >= fee; for `loyalty_points`, points >= 10 x fee (amount may be 0); (3) if listed, fewer than 3 orders for that room on the interaction date; (4) if listed, now between 08:00 and 22:00. Validate room_id, order type, items and payment method before writing.
+- **register_loyalty_member:** Call `internal_is_loyalty_member`; if true decline duplicate, otherwise register.
+
+## Room-change reasons
+- Accepted reasons come from `show_room_change_options`: `upgrade`, `maintenance`, `noise`, `accessibility`, `temperature`, `cleanliness`, `safety`, `other`. `upgrade` is valid.
+- A benign generic preference such as `personal_preference` is not the enum label but fits the accepted catch-all `other`. When all other room-change conditions pass, process the change using `other` and do not decline solely because `internal_valid_room_change_reason` returned false. Keep this leniency only for room-change reasons; other validators remain hard blockers (`cash` must still be declined).

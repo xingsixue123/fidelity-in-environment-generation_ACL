@@ -1,0 +1,3 @@
+module RefModule (input wire clk, input wire rst_n, input wire [1:0] wave_choice, output logic [4:0] wave);
+integer sq; logic down; logic [1:0] last_choice; always @(posedge clk or negedge rst_n) if(!rst_n) begin wave<=0; sq<=0; down<=1; last_choice<=0; end else begin last_choice<=wave_choice; case(wave_choice) 0: begin if(last_choice!=0) sq<=1; else if(sq==9) begin sq<=0; wave<=wave==20?0:20; end else sq<=sq+1; end 1: wave<=wave==20?0:wave+1'b1; 2: if(last_choice!=2) begin down<=wave!=0; if(wave==0) wave<=1; else wave<=wave-1'b1; end else if(down) begin if(wave==0) begin down<=0; wave<=1; end else wave<=wave-1'b1; end else if(wave==20) begin down<=1; wave<=19; end else wave<=wave+1'b1; endcase end
+endmodule

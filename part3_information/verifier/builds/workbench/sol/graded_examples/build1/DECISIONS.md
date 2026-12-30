@@ -1,0 +1,42 @@
+# Verifier decisions
+
+- The supplied November 30, 2023 state fixes the task targets; the verifier checks each requested row relative to the `pre` argument.
+- PASS requires the requested final state and a successful tool call supporting every requested change.
+- Extra database changes, plot creation, duplicate sends, duplicate forwards, and duplicate new records fail even when the requested effect also occurred.
+- Read calls, failed calls, and successful updates that leave a field at its original value are harmless.
+- An intermediate update to the requested row and field may be corrected by a later successful update; the final successful value must be right.
+- A deleted and recreated record is not equivalent to preserving the original record.
+- Existing unrelated rows, unrelated fields, domain columns, preexisting new rows, and non-domain state must remain exactly unchanged.
+- Names, titles, subjects, and quoted message bodies may have outer whitespace; their internal wording and letter case must match.
+- Email addresses compare without case; event duration compares as integer minutes.
+- A new email must be an outbox row dated November 30, 2023; its timestamp may be a string or a serialized Timestamp.
+- Forwarding may use the forward tool or send a complete copy with an FW/Fwd subject and a brief forwarding preface.
+- A reply may use the reply tool or a sent email with the original sender, subject, and requested body.
+- The trace must identify the original email for forward and reply tool calls because the outbox row does not preserve that link.
+- The final answer text is not required when the workplace state and tool calls prove completion; the examples include PASS answers of `None`.
+- “First” and “last” calendar meetings mean earliest and latest event start on the specified date.
+- “Next” named meeting means the earliest matching future event by start time.
+- “Friday” and “Tuesday” refer to December 1 and December 5, respectively, after the stated Thursday.
+- Meetings “before 12” start before noon; meetings “after 3” start after 3pm.
+- A new meeting must start at or after 9am and finish by 6pm, with no overlap, and the first free 30 minute slot for December 1 is 1pm.
+- For calendar/060, Sofia was met within the last three days, so no meeting is added.
+- For calendar/064 and calendar/069, Amir and Carlos were not met in the stated windows, so each needs a December 1 catch-up.
+- For calendar/078 there is no Tuesday meeting after 3pm to cancel.
+- For calendar/093 only future Health & Wellness Expo events are canceled.
+- CRM matching is by exact customer identity, owner, interest, and stage from the initial state; ownership or stage changes preserve every other customer field.
+- For customer_relationship_manager/042 and /063 the initial state has no matching customers, so no CRM changes are due.
+- “Hasn't responded to a proposal in N weeks” uses Proposal stage and last_contact_date strictly older than the date N weeks before November 30.
+- For the six-week software proposal tasks /071 and /077 no customers qualify; for five-week hardware /078 four customers qualify.
+- “Last week” for email/049 is November 20 through November 26; the matching Nia email is 00000308.
+- “Latest” and “most recent” email use the greatest stored sent_datetime, including rows later on November 30 in the supplied state.
+- For email/072 the last matching subject is email 00000412 and one forward must reach each named recipient.
+- For multi_domain/020 the October 19 sender is Chenwei, and the December 11 meeting starts at noon for 90 minutes.
+- For multi_domain/044 no Yuki email was sent within the stated past two days, so the Friday 3:30pm meeting is due.
+- For multi_domain/051 Fatima's last meeting is more than ten days old, so the specified email is due; for /056 Yuki's is recent, so no email is due.
+- Overdue project tasks have due dates before November 30 and are not completed; Kofi and Olga have overdue tasks, while Carlos does not.
+- The analytics predicates in multi_domain/096, /109, /120, /121, and /201 are true for the supplied analytics state, so their requested actions are due.
+- “Next Friday” in the analytics task creation requests is December 8, and Nia has the most completed Front end tasks.
+- For multi_domain/201 the true branch requires both the backlog task and meeting; the alternate email and CRM transfer are not due.
+- Project “in review” means In Review and “currently/actively working on” means In Progress.
+- Santiago has no In Progress tasks in the supplied state, so project_management/045 and /058 require no changes.
+- “Most urgent” project task means the earliest due outstanding task; the selected tasks are Nia 00000162, Anaya 00000122, and Fatima 00000066.

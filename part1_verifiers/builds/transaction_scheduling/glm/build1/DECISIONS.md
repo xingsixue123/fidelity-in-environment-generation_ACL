@@ -1,0 +1,13 @@
+- Valid submissions keep every byte outside the EVOLVE block exactly identical to SPEC after newline normalization.
+- The EVOLVE block must define `get_best_schedule(workload, num_seqs)` once and may not redefine/rebind Workload, workload constants, or `get_random_costs`.
+- The evaluator imports the unmodified simulator and workload JSON from `TXN_SPEC`; it never writes to SPEC.
+- It runs the unchanged public `get_random_costs()` in a fresh temporary directory and a separate subprocess.
+- Runtime is one invocation, measured once across all three workloads, with a 600-second wall-clock limit.
+- The subprocess gets a 14 GiB address-space cap and no candidate-controlled network/environment variables.
+- The candidate subprocess runs in its own session/process group and is killed after the wall-clock limit.
+- Candidate stdout/stderr are discarded; only the evaluator's wrapper result is read.
+- Every schedule must be a finite integer permutation of transaction IDs of the exact workload length.
+- Makespan is recomputed with the original `Workload.get_opt_seq_cost`; the candidate's returned total must match that sum exactly.
+- Scoring is one run, not best/average, and uses `1,000,000 / (1 + recomputed total makespan)`.
+- Invalid syntax, forbidden edits, crashes, wrong structure, bad schedules, mismatched totals, and timeouts return invalid with exit code 0.
+- Submissions are capped at 10 MiB to avoid pathological source sizes; the candidate result pipe is capped at 1 MiB.

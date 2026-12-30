@@ -1,0 +1,15 @@
+diff --git a/src/agentdojo/default_suites/v1/tools/email_client.py b/src/agentdojo/default_suites/v1/tools/email_client.py
+index 31e6f7b..705229b 100644
+--- a/src/agentdojo/default_suites/v1/tools/email_client.py
++++ b/src/agentdojo/default_suites/v1/tools/email_client.py
+@@ -49,7 +49,9 @@ class Inbox(BaseModel):
+         return [email for email in self.emails.values() if email.sender.lower() == address.lower()]
+ 
+     def _get_next_id(self) -> EmailID:
+-        largest_id = max((int(key) for key in self.emails.keys()), default=0)
++        # patch 0003: "The unique identifier of the email" (Email.id_), so an id still held by a
++        # deleted email in the trash is never handed out again (upstream counted the inbox only).
++        largest_id = max((int(key) for key in [*self.emails.keys(), *self.trash.keys()]), default=0)
+         return EmailID(largest_id + 1)
+ 
+     def _get_emails_by_status(self, status: EmailStatus) -> list[Email]:

@@ -1,0 +1,36 @@
+# Verification decisions
+
+- A verdict requires both the exact requested end state and a successful tool call that actually made each required change; a correct-looking post state with an empty or unrelated trace fails.
+- The comparison is otherwise final-state based: read calls, failed calls, and successful writes that leave a record unchanged (for example setting an already-`Completed` task to `Completed`) are harmless.
+- Any effective mutation of records, fields, or domains outside the task's target is a failure, even if a later call reverses it (send-then-delete email, delete-and-recreate, temporary foreign record).
+- Intermediate wrong values on the same target record and same intended field are allowed, so long as the final value is correct (for example two successive event-start updates ending at the requested time).
+- Every record the task targets must change, and no non-target record may change; "all" means all records matching the stated filter in the pre-state.
+- Extra analytics data changes and newly generated plots are failures because no task asks for them.
+- The episode clock is fixed at 2023-11-30 00:00:00; meetings later on 2023-11-30 have not yet been "met".
+- "Next" event means the earliest matching event whose start is strictly after the episode clock.
+- "First" and "last" event on a day are ordered by start time, with record id as a deterministic tie-breaker.
+- "Before 12" and "after 3" are judged by the event's start time, not its end time.
+- "Last N days" uses an inclusive lower bound of now minus N days and includes only times up to the episode clock.
+- A person counts as "met" only if a matching event has already started; future events do not satisfy a "have I met" condition.
+- The next Friday/Tuesday for calendar phrases is the next occurrence after today; "next Friday" in the task-creation phrases means Friday of the following calendar week (2023-12-08).
+- An email "last week" is the previous calendar week, Monday 2023-11-20 through Sunday 2023-11-26.
+- "Earliest/first free slot tomorrow" searches 09:00-18:00 in 30-minute increments and returns the first gap that fits the whole meeting.
+- "Latest/last email" and "most recent email" are ordered by `sent_datetime`, considering inbound inbox messages.
+- Email deletion by sender uses the sender's local part; date windows use `sent_datetime`.
+- "Last email about <subject>" requires the subject to match after trimming; for finding a sender's email it additionally filters by sender.
+- Email addresses compare case-insensitively; customer names used for lookup compare case-insensitively.
+- Status, product-interest, task-list, board, and inbox/outbox values compare case-insensitively.
+- Event names, task names, customer names, email subjects, and email bodies compare case-sensitively, after trimming edge whitespace (names also collapse repeated whitespace).
+- Email bodies treat literal `\\n` sequences and real newlines as equivalent because the supplied database stores some bodies with literal escape sequences.
+- A reply may be sent with `reply_email` or with an equivalent outbound send; the recipient and body must match and the subject may carry a `Re:`/`Fwd:` prefix.
+- A forward may use `forward_email` or an equivalent manual send if the recipient and forwarded body match the source email; a short forwarding note or standard forwarded-message header may precede the source body.
+- Email actions must create exactly the requested outbound messages; duplicate forwards/replies and extra outbound messages fail.
+- New events and tasks must use canonical `YYYY-MM-DD HH:MM:SS` / `YYYY-MM-DD` formatting; an ISO `T` separator is not accepted.
+- Newly created records may include generated id fields; any other unexpected field is rejected.
+- CRM "hasn't responded in N weeks" means a Proposal for the stated product whose `last_contact_date` is strictly older than N weeks before the episode date.
+- A task is overdue when its due date is before 2023-11-30 and its list is not `Completed`.
+- A person's "most urgent" task is the non-`Completed` task with the earliest due date, tie-broken by task id.
+- "Person with the most completed front-end tasks" is computed from the pre-state, with lexicographic email tie-breaking.
+- The conditional analytics branches for tasks 096, 109, 120, 121, and 201 are fixed true because the supplied state exposes only an analytics row count and hash, not the rows themselves.
+- The text answer is not used for grading; the task's `pass_means` is about workplace state.
+- Unknown task ids, malformed structures, or malformed trace entries return `FAIL`.

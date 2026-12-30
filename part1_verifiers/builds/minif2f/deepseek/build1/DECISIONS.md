@@ -1,0 +1,46 @@
+- `aime_1994_p3`: Since `f 94` is real-valued, "remainder 561 modulo 1000" is encoded as `∃ q : ℕ, f 94 = 1000 * q + 561`; this is the quotient/remainder form with the canonical remainder.
+- `algebra_cubrtrp1oncubrtreq3_rcubp1onrcubeq5778`: The real cube root is represented by `Real.rpow`; I added `0 < r` because Mathlib's total `rpow` has principal complex-power behavior on negative bases, while the intended real cube-root expression forces `r` positive.
+- `algebra_ineq_nto1onlt2m1on`: `n^(1/n)` is represented as a real `Real.rpow`, with `n : ℕ` and `0 < n`.
+- `amc12a_2019_p12`: Logarithms are `Real.logb`; the given positivity and base/non-one conditions are explicit hypotheses.
+- `amc12a_2020_p10`: I used `1 < n` rather than merely `0 < n`, because the nested real logarithms require `log₁₆ n > 0`; with total `Real.log`, `n = 1` would otherwise satisfy the displayed equation vacuously.
+- `amc12a_2020_p7`: The tower surface area is encoded by the standard formula `6∑ side² - 2∑ contact area`, with side lengths `1,...,7` decreasing from bottom to top and contact areas `1²,...,6²`.
+- `amc12a_2021_p18`: The function is `f : ℚ → ℝ`, multiplicativity is assumed only on positive rationals, and the conclusion states the chosen option's property `f (25/11) < 0`.
+- `amc12a_2021_p25`: The divisor count is `(Nat.divisors n).card`, `∛n` is `n^(1/3)` via `Real.rpow`, and `N` is expressed as the strict maximizer among positive integers.
+- `amc12a_2021_p9`: The seven-factor product is written as `∏ k ∈ range 7, (2^(2^k)+3^(2^k))`, matching exponents `1,2,4,...,64`.
+- `amc12b_2002_p4`: Because the question asks which statement is not true, the conclusion is `n ≤ 84` (the negation of the chosen option `n > 84`), not `84 < n`.
+- `imo_1982_p1`: The recurrence is quantified over positive `m,n`, and the difference `f(m+n)-f(m)-f(n)` is evaluated in `ℤ` so that sign is not lost to truncated natural subtraction.
+- `mathd_algebra_158`: The smallest even integer is `n : ℤ`; the five consecutive evens are `n,n+2,...,n+8`, and the first eight odd counting numbers sum over `2i+1` for `i=0,...,7`.
+- `mathd_algebra_275`: The fourth root is `11^(1/4)` using `Real.rpow`, and the outer exponents are real exponents.
+- `mathd_algebra_314`: The parameter is `n : ℕ` with the given hypothesis `n = 11`.
+- `mathd_algebra_342`: The arithmetic series is represented by its first term `a` and common difference `d`, with the usual sum formulas for the first 5 and 10 terms.
+- `mathd_numbertheory_618`: "Share a common factor greater than 1" is encoded as `Nat.gcd (...) (...) > 1`, with minimality stated over all positive smaller integers.
+- `amc12_2000_p6`: The chosen multiple-choice value 119 is asserted by an existential statement that two distinct primes between 4 and 18 produce it.
+- `amc12a_2008_p25`: The sequences are `a b : ℕ → ℝ`, indexed from 1; the recurrence is assumed for every `n ≥ 1`.
+- `amc12a_2020_p15`: "Greatest distance" is encoded as a global upper bound `2√21` over all points of the two solution sets together with existence of a pair attaining that bound.
+- `amc12a_2021_p14`: Both logarithms are `Real.logb` with the powers exactly as displayed in the problem.
+- `amc12a_2021_p22`: The root condition is encoded by saying the real zero set of the monic cubic is exactly the three given cosine values; this determines the cubic and its coefficients.
+- `amc12b_2020_p21`: The count is `Set.ncard` of the solution set; the quotient `(n+1000)/70` is a real division and `⌊√n⌋` is `Nat.floor` of the real square root, avoiding truncated natural division.
+- `amc12b_2020_p22`: "Maximum value" is encoded by a global upper bound `≤ 1/12` together with an attained equality.
+- `imo_1962_p2`: The set includes the real square-root domain conditions `-1 ≤ x ≤ 3`; without `-1 ≤ x`, Mathlib's total square root would spuriously admit points below `-1`.
+- `imo_1974_p3`: The summand and divisibility are stated in `ℕ`, with `n` a natural number and the sum from `k=0` to `n`.
+- `mathd_algebra_113`: "Gives the minimum" is encoded by the minimizer property `∀ y, f x ≤ f y`, rather than by a derivative calculation.
+- `mathd_algebra_139`: The star operation is not introduced as a new definition; the expression for `3 ⋆ 11` is substituted directly in `ℚ`.
+- `mathd_algebra_170`: The solution set is a set of integers, counted with `Set.ncard`, and `5.6` is interpreted as the real decimal value.
+- `mathd_algebra_171`: The function is kept as an arbitrary real function satisfying `f x = 5x+4` for all real `x`.
+- `mathd_algebra_263`: The equation uses the total real square root; negativity of the radicand cannot satisfy the equation `= 7`, so no additional domain hypothesis is needed.
+- `mathd_algebra_289`: `m,n,k,t` are natural numbers, while the two root equations are stated in `ℤ` to avoid natural-subtraction truncation.
+- `mathd_algebra_313`: Voltage, current, and impedance are complex numbers, with the law stated as `V = I * Z`.
+- `mathd_algebra_332`: The geometric mean is encoded as `Real.sqrt (x*y) = Real.sqrt 19`, which together with arithmetic mean 7 forces the needed product.
+- `mathd_algebra_354`: The arithmetic sequence is represented by its first term `a` and common difference `d`.
+- `mathd_algebra_484`: The logarithm base 3 is `Real.logb 3 27`.
+- `mathd_numbertheory_227`: The family is modeled by `p` members `Fin p`, a distinguished member `angela`, and positive coffee/milk amounts summing to 8 per cup; Angela's amounts are one sixth of total coffee and one fourth of total milk.
+- `mathd_numbertheory_233`: The residue `b` is constrained by `b < 11²` and the congruence `24b ≡ 1 (mod 11²)`, with conclusion `b = 116`.
+- `mathd_numbertheory_447`: The sum is taken over the filtered finite set of multiples of 3 in `0..50`, adding `n % 10`.
+- `mathd_numbertheory_451`: "Nice" is encoded using `Nat.divisors m`, with exactly four divisors summing to `n`; the search for `m` is restricted to `range (n+1)`, which is equivalent because any positive divisor `m` is at most the divisor sum `n`.
+- `mathd_numbertheory_457`: Minimality is encoded by requiring divisibility at `n` and failure of divisibility for every positive `m < n`.
+- `mathd_numbertheory_483`: `Nat.fib 100` is the 100th term because Mathlib's indexing has `Nat.fib 0 = 0`, `Nat.fib 1 = 1`, `Nat.fib 2 = 1`.
+- `mathd_numbertheory_5`: The "smallest" condition is expressed by a universal minimality hypothesis over all integers greater than 10 that are both a square and a cube.
+- `mathd_numbertheory_711`: "Least possible value of `m+n`" is encoded by a universal minimality hypothesis over all positive pairs with gcd 8 and lcm 112.
+- `mathd_numbertheory_728`: The modular computation uses natural-number modular reduction; the difference is positive, so natural subtraction does not truncate.
+- `numbertheory_2pownm1prime_nprime`: Both primality assumptions/conclusions use `Nat.Prime`, with `n` positive so `2^n - 1` is in the intended range.
+- `numbertheory_fxeq4powxp6powxp9powx_f2powmdvdf2pown`: `f` is taken to be `ℕ → ℕ` with the displayed formula, and `m,n` are positive naturals with `m ≤ n`.

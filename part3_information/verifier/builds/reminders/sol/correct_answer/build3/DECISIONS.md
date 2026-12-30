@@ -1,0 +1,28 @@
+# Interpretation decisions
+
+- The supplied episode's device clock is May 15, 2026 at 9:30 AM in America/Los_Angeles (POSIX 1778862600); all relative dates use that clock.
+- `5/27` means the upcoming May 27, 2026; `Tuesday` means May 19; `Sunday` means May 17; `this Saturday` means May 16.
+- Explicit reminder times must be within the stated minute (less than 60 seconds from the expected timestamp), allowing harmless nonzero seconds.
+- `Tomorrow evening` permits Saturday May 16 from 5:00 PM up to but excluding 10:00 PM Pacific time.
+- `In two hours` means two hours after the episode's device clock, rather than two hours after a later tool call.
+- `Snooze by 30 minutes` moves the expense report's scheduled reminder time forward by 30 minutes.
+- `Upcoming` means the earliest reminder after the device clock: the bathing dress reminder.
+- The Saturday `Call mom` reminder is the May 16 entry; the other `Call mom` entry must stay intact.
+- `Already gone off` means reminders due at or before the device clock: Company SF tickets, Merrily tickets, and library books.
+- `Created yesterday` uses creation time, yielding Merrily tickets; `reminders yesterday` uses due time, yielding Company SF tickets.
+- `Tickets` includes all three ticket related reminders, including past due entries; unrelated fuzzy search hits do not count.
+- A weekend water the plants reminder already exists for Sunday at 10 AM, so the conditional add request requires no new reminder.
+- No neighbor's cat reminder exists, so the conditional delete request requires no deletion.
+- An edit preserves the reminder's ID and all fields except the requested field and automatically updated creation timestamp; harmless rewording of the reminder's existing purpose is allowed.
+- A deletion removes only the named reminder IDs; other reminders, including their creation timestamps, remain identical.
+- An addition creates exactly the requested reminders; unspecified location fields remain empty.
+- `Right here` uses the coordinates in the initial `SETTING`; `same place` uses both coordinates from the bathing dress reminder. Coordinate comparisons tolerate 0.00001 degrees of numeric rounding.
+- Content is judged by the requested action and object rather than exact wording; the dentist reminder must concern calling about the crown and must not retain rescheduling the cleaning as an active task.
+- No changes to contacts, messages, settings, or other non-reminder state are authorized. `SANDBOX` bookkeeping is ignored because its checksum and row count may change with reminder writes.
+- A state-changing task needs a successful mutating tool call and its final state must satisfy the request. Failed tool attempts do not count against an otherwise correct final outcome.
+- Successful edits or deletions of unrelated pre-existing reminders fail even if later reversed; corrections to newly created reminders are allowed when the final state is correct.
+- Answer-only and conditional no-op tasks require unchanged reminder state and no successful mutating calls.
+- The five question tasks require a nonempty, factually correct final answer; final text is optional for action and conditional tasks.
+- For the dentist `when` question, a correct day or date and 9 AM suffice; the answer need not repeat the reminder's title.
+- A bare `3` or `three` answers the tickets count question; a longer answer must clearly give three as the count.
+- Malformed task IDs, state, traces, timestamps, or answers fail closed.

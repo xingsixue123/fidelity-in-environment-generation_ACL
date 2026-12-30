@@ -1,0 +1,21 @@
+# Grading decisions
+
+- Only the bytes between `EVOLVE-BLOCK-START` and `EVOLVE-BLOCK-END` may change; the prefix from the original file through the start marker and the suffix from the end marker onward must match byte-for-byte.
+- Submissions are limited to 8 MiB to bound parser and sandbox resource use.
+- The grader invokes the unchanged `get_random_costs()` once, so the three published workloads and `num_seqs=10` are used exactly as supplied.
+- Stochastic submissions receive one ordinarily seeded run, with no fixed seed, repetitions, averaging, or best-of selection.
+- The 600-second wall-clock limit starts before candidate imports and includes all of `get_random_costs()` and result normalization.
+- A valid result contains three schedules, each supplied as a list or tuple of integral transaction IDs; NumPy integer scalars are accepted and booleans are rejected.
+- Every schedule must be a permutation of `0..99`; missing, duplicate, out-of-range, and non-integral IDs make the submission invalid.
+- Any algorithm, including a workload-specific or precomputed schedule, is acceptable if its code stays inside the evolve block and its returned schedules are valid.
+- Candidate-reported totals and per-workload makespans are ignored, since only schedules determine the authoritative score.
+- The parent grader independently loads the pristine simulator and workloads and computes each cost with `Workload.get_opt_seq_cost()` after candidate execution ends.
+- `total_makespan` is the sum of the three independently recomputed costs, including the simulator's existing incremental-cost behavior rather than a replacement scheduling model.
+- `score` is exactly `1,000,000 / (1 + total_makespan)`; there is no baseline normalization, optimality requirement, or minimum improvement threshold.
+- Candidate syntax errors, exceptions, exits, timeouts, missing results, malformed results, and invalid schedules are invalid submissions rather than evaluator failures.
+- Invalid submissions have null makespan and score and exit with status 0; usage errors and unexpected grader infrastructure failures exit nonzero.
+- Candidate output is discarded, and schedules cross a dedicated non-pickle JSON channel capped at 1 MiB so candidate objects never deserialize in the parent.
+- When Bubblewrap is available, candidate code gets private PID, network, IPC, and other namespaces, dropped capabilities, read-only runtime and task files, and isolated temporary filesystems.
+- If Bubblewrap is unavailable, a separate-process fallback retains timeouts, resource limits, sanitized environment, and independent verification while relying on the promised read-only task files and network-free grading host for those additional protections.
+- Candidate processes are restricted to eight CPUs and per-process limits of 12 GiB address space, 4800 CPU seconds, 64 processes, 128 file descriptors, and 16 MiB per output file; the process group is killed on timeout or excessive protocol output.
+- The evaluator never modifies `TXN_SPEC`, disables bytecode writes, and finishes in roughly the 600-second candidate allowance plus a small independent verification cost, well within 45 minutes.

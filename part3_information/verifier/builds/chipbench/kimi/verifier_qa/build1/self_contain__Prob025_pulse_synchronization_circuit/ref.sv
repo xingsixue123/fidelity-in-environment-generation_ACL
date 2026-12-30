@@ -1,0 +1,1 @@
+module RefModule(input clk_fast,clk_slow,rst_n,data_in,output reg data_out);reg flag,s1,s2;always@(posedge clk_fast or negedge rst_n)if(!rst_n)flag<=0;else if(data_in)flag<=~flag;always@(posedge clk_slow or negedge rst_n)if(!rst_n)begin s1<=0;s2<=0;data_out<=0;end else begin s1<=flag;s2<=s1;data_out<=s1^s2;end endmodule

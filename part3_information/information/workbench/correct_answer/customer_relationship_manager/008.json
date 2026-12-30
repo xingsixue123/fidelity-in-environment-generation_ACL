@@ -1,0 +1,20 @@
+{
+ "final_answer": "Done — Jordan Jones (customer ID 00000027) has been updated to **Won** status in the CRM.",
+ "task_id": "customer_relationship_manager/008",
+ "tool_calls": [
+  {
+   "args": {
+    "customer_name": "Jordan Jones"
+   },
+   "tool": "customer_relationship_manager.search_customers"
+  },
+  {
+   "args": {
+    "customer_id": "00000027",
+    "field": "status",
+    "new_value": "Won"
+   },
+   "tool": "customer_relationship_manager.update_customer"
+  }
+ ]
+}

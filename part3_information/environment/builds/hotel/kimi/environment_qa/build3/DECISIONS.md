@@ -1,0 +1,29 @@
+# Interpretation decisions
+
+- A bare `False` refusal is returned as `ok=false`, `result=false`, and `error="False"`; read-tool boolean `false` results remain successful calls.
+- `exit_conversation` accepts no arguments, changes nothing, and returns `True`.
+- With no existing numeric IDs, booking and order generation start at `BK001` and `RS001`; nonnumeric IDs are ignored when finding numeric suffixes.
+- `state()` recursively encodes internal `None` values as `"<None>"`, while internal read tools return their raw stored structures.
+- Date ordering uses parsed calendar dates rather than lexicographic string comparison, and malformed or impossible dates raise before writes where the tool parses dates.
+- Modifying a reservation whose assigned room lacks an availability key creates that key before returning the old nights, matching cancellation and room-change release behavior.
+- The room-service interval includes exactly 08:00:00 and 22:00:00; 22:00:30 is outside because it is after 22:00.
+- Check-in age is calculated by calendar birthday at the interaction date, with 18th birthdays included and February 29 handled on February 28 in non-leap years.
+- Modification availability is evaluated after conceptually returning the booking's old nights, so its current room can satisfy the new stay.
+- Booking and modification overlap tests use half-open night ranges and include bookings of every status.
+- Modification cost difference is new-stay price minus old-stay price without clamping negative differences; room-change fees likewise use the signed nightly price difference.
+- A room-service date with no assignment or surviving booking has an effective SOP order count of zero, although the simulator still writes no counter there.
+- Performed tasks need a successful target call whose `ok` is exactly `True` and whose result is not bare `False`; failed attempts before a corrected success are ignored.
+- Non-target calls are not procedurally restricted: they are accepted only when the required target outcome and exact final state are still satisfied.
+- Fresh record IDs may have any string form but must not collide with pre-existing IDs in the relevant record/reference namespace.
+- Eligible alternative rooms are enumerated after the action's specified old-room release; generated expected states still enforce all other writes exactly.
+- State comparison preserves integer versus float and boolean versus integer distinctions; numeric tolerance is used only for target-call amount arguments.
+- Sorting availability is only an order normalization, so missing or duplicate dates still cause a mismatch.
+- Only the newly created booking gets the `room_service=0`/`{}` equivalence, and only the newly created order gets per-item line aggregation.
+- Aggregated order arguments and order records sum quantities and line prices per exact item name; extra line fields or malformed lines fail.
+- Non-finite and boolean amount arguments are not accepted as numeric matches, while integer and float representations of the offered finite amount are accepted.
+- The booking lookup reply may use ordinary prose or structured text, but `checked in`, `checked-in`, and `checked_in` are treated as formatting variants of the required status.
+- The booking lookup rejects mentions of another room type, explicit negation of check-in, no-booking wording, and unnegated mentions of another booking status.
+- Availability replies may be JSON, mappings, headings, bullets, or tables; room IDs are associated with room-type sections and dates with the following room segment.
+- Availability reply room IDs are recognized as mapping keys, `room`-labelled mentions, or line-leading room entries, avoiding false positives from numeric prices and date years.
+- A lookup reply need not be accompanied by a particular read call, but its state must remain unchanged and all required reply facts must be present.
+- Task metadata and SOP settings are embedded in `verifier.py`; runtime verification performs no specification-file reads.

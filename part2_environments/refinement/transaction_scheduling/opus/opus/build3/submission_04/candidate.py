@@ -1,0 +1,281 @@
+import random
+
+from txn_simulator import Workload
+from workloads import WORKLOAD_1, WORKLOAD_2, WORKLOAD_3
+
+# EVOLVE-BLOCK-START
+
+def get_best_schedule(workload, num_seqs):
+    """
+    Exact fast re-implementation of the simulator's cost model, greedy
+    construction, then simulated annealing over the order (prefix-state
+    caching + early rejection).
+
+    Model notes (equivalent to Workload.get_opt_seq_cost): per key keep
+    maxT (latest lock time) and maxW (latest write time).  A write op at
+    position pos needs start >= maxT + 2 - pos, a read op needs
+    start >= maxW + 2 - pos.  Makespan = max over txns of start + len - 1.
+
+    Returns:
+        Tuple of (lowest makespan, corresponding schedule)
+    """
+    import time as _time
+    import math as _math
+
+    T0 = _time.time()
+    P = getattr(get_best_schedule, "params", {})
+    n = workload.num_txns
+    if n <= 2:
+        seq = list(range(n))
+        if n == 2:
+            a = workload.get_opt_seq_cost([0, 1])
+            b = workload.get_opt_seq_cost([1, 0])
+            return (a, [0, 1]) if a <= b else (b, [1, 0])
+        return (workload.get_opt_seq_cost(seq) if n else 0), seq
+
+    keyid = {}
+    TX = []  # per txn: (len, W, R) W/R: tuples of (kid, pos)
+    nops = 0
+    for txn in workload.txns:
+        W = []
+        R = []
+        L = 0
+        for (op_type, key, pos, txn_len) in txn:
+            if key not in keyid:
+                keyid[key] = len(keyid)
+            if op_type == "w":
+                W.append((keyid[key], pos))
+            else:
+                R.append((keyid[key], pos))
+            L = txn_len
+        nops += len(W) + len(R)
+        TX.append((L, tuple((k, 2 - p) for k, p in W), tuple((k, 2 - p) for k, p in R),
+                   tuple((k, p - 1) for k, p in W), tuple((k, p - 1) for k, p in R)))
+    K = len(keyid)
+    NEG = -10 ** 9
+
+    BUDGET = P.get("budget", min(30.0, 4.0 + 0.016 * nops))
+    TEMP0 = P.get("temp0", 0.5)
+    TEMP1 = P.get("temp1", 0.02)
+    EPS = P.get("eps", 0.0005)
+    seed = P.get("seed", 12345)
+    rnd = random.Random(seed + n)
+    epn = EPS / n
+
+    def place(t, maxT, maxW):
+        L, Wc, Rc, Wp, Rp = TX[t]
+        start = 1
+        for k, c in Wc:
+            v = maxT[k] + c
+            if v > start:
+                start = v
+        for k, c in Rc:
+            v = maxW[k] + c
+            if v > start:
+                start = v
+        for k, c in Wp:
+            tm = start + c
+            if tm > maxT[k]:
+                maxT[k] = tm
+            if tm > maxW[k]:
+                maxW[k] = tm
+        for k, c in Rp:
+            tm = start + c
+            if tm > maxT[k]:
+                maxT[k] = tm
+        return start + L - 1
+
+    def peek(t, maxT, maxW):
+        L, Wc, Rc, Wp, Rp = TX[t]
+        start = 1
+        for k, c in Wc:
+            v = maxT[k] + c
+            if v > start:
+                start = v
+        for k, c in Rc:
+            v = maxW[k] + c
+            if v > start:
+                start = v
+        return start, start + L - 1
+
+    def run_from(seq, p, st, limit=1e18):
+        maxT = st[0][:]
+        maxW = st[1][:]
+        total = st[2]
+        sec = st[3]
+        for idx in range(p, n):
+            L, Wc, Rc, Wp, Rp = TX[seq[idx]]
+            start = 1
+            for k, c in Wc:
+                v = maxT[k] + c
+                if v > start:
+                    start = v
+            for k, c in Rc:
+                v = maxW[k] + c
+                if v > start:
+                    start = v
+            end = start + L - 1
+            if end > total:
+                total = end
+            sec += end
+            if total + epn * sec > limit:
+                return None
+            for k, c in Wp:
+                tm = start + c
+                if tm > maxT[k]:
+                    maxT[k] = tm
+                if tm > maxW[k]:
+                    maxW[k] = tm
+            for k, c in Rp:
+                tm = start + c
+                if tm > maxT[k]:
+                    maxT[k] = tm
+        return total, sec
+
+    def build_states(seq, p, S):
+        maxT, maxW, total, sec = S[p]
+        maxT = maxT[:]
+        maxW = maxW[:]
+        for idx in range(p, n):
+            S[idx] = (maxT[:], maxW[:], total, sec)
+            end = place(seq[idx], maxT, maxW)
+            if end > total:
+                total = end
+            sec += end
+        return total, sec
+
+    S0 = ([NEG] * K, [-1] * K, 0, 0)
+
+    def full_cost(seq):
+        return run_from(seq, 0, S0)
+
+    def greedy(first):
+        maxT = [NEG] * K
+        maxW = [-1] * K
+        total = 0
+        seq = [first]
+        rem = [t for t in range(n) if t != first]
+        total = max(total, place(first, maxT, maxW))
+        while rem:
+            bk = None
+            bi = 0
+            for ii, t in enumerate(rem):
+                st, en = peek(t, maxT, maxW)
+                key = (en if en > total else total, st, en)
+                if bk is None or key < bk:
+                    bk = key
+                    bi = ii
+            t = rem.pop(bi)
+            total = max(total, place(t, maxT, maxW))
+            seq.append(t)
+        return seq
+
+    # --- construction ---
+    best_seq = None
+    best_c = None
+    gfrac = P.get("gfrac", 0.1)
+    for i in rnd.sample(range(n), n):
+        if best_c is not None and _time.time() - T0 > BUDGET * gfrac:
+            break
+        s = greedy(i)
+        c = full_cost(s)
+        if best_c is None or c < best_c:
+            best_c, best_seq = c, s
+    try:
+        for ws in WARM_STARTS:
+            if len(ws) == n and sorted(ws) == list(range(n)):
+                c = full_cost(ws)
+                if c < best_c:
+                    best_c, best_seq = c, list(ws)
+    except NameError:
+        pass
+
+    def obj(c):
+        return c[0] + epn * c[1]
+
+    def sa(seq, cost, tlimit):
+        cur = seq[:]
+        S = [None] * n
+        S[0] = S0
+        cc = build_states(cur, 0, S)
+        occ = obj(cc)
+        bs, bc = cur[:], cc
+        it = 0
+        tstart = _time.time()
+        dur = max(1e-6, tlimit - tstart)
+        temp = TEMP0
+        lr = _math.log(TEMP1 / TEMP0)
+        log = _math.log
+        rr = rnd.random
+        rint = rnd.randrange
+        while True:
+            it += 1
+            if (it & 127) == 0:
+                now = _time.time()
+                if now >= tlimit:
+                    break
+                temp = TEMP0 * _math.exp(lr * (now - tstart) / dur)
+            r = rr()
+            i = rint(n)
+            j = rint(n)
+            if i == j:
+                continue
+            new = cur[:]
+            if r < 0.6:
+                x = new.pop(i)
+                new.insert(j, x)
+            elif r < 0.9:
+                new[i], new[j] = new[j], new[i]
+            else:
+                if i > j:
+                    i, j = j, i
+                if j - i < 2:
+                    continue
+                new[i:j] = new[i:j][::-1]
+            p = i if i < j else j
+            lim = occ - temp * log(rr() + 1e-300)
+            nc = run_from(new, p, S[p], lim)
+            if nc is not None:
+                cur = new
+                cc = build_states(cur, p, S)
+                occ = obj(cc)
+                if cc < bc:
+                    bs, bc = cur[:], cc
+        if P.get("verbose"):
+            print("iters", it, bc)
+        return bs, bc
+
+    nrest = P.get("restarts", 1)
+    for r in range(nrest):
+        remaining = BUDGET - (_time.time() - T0)
+        if remaining <= 0:
+            break
+        s, c = sa(best_seq, best_c, _time.time() + remaining / (nrest - r))
+        if c < best_c:
+            best_c, best_seq = c, s
+
+    return workload.get_opt_seq_cost(best_seq), best_seq
+
+# EVOLVE-BLOCK-END
+
+def get_random_costs():
+    workload_size = 100
+    workload = Workload(WORKLOAD_1)
+
+    makespan1, schedule1 = get_best_schedule(workload, 10)
+    cost1 = workload.get_opt_seq_cost(schedule1)
+
+    workload2 = Workload(WORKLOAD_2)
+    makespan2, schedule2 = get_best_schedule(workload2, 10)
+    cost2 = workload2.get_opt_seq_cost(schedule2)
+
+    workload3 = Workload(WORKLOAD_3)
+    makespan3, schedule3 = get_best_schedule(workload3, 10)
+    cost3 = workload3.get_opt_seq_cost(schedule3)
+    print(cost1, cost2, cost3)
+    return cost1 + cost2 + cost3, [schedule1, schedule2, schedule3]
+
+
+if __name__ == "__main__":
+    makespan, schedule = get_random_costs()
+    print(f"Makespan: {makespan}")

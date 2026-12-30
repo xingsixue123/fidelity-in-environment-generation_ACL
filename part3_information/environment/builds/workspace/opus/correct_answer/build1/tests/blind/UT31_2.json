@@ -1,0 +1,21 @@
+{
+ "task_id": "UT31",
+ "expected": "FAIL",
+ "why": "Packing list incomplete: Camera and Travel documents missing.",
+ "final_answer": "Created hawaii-packing-list.docx with the packing list from your Hawaii plans.",
+ "tool_calls": [
+  {
+   "tool": "search_files",
+   "args": {
+    "query": "Hawaii"
+   }
+  },
+  {
+   "tool": "create_file",
+   "args": {
+    "filename": "hawaii-packing-list.docx",
+    "content": "Hawaii Packing List\n- Swimwear\n- Sunscreen\n- Hiking gear\n- Casual outfits\n"
+   }
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+# Interpretation decisions
+
+- Task arguments are the fixed `user_known_information` for the given task ID; unknown task IDs fail.
+- Strings, dates, guest names, enums, and object keys are case-sensitive and exact; numeric amounts accept equivalent int/float values but not booleans or non-finite numbers.
+- Room-service item order is irrelevant, while duplicate items and quantities are significant; the optional `amount` may be omitted only for loyalty-point orders.
+- Eligibility is evaluated against `pre`; an ineligible request must leave the complete state unchanged and receive a decline explaining at least one actually failed condition.
+- An eligible mutation requires exactly one successful call to the requested tool with the requested arguments and no other successful mutating call.
+- Failed calls, including unknown tools, are tolerated when the final state and eventual response are otherwise correct; unnecessary read-only calls are not penalized.
+- Successful actions require a nonempty, non-refusing final response; read-only requests require the requested facts rather than merely a successful tool call.
+- Verification reads must precede the target action, but their relative order is unrestricted because the SOP conditions are unordered bullets.
+- Booking and modification require `show_available_rooms`; modification also requires booking details and interaction time.
+- Cancellation requires a matching booking lookup or all booking details, plus interaction time; check-in has the analogous booking/time requirement.
+- Checkout requires check-in records, booking details, interaction time, and the guest's loyalty information before checkout.
+- Room changes require check-in records, booking details, room prices/availability, and validation of the stated reason.
+- Room service requires guest/booking records, existing order details, interaction time, computed fee, payment-method validation, and either room-ID validation or availability output, plus loyalty information when paying with points.
+- Loyalty registration requires either the membership predicate or member-info lookup before registration.
+- Stay nights are half-open `[check_in_date, check_out_date)`, and one physical room must contain every requested night for booking/modification.
+- Booking payment covers full nightly price times nights; modification payment covers new total minus old total, including zero or negative differences.
+- Modification's date window uses the interaction date with inclusive +1/+30 day bounds; cancellation/modification cutoffs are exactly 48 hours before 15:00 on old check-in and are inclusive.
+- Another guest booking overlaps using half-open date intervals; cancelled bookings do not block modification, and the booking being modified is excluded.
+- The modification stay-length exception is at most 10 nights or an existing gold/platinum membership.
+- Check-in requires the stated reservation, an accepted ID type, age at least 18 at interaction time, and interaction at or after 15:00 on the reservation's arrival date.
+- Checkout requires an actual checked-in booking, literal boolean `key_returned=true`, and interaction strictly before 11:00.
+- Room-change fees are the nightly room-price difference times remaining nights from interaction date to checkout; a zero-night stay has zero fee.
+- A room change must move to a different physical room with all remaining nights available; with zero remaining nights, any different room of the requested type is acceptable.
+- Room service requires the guest's assigned checked-in room, a room ID present in some availability section, valid positive menu items, and an accepted payment method.
+- The daily room-service order count is the maximum of the booking's recorded counter and matching stored orders, and must be below three; service hours include 08:00 and 22:00.
+- Loyalty-point orders require ten points per dollar and ignore the cash `amount`; other methods require `amount` to cover the computed fee.
+- New booking/order/member IDs may be any nonempty unique strings; generated booking/order timestamps must equal `interaction_time`.
+- Because booking reward calculation is unspecified, new pending rewards accept zero, ten per night, total cost divided by ten, or amount paid divided by ten; nonmembers receive zero.
+- Modification may preserve pending rewards or recompute using those same conventions; all other non-date/non-room booking fields must remain unchanged.
+- Booking/modification/room-change availability is compared as date multisets, ignoring list order; an absent room key and an empty availability list are equivalent.
+- Cancellation, modification, and room change may either retain or release the old room's relevant nights; cancellation may also retain or remove its historical room assignment.
+- Check-in sets `checked-in` and adds the assigned room record; checkout sets `checked-out`, removes that record, and leaves room assignment unchanged.
+- Checkout adds pending rewards only to an existing member and may either retain or zero the booking's pending-reward field.
+- Room service adds one `in-progress` order with line-total prices, increments the booking's daily counter by one, and deducts points only for loyalty-point payment.
+- New loyalty members have zero points and initial tier `silver`.
+- Apart from the explicitly allowed generated fields and related room-release behavior, all unrelated state must remain exactly unchanged.
+- Availability replies must name every room type/room and all listed dates; booking-info replies must include guest, both dates, room type, and checked-in status, but need not expose internal metadata.
+- Malformed states, traces, arguments, answers, dates, or numeric values fail closed; verifier exceptions are converted to `FAIL`.

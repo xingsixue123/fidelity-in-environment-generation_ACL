@@ -1,0 +1,17 @@
+{
+ "problem": "22",
+ "what": "outputs/<case>.out: the submitted program's output on test case <case> (input tests/<case>.in)",
+ "owner_points_per_case": {
+  "1": 60.18165,
+  "2": 60.182334,
+  "3": 60.181422,
+  "4": 60.183222,
+  "5": 60.183811,
+  "6": 60.181062,
+  "7": 60.18285,
+  "8": 60.180092,
+  "9": 60.181206,
+  "10": 60.181998
+ },
+ "owner_problem_score": 60.181965
+}

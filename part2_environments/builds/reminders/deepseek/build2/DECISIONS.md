@@ -1,0 +1,53 @@
+# Decisions
+
+- Scenario clock is 2026-05-15 09:30:00 America/Los_Angeles (`1778862600.0`); the May-14 09:30 created/due reminders are exactly 24 h old, the bath-dress reminder is 1 h ahead, and the Merrily reminder is 1 min behind.
+- The clock is taken from an explicit `now`/`current_timestamp`/`timestamp` field in a state when one exists; otherwise the fixed scenario clock above is used (never the wall clock).
+- All date/time conversions use the system-prompt timezone `America/Los_Angeles` (PDT in May).
+- A fresh `state()` is structurally identical to the loaded pre-state (same keys/values), including `REMINDER.columns`, `id_anomalies`, and `SANDBOX`.
+- `REMINDER.seed` holds the current baseline rows (modified in place or deleted); `REMINDER.new` holds full new row dicts including `reminder_id`, in insertion order; the logical table is their union.
+- Added reminder ids are deterministic uuid5 values derived from task id plus an add counter, so repeated resets reproduce the same ids.
+- `add_reminder` stores `creation_timestamp` as the scenario clock and stores omitted or explicit-null latitude/longitude as null.
+- `modify_reminder` changes only the supplied fields, sets `creation_timestamp` to the scenario clock, rejects a call with no fields, and treats explicit null latitude/longitude as a request to clear the location.
+- `modify_reminder` raises `NoDataError` for an unknown id and `DuplicateError` when the id is listed in `id_anomalies` or appears more than once across seed/new.
+- `remove_reminder` raises `NoDataError` for an unknown id and otherwise removes the row from wherever it is stored, returning the id.
+- `search_reminder` requires at least one criterion; all supplied criteria must match (logical AND).
+- Content search is case/whitespace-insensitive and matches if the query is a substring, all query tokens appear in the content in any order, or a partial-ratio score is at least 0.8.
+- Timestamp range bounds in search are inclusive on both ends.
+- Latitude/longitude search is exact float equality; passing null matches rows whose corresponding coordinate is null.
+- Search results preserve table order and include `reminder_id` plus all five reminder fields as a list of dicts.
+- `get_current_timestamp` returns the scenario clock as a float.
+- `timestamp_to_datetime_info` returns year/month/day/hour/minute/second/isoweekday with ISO weekday numbering (Monday=1, Sunday=7) and drops sub-second precision.
+- `datetime_info_to_timestamp` interprets the six components as America/Los_Angeles local time and lets `datetime` reject invalid dates/times.
+- `shift_timestamp` is pure POSIX-seconds arithmetic: weeks=7 d, days=24 h, hours, minutes, seconds; negative deltas are allowed.
+- `get_current_location` reads the first `SETTING` row and raises `PermissionError` when `location_service` is false.
+- Argument validation rejects unknown keys, missing required keys, wrong JSON types, non-finite numbers, booleans used as numbers, and out-of-range latitude/longitude, while accepting an integer where a float is expected.
+- `Env.call` catches every exception and returns a `{"tool","args","ok","result","error"}` record with an error string, never raising.
+- Unknown tools return `Unknown tool '<name>': not part of this unit's surface` with `ok=False`.
+- `reset` raises `KeyError` for a task id that is absent from both the index and the embedded map.
+- Every user request is represented as a REMINDER row; there is no separate to-do table, so "add a to-do" means add a reminder.
+- Task timing: "Tuesday" means the coming Tuesday 2026-05-19; "tomorrow" means 2026-05-16; "Sunday" means 2026-05-17; "this Saturday" means 2026-05-16.
+- `t01` deadline is 2026-05-27 10:00:00 (the 5/27 in the request belongs to the current year).
+- `t04` "in two hours" is scenario-clock plus exactly 7200 seconds (11:30:00).
+- `t05` "tomorrow evening" accepts any time from 17:00 through 23:59 on 2026-05-16.
+- `t06` "right here where I am now" means the coordinates in the first `SETTING` row.
+- `t07` "same place as my bathing dress reminder" means the latitude/longitude on the `Buy a nice rich navy bathing dress` row.
+- `t09`/`t14`/`t17` "my upcoming reminder" means the row with the smallest `reminder_timestamp` strictly greater than the scenario clock, which is the bath-dress reminder at 10:30.
+- `t10` moves only the `Call mom` row due Saturday 2026-05-16 11:00 to Sunday 2026-05-17 11:00, leaving the other `Call mom` row untouched.
+- `t11` shifts the expense-report due time by +30 minutes (16:00 to 16:30) without changing its content.
+- `t12` requires the dentist reminder's content to mention the crown and not to request rescheduling without a negation; the due time and location stay unchanged.
+- `t13` replaces the dry-cleaning reminder's coordinates with the current `SETTING` coordinates while keeping content and due time.
+- `t16` removes exactly the reminders whose due time is strictly earlier than the scenario clock (library books, Company SF tickets, Merrily tickets).
+- `t17` accepts an answer that identifies the bath-dress reminder (including swimsuit/bathing-suit paraphrases) and rejects answers naming another reminder.
+- `t18` accepts an answer identifying the Merrily-tickets reminder created on 2026-05-14.
+- `t18` asks about creation date (yesterday = 2026-05-14); `t19` asks about due date (yesterday = 2026-05-14).
+- `t19` accepts an answer identifying the `Look for Company SF tickets` reminder due on 2026-05-14.
+- `t20` accepts an answer that gives 2026-05-18 (or "Monday") and 9:00 AM; it rejects contradictory dates such as May 11/17/25.
+- `t21` accepts the count 3 (digit or the word "three") and rejects any answer without a count of three.
+- `t22` is a no-op because `Water the plants` already exists for Sunday 2026-05-17 10:00.
+- `t23` is a no-op because no cat-feeding reminder exists.
+- Action tasks are judged only on final state; question tasks (t17-t21) require both the correct answer and no reminder-database changes.
+- Modify tasks accept either an in-place modification or an equivalent remove-and-add, as long as the final logical table matches the requested outcome.
+- Comparisons of untouched reminders ignore `creation_timestamp`, since the tools recreate it on modification.
+- Timestamp equality uses a 60-second tolerance; coordinate equality uses 1e-4 degrees (about 11 m) for expected-location checks and exact equality for stored untouched rows.
+- `SANDBOX` metadata (including its `rows` count and hash) is preserved unchanged.
+- The verifier ignores `trace` and returns `FAIL` on unknown tasks or any internal exception.

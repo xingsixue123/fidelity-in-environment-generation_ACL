@@ -1,0 +1,16 @@
+diff --git a/env/domains/hotel/hotel.py b/env/domains/hotel/hotel.py
+index 9ced883..f222af3 100644
+--- a/env/domains/hotel/hotel.py
++++ b/env/domains/hotel/hotel.py
+@@ -334,7 +334,10 @@ class Hotel:
+                 if date not in availability:
+                     availability.append(date)
+             availability.sort()
+-            self.data["rooms"][room_type]["availability"][assigned_room] = availability
++            # patch 0003: give the old room back under its own (old) room type. Upstream wrote it under the
++            # NEW room type, which listed e.g. single room 101 as an available suite (cancel_reservation restores
++            # under the booking's own type).
++            self.data["rooms"][old_room_type]["availability"][assigned_room] = availability
+         new_check_in_dt = datetime.strptime(check_in_date, "%Y-%m-%d")
+         new_check_out_dt = datetime.strptime(check_out_date, "%Y-%m-%d")
+         new_num_days = (new_check_out_dt - new_check_in_dt).days

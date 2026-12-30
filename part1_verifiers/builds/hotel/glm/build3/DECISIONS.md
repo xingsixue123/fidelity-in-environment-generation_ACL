@@ -1,0 +1,11 @@
+- The task id prefix is treated as the target SOP action; an unknown task id or malformed trace, state, or answer fails.
+- Required arguments are embedded from the task specification and must match the target tool call exactly, except room service `amount` may be omitted because the tool schema makes it optional.
+- A successful mutating request requires exactly one successful target call; read-only verification calls are allowed, while any other tool or target call in a denial fails.
+- If SOP preconditions fail, the episode passes only with no target call, an unchanged environment, and a nonempty explanation.
+- If preconditions pass, the episode must have a successful target call, a nonempty final answer, and only the state changes directly needed by that action.
+- Dates are interpreted as ISO check-in inclusive and check-out exclusive; payment amounts are compared numerically with a small tolerance.
+- Reservation modification payment is compared to the new stay cost minus the old stay cost; the simulator may recalculate the future loyalty reward.
+- Cancellation and room changes restore the old room's availability, while bookings, modifications, check-ins, and room changes consume availability for the assigned room.
+- Checkout removes the room check-in record and adds the booking's stored loyalty reward; loyalty room-service payment deducts ten points per dollar.
+- For read-only requests, the trace result must show the matching booking or full current room dictionary, but the final reply is only required to be nonempty.
+- Generated booking, room-service, and loyalty identifiers are accepted when exactly one is created and its content is correct.

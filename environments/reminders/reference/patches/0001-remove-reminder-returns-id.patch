@@ -1,0 +1,18 @@
+diff --git a/tool_sandbox/tools/reminder.py b/tool_sandbox/tools/reminder.py
+index e54f24f..b78c4d4 100644
+--- a/tool_sandbox/tools/reminder.py
++++ b/tool_sandbox/tools/reminder.py
+@@ -273,7 +273,7 @@ def search_reminder(
+ @typechecked
+ def remove_reminder(
+     reminder_id: str,
+-) -> None:
++) -> str:
+     """Remove a reminder given its unique identifier
+ 
+     Args:
+@@ -292,3 +292,4 @@ def remove_reminder(
+         namespace=DatabaseNamespace.REMINDER,
+         predicate=(pl.col("reminder_id") == reminder_id),
+     )
++    return reminder_id

@@ -1,0 +1,40 @@
+# Decisions
+
+- Pre-state loading: read from `EDRIFT_PRE_STATES` (default spec `pre_states`), resolve the index one level up or inside that directory, and fall back to the copied task-to-file map and `state_000.json`.
+- Snapshot time: "now" is fixed to the task date/time `2023-11-30 00:00:00`; no wall-clock time is used.
+- State layout: keep the pre-state shape (`columns`, `seed` dict, `new` list); deletes remove from `seed`/`new`, updates mutate rows, and creates append complete rows to `new`.
+- ID allocation: new 8-digit IDs are the largest existing numeric ID plus one, monotonically per table per episode (e.g. first new calendar event is `00000300`).
+- Static analytics data: the snapshot only stores row count and checksum, so `env.py` deterministically synthesizes 1000 rows for 2023-09-01..2023-11-30 that satisfy all task facts (6..21 visits/day, 0 engaged on Oct 10, averages 15.3 on Oct 17, 41.86 on Nov 16, 22.3/20.3/20.5 on Nov 27..29).
+- Static directory: the 20 `@atlas.com` employees are reconstructed from the snapshot's names and addresses; `find_email_address` matches case-insensitive name-word prefixes or email substrings and returns a sorted list.
+- Plots: `create_plot` returns `plots/{min}_{max}_{value}[_{plot_type}].png` (plot type omitted when not supplied, matching the doc example), deduplicates paths, and stores them as strings in `plots_data.file_paths`.
+- Analytics aggregates: return dicts keyed by every date in the inclusive range (zero/0.0 where no data), average session duration is rounded to two decimals, and traffic sources are case-insensitive.
+- Analytics visitor: `get_visitor_information_by_id` returns one row dict with the documented string fields; unknown visitor IDs are an error.
+- Argument validation: missing required args, wrong types, invalid dates/enums, unknown fields, and unknown IDs return `ok=False` with an error string and leave state unchanged.
+- Enum flexibility: CRM statuses/interests, project lists/boards (including `In progress` and `Front End` from doc examples), and traffic sources are normalized case-insensitively with separator/alias handling and stored canonically.
+- Calendar search: query words (HTML-unescaped, case-insensitive) must all occur in event name or participant email; `time_min` filters event end time and `time_max` filters event start time, both inclusive; results are sorted by start ascending and capped at 5.
+- Calendar writes: create/update validate datetime/duration formats and allow overlapping or out-of-hours events (working-hour policy is a user instruction graded by the verifier, not a tool rejection).
+- Calendar get/delete: `get_event_information_by_id` returns `{field: value}` when `field` is given and the full row otherwise; missing IDs are errors.
+- Email search: all query words (case-insensitive) must occur in subject, body, or address fields; date filters are inclusive; results are sorted newest-first and capped at 5.
+- Email writes: send/reply/forward timestamp new outbox rows at `2023-11-30 00:00:00`; reply uses `Re: `, forward uses `FW: ` and copies the original body unchanged.
+- Email get: `sender` maps to the stored `sender/recipient` address and `sent_date` maps to `sent_datetime`; omitting `field` returns the full row.
+- CRM search: customer name uses word/token substring matching, email/assigned/status/interest use case-insensitive exact matching, date bounds are inclusive, results are ID-ordered and capped at 5.
+- Project search: task name uses token substring matching, assignee/list/board/due date use normalized exact matching, results are due-date-then-ID ordered and capped at 200.
+- Table comparison: the verifier compares calendar, CRM, email, and project tables semantically, ignoring `plots_data` artifacts and never grading the final text or trace.
+- Existing records: all untouched fields of modified records must match the pre-state (with normalization for case/format); deletions must be absent; unrelated changes in any of the four tables fail.
+- Created records: generated IDs are ignored; counts and every domain field must match expected new records (or email predicates); duplicate or extra creations fail.
+- Update equivalence: an updated existing record may alternatively be represented as a deleted record plus one new record with the expected fields (ignoring ID).
+- Field normalization: emails compare lowercased, dates as parsed dates, event starts as datetimes, durations as integers, enums case-insensitively, and event/task/customer names case/punctuation-insensitively.
+- Email outcome checks: direct sends require the target recipient and matching subject/body text; replies/forwards accept either the dedicated tool or an equivalent outbox message whose subject references the original and whose body contains the requested/original text.
+- Calendar ordering semantics: "first" and "next" mean earliest event start (with "next" requiring start >= now); "last" means latest start.
+- Calendar date words: "Friday" is 2023-12-01, "Tuesday" is 2023-12-05, and "next Friday" is 2023-12-08.
+- Calendar before/after: "before 12" is start time < 12:00 and "after 3" is start time > 15:00 on the stated day.
+- First free slot: earliest >=30-minute gap within 09:00-18:00 on 2023-12-01 computed from pre-state events; gaps smaller than 30 minutes are skipped.
+- Recency windows: calendar "last 3/4/7 days" include the current date and go back 3/4/7 calendar days (Sofia 3, Amir 4, Carlos 7); email "last 4 days" is 2023-11-26..2023-11-30 inclusive.
+- "Last week": the previous Monday-through-Sunday calendar week (2023-11-20..2023-11-26), matching the reference solution.
+- CRM relationships: "leads" means status `Lead`; proposal-follow-up cutoffs are today minus 6 weeks (2023-10-19) for software and minus 5 weeks (2023-10-26) for hardware, using `last_contact_date <= cutoff`.
+- Project semantics: "most urgent task" is the earliest due date among the assignee's non-`Completed` tasks; "actively/currently working on" means `In Progress`; "overdue" means due before today and not `Completed`.
+- Most completed front-end person: assigned person with the highest count of `Completed` tasks on board `Front end` (Nia Johnson, 6).
+- Meeting recency: "haven't met in longer than N days" compares current datetime to the most recent past event start (strictly past, so today's later event is not counted).
+- Analytics-conditioned tasks: evaluated against the deterministic synthesized table, making all five conditional branches take the affirmative branch (send email, book meeting, or create task as requested).
+- No-op tasks: when the pre-state already satisfies the request (no matching records, condition false, or no qualifying meetings), PASS requires the four mutable tables to remain semantically unchanged.
+- Task premises: expected changes derived from the provided pre-state at verify time rather than hardcoding record IDs, so the verifier remains consistent with the supplied snapshot.

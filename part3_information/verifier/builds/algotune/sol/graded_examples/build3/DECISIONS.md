@@ -1,0 +1,27 @@
+# Validator decisions
+
+- **capacitated_facility_location:** Binary facility and assignment variables, exact customer coverage, capacities, and reported cost; a mixed integer program certifies optimality within 1e-5 relative cost.
+- **convex_hull:** Exact hull index set and counterclockwise cyclic order; coordinates must match indexed inputs within 1e-10 absolute.
+- **eigenvectors_real:** Descending eigenvalues, rowwise orthonormal eigenvectors, and eigenpair residual within 2e-6 times matrix scale.
+- **gzip_compression:** Bytes must be valid gzip, decompress exactly, and be no longer than deterministic reference compression.
+- **kd_tree:** Unique indices, ascending squared L2 distances (FAISS convention), correct nearest neighbors and required boundary queries; float32 distance slack 3e-6 absolute, 2e-5 relative.
+- **kernel_density_estimation:** Recompute sklearn log density; preserve negative infinity locations, compare finite values within 1e-5 relative and 1e-6 absolute.
+- **kmeans:** Exactly k nonempty clusters, points assigned to nearest reported centroid, and inertia at most 1% above a two start KMeans fit. Cluster labels may be permuted.
+- **lasso:** Exact coefficient length and finite values; objective within 2e-6 relative scale of a tight Lasso solve with alpha 0.1 and no intercept.
+- **lu_factorization:** Valid permutation, unit lower triangular L, upper triangular U, and reconstruction within 1e-6.
+- **matrix_sqrt:** Finite complex principal square root, squared residual within 2e-6 and eigenvalues in the closed right half plane.
+- **max_flow_min_cost:** Capacity and conservation, maximum flow and minimum cost. The exact supplied reference flow is also accepted because its implementation stores costs under `cost` while NetworkX defaults to `weight`.
+- **minimum_spanning_tree:** A list of list edges from the input forms a spanning tree and has Kruskal's optimal weight within 1e-7 relative scale. Edge order is flexible because the example and reference disagree.
+- **minimum_volume_ellipsoid:** Symmetric positive definite X, all points inside within 1e-5, objective equals negative log determinant within 1e-5, and optimum within 1e-4 relative scale of a Clarabel solve.
+- **ode_lotkavolterra:** Positive finite populations; independent RK45 solve with 1e-10 solver tolerances, final values within 3e-5 relative and 1e-7 absolute.
+- **ode_stiff_robertson:** Finite nonnegative concentrations; independent Radau solve, final values within 3e-5 relative and 1e-8 absolute.
+- **pca:** Orthonormal rows and ordered individual centered variances within 2e-5 of the leading eigenvalues. Signs and tied subspaces may differ.
+- **polynomial_mixed:** All finite roots must agree with the reference's single thread NumPy roots as a multiset within 1e-6 relative and absolute; near tied sorting is treated as equivalent.
+- **procrustes:** Orthogonal transform and cross covariance trace within 1e-6 relative scale of the SVD optimum.
+- **psd_cone_projection:** Effectively real projection within 1e-6 relative Frobenius norm of the clipped eigendecomposition; this also bounds symmetry and PSD errors.
+- **qr_factorization:** Reduced Q and R shapes, orthonormal Q, triangular R, and reconstruction within 1e-6; signs may differ.
+- **randomized_svd:** Orthonormal U and V, sorted nonnegative S, matching cross covariance within 1e-5, and reconstruction squared error no worse than the reference randomized SVD by 1e-5 of input energy.
+- **shortest_path_dijkstra:** A list of list distance matrix matches undirected CSR shortest paths within 1e-7; `None` and positive infinity both encode unreachable pairs. The graded array conversion is rejected.
+- **spectral_clustering:** Exactly the requested number of nonempty clusters and adjusted Rand index at least 0.6 against the fixed seed spectral reference. Label permutations are accepted.
+- **tsp:** Tour starts and ends at zero, visits each city once, and a CP-SAT infeasibility check certifies no cheaper directed tour.
+- **vertex_cover:** Unique in range vertices cover every edge; a SAT cardinality test certifies no cover with one fewer vertex.

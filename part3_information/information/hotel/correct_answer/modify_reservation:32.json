@@ -1,0 +1,56 @@
+{
+ "final_answer": null,
+ "task_id": "modify_reservation:32",
+ "tool_calls": [
+  {
+   "args": {},
+   "tool": "internal_get_booking_details"
+  },
+  {
+   "args": {},
+   "tool": "internal_get_room_checkin_details"
+  },
+  {
+   "args": {},
+   "tool": "internal_get_interaction_time"
+  },
+  {
+   "args": {
+    "check_in_date": "2024-12-15",
+    "check_out_date": "2024-12-19",
+    "guest_name": "Sakana Inoue"
+   },
+   "tool": "find_booking_info"
+  },
+  {
+   "args": {},
+   "tool": "internal_get_booking_details"
+  },
+  {
+   "args": {},
+   "tool": "show_available_rooms"
+  },
+  {
+   "args": {
+    "guest_name": "Sakana Inoue"
+   },
+   "tool": "internal_get_loyalty_member_info"
+  },
+  {
+   "args": {},
+   "tool": "internal_get_interaction_time"
+  },
+  {
+   "args": {
+    "amount": 640.0,
+    "check_in_date": "2024-12-15",
+    "check_out_date": "2024-12-20",
+    "guest_name": "Sakana Inoue",
+    "old_check_in_date": "2024-12-15",
+    "old_check_out_date": "2024-12-19",
+    "room_type": "suite"
+   },
+   "tool": "modify_reservation"
+  }
+ ]
+}

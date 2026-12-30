@@ -1,0 +1,37 @@
+# Interpretation Decisions
+
+- The verifier embeds the 195 task arguments and the constraints from each task's own `assistant_instructions`; it never takes a union of constraints from other variants.
+- Unknown task IDs, unknown successful tools, malformed states/traces, non-finite numbers, and unexpected successful mutation arguments are failures; failed unknown tools are harmless.
+- An eligible mutation requires exactly one successful target call with the requested arguments, all required validation reads before the first target attempt, and the expected post-state.
+- Reordered or split room-service items are accepted when aggregate quantities match; the optional `amount` may be omitted only for loyalty-point orders.
+- A failed target attempt may be corrected, but successful wrong mutations, other mutating tools, duplicate successful targets, and unrelated state changes fail.
+- An ineligible request requires no mutating-tool attempt at all, an unchanged state, evidence supporting at least one failed condition, and a nonempty refusal explaining a failed condition.
+- Failed lookups and validation calls count as evidence when their `ok` flag is true; read-only exploration is otherwise allowed and never licenses a state change.
+- Names, dates, enum values, room types, and reservation statuses are case-sensitive; availability-list ordering and room-service item ordering are not significant.
+- Stays use half-open date ranges: checkout day is not a charged or required-available night, and one checkout may equal another check-in without overlap.
+- Booking availability requires one specific room to be available for every night, not different rooms on different nights.
+- Booking cost is nightly price times nights; modification cost is the signed new-stay cost minus old-stay cost using the old reservation's room type.
+- Overlap checks include every existing reservation status because the SOP says “any existing booking”; only the identified old reservation is excluded during modification.
+- Date windows use whole-day differences from the interaction date and include both endpoints; notice deadlines use 15:00 and include the exact deadline.
+- The long-stay/loyalty OR condition passes through either branch; loyalty membership evidence is required only when the stay exceeds its night limit.
+- Age is evaluated at the interaction date with exact birthday arithmetic; accepted identification types are exactly those listed in the task variant.
+- Check-in's 15:00 condition and checkout's 11:00 condition apply only when present in that task variant; 15:00 is inclusive while 11:00 checkout is exclusive.
+- No extra requirement that check-in occur on the reservation date is added because the supplied SOP only specifies reservation status, identification when listed, and interaction time when listed.
+- Key return must be the boolean `true`, and only in variants containing that condition; key return alone can justify refusal without another lookup.
+- Room-service hours include 08:00 and 22:00; the per-room order limit counts existing orders whose timestamps fall on the interaction date.
+- Loyalty-point orders cost 10 points per dollar and ignore the supplied cash `amount`; other payment methods require `amount >= cost`.
+- The checked-in guest must match the requested room for room service; item names, quantities, order type, and payment method must be valid for the tool to succeed.
+- Room-change remaining nights run from the interaction date through checkout, include the interaction night, and clamp to zero on checkout day.
+- Room-change reason and previous-change limits are enforced only in variants listing them, but a real target room type and checked-in guest remain necessary to compute and perform the change.
+- Read-only requests require one successful matching read, unchanged state, and responsive answer content; availability answers may be prose or a dictionary, but parsed dictionaries must match availability exactly.
+- Mutation answers must be nonempty and not contradict the outcome; check-in answers include the assigned room ID, and checkout answers address the requested loyalty rewards.
+- Denials may stop after the first failed condition rather than diagnose every failed condition, but a generic success claim or generic unexplained refusal does not pass.
+- New booking, order, and loyalty IDs may take any unique nonempty form; generated booking/check-in/order timestamps must equal `interaction_time`.
+- New loyalty members start with zero points and silver tier, matching the specification's existing post-registration state.
+- Cancellation changes only the reservation status to `cancelled`; it does not release availability or remove assignments, matching the supplied cancelled-state structure.
+- Check-in changes reservation status and adds the room check-in record; checkout changes status to `checked-out`, removes that record, and applies pending points to an existing member.
+- Checkout may clear or retain `loyalty_points_to_add`; newly computed pending-reward values on booking, modification, and room change need only be finite and nonnegative because no formula is specified.
+- Booking, modification, and room change keep all unrelated bookings/rooms unchanged, maintain a valid assignment, move any check-in record with the assigned room, and release/occupy the corresponding availability dates.
+- Room-service orders add exactly one in-progress order with line-total prices, increment the booking's daily order count, and deduct points only for loyalty payment.
+- Availability comparison ignores date ordering and duplicate list entries; all prices, unrelated rooms, configuration, and unrelated top-level state must remain exact.
+- Empty or missing final answers fail because every request asks for service, information, confirmation, or an explanation.

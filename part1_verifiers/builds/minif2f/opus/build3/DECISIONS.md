@@ -1,0 +1,42 @@
+# Formalization decisions
+
+- aime_1994_p3: "remainder of f(94) mod 1000" presupposes f(94) is an integer, so the conclusion is `∃ k : ℤ, f 94 = k ∧ k % 1000 = 561` (integrality plus remainder).
+- algebra_cubrtrp1oncubrtreq3_rcubp1onrcubeq5778: `r^(1/3)` is `Real.rpow`, which is not the real cube root for r < 0 (it gives |r|^(1/3)·cos(π/3)), and that spurious branch makes the statement false. With the real cube root, the hypothesis already forces r > 0 (c + 1/c ≤ -2 for c < 0), so `0 ≤ r` is implied by the problem; adding it does not weaken the problem.
+- amc12a_2020_p10: Lean's `logb` is total (log 0 = 0), so n = 1 satisfies the bare equation (0 = 0) and has digit sum 1. For log₂(log₁₆ n) and log₄(log₄ n) to be defined, the inner logs must be positive, so I added `0 < logb 16 n` and `0 < logb 4 n` as hypotheses. The given uniqueness is used as a hypothesis ("any such n"), not stated in the conclusion.
+- amc12a_2020_p7: stated geometrically instead of as a precomputed area formula, because a formula would assume the key step. Cube n (n = 1..7) has edge n (volume n³) and is the axis-aligned box `Icc (c n) (c n + n)` in `Fin 3 → ℝ`. Cubes are stacked in order of decreasing volume: cube n's bottom is at cube (n+1)'s top height, and its horizontal extent lies inside cube (n+1)'s. The horizontal offsets are otherwise arbitrary. The surface area including the bottom is the 2-dimensional Hausdorff measure of the frontier of the union. `Fin 3 → ℝ` carries the sup metric, and on axis-aligned planes μH[2] equals ordinary area (`hausdorffMeasure_pi_real` plus isometric embedding). Cubes rotated about the vertical axis are not modelled.
+- amc12a_2021_p18: f : ℚ → ℝ, with the functional equation required only for positive a, b. For "which of the following" I state the property of the chosen option, f(25/11) < 0.
+- amc12a_2021_p25: f is defined on positive n by d(n)/n^(1/3), using `(Nat.divisors n).card`. N is given as a positive integer with f(n) < f(N) for every positive n ≠ N; the existence and uniqueness stated in the problem are used as a hypothesis.
+- amc12a_2021_p9: computed in ℤ so that `3^128 - 2^128` is not truncated subtraction.
+- amc12b_2002_p4: "is an integer" is `∃ m : ℤ, (sum in ℚ) = m`. The conclusion is the negation of option (E): `¬ (84 < n)`.
+- imo_1982_p1: "f(m+n) - f(m) - f(n) = 0 or 1" is evaluated in ℤ to avoid ℕ truncation, and is required only for positive m, n (f is defined on the positive integers). f 0 is unconstrained.
+- mathd_algebra_158: the five consecutive even integers are a, a+2, …, a+8 with a : ℤ and `Even a`. The first 8 odd counting numbers are 2k+1 for k < 8.
+- mathd_numbertheory_343: "odd integers between 0 and 12" is `filter Odd (Ioo 0 12)`.
+- mathd_numbertheory_618: p is ℤ-valued (no truncated subtraction). "Smallest positive n with a common factor > 1" is `IsLeast {n | 0 < n ∧ 1 < gcd (p n) (p (n+1))} 41`.
+- amc12_2000_p6: "which could be obtained" becomes existence: two distinct primes in (4, 18) with pq - (p + q) = 119, computed in ℤ.
+- amc12a_2008_p25: the recurrence holds for n ≥ 1, with indices as in the problem. Option (D) is written as its value 1/2^98.
+- amc12a_2020_p15: "greatest distance" is `IsGreatest` of the set of `dist a b` with a ∈ A and b ∈ B.
+- amc12a_2021_p22: "the roots of P are cos(2π/7), cos(4π/7), cos(6π/7)" is stated as equality of P's real zero set with those three numbers. They are distinct, so this forces P = ∏(x - rᵢ).
+- amc12b_2020_p21: the count is `Set.ncard` of the solution set in positive naturals. Division and the equation are taken in ℝ, and the floor is `Int.floor` cast to ℝ.
+- amc12b_2020_p22: "maximum value" is `IsGreatest` of the range of the function over ℝ (real exponents, rpow with positive bases).
+- imo_1962_p2: Lean's `sqrt` is 0 on negatives, so without domain conditions every x < -1 would spuriously satisfy the inequality. The solution set therefore includes the definedness conditions 3 - x ≥ 0, x + 1 ≥ 0 and √(3-x) - √(x+1) ≥ 0, and is stated as a set equality with `Ico (-1) (1 - √127/32)`.
+- imo_1974_p3: "any integer n ≥ 0" is n : ℕ.
+- mathd_algebra_113: "the value of x giving the minimum" is an iff: x minimizes the quadratic ↔ x = 7. This covers both existence and uniqueness of the minimizer.
+- mathd_algebra_129, mathd_algebra_263 ("solve" / "find"): stated as iff (equation ↔ a = -2, resp. y = 10). No extra a ≠ 0 or domain hypothesis is needed: a = 0 and 19 + 3y < 0 do not satisfy the Lean equations.
+- mathd_algebra_139: ⋆ is a function s : ℝ → ℝ → ℝ whose defining equation is assumed only where the expression is defined (a, b ≠ 0, a ≠ b).
+- mathd_algebra_170: count is `Set.ncard` of integers x with |x - 2| ≤ 5.6, with the inequality evaluated in ℝ.
+- mathd_algebra_289: the quadratic equations are in ℤ (no truncation). k and t are positive, both satisfy the equation, and t < k, which makes them the two solutions. m and n are prime.
+- mathd_algebra_313: the variables are named V, I, Z as in the problem, and the imaginary unit is written `Complex.I`.
+- mathd_algebra_332: geometric mean is `√(x*y) = √19`, with no positivity assumed because the problem only says "real numbers".
+- mathd_algebra_354: an arithmetic sequence a : ℕ → ℝ (a(n+1) = a(n) + d for n ≥ 1, 1-indexed terms).
+- mathd_algebra_342: the series has first term a and difference d. "Sum of the first N terms" is Σ_{k<N} (a + k d).
+- mathd_algebra_412: "their difference is 11" is |x - y| = 11 and "the larger number" is max x y. This is symmetric and does not presuppose which variable is larger.
+- mathd_numbertheory_222: the two numbers are naturals a, b with a = 120.
+- mathd_numbertheory_227: the family is indexed by Fin n with Angela A : Fin n. Each cup has coffee c i > 0 and milk m i > 0 with c i + m i = 8. Angela's milk is (Σ m)/4 and her coffee is (Σ c)/6. The vague "amounts varied from cup to cup" is not encoded (dropping it only strengthens the statement).
+- mathd_numbertheory_233: b : ℕ with 24 b ≡ 1 [MOD 11²] and b ≤ 11² - 1, which is the required residue range.
+- mathd_numbertheory_447: "multiples of 3 between 0 and 50" is `filter (3 ∣ ·) (Ioo 0 50)`. The units digit is k % 10.
+- mathd_numbertheory_451: the set of nice numbers in {2010..2019} is a Finset S characterized by an iff, because the defining ∃ m is not decidable for `Finset.filter`.
+- mathd_numbertheory_483: the Fibonacci sequence is given explicitly (a 1 = a 2 = 1 and the recurrence for n ≥ 1) so that the problem's 1-indexing is literal.
+- mathd_numbertheory_5: stated over ℤ ("integer"), with perfect square/cube meaning ∃ integer root, as `IsLeast`.
+- mathd_numbertheory_711: "least possible value of m + n" is `IsLeast` of the set of attainable sums.
+- mathd_numbertheory_728: computed in ℤ (`%` is the nonnegative remainder) to avoid ℕ truncation.
+- numbertheory_fxeq4powxp6powxp9powx_f2powmdvdf2pown: f : ℕ → ℕ, since only natural arguments 2^m occur.

@@ -1,0 +1,3 @@
+module RefModule(input [1:0] d0,d1,d2,d3,sel,output [1:0] mux_out);
+ assign mux_out=(sel==0)?d0:(sel==1)?d1:(sel==2)?d2:d3;
+endmodule

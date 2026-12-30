@@ -1,0 +1,50 @@
+- `aime_1994_p3`: Keep f real-valued, as specified; express the remainder by x − 1000·floor(x/1000), without assuming that all values of f are integers.
+- `algebra_cubrtrp1oncubrtreq3_rcubp1onrcubeq5778`: Represent the real cube root by its unique real solution s³ = r; this handles negative reals correctly without treating a fractional real power as a signed cube root. The equation excludes s = 0.
+- `algebra_ineq_nto1onlt2m1on`: Use a natural positive index and real division and exponentiation, so 1/n is not truncated.
+- `amc12a_2020_p10`: The outer logarithms require their inner logarithms to be positive, equivalently n > 1; this excludes the spurious n = 1 solution created by totalized log. Sum the decimal digits of any admissible solution.
+- `amc12a_2020_p7`: The given volumes give side lengths 1 through 7. Sum all six faces of each cube and subtract twice each contact area k² for k = 1 through 6; the bottom remains included and face containment makes placement irrelevant.
+- `amc12a_2021_p18`: Use a real-valued function on rationals with every condition restricted to positive arguments; values outside the stated domain are irrelevant. State the selected option’s negativity, as requested.
+- `amc12a_2021_p25`: Expand f using the cardinality of Nat.divisors and the positive real cube root. The hypothesis states the given strict global maximum over positive integers; the conclusion is its decimal digit sum.
+- `amc12a_2021_p9`: Index the seven displayed factors by k = 0 through 6; natural subtraction on the right is exact because 3¹²⁸ ≥ 2¹²⁸.
+- `amc12b_2002_p4`: Interpret “is an integer” by an integer witness for the rational sum. Since the question asks which assertion is not true, negate the chosen assertion n > 84.
+- `imo_1982_p1`: Extend the positive-integer domain arbitrarily at zero. Express the difference being 0 or 1 by addition equalities, avoiding truncated natural subtraction that would weaken the condition.
+- `induction_pord1p1on2powklt5on2`: Use the inclusive interval 1 through n and real-valued factors and bound.
+- `induction_prod1p1onk3le3m1onn`: Use the inclusive interval 1 through n and real division; positivity excludes the undefined informal denominator n = 0.
+- `mathd_algebra_158`: Let a be the smallest even integer, so the five integers are a + 2k for k = 0,…,4. The first eight odd counting numbers are 2k + 1 for k = 0,…,7; a may initially be negative.
+- `mathd_algebra_275`: Both the fourth root and the variable exponents use real powers; their fixed positive base needs no additional domain assumption.
+- `mathd_algebra_314`: Use natural exponents because the specified exponent parameter is 11, and real arithmetic for the fractions.
+- `mathd_algebra_342`: Parameterize the arithmetic series by its first term a and common difference d, with zero-based offsets inside each sum.
+- `mathd_numbertheory_343`: The odd integers between 0 and 12 are 2k + 1 for k = 0,…,5; the units digit is the natural remainder modulo 10.
+- `mathd_numbertheory_618`: A common factor greater than 1 is equivalent to gcd > 1. IsLeast includes that 41 qualifies and that no smaller positive integer qualifies; n² − n is nonnegative on naturals, so subtraction is exact.
+- `algebra_sum1onsqrt2to1onsqrt10000lt198`: Use an inclusive natural index interval and real square roots and reciprocals.
+- `amc12_2000_p6`: “Could be obtained” asks for existence of two distinct primes in the stated range giving the selected value, not a universal value for every pair. Compute the difference in integers.
+- `amc12a_2008_p25`: Use one-based sequence indices, restrict the recurrence to n ≥ 1, and expand the point equality into its two coordinate equations. Option D is 1/2⁹⁸.
+- `amc12a_2020_p15`: Use the standard Euclidean metric on ℂ. IsGreatest on the set of distances asserts both the bound and an attaining pair of roots.
+- `amc12a_2021_p14`: Keep the two inclusive index ranges distinct and use the entire powered expressions as logarithm bases and arguments.
+- `amc12a_2021_p22`: State that each listed cosine is a root by evaluation. These three fixed roots are distinct, so for the monic cubic this fully expresses the given roots without extra multiplicity assumptions.
+- `amc12b_2020_p21`: Count the full set of positive natural solutions with Set.ncard, using real division and integer floor. A positive ncard also entails finiteness, so no cutoff or finiteness hypothesis is assumed.
+- `amc12b_2020_p22`: Real powers are required for arbitrary real t. IsGreatest of the full range asserts both the upper bound and that the maximum is achieved.
+- `imo_1962_p2`: Give an iff describing the entire solution set and explicitly require all three square-root radicands to be nonnegative; totalized real sqrt must not introduce solutions outside the informal domain. Ico closes −1 and excludes the upper endpoint.
+- `imo_1974_p3`: Natural n represents exactly the nonnegative integer domain; range (n + 1) includes both k = 0 and k = n.
+- `mathd_algebra_113`: Characterize all minimizers by an iff, establishing both that 7 minimizes the expression and that it is the only minimizing input.
+- `mathd_algebra_129`: Represent powers with exponent −1 as reciprocals over ℝ; the equation itself excludes a = 0, so no extra nonzero hypothesis is needed.
+- `mathd_algebra_139`: Expand the defined star operation at a = 3 and b = 11 using rational arithmetic, so subtraction and the resulting common fraction are exact.
+- `mathd_algebra_170`: Count integer inputs while evaluating the inequality over ℝ; encode the decimal 5.6 exactly as 28/5.
+- `mathd_algebra_263`: The positive square-root value forces the radicand into its ordinary domain, so totalized sqrt creates no additional solution.
+- `mathd_algebra_289`: Take positive roots and prime coefficients in ℕ but evaluate the polynomial equations in ℤ; natural subtraction would otherwise make the root hypotheses incorrect.
+- `mathd_algebra_313`: Use ℂ throughout and distinguish the current variable I from the imaginary unit Complex.I.
+- `mathd_algebra_332`: Express the geometric mean by sqrt(xy). Its positive specified value and the positive arithmetic mean already force both numbers positive, so no extra sign hypotheses are imposed.
+- `mathd_algebra_354`: Parameterize the arithmetic sequence by first term a and common difference d; the 7th, 11th, and 21st terms have offsets 6, 10, and 20.
+- `mathd_algebra_412`: The two numbers are unlabeled; use absolute difference and max so that either ordering has the same meaning.
+- `mathd_numbertheory_222`: Represent the unknown number by a natural integer; the nonzero lcm already excludes zero. Substitute the given other number 120 directly into gcd and lcm.
+- `mathd_numbertheory_227`: Model every family member’s positive coffee and milk amounts explicitly, with Angela indexed by a : Fin n. Her index guarantees a nonempty family; the two fractions refer to the corresponding family totals. “Varied” permits different mixtures without asserting pairwise distinctness.
+- `mathd_numbertheory_233`: Use a natural representative and the strict bound b < 11², equivalent to the requested inclusive range 0,…,11² − 1.
+- `mathd_numbertheory_447`: Sum units digits of multiples strictly between 0 and 50; including endpoint zero would add zero and 50 is not a multiple of 3.
+- `mathd_numbertheory_451`: Define niceness by an unrestricted positive witness m, exactly four positive divisors, and their sum. Filter the ten candidate numbers and sum each nice number once; local classical decidability imposes no witness bound.
+- `mathd_numbertheory_457`: IsLeast asserts that 17 satisfies the factorial divisibility condition and that no smaller positive integer does.
+- `mathd_numbertheory_483`: Mathlib’s Fibonacci function has fib 0 = 0 and fib 1 = fib 2 = 1, so fib 100 is exactly the stated sequence’s 100th term.
+- `mathd_numbertheory_5`: Use integer witnesses for being a perfect square and cube; IsLeast includes both that 64 qualifies and that every qualifying integer greater than 10 is at least 64.
+- `mathd_numbertheory_711`: Minimize over the full set of attainable sums, with the stated positivity, gcd, and lcm constraints. IsLeast requires an attaining pair as well as the lower bound.
+- `mathd_numbertheory_728`: Use integer subtraction and the canonical nonnegative remainder modulo 7.
+- `numbertheory_2pownm1prime_nprime`: Use natural primality; the subtraction 2ⁿ − 1 is exact since 2ⁿ ≥ 1.
+- `numbertheory_fxeq4powxp6powxp9powx_f2powmdvdf2pown`: Use the natural-number restriction of the defined exponential expression, which contains all inputs involved in the requested divisibility, and retain both positive-index hypotheses.

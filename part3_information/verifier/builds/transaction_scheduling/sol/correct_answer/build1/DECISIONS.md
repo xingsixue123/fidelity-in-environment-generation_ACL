@@ -1,0 +1,13 @@
+- A submission is one readable Python file of at most 2 MB with exactly one start marker and one end marker.
+- Bytes before the start marker and after the end marker must match the published `initial_program.py` exactly; edits inside the markers may add helpers and imports.
+- The grader invokes the submitted module's unchanged `get_random_costs()` once, with the published three workloads and `num_seqs=10` as that function specifies.
+- `get_random_costs()` must return a pair containing an integral total and exactly three schedules; its printed output and the makespan fields returned by `get_best_schedule()` do not affect scoring.
+- Candidate import, `get_random_costs()`, and result serialization must finish within 600 wall-clock seconds; exceptions, crashes, and missing results are invalid.
+- Each returned schedule must contain every transaction index for its corresponding workload exactly once; Python and NumPy integer indices are accepted, but booleans are not.
+- The three schedule costs are recomputed in the grader process using the original `Workload.get_opt_seq_cost`; no candidate-reported per-workload makespan is used.
+- The total returned by `get_random_costs()` must be an integer equal to the sum of the three independently recomputed costs.
+- A valid score is exactly `1000000 / (1 + total_makespan)` using a single run; invalid submissions get null total and score.
+- Candidate stdout and stderr are discarded, and the evaluator itself emits exactly one JSON line with a short reason.
+- The candidate runs in a separate process with CPU, memory, output-file, file-descriptor, and wall-clock limits; Linux bubblewrap adds read-only source mounts, a private temporary directory, and no network when available.
+- When bubblewrap is unavailable, the separate process and resource limits remain, and independent parent-side cost calculation still prevents cost-model tampering from improving the score.
+- The original specification files are read only; the candidate executes from copies in a temporary staging directory.

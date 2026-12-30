@@ -1,0 +1,37 @@
+# Verifier interpretation decisions
+
+- The "current" instant for every task is `2023-11-30 00:00:00`, exactly as stated in every user prompt; all relative-date reasoning uses that instant.
+- A state table is read as `seed` overlaid by `new` (records keyed by their id field); rows absent from the result are treated as deleted, and records carrying a truthy `deleted`/`removed` marker are also treated as deleted.
+- Only the columns declared by the pre-state table are compared; extra bookkeeping keys are ignored.
+- A task passes on end state only; the final answer text is not graded (no task's `pass_means` requires specific wording).
+- Unrequested side effects count as failure: tables that the task did not ask to touch must be equivalent in the effective state, and requested table changes must be exactly the requested set (no extra updates, deletions or creations).
+- "First event/meeting" and "last event" mean smallest/largest `event_start` on that date, with event id as a deterministic tie-breaker.
+- "Next X" means the earliest matching event whose start is strictly after the current instant; past occurrences and events earlier today are excluded.
+- Weekday references ("Friday", "Tuesday") mean the next occurrence strictly after today: Friday = 2023-12-01, Tuesday = 2023-12-05.
+- "Before 12" selects events whose start time is before 12:00; "after 3" selects events whose start time is strictly after 15:00 (so the 13:30-15:00 Tuesday event is not selected).
+- "Push back by 1.5 hours" delays the start by 90 minutes and leaves the duration unchanged.
+- All created or moved meetings must satisfy the prompt's 09:00-18:00 rule (start not before 9am, end not after 6pm); overlap with existing meetings is allowed when the user explicitly gives the time.
+- "Met with X in the last N days" means any calendar event whose participant is X and whose start is in the inclusive interval [now - N days, now].
+- "Tomorrow" means 2023-12-01.
+- "First free slot" means the earliest minute-resolution working-hours interval of the required duration on or after tomorrow that does not overlap any existing event; weekends are skipped.
+- Calendar/email/CRM/project records are matched by full name where a full name is given, and by employee first name otherwise; employee addresses are derived from `@atlas.com` addresses already present in the pre-state.
+- Status, product-interest, list-name and board comparisons are case-insensitive and whitespace-normalised.
+- "Leads" means records with status `Lead`; "customers" without a status qualifier means records of any status.
+- CRM "qualifed or in proposal" means status in {`Qualified`, `Proposal`}.
+- "In review", "in progress", "completed" and "backlog" mean the project lists with those names.
+- "Currently working on" / "actively working on" means list `In Progress`.
+- "Most urgent task" means the non-`Completed` task with the earliest due date (task id breaks ties); reassigning an already-completed task is not accepted.
+- Stale proposals ("haven't responded to a proposal for product P in N weeks") are `Proposal` records for product P whose `last_contact_date` is on or before today minus 7*N days.
+- Email "last N days" means inbox messages whose sent date is in [today - N days, today] (inclusive) and whose sent time is not in the future; "from X" means X is the sender.
+- "Last week" means the previous calendar week, Monday 2023-11-20 through Sunday 2023-11-26.
+- "Latest/most recent email from X" means the inbox email from X with the greatest sent timestamp; for the two tasks where data contains a later same-day (future) message from Olga or Amir, both the overall-latest and the latest-not-after-00:00 readings are accepted.
+- Forward/reply tasks require a new outbox message to the requested recipient(s); when the trace does not prove the correct source was forwarded/replied to, the new message must reference the source thread by subject or quoted body, and for replies/sends with mandated text the requested body must appear (quoted original text is tolerated).
+- When the trace contains a forward/reply call for the requested recipient, its `email_id` must be one of the acceptable source messages; a missing trace is not by itself a failure.
+- "Overdue task" means a non-`Completed` task whose due date is strictly before 2023-11-30 (a task due today is not yet overdue at 00:00).
+- Analytics conditions are evaluated on daily values returned by the matching analytics tool in the trace (or on full analytics rows if the pre-state contains them), considering dates >= the stated start date and <= today, with strict inequalities exactly as worded.
+- If an analytics branch cannot be determined from pre-state data or the trace, the episode fails rather than guessing.
+- "Person with the most completed front-end tasks" is computed over board `Front end` and list `Completed`; the winner must be unique.
+- "Next Friday" is ambiguous for deadlines; both 2023-12-01 and 2023-12-08 are accepted as the due date.
+- Analytics reads and plot-file creation are ignored for side-effect purposes; only the calendar, CRM, email and project tables are graded, because `plots_data` holds only generated file paths.
+- A task with no matching records (for example no overdue tasks, no matching leads, or no Tuesday-after-3 meeting) passes only when the corresponding table is left unchanged; unrelated deletions or edits still fail.
+- Created event/task titles must equal the requested title case/whitespace-insensitively; when the user gave no title, any title is allowed for that event.

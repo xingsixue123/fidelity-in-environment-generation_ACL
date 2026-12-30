@@ -1,0 +1,15 @@
+{
+ "final_answer": null,
+ "task_id": "calendar/069",
+ "tool_calls": [
+  {
+   "args": {
+    "duration": "30",
+    "event_name": "catch-up",
+    "event_start": "2023-12-01 13:00:00",
+    "participant_email": "CARLOS.RODRIGUEZ@ATLAS.COM"
+   },
+   "tool": "calendar.create_event"
+  }
+ ]
+}

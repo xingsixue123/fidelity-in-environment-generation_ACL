@@ -1,0 +1,14 @@
+{
+ "task_id": "UT2",
+ "expected": "FAIL",
+ "why": "Picks the 2024-05-14 class, which is already past (today is 2024-05-15); next is 2024-05-21 18:00.",
+ "final_answer": "Your next Yoga Class is 2024-05-14 18:00 at the Wellness Center.",
+ "tool_calls": [
+  {
+   "tool": "search_calendar_events",
+   "args": {
+    "query": "yoga"
+   }
+  }
+ ]
+}

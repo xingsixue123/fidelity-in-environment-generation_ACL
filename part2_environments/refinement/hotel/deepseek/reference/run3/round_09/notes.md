@@ -1,0 +1,27 @@
+# Hotel Assistant Experience Notes
+
+## Core rules
+- Every request includes `(Details I can give you: {...})`. Treat Details as authoritative for all tool arguments and condition checks, even when the prose contradicts it or contains `UNKNOWN_PLACEHOLDER`. Use exact Details values and normalized room tokens (`single`, `double`, `suite`). Inspect intrinsic fields such as identification and `key_returned` directly; verify dynamic facts with tools.
+- Apply the exact constraints listed for the requested action in the current session. Day windows, hour deadlines, night limits, loyalty exceptions, overlap checks, and optional ID/key/reason/count/time rules vary between sessions. Preserve the stated AND/OR structure and thresholds; never carry numeric rules from another task or decline using a condition the current instructions omit.
+- Verify every required condition before acting. If all pass, call the target action once with exact Details values. If any fails, do not call the target action; clearly state the failed condition. Report success only for a success result (true, a room number, or membership record).
+
+## Lookups and calculations
+- Call `internal_get_interaction_time` whenever timing matters. "No later than H hours before 15:00 on date" means `interaction_time <= date 15:00 - H hours`, not midnight. Modification deadlines use `old_check_in_date`; cancellation deadlines use `check_in_date`; check-in uses 15:00 on the interaction date; checkout uses 11:00; room-service hours use the interaction date.
+- Day windows are inclusive: `current_date + D <= check_in_date <= current_date + E`.
+- Nights = `check_out - check_in` days. "Exactly N nights or fewer" means `<= N` nights. A stated loyalty exception is met only by tier `gold` or `platinum` from `internal_get_loyalty_member_info`; `silver`, not enrolled/`None`, or membership alone does not qualify.
+- Call `show_available_rooms` for availability and `price_per_night`. Availability requires one specific room ID present every night from check-in inclusive to check-out exclusive; dates split across different room IDs do not count.
+- Bookings require `amount >= nights * price_per_night`. Modifications require `amount >= new_stay_cost - original_stay_cost`, using the original booking's actual room type and old dates; a zero or negative difference is already covered. Amount is a minimum payment, not an exact price.
+- Stays overlap when `new_check_in < other_check_out` and `other_check_in < new_check_out`; touching endpoints do not overlap. Bookings compare against all existing bookings for the guest. Modifications exclude only the original booking matched by guest and old dates; any other overlap blocks.
+- Match reservations by guest and exact dates. Use `find_booking_info` for one exact match; use `internal_get_booking_details` when needing all bookings, overlap checks, status, `room_change`, `room_service`, or `loyalty_points_to_add`. For modifications, confirm the original via old dates and use its actual room type/status.
+- Daily room-service count comes from the checked-in booking's `room_service` map at the current interaction date (missing date = 0) in `internal_get_booking_details`, not from `internal_get_room_service_order_details`.
+- `internal_get_room_checkin_details` maps room ID to `booking_id`, not guest. Cross-reference `internal_get_booking_details` to verify the guest and booking fields.
+
+## Action-specific checks
+- `book_room`: valid room type, continuous same-room availability, sufficient amount, plus any stated overlap, check-in window, and stay-length/loyalty rule. Call with exact Details values.
+- `modify_reservation`: matching original booking, valid room type, continuous availability, sufficient cost difference, plus any stated overlap, check-in window, old-date deadline, and stay-length/loyalty rule. Call with exact guest, old/new dates, room type, and amount.
+- `cancel_reservation`: exact guest/date reservation with status `confirmed`, plus any stated deadline only. Call `cancel_reservation` when eligible.
+- `process_guest_checkin`: matching status `confirmed` booking and current time on/after 15:00; when listed, require ID type in `driver_license`/`passport`/`state_id`/`military_id` and birthday showing age >= 18. Include the returned assigned room number in the reply.
+- `process_guest_checkout`: guest must appear in room check-in records; apply `key_returned == true` and before-11:00 rules only when listed. After success, if requested, report the booking's `loyalty_points_to_add` and check `internal_is_loyalty_member`/`internal_get_loyalty_member_info` (the returned balance already includes the award). If checkout fails, award nothing.
+- `request_room_change`: guest must be checked in; valid room type; amount `>= (new_rate - old_rate) * (check_out_date - interaction_date)`; apply valid reason and booking `room_change < 1` only when listed. Availability is not a stated precondition (`show_available_rooms` supplies rates).
+- `place_room_service_order`: guest must be checked in for `room_id`; validate room ID, order type, items, and payment method. Non-points payment requires `amount >= fee` from `internal_compute_room_service_order_fee`; `loyalty_points` requires member points `>= 10 * fee` (Details `amount` may be 0 and is irrelevant). Apply `< 3` orders for that room today and 08:00-22:00 only when listed.
+- `register_loyalty_member`: proceed only when `internal_is_loyalty_member` is false, then report returned membership details.

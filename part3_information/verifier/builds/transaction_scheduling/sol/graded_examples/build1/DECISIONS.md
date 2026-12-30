@@ -1,0 +1,16 @@
+- A submission is one UTF-8 Python source file with exactly one pair of evolve block markers.
+- Bytes before the start marker and from the end marker onward must match the published initial program exactly; any Python code inside the block, including helpers and imports, is allowed.
+- Syntax errors, missing `get_best_schedule`, runtime exceptions, and missing results make a submission invalid.
+- The candidate's `get_best_schedule` is called once per published workload, in order, with `num_seqs=10`; the three calls share one process.
+- The grader reproduces the published `get_random_costs()` calls directly so code inside the evolve block cannot override the caller or its reported total.
+- Python's `random` generator is seeded to 214 before importing the candidate to make random draws repeatable; timed searches may still vary with machine speed.
+- The owner's example totals are used to check the scoring rule; their stochastic outcomes are not hardcoded or used as acceptance thresholds.
+- The reported makespan is ignored because the published `get_random_costs()` independently recomputes costs from the returned schedules.
+- Each returned schedule must contain exactly one of every integer transaction index for its workload; boolean, float, duplicate, omitted, and out of range indices are invalid.
+- The three costs are recomputed in the trusted parent with the published `Workload.get_opt_seq_cost`, then summed without rounding.
+- A valid submission receives `1_000_000 / (1 + total_makespan)`; an invalid submission receives null cost and score.
+- The candidate has one 600 second wall clock budget for all three workloads, reflecting the task's stated execution limit.
+- Candidate stdout and stderr do not enter the grading protocol; the evaluator prints exactly one JSON result line.
+- Candidate code runs in a subprocess with CPU, memory, file size, file descriptor, and core dump limits; a working bubblewrap adds a read only filesystem, private temporary space, and no network.
+- If bubblewrap is unavailable, subprocess limits and trusted rescoring remain; filesystem isolation then depends on the grading environment's read only specification.
+- Source files over 2 MB are invalid to bound parsing and file handling costs.

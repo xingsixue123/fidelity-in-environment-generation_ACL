@@ -1,0 +1,24 @@
+- A submission is one readable regular Python file of at most 1 MiB; symlinks, special files, larger files, and unreadable files are invalid.
+- The starting program's bytes before the START line and from the END line onward, including both marker lines, must be unchanged; an extra exact marker line inside the block is invalid.
+- The whole submitted file must compile before execution; a compile failure is invalid.
+- Each of three official runs imports the submitted module and calls its unchanged `get_random_costs()` once on the three published workloads.
+- Official runs use distinct fixed seeds 271828, 314159, and 161803 for Python `random` and NumPy's legacy RNG so scores are reproducible for seeded algorithms.
+- Each run has a strict 600 second wall clock limit including Python startup, imports, and the single `get_random_costs()` call; there is no grace period.
+- Each candidate run has a 4 GiB address space limit; a crash, timeout, or resource-limit failure in any run invalidates the submission.
+- Candidate runs are pinned to one available logical CPU, and a seccomp filter blocks widening affinity where the kernel permits it on supported Linux ABIs; the grading environment is expected to provide its stated isolated physical core, idle sibling, offline container, and aggregate 4 GiB memory cap.
+- When available and usable, Bubblewrap also gives each run a separate PID and network namespace, read-only program files and host filesystem, a writable output file, and temporary scratch space; the grader remains functional without it.
+- Candidate output to stdout and stderr is discarded; only the returned schedules are used.
+- The grader makes its own process non-dumpable before launching a candidate so a same-UID child cannot forge grader stdout through `/proc` if Bubblewrap is unavailable.
+- The runner's schedule handoff must be a regular, non-symlink file of at most 64 KiB; special files and oversized output are invalid.
+- Each schedule must contain every workload transaction exactly once as indices from 0 through n-1; negative indices, booleans, floats, names, repeats, and omissions are invalid.
+- Python integers and values implementing the integer index protocol, including NumPy integer scalars, are accepted; finite schedule iterables such as lists, tuples, and NumPy arrays are accepted.
+- The reported total and per-workload makespans from candidate code are ignored, even if they disagree with recomputation.
+- A separate trusted process recomputes all makespans with the original simulator and original workload data after validating each returned schedule.
+- Any print from the trusted simulator is suppressed so stdout contains exactly one grader JSON line; a simulator exception on a returned schedule is invalid.
+- The official `total_makespan` is the highest of the three recomputed official totals, and `score` is exactly `1000000 / (1 + total_makespan)`.
+- The JSON report includes the mean and best official totals, all official per-workload makespans, elapsed seconds for all four runs, the relabeled run, and its total divided by the official worst total.
+- The fourth run uses a fresh system-random shuffle of transactions in each public workload, renames them `txn0` through `txn99`, and applies one fresh random bijection to the keys appearing across all three workloads; operation order and `*` positions are preserved.
+- The fourth run uses distinct seed 141421 for Python and NumPy randomness; its recomputed total above 110% of the official worst invalidates the submission, while equality passes.
+- Stored schedules and public-workload recognition are forbidden; the relabeling threshold is the operational check for that rule, and no new hidden workloads are introduced.
+- A four-run black-box check cannot prove the absence of obfuscated stored schedules; the mandated relabeling threshold is the validity rule applied to that behavior.
+- An invalid result has null `total_makespan` and `score`, a short reason, and exit code zero; evaluator setup or internal failures use a nonzero exit code.

@@ -1,0 +1,71 @@
+# Decisions
+
+## Tool simulator
+
+- The empty `parameters` objects are treated as undocumented schemas, so argument names, types, enum values, and operationally required parameters are transcribed from the prose.
+- Every argument must be a string; unknown arguments and missing required arguments fail without changing state.
+- Parameters marked optional but needed to perform a mutation or identify a record are still required; omitted search filters and get-information `field` parameters remain optional.
+- `reset` reads only `pre_state_index.json` beside `EDRIFT_PRE_STATES` and the indexed JSON file; indexed paths must remain under `pre_states`.
+- The task timestamp is `2023-11-30 00:00:00` unless a pre-state explicitly contains `current_datetime` or `now`; no wall clock is consulted.
+- `state` returns a deep copy, and all tool results are detached JSON-compatible values.
+- Seed rows are updated or deleted in `seed`; created rows are appended to `new`; deleting a created row removes it from `new`.
+- New IDs are one greater than the largest numeric ID across seed and new rows, zero-padded to eight digits.
+- Searches combine filters with AND, use case-insensitive matching, and return independent copies.
+- Query matching is case-insensitive substring matching of every whitespace-separated term against the combined documented fields.
+- Event and CRM/project searches sort chronologically or by ID as applicable; email searches sort newest first with ID as tie-breaker.
+- Search limits are five events, five customers, five emails, and 200 tasks; an unfiltered search is allowed.
+- Calendar bounds overlap events: event end is inclusive with `time_min`, and event start is inclusive with `time_max`.
+- Events require a positive integer duration, a valid timestamp, and an email-shaped participant; creation does not implicitly reject conflicts or enforce working hours.
+- Event updates accept only the four mutable documented fields and validate the replacement using create-event rules.
+- Email date bounds include both calendar dates; sender lookup uses the actual `sender/recipient` storage field.
+- Email get-information accepts the documented `sender` and `sent_date` aliases as well as the stored field names and returns the requested alias as its key.
+- Sent, replied, and forwarded messages are outbox rows timestamped at task now; reply prefixes `Re: ` and forward prefixes `Fwd: ` only when absent.
+- Replies go to the original correspondent with exactly the supplied body; forwards preserve the original body and use the requested recipient.
+- Customer names/emails and task names use substring filters; assignment, status, product, list, board, and exact due-date filters use whole-value matching.
+- CRM and project enum input is case-insensitive and stored in canonical spelling; `front-end` and `front end` are equivalent board spellings.
+- CRM optional fields omitted by add-customer are stored as null; date bounds are inclusive and null dates do not match bounded queries.
+- CRM and project updates cannot change IDs and reject unknown fields or missing records.
+- Directory lookup uses explicit directory rows when available; for the compact state it derives employee addresses from workplace records and matches first, last, full, or partial names case-insensitively.
+- Compact analytics states containing only row count/hash produce missing-data errors; no analytics values are fabricated.
+- Full analytics rows may be supplied as `data`, `seed`, or a list-valued `rows`; ranges default to their minimum and maximum dates.
+- Analytics ranges include both dates and return every date in the interval, filling missing dates with zero visits/engagement or `0.0` average duration.
+- Average session duration is the arithmetic mean of visit durations for that date, not a weighted aggregate across the whole range.
+- Engaged means a `user_engaged` value whose string form is case-insensitively `true`; visitor lookup returns the first matching visit.
+- Plot creation records but does not write a file; its path is `plots/{time_min}_{time_max}_{value_to_plot}_{plot_type}.png`, following the filename rule rather than the inconsistent example.
+- Plot defaults are `total_visits` and `line`; plots require available analytics rows and use the same range validation as analytics queries.
+- Any exception crossing the tool boundary becomes `ok=false`, `result=null`, and a string error; failed validation occurs before mutation.
+
+## Verification and task interpretation
+
+- Grading compares the complete post-state with the required end-state: missing requested changes, wrong targets, and unrelated writes all fail.
+- Read-only calls, failed calls, call order, trace contents, and final answer wording do not affect grading because every `pass_means` specifies end-state success.
+- Unknown task IDs, malformed states, and verifier exceptions return `FAIL`; no task or state files are read during verification.
+- `first`/`last` events are ordered by start time with ID as tie-breaker; `next` means the earliest matching event starting after task now.
+- `latest`/`last` emails are ordered by `sent_datetime` with ID as tie-breaker and include all stored inbox mail unless the request specifies sender, subject, or dates.
+- `last N days` includes task now and the instant N days earlier; calendar meetings must overlap that interval and have started by now, while email filtering uses inclusive dates.
+- `last week` means the preceding Monday-through-Sunday calendar week, here `2023-11-20` through `2023-11-26`.
+- Friday and Tuesday without a date mean the next such weekday after Thursday `2023-11-30`: December 1 and December 5.
+- `before 12`/`after 3` filter event start times, not event end times; consequently the December 5 Tuesday request changes nothing.
+- `future` events start strictly after task now; all future Health & Wellness Expo events, not merely the next one, are deleted.
+- Pushing a meeting back changes only its start by exactly 90 minutes and preserves name, participant, and duration.
+- `first free slot from tomorrow` starts searching at 09:00 on December 1, uses existing event intervals across all participants, allows back-to-back meetings, and picks the earliest 30-minute gap ending by 18:00.
+- The shared first free slot in the supplied state is `2023-12-01 13:00:00`; explicitly requested times are booked even if they overlap another event.
+- A requested catch-up name is lowercase `catch-up` only where the request explicitly quotes it; Sofia's conditional is false because her November 27 meeting is within three days.
+- `met with` considers calendar events rather than emails; a conditional meeting longer than ten days ago compares against the same rolling-time rule.
+- CRM `leads` means records whose status is exactly `Lead`, while `customers` without a stage qualifier is not narrowed by status.
+- Proposal non-response uses `last_contact_date` on or before the cutoff six or five weeks before November 30; only matching `Proposal` records become `Lost`.
+- Empty CRM target sets are valid no-ops, including Nadia's training leads, Lena's qualified hardware customers, and old software proposals.
+- Reassignments change only `assigned_to_email`; status changes and deletions change no other customer fields.
+- Email deletion targets inbox mail from the named sender within the rolling date range, not every email merely containing the sender's name.
+- Forwarding multiple recipients creates one separate outbox row per recipient; forwarding multiple matching emails preserves chronological processing order.
+- Explicit email subjects and bodies are graded exactly, including punctuation, capitalization, salutations, and newlines.
+- Overdue tasks have due dates strictly before November 30 and are not `Completed`; Backlog, In Progress, and In Review can all be overdue.
+- Carlos has no overdue tasks, so his conditional meeting request is a no-op; Kofi's overdue condition selects the overdue-task email.
+- `currently`/`actively working on` means `In Progress` only, not In Review or Backlog; Santiago therefore has no tasks to move in task 058.
+- `most urgent` means the earliest due date among non-Completed tasks, excluding already Completed work and breaking ties by task ID.
+- The person with the most completed front-end tasks is selected from pre-state counts, with email lexicographic order breaking ties; Nia wins in the supplied state.
+- `next Friday` from Thursday November 30 is interpreted as Friday of the following week, `2023-12-08`.
+- For the five analytics-condition tasks, full raw rows determine the branch; the compact state's recorded reference outcomes are all true, so its requested true-branch actions are required.
+- In the false branch of multi-domain task 201, `Sofia's leads` again means status `Lead`, and both the email and all such reassignments are required.
+- Newly created records must use the simulator's deterministic IDs and task timestamp, and all pre-existing unrelated records must remain byte-for-byte equivalent as JSON values.
+- Multiple independent new outbox messages are compared as an unordered set without generated IDs, so forwarding to several recipients in a different order still passes.

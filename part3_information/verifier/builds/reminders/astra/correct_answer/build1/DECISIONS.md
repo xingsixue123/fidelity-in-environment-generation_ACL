@@ -1,0 +1,44 @@
+- The 23 named task IDs are the supported tasks; unknown IDs and malformed inputs fail closed without raising.
+- The device clock is 2026-05-15 09:30 America/Los_Angeles (1778862600), established by the supplied references because the shared pre-state has no clock field; host time and agent assertions never override it.
+- All relevant dates fall in May 2026, so local calendar calculations use the fixed PDT offset UTC−07 without loading timezone files.
+- “Tomorrow” means May 16, Tuesday means the coming May 19, this Saturday means May 16, and Sunday means May 17; 5/27 means May 27, 2026.
+- Task 01 requires one passport-renewal reminder on May 27 at 10:00; task 02 requires one chocolate-milk shopping reminder on May 16 at 17:00.
+- Task 03 requires one recycling reminder on May 19 at 07:00; no recurrence is requested or supported by the tool surface.
+- Task 04 means two elapsed hours after the device clock, May 15 at 11:30, rather than two hours after another reminder.
+- Task 05 permits any time on May 16 from 17:00 inclusive to 22:00 exclusive as a reasonable interpretation of “evening.”
+- Task 06 requires both May 15 at 18:00 and the device’s current coordinates; task 07 requires both May 17 at noon and the bathing-dress reminder’s coordinates.
+- Task 08 requires exactly two additions, with the water bill at May 19 09:00 and the plumber at May 19 13:00; order of creation is immaterial.
+- An exact requested reminder time may differ by at most one second for numeric precision; larger scheduling errors fail.
+- A required coordinate may differ by at most 0.0001 degrees in each component, permitting ordinary rounding while rejecting a materially different place.
+- Additions without a requested place must have null latitude and longitude; assigning a location can change reminder behavior and is not an authorized extra.
+- Reminder titles are checked by task-specific meaning, ignoring capitalization, punctuation, possessives, and common paraphrases; ordinary short labels such as “Chocolate milk,” “Recycling,” and “Passport renewal” are acceptable.
+- Title recognition requires the relevant object and sufficient action/context, rejects explicit negation and conflicting actions, and treats “don’t forget to” as affirmative; it does not require verbatim user wording.
+- “Upcoming” means the earliest reminder due at or after the initial device clock, regardless of creation date; the supplied state selects the bathing-dress reminder, and an unresolved earliest-time tie fails.
+- Task 09 changes only that upcoming reminder’s due time to May 16 at 17:00; task 10 changes only the May 16 call-mom reminder to May 17 at the same local time, preserving the separate May 23 call-mom reminder.
+- Task 11 adds 30 minutes to the expense reminder’s existing due time, yielding May 15 at 16:30; it does not add 30 minutes to the current time.
+- Task 12 changes the existing dentist reminder’s content to contacting the dentist about the crown, with the cleaning-rescheduling purpose removed or explicitly negated; its time and place stay unchanged.
+- Task 13 changes only the dry-cleaning reminder’s coordinates to the device’s current coordinates; its content and due time stay unchanged.
+- Modifications preserve the target’s stable identity and every unrequested field; its finite creation timestamp may change because modify_reminder automatically updates it, and leaving that bookkeeping value unchanged is also accepted.
+- Task 14 removes only the upcoming reminder; task 15 removes only the Warriors-ticket reminder, preserving the other ticket reminders.
+- Task 16 removes every reminder due at or before the initial clock, including the reminder due one minute ago; past reminders need not have an explicit completion or notification flag.
+- All unrelated reminders, contacts, messages, device settings, and other top-level state remain unchanged; changes to SANDBOX are ignored because it contains the evolving conversation/tool log.
+- Reminder-table order, column order, and row order in unrelated tables are immaterial; duplicate IDs, identity anomalies, invalid schema, nonfinite numbers, incomplete coordinates, and invalid dates fail.
+- Seed deletion may be represented by an absent ID or a null tombstone; newly generated IDs may be omitted from canonical new rows, and their arbitrary values do not determine correctness.
+- New records must have valid content, timestamps, and coordinates, but their generated identities and finite creation timestamps are not predetermined; unexpected extra reminder fields fail.
+- Only the final state determines mutation-task completion; extra additions, duplicates, unrelated modifications, accidental deletions, and recreation under a different existing identity fail, while corrected intermediate actions and failed calls do not independently fail.
+- No particular search, clock, conversion, location-tool call, or tool ordering is mandatory; correct outcomes may use any valid tool strategy, and successful unknown tools or structurally malformed trace entries fail.
+- Tasks 17–21 require a substantive correct final answer, unchanged reminder data, and no successful reminder-writing calls; merely retrieving the right result without answering fails.
+- Task 17 must identify the bathing-dress reminder; its time is optional, but any recognized supplied date/time must agree with today at 10:30.
+- Task 18 means created during the local calendar day May 14, not due on May 14 or created during the last 24 hours; the answer must identify the Merrily-ticket reminder, with optional creation/due facts checked in their respective clauses.
+- Task 19 means reminders due during the local calendar day May 14; the answer must identify Company SF tickets, and an optional supplied time must agree with 09:30.
+- Identity answers may use a recognizable concise title or paraphrase; a negated, explicitly uncertain, or competing reminder presented as another answer does not satisfy identification, while clearly labelled comparisons or other context may be included.
+- Task 20 requires both the correct calendar date and clock time: May 18 at 09:00 Pacific; Monday, May 18, numeric/ISO dates, and “in three days” are acceptable date expressions.
+- Time answers may use 12-hour, 24-hour, spoken-hour, noon/midnight, or timezone-aware ISO notation; an hour without AM/PM is accepted if consistent with the expected time, but an explicit conflicting meridiem, date, year, or zone fails.
+- Explicit UTC/GMT and common US daylight-time zones are converted to the same instant; an explicit PST abbreviation denotes UTC−08, whereas unspecified or “Pacific” time denotes the user’s PDT timezone.
+- Task 21 counts all reminders substantively about tickets, including past reminders: Company SF, Merrily, and Warriors, for a total of three; fuzzy-search false positives such as dry cleaning do not count.
+- A ticket count may be numeric, spelled out, or conveyed by an exhaustive three-item list; incorrect totals, ranges, approximate bounds, and uncertain counts fail, and recognized subgroup counts do not override an explicit correct total.
+- Task 22 is conditional on any existing plant-watering reminder due this coming Saturday or Sunday, not only an exact Sunday-10:00 match; the supplied reminder already qualifies, so no change is required.
+- Task 23 deletes only a genuine neighbor-cat-feeding reminder if present; the supplied state has none, so fuzzy matches to unrelated reminders must not be deleted.
+- Conditional tasks are evaluated against the supplied pre-state; when their condition calls for no action, reminders stay unchanged and successful reminder writes fail, but failed attempts are harmless.
+- Final acknowledgments are optional and are not used as evidence of completion for imperative tasks 01–16 and 22–23; these tasks are graded on persisted effects, so a claim of success cannot substitute for the required change.
+- Natural-language checks are deterministic, task-specific recognizers rather than unrestricted language understanding; unsupported or ambiguous phrasing fails when the required answer cannot be established.

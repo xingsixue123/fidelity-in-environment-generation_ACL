@@ -1,0 +1,42 @@
+{
+ "final_answer": null,
+ "task_id": "book_room:25",
+ "tool_calls": [
+  {
+   "args": {},
+   "tool": "internal_get_booking_details"
+  },
+  {
+   "args": {},
+   "tool": "internal_get_room_checkin_details"
+  },
+  {
+   "args": {},
+   "tool": "internal_get_interaction_time"
+  },
+  {
+   "args": {
+    "guest_name": "Maria Alvarez"
+   },
+   "tool": "internal_get_loyalty_member_info"
+  },
+  {
+   "args": {},
+   "tool": "internal_get_interaction_time"
+  },
+  {
+   "args": {},
+   "tool": "show_available_rooms"
+  },
+  {
+   "args": {
+    "amount": 320,
+    "check_in_date": "2024-12-04",
+    "check_out_date": "2024-12-06",
+    "guest_name": "Maria Alvarez",
+    "room_type": "suite"
+   },
+   "tool": "book_room"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+# Formalization Decisions
+
+- `aime_1994_p3`: Kept `f : ℝ → ℝ` (matching "for each real number $x$" without assuming integer values) and stated the remainder mod 1000 as `∃ k : ℤ, f 94 = k ∧ k % 1000 = 561`.
+- `algebra_cubrtrp1oncubrtreq3_rcubp1onrcubeq5778`: Added `h₀ : 0 ≤ r` because Lean's `Real.rpow` computes negative bases via `|r|^(1/3) * cos(π/3) = |r|^(1/3) / 2`, admitting spurious negative solutions like `r = -(3 + √5)^3` where `r^3 + 1/r^3 < 0 ≠ 5778` (whereas the real cube root forces `r > 0`).
+- `amc12a_2020_p10`: Added `h₁ : 0 < Real.logb 16 n` and `h₂ : 0 < Real.logb 4 n` for the domain of the outer logarithms (since Lean's total `Real.log 0 = 0` otherwise allows the spurious solution `n = 1`), and parameterized by `(n : ℕ)` rather than `∃!` since uniqueness is a given premise.
+- `amc12a_2020_p7`: Modeled the 7 stacked cubes via side lengths `a : Fin 7 → ℝ` with volume set `{1, 8, 27, 64, 125, 216, 343}` and `StrictAnti` (bottom `0` to top `6`), writing tower surface area as total cube surface area minus twice each covered non-bottom face.
+- `amc12a_2021_p18`: Used `f : ℚ → ℝ` (not assuming rational codomain) with multiplicativity restricted to positive rationals, and stated the property `f (25 / 11) < 0` for option (E).
+- `amc12a_2021_p25`: Used `(Nat.divisors n).card` for $d(n)$, scoped `f` and maximality to positive integers `0 < n`, and parameterized by `(N : ℕ)` satisfying strict maximality (which uniquely forces `N = 2520`).
+- `amc12a_2021_p9`: Wrote the 7 explicit factors verbatim in `ℕ` (`3 ^ 128 - 2 ^ 128` does not truncate since `3 ^ 128 > 2 ^ 128`) and stated equality to option (C)'s value.
+- `amc12b_2002_p4`: Stated integrality of the rational sum as `∃ k : ℤ, ... = k` over `ℚ` and concluded `¬ (n > 84)` since the question asks which option is *not* true.
+- `imo_1982_p1`: Rewrote `f(m+n) - f(m) - f(n) ∈ {0, 1}` as `f (m + n) = f m + f n ∨ f (m + n) = f m + f n + 1` to avoid truncated `ℕ` subtraction, and restricted `m, n` to positive integers `0 < m → 0 < n`.
+- `mathd_algebra_158`: Typed the smallest even integer as `a : ℤ` with `Even a` (avoiding restriction to `ℕ` and truncated subtraction) and summed the first 8 odd counting numbers via `Finset.range 8`.
+- `mathd_numbertheory_343`: Modeled "odd integers between 0 and 12" as `(Finset.Ioo 0 12).filter Odd`.
+- `mathd_numbertheory_618`: Used `IsLeast` to require both that `41` satisfies `1 < Nat.gcd (p 41) (p 42)` and that no smaller positive integer does (`n ^ 2 - n` never truncates on `ℕ`).
+- `amc12_2000_p6`: Formalized "could be obtained" as an existential `∃ p q : ℕ, ... ∧ p * q - (p + q) = 119` for option (C) (`ℕ` subtraction never truncates under `4 < p ∧ 4 < q`).
+- `amc12a_2008_p25`: Scoped the recurrence to `0 < n` (matching $n = 1, 2, 3, \ldots$) and stated the numerical value `1 / 2 ^ 98` of option (D).
+- `amc12a_2020_p15`: Used `IsGreatest` over pairwise distances `dist a b` (`a ∈ A, b ∈ B`) in `ℂ` so both attainability and upper bound of `2 * Real.sqrt 21` are required.
+- `amc12a_2021_p22`: Modeled `P : ℝ → ℝ` vanishing at the three cosines, which is equivalent to `Polynomial.roots = {...}` since the three cosines are distinct and `P` is a monic cubic.
+- `amc12b_2020_p21`: Used `Set.ncard` (implying finiteness since `6 ≠ 0`) with real division `((n : ℝ) + 1000) / 70` and `⌊Real.sqrt n⌋` to avoid integer-division truncation.
+- `amc12b_2020_p22`: Used `IsGreatest (Set.range ...)` to assert both the upper bound `≤ 1 / 12` for all `t : ℝ` and attainment at some real `t`.
+- `imo_1962_p2`: Included the domain conditions `0 ≤ 3 - x`, `0 ≤ x + 1`, and `0 ≤ √(3 - x) - √(x + 1)` on the LHS of `↔` because Lean's total `Real.sqrt` returns `0` on negative arguments and would otherwise make `x < -1` spurious solutions.
+- `mathd_algebra_113`: Formalized "What value of $x$ will give the minimum value" as `(∀ y : ℝ, x ^ 2 - 14 * x + 3 ≤ y ^ 2 - 14 * y + 3) ↔ x = 7` to assert both attainment and uniqueness of the minimizer.
+- `mathd_algebra_129`: Omitted an explicit `a ≠ 0` hypothesis because `a = 0` fails the equation (`1 / 2 - 0 ≠ 1`) even with Lean's total `0⁻¹ = 0`.
+- `mathd_algebra_139`: Restricted the defining formula `h₀` of `s` to `a ≠ 0 → b ≠ 0 → a ≠ b` to reflect its mathematical domain without division by zero.
+- `mathd_algebra_170`: Used `Set.ncard {x : ℤ | |(x : ℝ) - 2| ≤ 5.6} = 11` over `ℤ`.
+- `mathd_algebra_263`: Omitted `0 ≤ 19 + 3 * y` because `Real.sqrt z = 0 ≠ 7` for `z ≤ 0`, so `h₀` already implies positivity of the radicand.
+- `mathd_algebra_289`: Cast the quadratic root equations to `ℤ` because `ℕ` subtraction truncates `1 ^ 2 - 3 * 1 + 2` to `2 ≠ 0` on the unique solution `(k, t, m, n) = (2, 1, 3, 2)`, which would make the theorem vacuous.
+- `mathd_algebra_332`: Omitted `0 ≤ x, 0 ≤ y` because `(x + y) / 2 = 7` and `Real.sqrt (x * y) = Real.sqrt 19` already force `x * y = 19 > 0` and hence `x, y > 0`.
+- `mathd_algebra_354`: Parameterized the arithmetic sequence by first term `a : ℝ` and common difference `d : ℝ`, making the 7th, 11th, and 21st terms `a + 6 * d`, `a + 10 * d`, and `a + 20 * d`.
+- `mathd_algebra_412`: Kept `x` and `y` symmetric via `|x - y| = 11` and concluded `max x y = 18` rather than silently fixing `x ≥ y`.
+- `mathd_numbertheory_227`: Modeled each family member's cup `m c : Fin n → ℝ` (positive amounts summing to 8, with Angela as `∃ i`) directly rather than pre-aggregating totals, omitting "varied from cup to cup" as unnecessary for `n = 5` (stronger, still non-vacuous).
+- `mathd_numbertheory_233`: Used `b : ℕ` with `24 * b ≡ 1 [MOD 11 ^ 2]` and `b < 11 ^ 2` rather than `ZMod (11 ^ 2)` to enforce the requested range `0` to `11^2 - 1`.
+- `mathd_numbertheory_447`: Used `(Finset.Ioo 0 50).filter (fun k => 3 ∣ k)` (strict endpoints exclude `0`, whose units digit is `0` anyway, and `50`, which is not a multiple of `3`).
+- `mathd_numbertheory_451`: Introduced `(S : Finset ℕ)` specified by `h₀` rather than filtering with an unbounded existential `∃ m` (non-`Decidable` without `Classical`), avoiding any pre-deduced bound on `m`.
+- `mathd_numbertheory_457`: Used `IsLeast` to require both `80325 ∣ Nat.factorial 17` and minimality over positive `n`.
+- `mathd_numbertheory_483`: Stated the 1-indexed Fibonacci recurrence explicitly (`a 1 = 1`, `a 2 = 1`, `∀ n, 0 < n → a (n + 2) = a (n + 1) + a n`, agreeing with `Nat.fib` on `n ≥ 1`) to match the `1, 1, 2, 3, 5, ...` indexing unambiguously.
+- `mathd_numbertheory_5`: Used `IsLeast` over `ℤ` for integers `> 10` that are both squares and cubes, asserting both membership and minimality of `64`.
+- `mathd_numbertheory_711`: Used `IsLeast` over `{s : ℕ | ∃ m n : ℕ, ... ∧ s = m + n}` to assert both attainability (`m = 16, n = 56`) and minimality of `72`.

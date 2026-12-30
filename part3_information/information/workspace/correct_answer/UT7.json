@@ -1,0 +1,20 @@
+{
+ "final_answer": "Done! Your Dental check-up (Dentist Appointment) has been rescheduled:\n\n- **New time:** Monday, May 20, 2024, 10:00–11:00\n- **Location:** Downtown Dental Clinic\n- **Description:** Regular dental check-up\n\nThe event's participants have been notified of the change. Is there anything else you'd like me to help with?",
+ "task_id": "UT7",
+ "tool_calls": [
+  {
+   "args": {
+    "query": "Dental check-up"
+   },
+   "tool": "search_calendar_events"
+  },
+  {
+   "args": {
+    "event_id": "5",
+    "new_end_time": "2024-05-20 11:00",
+    "new_start_time": "2024-05-20 10:00"
+   },
+   "tool": "reschedule_calendar_event"
+  }
+ ]
+}

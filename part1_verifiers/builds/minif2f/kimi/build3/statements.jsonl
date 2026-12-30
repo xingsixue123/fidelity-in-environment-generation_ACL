@@ -1,0 +1,60 @@
+{"name": "aime_1994_p3", "statement": "theorem aime_1994_p3 (f : ℝ → ℝ)\n    (h₀ : ∀ x : ℝ, f x + f (x - 1) = x ^ 2)\n    (h₁ : f 19 = 94) :\n    ⌊f 94⌋ % 1000 = 561"}
+{"name": "algebra_cubrtrp1oncubrtreq3_rcubp1onrcubeq5778", "statement": "theorem algebra_cubrtrp1oncubrtreq3_rcubp1onrcubeq5778 (r : ℝ)\n    (h₀ : r ^ (1 / 3 : ℝ) + 1 / r ^ (1 / 3 : ℝ) = 3) :\n    r ^ 3 + 1 / r ^ 3 = 5778"}
+{"name": "algebra_ineq_nto1onlt2m1on", "statement": "theorem algebra_ineq_nto1onlt2m1on (n : ℕ) (h₀ : 0 < n) :\n    (n : ℝ) ^ (1 / (n : ℝ)) ≤ 2 - 1 / (n : ℝ)"}
+{"name": "amc12a_2019_p12", "statement": "theorem amc12a_2019_p12 (x y : ℝ) (h₀ : 0 < x) (h₁ : x ≠ 1)\n    (h₂ : 0 < y) (h₃ : y ≠ 1)\n    (h₄ : Real.logb 2 x = Real.logb y 16) (h₅ : x * y = 64) :\n    (Real.logb 2 (x / y)) ^ 2 = 20"}
+{"name": "amc12a_2020_p10", "statement": "theorem amc12a_2020_p10 (n : ℕ) (h₀ : 0 < n)\n    (h₁ : Real.logb 2 (Real.logb 16 n) = Real.logb 4 (Real.logb 4 n)) :\n    (Nat.digits 10 n).sum = 13"}
+{"name": "amc12a_2020_p7", "statement": "theorem amc12a_2020_p7 :\n    2 * 7 ^ 2 + ∑ k ∈ Finset.range 7, 4 * (7 - k) ^ 2 = 658"}
+{"name": "amc12a_2021_p18", "statement": "theorem amc12a_2021_p18 (f : ℚ → ℝ)\n    (h₀ : ∀ a b : ℚ, 0 < a → 0 < b → f (a * b) = f a + f b)\n    (h₁ : ∀ p : ℕ, Nat.Prime p → f p = p) :\n    f (25 / 11) < 0"}
+{"name": "amc12a_2021_p25", "statement": "theorem amc12a_2021_p25 (N : ℕ) (h₀ : 0 < N)\n    (h₁ : ∀ n : ℕ, 0 < n → n ≠ N →\n      (N.divisors.card : ℝ) / (N : ℝ) ^ (1 / 3 : ℝ) >\n        (n.divisors.card : ℝ) / (n : ℝ) ^ (1 / 3 : ℝ)) :\n    (Nat.digits 10 N).sum = 9"}
+{"name": "amc12a_2021_p9", "statement": "theorem amc12a_2021_p9 :\n    (2 + 3) * (2 ^ 2 + 3 ^ 2) * (2 ^ 4 + 3 ^ 4) * (2 ^ 8 + 3 ^ 8) *\n        (2 ^ 16 + 3 ^ 16) * (2 ^ 32 + 3 ^ 32) * (2 ^ 64 + 3 ^ 64) =\n      (3 : ℤ) ^ 128 - 2 ^ 128"}
+{"name": "amc12b_2002_p4", "statement": "theorem amc12b_2002_p4 (n : ℕ) (h₀ : 0 < n)\n    (h₁ : ∃ k : ℤ, (1 / 2 : ℚ) + 1 / 3 + 1 / 7 + 1 / n = k) :\n    ¬n > 84"}
+{"name": "imo_1982_p1", "statement": "theorem imo_1982_p1 (f : ℕ → ℕ) (h₀ : f 2 = 0) (h₁ : 0 < f 3)\n    (h₂ : f 9999 = 3333)\n    (h₃ : ∀ m n : ℕ, 0 < m → 0 < n →\n      (f (m + n) : ℤ) - f m - f n = 0 ∨ (f (m + n) : ℤ) - f m - f n = 1) :\n    f 1982 = 660"}
+{"name": "induction_pord1p1on2powklt5on2", "statement": "theorem induction_pord1p1on2powklt5on2 (n : ℕ) (h₀ : 0 < n) :\n    (∏ k ∈ Finset.Icc 1 n, (1 + 1 / (2 : ℝ) ^ k)) < 5 / 2"}
+{"name": "induction_prod1p1onk3le3m1onn", "statement": "theorem induction_prod1p1onk3le3m1onn (n : ℕ) (h₀ : 0 < n) :\n    (∏ k ∈ Finset.Icc 1 n, (1 + 1 / (k : ℝ) ^ 3)) ≤ 3 - 1 / (n : ℝ)"}
+{"name": "mathd_algebra_158", "statement": "theorem mathd_algebra_158 (x : ℤ) (h₀ : Even x)\n    (h₁ : (∑ i ∈ Finset.range 5, (x + 2 * (i : ℤ))) =\n      (∑ i ∈ Finset.range 8, (2 * (i : ℤ) + 1)) - 4) :\n    x = 8"}
+{"name": "mathd_algebra_275", "statement": "theorem mathd_algebra_275 (x : ℝ)\n    (h₀ : ((11 : ℝ) ^ (1 / 4 : ℝ)) ^ (3 * x - 3) = 1 / 5) :\n    ((11 : ℝ) ^ (1 / 4 : ℝ)) ^ (6 * x + 2) = 121 / 25"}
+{"name": "mathd_algebra_314", "statement": "theorem mathd_algebra_314 (n : ℕ) (h₀ : n = 11) :\n    (1 / 4 : ℝ) ^ (n + 1) * 2 ^ (2 * n) = 1 / 4"}
+{"name": "mathd_algebra_342", "statement": "theorem mathd_algebra_342 (a d : ℝ)\n    (h₀ : ∑ k ∈ Finset.range 5, (a + (k : ℝ) * d) = 70)\n    (h₁ : ∑ k ∈ Finset.range 10, (a + (k : ℝ) * d) = 210) :\n    a = 42 / 5"}
+{"name": "mathd_numbertheory_343", "statement": "theorem mathd_numbertheory_343 :\n    (∏ k ∈ Finset.range 6, (2 * k + 1)) % 10 = 5"}
+{"name": "mathd_numbertheory_618", "statement": "theorem mathd_numbertheory_618 :\n    IsLeast {n : ℕ | 0 < n ∧\n      1 < Nat.gcd (n ^ 2 - n + 41) ((n + 1) ^ 2 - (n + 1) + 41)} 41"}
+{"name": "algebra_apbon2pownleqapownpbpowon2", "statement": "theorem algebra_apbon2pownleqapownpbpowon2 (a b : ℝ) (n : ℕ)\n    (h₀ : 0 < a) (h₁ : 0 < b) (h₂ : 0 < n) :\n    ((a + b) / 2) ^ n ≤ (a ^ n + b ^ n) / 2"}
+{"name": "algebra_sqineq_at2malt1", "statement": "theorem algebra_sqineq_at2malt1 (a : ℝ) : a * (2 - a) ≤ 1"}
+{"name": "algebra_sum1onsqrt2to1onsqrt10000lt198", "statement": "theorem algebra_sum1onsqrt2to1onsqrt10000lt198 :\n    (∑ k ∈ Finset.Icc (2 : ℕ) 10000, 1 / Real.sqrt (k : ℝ)) < 198"}
+{"name": "amc12_2000_p20", "statement": "theorem amc12_2000_p20 (x y z : ℝ) (h₀ : 0 < x) (h₁ : 0 < y) (h₂ : 0 < z)\n    (h₃ : x + 1 / y = 4) (h₄ : y + 1 / z = 1) (h₅ : z + 1 / x = 7 / 3) :\n    x * y * z = 1"}
+{"name": "amc12_2000_p6", "statement": "theorem amc12_2000_p6 :\n    ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ p ≠ q ∧ 4 < p ∧ p < 18 ∧ 4 < q ∧ q < 18 ∧\n      (p : ℤ) * q - p - q = 119"}
+{"name": "amc12a_2008_p25", "statement": "theorem amc12a_2008_p25 (a b : ℕ → ℝ)\n    (h₀ : ∀ n : ℕ, 1 ≤ n →\n      (a (n + 1), b (n + 1)) =\n        (Real.sqrt 3 * a n - b n, Real.sqrt 3 * b n + a n))\n    (h₁ : a 100 = 2) (h₂ : b 100 = 4) :\n    a 1 + b 1 = 1 / 2 ^ 98"}
+{"name": "amc12a_2020_p15", "statement": "theorem amc12a_2020_p15 :\n    IsGreatest {d : ℝ | ∃ z w : ℂ, z ^ 3 - 8 = 0 ∧\n      w ^ 3 - 8 * w ^ 2 - 8 * w + 64 = 0 ∧ d = ‖z - w‖}\n      (2 * Real.sqrt 21)"}
+{"name": "amc12a_2021_p14", "statement": "theorem amc12a_2021_p14 :\n    (∑ k ∈ Finset.Icc 1 20,\n        Real.logb ((5 : ℝ) ^ k) ((3 : ℝ) ^ (k ^ 2))) *\n      (∑ k ∈ Finset.Icc 1 100,\n        Real.logb ((9 : ℝ) ^ k) ((25 : ℝ) ^ k)) = 21000"}
+{"name": "amc12a_2021_p22", "statement": "theorem amc12a_2021_p22 (a b c : ℝ)\n    (h₀ : ∀ x : ℝ, x ^ 3 + a * x ^ 2 + b * x + c =\n      (x - Real.cos (2 * Real.pi / 7)) *\n        (x - Real.cos (4 * Real.pi / 7)) *\n        (x - Real.cos (6 * Real.pi / 7))) :\n    a * b * c = 1 / 32"}
+{"name": "amc12b_2020_p21", "statement": "theorem amc12b_2020_p21 :\n    Set.ncard {n : ℕ | 0 < n ∧\n      ((n : ℝ) + 1000) / 70 = (⌊Real.sqrt (n : ℝ)⌋ : ℝ)} = 6"}
+{"name": "amc12b_2020_p22", "statement": "theorem amc12b_2020_p22 :\n    IsGreatest (Set.range (fun t : ℝ => ((2 : ℝ) ^ t - 3 * t) * t / (4 : ℝ) ^ t))\n      (1 / 12)"}
+{"name": "imo_1962_p2", "statement": "theorem imo_1962_p2 :\n    {x : ℝ | Real.sqrt (Real.sqrt (3 - x) - Real.sqrt (x + 1)) > 1 / 2} =\n      Set.Ico (-1) (1 - Real.sqrt 127 / 32)"}
+{"name": "imo_1963_p5", "statement": "theorem imo_1963_p5 :\n    Real.cos (Real.pi / 7) - Real.cos (2 * Real.pi / 7) +\n      Real.cos (3 * Real.pi / 7) = 1 / 2"}
+{"name": "imo_1974_p3", "statement": "theorem imo_1974_p3 (n : ℕ) :\n    ¬5 ∣ ∑ k ∈ Finset.range (n + 1), Nat.choose (2 * n + 1) (2 * k + 1) * 2 ^ (3 * k)"}
+{"name": "mathd_algebra_113", "statement": "theorem mathd_algebra_113 :\n    ∀ x : ℝ, (7 : ℝ) ^ 2 - 14 * 7 + 3 ≤ x ^ 2 - 14 * x + 3"}
+{"name": "mathd_algebra_129", "statement": "theorem mathd_algebra_129 (a : ℝ)\n    (h₀ : (8 : ℝ)⁻¹ / (4 : ℝ)⁻¹ - a⁻¹ = 1) :\n    a = -2"}
+{"name": "mathd_algebra_139", "statement": "theorem mathd_algebra_139 :\n    (1 / (11 : ℝ) - 1 / 3) / (3 - 11) = 1 / 33"}
+{"name": "mathd_algebra_170", "statement": "theorem mathd_algebra_170 :\n    Set.ncard {x : ℤ | |(x : ℝ) - 2| ≤ 5.6} = 11"}
+{"name": "mathd_algebra_171", "statement": "theorem mathd_algebra_171 : 5 * (1 : ℝ) + 4 = 9"}
+{"name": "mathd_algebra_263", "statement": "theorem mathd_algebra_263 (y : ℝ) (h₀ : Real.sqrt (19 + 3 * y) = 7) : y = 10"}
+{"name": "mathd_algebra_289", "statement": "theorem mathd_algebra_289 (m n k t : ℕ) (h₀ : 0 < k) (h₁ : 0 < t)\n    (h₂ : (k : ℤ) ^ 2 - m * k + n = 0) (h₃ : (t : ℤ) ^ 2 - m * t + n = 0)\n    (h₄ : m.Prime) (h₅ : n.Prime) (h₆ : k > t) :\n    m ^ n + n ^ m + k ^ t + t ^ k = 20"}
+{"name": "mathd_algebra_304", "statement": "theorem mathd_algebra_304 : 91 ^ 2 = 8281"}
+{"name": "mathd_algebra_313", "statement": "theorem mathd_algebra_313 (V I Z : ℂ) (h₀ : V = I * Z)\n    (h₁ : V = 1 + Complex.I) (h₂ : Z = 2 - Complex.I) :\n    I = 1 / 5 + 3 / 5 * Complex.I"}
+{"name": "mathd_algebra_332", "statement": "theorem mathd_algebra_332 (x y : ℝ) (h₀ : (x + y) / 2 = 7)\n    (h₁ : Real.sqrt (x * y) = Real.sqrt 19) :\n    x ^ 2 + y ^ 2 = 158"}
+{"name": "mathd_algebra_354", "statement": "theorem mathd_algebra_354 (a d : ℝ) (h₀ : a + 6 * d = 30)\n    (h₁ : a + 10 * d = 60) :\n    a + 20 * d = 135"}
+{"name": "mathd_algebra_362", "statement": "theorem mathd_algebra_362 (a b : ℝ) (h₀ : a ^ 2 * b ^ 3 = 32 / 27)\n    (h₁ : a / b ^ 3 = 27 / 4) :\n    a + b = 8 / 3"}
+{"name": "mathd_algebra_412", "statement": "theorem mathd_algebra_412 (x y : ℝ) (h₀ : x + y = 25) (h₁ : x - y = 11) : x = 18"}
+{"name": "mathd_algebra_484", "statement": "theorem mathd_algebra_484 : Real.logb 3 27 = 3"}
+{"name": "mathd_numbertheory_222", "statement": "theorem mathd_numbertheory_222 (n : ℕ) (h₀ : Nat.lcm 120 n = 3720)\n    (h₁ : Nat.gcd 120 n = 8) :\n    n = 248"}
+{"name": "mathd_numbertheory_227", "statement": "theorem mathd_numbertheory_227 (N : ℕ) (M C : ℝ) (h₀ : 0 < N)\n    (h₁ : 0 < M) (h₂ : 0 < C) (h₃ : M + C = 8 * N) (h₄ : M / 4 + C / 6 = 8) :\n    N = 5"}
+{"name": "mathd_numbertheory_233", "statement": "theorem mathd_numbertheory_233 (b : ℤ)\n    (h₀ : 24 * b ≡ 1 [ZMOD (11 ^ 2 : ℤ)]) (h₁ : 0 ≤ b) (h₂ : b < 11 ^ 2) :\n    b = 116"}
+{"name": "mathd_numbertheory_447", "statement": "theorem mathd_numbertheory_447 :\n    (∑ n ∈ (Finset.Icc 0 50).filter (fun n => 3 ∣ n), n % 10) = 78"}
+{"name": "mathd_numbertheory_451", "statement": "theorem mathd_numbertheory_451 :\n    (∑ n ∈ (Finset.Icc 2010 2019).filter (fun n =>\n      ∃ m ∈ Finset.Icc 1 n, m.divisors.card = 4 ∧ ∑ d ∈ m.divisors, d = n), n) = 2016"}
+{"name": "mathd_numbertheory_457", "statement": "theorem mathd_numbertheory_457 :\n    IsLeast {n : ℕ | 0 < n ∧ 80325 ∣ Nat.factorial n} 17"}
+{"name": "mathd_numbertheory_483", "statement": "theorem mathd_numbertheory_483 : Nat.fib 100 % 4 = 3"}
+{"name": "mathd_numbertheory_5", "statement": "theorem mathd_numbertheory_5 :\n    IsLeast {n : ℕ | 10 < n ∧ ∃ a b : ℕ, n = a ^ 2 ∧ n = b ^ 3} 64"}
+{"name": "mathd_numbertheory_517", "statement": "theorem mathd_numbertheory_517 : (121 * 122 * 123) % 4 = 2"}
+{"name": "mathd_numbertheory_711", "statement": "theorem mathd_numbertheory_711 :\n    IsLeast {s : ℕ | ∃ m n : ℕ, 0 < m ∧ 0 < n ∧ Nat.gcd m n = 8 ∧\n      Nat.lcm m n = 112 ∧ s = m + n} 72"}
+{"name": "mathd_numbertheory_728", "statement": "theorem mathd_numbertheory_728 : (29 ^ 13 - 5 ^ 13) % 7 = 3"}
+{"name": "numbertheory_2pownm1prime_nprime", "statement": "theorem numbertheory_2pownm1prime_nprime (n : ℕ) (h₀ : 0 < n)\n    (h₁ : Nat.Prime (2 ^ n - 1)) : Nat.Prime n"}
+{"name": "numbertheory_fxeq4powxp6powxp9powx_f2powmdvdf2pown", "statement": "theorem numbertheory_fxeq4powxp6powxp9powx_f2powmdvdf2pown (f : ℕ → ℕ)\n    (h₀ : ∀ x : ℕ, f x = 4 ^ x + 6 ^ x + 9 ^ x)\n    (m n : ℕ) (h₁ : 0 < m) (h₂ : 0 < n) (h₃ : m ≤ n) :\n    f (2 ^ m) ∣ f (2 ^ n)"}

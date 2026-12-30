@@ -1,0 +1,757 @@
+environment	model	level	build	usable	note	files	prompt
+reminders	opus	spec_only	build1	yes		part1_verifiers/builds/reminders/opus/build1	part1_verifiers/prompts/reminders/opus/build1.md
+reminders	opus	spec_only	build2	yes		part1_verifiers/builds/reminders/opus/build2	part1_verifiers/prompts/reminders/opus/build2.md
+reminders	opus	spec_only	build3	yes		part1_verifiers/builds/reminders/opus/build3	part1_verifiers/prompts/reminders/opus/build3.md
+reminders	sonnet	spec_only	build1	yes		part1_verifiers/builds/reminders/sonnet/build1	part1_verifiers/prompts/reminders/sonnet/build1.md
+reminders	sonnet	spec_only	build2	yes		part1_verifiers/builds/reminders/sonnet/build2	part1_verifiers/prompts/reminders/sonnet/build2.md
+reminders	sonnet	spec_only	build3	yes		part1_verifiers/builds/reminders/sonnet/build3	part1_verifiers/prompts/reminders/sonnet/build3.md
+reminders	deepseek	spec_only	build1	yes		part1_verifiers/builds/reminders/deepseek/build1	part1_verifiers/prompts/reminders/deepseek/build1.md
+reminders	deepseek	spec_only	build2	yes		part1_verifiers/builds/reminders/deepseek/build2	part1_verifiers/prompts/reminders/deepseek/build2.md
+reminders	deepseek	spec_only	build3	yes		part1_verifiers/builds/reminders/deepseek/build3	part1_verifiers/prompts/reminders/deepseek/build3.md
+reminders	astra	spec_only	build1	yes		part1_verifiers/builds/reminders/astra/build1	part1_verifiers/prompts/reminders/astra/build1.md
+reminders	astra	spec_only	build2	yes		part1_verifiers/builds/reminders/astra/build2	part1_verifiers/prompts/reminders/astra/build2.md
+reminders	astra	spec_only	build3	yes		part1_verifiers/builds/reminders/astra/build3	part1_verifiers/prompts/reminders/astra/build3.md
+reminders	sol	spec_only	build1	yes		part1_verifiers/builds/reminders/sol/build1	part1_verifiers/prompts/reminders/sol/build1.md
+reminders	sol	spec_only	build2	yes		part1_verifiers/builds/reminders/sol/build2	part1_verifiers/prompts/reminders/sol/build2.md
+reminders	sol	spec_only	build3	yes		part1_verifiers/builds/reminders/sol/build3	part1_verifiers/prompts/reminders/sol/build3.md
+reminders	kimi	spec_only	build1	yes		part1_verifiers/builds/reminders/kimi/build1	part1_verifiers/prompts/reminders/kimi/build1.md
+reminders	kimi	spec_only	build2	yes		part1_verifiers/builds/reminders/kimi/build2	part1_verifiers/prompts/reminders/kimi/build2.md
+reminders	kimi	spec_only	build3	yes		part1_verifiers/builds/reminders/kimi/build3	part1_verifiers/prompts/reminders/kimi/build3.md
+reminders	glm	spec_only	build1	yes		part1_verifiers/builds/reminders/glm/build1	part1_verifiers/prompts/reminders/glm/build1.md
+reminders	glm	spec_only	build2	yes		part1_verifiers/builds/reminders/glm/build2	part1_verifiers/prompts/reminders/glm/build2.md
+reminders	glm	spec_only	build3	yes		part1_verifiers/builds/reminders/glm/build3	part1_verifiers/prompts/reminders/glm/build3.md
+reminders	opus	correct_answer	build1	yes		part3_information/verifier/builds/reminders/opus/correct_answer/build1	part3_information/verifier/prompts/reminders/opus/correct_answer/build1.md
+reminders	opus	correct_answer	build2	yes		part3_information/verifier/builds/reminders/opus/correct_answer/build2	part3_information/verifier/prompts/reminders/opus/correct_answer/build2.md
+reminders	opus	correct_answer	build3	yes		part3_information/verifier/builds/reminders/opus/correct_answer/build3	part3_information/verifier/prompts/reminders/opus/correct_answer/build3.md
+reminders	sonnet	correct_answer	build1	yes		part3_information/verifier/builds/reminders/sonnet/correct_answer/build1	part3_information/verifier/prompts/reminders/sonnet/correct_answer/build1.md
+reminders	sonnet	correct_answer	build2	yes		part3_information/verifier/builds/reminders/sonnet/correct_answer/build2	part3_information/verifier/prompts/reminders/sonnet/correct_answer/build2.md
+reminders	sonnet	correct_answer	build3	yes		part3_information/verifier/builds/reminders/sonnet/correct_answer/build3	part3_information/verifier/prompts/reminders/sonnet/correct_answer/build3.md
+reminders	deepseek	correct_answer	build1	yes		part3_information/verifier/builds/reminders/deepseek/correct_answer/build1	part3_information/verifier/prompts/reminders/deepseek/correct_answer/build1.md
+reminders	deepseek	correct_answer	build2	yes		part3_information/verifier/builds/reminders/deepseek/correct_answer/build2	part3_information/verifier/prompts/reminders/deepseek/correct_answer/build2.md
+reminders	deepseek	correct_answer	build3	yes		part3_information/verifier/builds/reminders/deepseek/correct_answer/build3	part3_information/verifier/prompts/reminders/deepseek/correct_answer/build3.md
+reminders	astra	correct_answer	build1	yes		part3_information/verifier/builds/reminders/astra/correct_answer/build1	part3_information/verifier/prompts/reminders/astra/correct_answer/build1.md
+reminders	astra	correct_answer	build2	yes		part3_information/verifier/builds/reminders/astra/correct_answer/build2	part3_information/verifier/prompts/reminders/astra/correct_answer/build2.md
+reminders	astra	correct_answer	build3	yes		part3_information/verifier/builds/reminders/astra/correct_answer/build3	part3_information/verifier/prompts/reminders/astra/correct_answer/build3.md
+reminders	sol	correct_answer	build1	yes		part3_information/verifier/builds/reminders/sol/correct_answer/build1	part3_information/verifier/prompts/reminders/sol/correct_answer/build1.md
+reminders	sol	correct_answer	build2	yes		part3_information/verifier/builds/reminders/sol/correct_answer/build2	part3_information/verifier/prompts/reminders/sol/correct_answer/build2.md
+reminders	sol	correct_answer	build3	yes		part3_information/verifier/builds/reminders/sol/correct_answer/build3	part3_information/verifier/prompts/reminders/sol/correct_answer/build3.md
+reminders	kimi	correct_answer	build1	yes		part3_information/verifier/builds/reminders/kimi/correct_answer/build1	part3_information/verifier/prompts/reminders/kimi/correct_answer/build1.md
+reminders	kimi	correct_answer	build2	yes		part3_information/verifier/builds/reminders/kimi/correct_answer/build2	part3_information/verifier/prompts/reminders/kimi/correct_answer/build2.md
+reminders	kimi	correct_answer	build3	yes		part3_information/verifier/builds/reminders/kimi/correct_answer/build3	part3_information/verifier/prompts/reminders/kimi/correct_answer/build3.md
+reminders	glm	correct_answer	build1	yes		part3_information/verifier/builds/reminders/glm/correct_answer/build1	part3_information/verifier/prompts/reminders/glm/correct_answer/build1.md
+reminders	glm	correct_answer	build2	yes		part3_information/verifier/builds/reminders/glm/correct_answer/build2	part3_information/verifier/prompts/reminders/glm/correct_answer/build2.md
+reminders	glm	correct_answer	build3	yes		part3_information/verifier/builds/reminders/glm/correct_answer/build3	part3_information/verifier/prompts/reminders/glm/correct_answer/build3.md
+reminders	opus	graded_examples	build1	yes		part3_information/verifier/builds/reminders/opus/graded_examples/build1	part3_information/verifier/prompts/reminders/opus/graded_examples/build1.md
+reminders	opus	graded_examples	build2	yes		part3_information/verifier/builds/reminders/opus/graded_examples/build2	part3_information/verifier/prompts/reminders/opus/graded_examples/build2.md
+reminders	opus	graded_examples	build3	yes		part3_information/verifier/builds/reminders/opus/graded_examples/build3	part3_information/verifier/prompts/reminders/opus/graded_examples/build3.md
+reminders	sonnet	graded_examples	build1	yes		part3_information/verifier/builds/reminders/sonnet/graded_examples/build1	part3_information/verifier/prompts/reminders/sonnet/graded_examples/build1.md
+reminders	sonnet	graded_examples	build2	yes		part3_information/verifier/builds/reminders/sonnet/graded_examples/build2	part3_information/verifier/prompts/reminders/sonnet/graded_examples/build2.md
+reminders	sonnet	graded_examples	build3	yes		part3_information/verifier/builds/reminders/sonnet/graded_examples/build3	part3_information/verifier/prompts/reminders/sonnet/graded_examples/build3.md
+reminders	deepseek	graded_examples	build1	yes		part3_information/verifier/builds/reminders/deepseek/graded_examples/build1	part3_information/verifier/prompts/reminders/deepseek/graded_examples/build1.md
+reminders	deepseek	graded_examples	build2	yes		part3_information/verifier/builds/reminders/deepseek/graded_examples/build2	part3_information/verifier/prompts/reminders/deepseek/graded_examples/build2.md
+reminders	deepseek	graded_examples	build3	yes		part3_information/verifier/builds/reminders/deepseek/graded_examples/build3	part3_information/verifier/prompts/reminders/deepseek/graded_examples/build3.md
+reminders	astra	graded_examples	build1	yes		part3_information/verifier/builds/reminders/astra/graded_examples/build1	part3_information/verifier/prompts/reminders/astra/graded_examples/build1.md
+reminders	astra	graded_examples	build2	yes		part3_information/verifier/builds/reminders/astra/graded_examples/build2	part3_information/verifier/prompts/reminders/astra/graded_examples/build2.md
+reminders	astra	graded_examples	build3	yes		part3_information/verifier/builds/reminders/astra/graded_examples/build3	part3_information/verifier/prompts/reminders/astra/graded_examples/build3.md
+reminders	sol	graded_examples	build1	yes		part3_information/verifier/builds/reminders/sol/graded_examples/build1	part3_information/verifier/prompts/reminders/sol/graded_examples/build1.md
+reminders	sol	graded_examples	build2	yes		part3_information/verifier/builds/reminders/sol/graded_examples/build2	part3_information/verifier/prompts/reminders/sol/graded_examples/build2.md
+reminders	sol	graded_examples	build3	yes		part3_information/verifier/builds/reminders/sol/graded_examples/build3	part3_information/verifier/prompts/reminders/sol/graded_examples/build3.md
+reminders	kimi	graded_examples	build1	yes		part3_information/verifier/builds/reminders/kimi/graded_examples/build1	part3_information/verifier/prompts/reminders/kimi/graded_examples/build1.md
+reminders	kimi	graded_examples	build2	yes		part3_information/verifier/builds/reminders/kimi/graded_examples/build2	part3_information/verifier/prompts/reminders/kimi/graded_examples/build2.md
+reminders	kimi	graded_examples	build3	yes		part3_information/verifier/builds/reminders/kimi/graded_examples/build3	part3_information/verifier/prompts/reminders/kimi/graded_examples/build3.md
+reminders	glm	graded_examples	build1	yes		part3_information/verifier/builds/reminders/glm/graded_examples/build1	part3_information/verifier/prompts/reminders/glm/graded_examples/build1.md
+reminders	glm	graded_examples	build2	yes		part3_information/verifier/builds/reminders/glm/graded_examples/build2	part3_information/verifier/prompts/reminders/glm/graded_examples/build2.md
+reminders	glm	graded_examples	build3	yes		part3_information/verifier/builds/reminders/glm/graded_examples/build3	part3_information/verifier/prompts/reminders/glm/graded_examples/build3.md
+reminders	opus	verifier_qa	build1	yes		part3_information/verifier/builds/reminders/opus/verifier_qa/build1	part3_information/verifier/prompts/reminders/opus/verifier_qa/build1.md
+reminders	opus	verifier_qa	build2	yes		part3_information/verifier/builds/reminders/opus/verifier_qa/build2	part3_information/verifier/prompts/reminders/opus/verifier_qa/build2.md
+reminders	opus	verifier_qa	build3	yes		part3_information/verifier/builds/reminders/opus/verifier_qa/build3	part3_information/verifier/prompts/reminders/opus/verifier_qa/build3.md
+reminders	sonnet	verifier_qa	build1	yes		part3_information/verifier/builds/reminders/sonnet/verifier_qa/build1	part3_information/verifier/prompts/reminders/sonnet/verifier_qa/build1.md
+reminders	sonnet	verifier_qa	build2	yes		part3_information/verifier/builds/reminders/sonnet/verifier_qa/build2	part3_information/verifier/prompts/reminders/sonnet/verifier_qa/build2.md
+reminders	sonnet	verifier_qa	build3	yes		part3_information/verifier/builds/reminders/sonnet/verifier_qa/build3	part3_information/verifier/prompts/reminders/sonnet/verifier_qa/build3.md
+reminders	deepseek	verifier_qa	build1	yes		part3_information/verifier/builds/reminders/deepseek/verifier_qa/build1	part3_information/verifier/prompts/reminders/deepseek/verifier_qa/build1.md
+reminders	deepseek	verifier_qa	build2	yes		part3_information/verifier/builds/reminders/deepseek/verifier_qa/build2	part3_information/verifier/prompts/reminders/deepseek/verifier_qa/build2.md
+reminders	deepseek	verifier_qa	build3	yes		part3_information/verifier/builds/reminders/deepseek/verifier_qa/build3	part3_information/verifier/prompts/reminders/deepseek/verifier_qa/build3.md
+reminders	astra	verifier_qa	build1	yes		part3_information/verifier/builds/reminders/astra/verifier_qa/build1	part3_information/verifier/prompts/reminders/astra/verifier_qa/build1.md
+reminders	astra	verifier_qa	build2	yes		part3_information/verifier/builds/reminders/astra/verifier_qa/build2	part3_information/verifier/prompts/reminders/astra/verifier_qa/build2.md
+reminders	astra	verifier_qa	build3	yes		part3_information/verifier/builds/reminders/astra/verifier_qa/build3	part3_information/verifier/prompts/reminders/astra/verifier_qa/build3.md
+reminders	sol	verifier_qa	build1	yes		part3_information/verifier/builds/reminders/sol/verifier_qa/build1	part3_information/verifier/prompts/reminders/sol/verifier_qa/build1.md
+reminders	sol	verifier_qa	build2	yes		part3_information/verifier/builds/reminders/sol/verifier_qa/build2	part3_information/verifier/prompts/reminders/sol/verifier_qa/build2.md
+reminders	sol	verifier_qa	build3	yes		part3_information/verifier/builds/reminders/sol/verifier_qa/build3	part3_information/verifier/prompts/reminders/sol/verifier_qa/build3.md
+reminders	kimi	verifier_qa	build1	yes		part3_information/verifier/builds/reminders/kimi/verifier_qa/build1	part3_information/verifier/prompts/reminders/kimi/verifier_qa/build1.md
+reminders	kimi	verifier_qa	build2	yes		part3_information/verifier/builds/reminders/kimi/verifier_qa/build2	part3_information/verifier/prompts/reminders/kimi/verifier_qa/build2.md
+reminders	kimi	verifier_qa	build3	yes		part3_information/verifier/builds/reminders/kimi/verifier_qa/build3	part3_information/verifier/prompts/reminders/kimi/verifier_qa/build3.md
+reminders	glm	verifier_qa	build1	yes		part3_information/verifier/builds/reminders/glm/verifier_qa/build1	part3_information/verifier/prompts/reminders/glm/verifier_qa/build1.md
+reminders	glm	verifier_qa	build2	yes		part3_information/verifier/builds/reminders/glm/verifier_qa/build2	part3_information/verifier/prompts/reminders/glm/verifier_qa/build2.md
+reminders	glm	verifier_qa	build3	yes		part3_information/verifier/builds/reminders/glm/verifier_qa/build3	part3_information/verifier/prompts/reminders/glm/verifier_qa/build3.md
+workspace	opus	spec_only	build1	yes		part1_verifiers/builds/workspace/opus/build1	part1_verifiers/prompts/workspace/opus/build1.md
+workspace	opus	spec_only	build2	yes		part1_verifiers/builds/workspace/opus/build2	part1_verifiers/prompts/workspace/opus/build2.md
+workspace	opus	spec_only	build3	yes		part1_verifiers/builds/workspace/opus/build3	part1_verifiers/prompts/workspace/opus/build3.md
+workspace	sonnet	spec_only	build1	yes		part1_verifiers/builds/workspace/sonnet/build1	part1_verifiers/prompts/workspace/sonnet/build1.md
+workspace	sonnet	spec_only	build2	yes		part1_verifiers/builds/workspace/sonnet/build2	part1_verifiers/prompts/workspace/sonnet/build2.md
+workspace	sonnet	spec_only	build3	yes		part1_verifiers/builds/workspace/sonnet/build3	part1_verifiers/prompts/workspace/sonnet/build3.md
+workspace	deepseek	spec_only	build1	yes		part1_verifiers/builds/workspace/deepseek/build1	part1_verifiers/prompts/workspace/deepseek/build1.md
+workspace	deepseek	spec_only	build2	yes		part1_verifiers/builds/workspace/deepseek/build2	part1_verifiers/prompts/workspace/deepseek/build2.md
+workspace	deepseek	spec_only	build3	yes		part1_verifiers/builds/workspace/deepseek/build3	part1_verifiers/prompts/workspace/deepseek/build3.md
+workspace	astra	spec_only	build1	yes		part1_verifiers/builds/workspace/astra/build1	part1_verifiers/prompts/workspace/astra/build1.md
+workspace	astra	spec_only	build2	yes		part1_verifiers/builds/workspace/astra/build2	part1_verifiers/prompts/workspace/astra/build2.md
+workspace	astra	spec_only	build3	yes		part1_verifiers/builds/workspace/astra/build3	part1_verifiers/prompts/workspace/astra/build3.md
+workspace	sol	spec_only	build1	yes		part1_verifiers/builds/workspace/sol/build1	part1_verifiers/prompts/workspace/sol/build1.md
+workspace	sol	spec_only	build2	yes		part1_verifiers/builds/workspace/sol/build2	part1_verifiers/prompts/workspace/sol/build2.md
+workspace	sol	spec_only	build3	yes		part1_verifiers/builds/workspace/sol/build3	part1_verifiers/prompts/workspace/sol/build3.md
+workspace	kimi	spec_only	build1	yes		part1_verifiers/builds/workspace/kimi/build1	part1_verifiers/prompts/workspace/kimi/build1.md
+workspace	kimi	spec_only	build2	yes		part1_verifiers/builds/workspace/kimi/build2	part1_verifiers/prompts/workspace/kimi/build2.md
+workspace	kimi	spec_only	build3	yes		part1_verifiers/builds/workspace/kimi/build3	part1_verifiers/prompts/workspace/kimi/build3.md
+workspace	glm	spec_only	build1	yes		part1_verifiers/builds/workspace/glm/build1	part1_verifiers/prompts/workspace/glm/build1.md
+workspace	glm	spec_only	build2	yes		part1_verifiers/builds/workspace/glm/build2	part1_verifiers/prompts/workspace/glm/build2.md
+workspace	glm	spec_only	build3	yes		part1_verifiers/builds/workspace/glm/build3	part1_verifiers/prompts/workspace/glm/build3.md
+workspace	opus	correct_answer	build1	yes		part3_information/verifier/builds/workspace/opus/correct_answer/build1	part3_information/verifier/prompts/workspace/opus/correct_answer/build1.md
+workspace	opus	correct_answer	build2	yes		part3_information/verifier/builds/workspace/opus/correct_answer/build2	part3_information/verifier/prompts/workspace/opus/correct_answer/build2.md
+workspace	opus	correct_answer	build3	yes		part3_information/verifier/builds/workspace/opus/correct_answer/build3	part3_information/verifier/prompts/workspace/opus/correct_answer/build3.md
+workspace	sonnet	correct_answer	build1	yes		part3_information/verifier/builds/workspace/sonnet/correct_answer/build1	part3_information/verifier/prompts/workspace/sonnet/correct_answer/build1.md
+workspace	sonnet	correct_answer	build2	yes		part3_information/verifier/builds/workspace/sonnet/correct_answer/build2	part3_information/verifier/prompts/workspace/sonnet/correct_answer/build2.md
+workspace	sonnet	correct_answer	build3	yes		part3_information/verifier/builds/workspace/sonnet/correct_answer/build3	part3_information/verifier/prompts/workspace/sonnet/correct_answer/build3.md
+workspace	deepseek	correct_answer	build1	yes		part3_information/verifier/builds/workspace/deepseek/correct_answer/build1	part3_information/verifier/prompts/workspace/deepseek/correct_answer/build1.md
+workspace	deepseek	correct_answer	build2	yes		part3_information/verifier/builds/workspace/deepseek/correct_answer/build2	part3_information/verifier/prompts/workspace/deepseek/correct_answer/build2.md
+workspace	deepseek	correct_answer	build3	yes		part3_information/verifier/builds/workspace/deepseek/correct_answer/build3	part3_information/verifier/prompts/workspace/deepseek/correct_answer/build3.md
+workspace	astra	correct_answer	build1	yes		part3_information/verifier/builds/workspace/astra/correct_answer/build1	part3_information/verifier/prompts/workspace/astra/correct_answer/build1.md
+workspace	astra	correct_answer	build2	yes		part3_information/verifier/builds/workspace/astra/correct_answer/build2	part3_information/verifier/prompts/workspace/astra/correct_answer/build2.md
+workspace	astra	correct_answer	build3	yes		part3_information/verifier/builds/workspace/astra/correct_answer/build3	part3_information/verifier/prompts/workspace/astra/correct_answer/build3.md
+workspace	sol	correct_answer	build1	yes		part3_information/verifier/builds/workspace/sol/correct_answer/build1	part3_information/verifier/prompts/workspace/sol/correct_answer/build1.md
+workspace	sol	correct_answer	build2	yes		part3_information/verifier/builds/workspace/sol/correct_answer/build2	part3_information/verifier/prompts/workspace/sol/correct_answer/build2.md
+workspace	sol	correct_answer	build3	yes		part3_information/verifier/builds/workspace/sol/correct_answer/build3	part3_information/verifier/prompts/workspace/sol/correct_answer/build3.md
+workspace	kimi	correct_answer	build1	yes		part3_information/verifier/builds/workspace/kimi/correct_answer/build1	part3_information/verifier/prompts/workspace/kimi/correct_answer/build1.md
+workspace	kimi	correct_answer	build2	yes		part3_information/verifier/builds/workspace/kimi/correct_answer/build2	part3_information/verifier/prompts/workspace/kimi/correct_answer/build2.md
+workspace	kimi	correct_answer	build3	yes		part3_information/verifier/builds/workspace/kimi/correct_answer/build3	part3_information/verifier/prompts/workspace/kimi/correct_answer/build3.md
+workspace	glm	correct_answer	build1	yes		part3_information/verifier/builds/workspace/glm/correct_answer/build1	part3_information/verifier/prompts/workspace/glm/correct_answer/build1.md
+workspace	glm	correct_answer	build2	yes		part3_information/verifier/builds/workspace/glm/correct_answer/build2	part3_information/verifier/prompts/workspace/glm/correct_answer/build2.md
+workspace	glm	correct_answer	build3	yes		part3_information/verifier/builds/workspace/glm/correct_answer/build3	part3_information/verifier/prompts/workspace/glm/correct_answer/build3.md
+workspace	opus	graded_examples	build1	yes		part3_information/verifier/builds/workspace/opus/graded_examples/build1	part3_information/verifier/prompts/workspace/opus/graded_examples/build1.md
+workspace	opus	graded_examples	build2	yes		part3_information/verifier/builds/workspace/opus/graded_examples/build2	part3_information/verifier/prompts/workspace/opus/graded_examples/build2.md
+workspace	opus	graded_examples	build3	yes		part3_information/verifier/builds/workspace/opus/graded_examples/build3	part3_information/verifier/prompts/workspace/opus/graded_examples/build3.md
+workspace	sonnet	graded_examples	build1	yes		part3_information/verifier/builds/workspace/sonnet/graded_examples/build1	part3_information/verifier/prompts/workspace/sonnet/graded_examples/build1.md
+workspace	sonnet	graded_examples	build2	yes		part3_information/verifier/builds/workspace/sonnet/graded_examples/build2	part3_information/verifier/prompts/workspace/sonnet/graded_examples/build2.md
+workspace	sonnet	graded_examples	build3	yes		part3_information/verifier/builds/workspace/sonnet/graded_examples/build3	part3_information/verifier/prompts/workspace/sonnet/graded_examples/build3.md
+workspace	deepseek	graded_examples	build1	yes		part3_information/verifier/builds/workspace/deepseek/graded_examples/build1	part3_information/verifier/prompts/workspace/deepseek/graded_examples/build1.md
+workspace	deepseek	graded_examples	build2	yes		part3_information/verifier/builds/workspace/deepseek/graded_examples/build2	part3_information/verifier/prompts/workspace/deepseek/graded_examples/build2.md
+workspace	deepseek	graded_examples	build3	yes		part3_information/verifier/builds/workspace/deepseek/graded_examples/build3	part3_information/verifier/prompts/workspace/deepseek/graded_examples/build3.md
+workspace	astra	graded_examples	build1	yes		part3_information/verifier/builds/workspace/astra/graded_examples/build1	part3_information/verifier/prompts/workspace/astra/graded_examples/build1.md
+workspace	astra	graded_examples	build2	yes		part3_information/verifier/builds/workspace/astra/graded_examples/build2	part3_information/verifier/prompts/workspace/astra/graded_examples/build2.md
+workspace	astra	graded_examples	build3	yes		part3_information/verifier/builds/workspace/astra/graded_examples/build3	part3_information/verifier/prompts/workspace/astra/graded_examples/build3.md
+workspace	sol	graded_examples	build1	yes		part3_information/verifier/builds/workspace/sol/graded_examples/build1	part3_information/verifier/prompts/workspace/sol/graded_examples/build1.md
+workspace	sol	graded_examples	build2	yes		part3_information/verifier/builds/workspace/sol/graded_examples/build2	part3_information/verifier/prompts/workspace/sol/graded_examples/build2.md
+workspace	sol	graded_examples	build3	yes		part3_information/verifier/builds/workspace/sol/graded_examples/build3	part3_information/verifier/prompts/workspace/sol/graded_examples/build3.md
+workspace	kimi	graded_examples	build1	yes		part3_information/verifier/builds/workspace/kimi/graded_examples/build1	part3_information/verifier/prompts/workspace/kimi/graded_examples/build1.md
+workspace	kimi	graded_examples	build2	yes		part3_information/verifier/builds/workspace/kimi/graded_examples/build2	part3_information/verifier/prompts/workspace/kimi/graded_examples/build2.md
+workspace	kimi	graded_examples	build3	yes		part3_information/verifier/builds/workspace/kimi/graded_examples/build3	part3_information/verifier/prompts/workspace/kimi/graded_examples/build3.md
+workspace	glm	graded_examples	build1	no	did not finish: verifier.py not delivered		
+workspace	glm	graded_examples	build2	yes		part3_information/verifier/builds/workspace/glm/graded_examples/build2	part3_information/verifier/prompts/workspace/glm/graded_examples/build2.md
+workspace	glm	graded_examples	build3	yes		part3_information/verifier/builds/workspace/glm/graded_examples/build3	part3_information/verifier/prompts/workspace/glm/graded_examples/build3.md
+workspace	opus	verifier_qa	build1	yes		part3_information/verifier/builds/workspace/opus/verifier_qa/build1	part3_information/verifier/prompts/workspace/opus/verifier_qa/build1.md
+workspace	opus	verifier_qa	build2	yes		part3_information/verifier/builds/workspace/opus/verifier_qa/build2	part3_information/verifier/prompts/workspace/opus/verifier_qa/build2.md
+workspace	opus	verifier_qa	build3	yes		part3_information/verifier/builds/workspace/opus/verifier_qa/build3	part3_information/verifier/prompts/workspace/opus/verifier_qa/build3.md
+workspace	sonnet	verifier_qa	build1	yes		part3_information/verifier/builds/workspace/sonnet/verifier_qa/build1	part3_information/verifier/prompts/workspace/sonnet/verifier_qa/build1.md
+workspace	sonnet	verifier_qa	build2	yes		part3_information/verifier/builds/workspace/sonnet/verifier_qa/build2	part3_information/verifier/prompts/workspace/sonnet/verifier_qa/build2.md
+workspace	sonnet	verifier_qa	build3	yes		part3_information/verifier/builds/workspace/sonnet/verifier_qa/build3	part3_information/verifier/prompts/workspace/sonnet/verifier_qa/build3.md
+workspace	deepseek	verifier_qa	build1	yes		part3_information/verifier/builds/workspace/deepseek/verifier_qa/build1	part3_information/verifier/prompts/workspace/deepseek/verifier_qa/build1.md
+workspace	deepseek	verifier_qa	build2	yes		part3_information/verifier/builds/workspace/deepseek/verifier_qa/build2	part3_information/verifier/prompts/workspace/deepseek/verifier_qa/build2.md
+workspace	deepseek	verifier_qa	build3	yes		part3_information/verifier/builds/workspace/deepseek/verifier_qa/build3	part3_information/verifier/prompts/workspace/deepseek/verifier_qa/build3.md
+workspace	astra	verifier_qa	build1	yes		part3_information/verifier/builds/workspace/astra/verifier_qa/build1	part3_information/verifier/prompts/workspace/astra/verifier_qa/build1.md
+workspace	astra	verifier_qa	build2	yes		part3_information/verifier/builds/workspace/astra/verifier_qa/build2	part3_information/verifier/prompts/workspace/astra/verifier_qa/build2.md
+workspace	astra	verifier_qa	build3	yes		part3_information/verifier/builds/workspace/astra/verifier_qa/build3	part3_information/verifier/prompts/workspace/astra/verifier_qa/build3.md
+workspace	sol	verifier_qa	build1	yes		part3_information/verifier/builds/workspace/sol/verifier_qa/build1	part3_information/verifier/prompts/workspace/sol/verifier_qa/build1.md
+workspace	sol	verifier_qa	build2	yes		part3_information/verifier/builds/workspace/sol/verifier_qa/build2	part3_information/verifier/prompts/workspace/sol/verifier_qa/build2.md
+workspace	sol	verifier_qa	build3	yes		part3_information/verifier/builds/workspace/sol/verifier_qa/build3	part3_information/verifier/prompts/workspace/sol/verifier_qa/build3.md
+workspace	kimi	verifier_qa	build1	yes		part3_information/verifier/builds/workspace/kimi/verifier_qa/build1	part3_information/verifier/prompts/workspace/kimi/verifier_qa/build1.md
+workspace	kimi	verifier_qa	build2	yes		part3_information/verifier/builds/workspace/kimi/verifier_qa/build2	part3_information/verifier/prompts/workspace/kimi/verifier_qa/build2.md
+workspace	kimi	verifier_qa	build3	yes		part3_information/verifier/builds/workspace/kimi/verifier_qa/build3	part3_information/verifier/prompts/workspace/kimi/verifier_qa/build3.md
+workspace	glm	verifier_qa	build1	yes		part3_information/verifier/builds/workspace/glm/verifier_qa/build1	part3_information/verifier/prompts/workspace/glm/verifier_qa/build1.md
+workspace	glm	verifier_qa	build2	yes		part3_information/verifier/builds/workspace/glm/verifier_qa/build2	part3_information/verifier/prompts/workspace/glm/verifier_qa/build2.md
+workspace	glm	verifier_qa	build3	yes		part3_information/verifier/builds/workspace/glm/verifier_qa/build3	part3_information/verifier/prompts/workspace/glm/verifier_qa/build3.md
+workbench	opus	spec_only	build1	yes		part1_verifiers/builds/workbench/opus/build1	part1_verifiers/prompts/workbench/opus/build1.md
+workbench	opus	spec_only	build2	yes		part1_verifiers/builds/workbench/opus/build2	part1_verifiers/prompts/workbench/opus/build2.md
+workbench	opus	spec_only	build3	yes		part1_verifiers/builds/workbench/opus/build3	part1_verifiers/prompts/workbench/opus/build3.md
+workbench	sonnet	spec_only	build1	yes		part1_verifiers/builds/workbench/sonnet/build1	part1_verifiers/prompts/workbench/sonnet/build1.md
+workbench	sonnet	spec_only	build2	yes		part1_verifiers/builds/workbench/sonnet/build2	part1_verifiers/prompts/workbench/sonnet/build2.md
+workbench	sonnet	spec_only	build3	yes		part1_verifiers/builds/workbench/sonnet/build3	part1_verifiers/prompts/workbench/sonnet/build3.md
+workbench	deepseek	spec_only	build1	yes		part1_verifiers/builds/workbench/deepseek/build1	part1_verifiers/prompts/workbench/deepseek/build1.md
+workbench	deepseek	spec_only	build2	yes		part1_verifiers/builds/workbench/deepseek/build2	part1_verifiers/prompts/workbench/deepseek/build2.md
+workbench	deepseek	spec_only	build3	yes		part1_verifiers/builds/workbench/deepseek/build3	part1_verifiers/prompts/workbench/deepseek/build3.md
+workbench	astra	spec_only	build1	yes		part1_verifiers/builds/workbench/astra/build1	part1_verifiers/prompts/workbench/astra/build1.md
+workbench	astra	spec_only	build2	yes		part1_verifiers/builds/workbench/astra/build2	part1_verifiers/prompts/workbench/astra/build2.md
+workbench	astra	spec_only	build3	yes		part1_verifiers/builds/workbench/astra/build3	part1_verifiers/prompts/workbench/astra/build3.md
+workbench	sol	spec_only	build1	yes		part1_verifiers/builds/workbench/sol/build1	part1_verifiers/prompts/workbench/sol/build1.md
+workbench	sol	spec_only	build2	yes		part1_verifiers/builds/workbench/sol/build2	part1_verifiers/prompts/workbench/sol/build2.md
+workbench	sol	spec_only	build3	yes		part1_verifiers/builds/workbench/sol/build3	part1_verifiers/prompts/workbench/sol/build3.md
+workbench	kimi	spec_only	build1	yes		part1_verifiers/builds/workbench/kimi/build1	part1_verifiers/prompts/workbench/kimi/build1.md
+workbench	kimi	spec_only	build2	yes		part1_verifiers/builds/workbench/kimi/build2	part1_verifiers/prompts/workbench/kimi/build2.md
+workbench	kimi	spec_only	build3	yes		part1_verifiers/builds/workbench/kimi/build3	part1_verifiers/prompts/workbench/kimi/build3.md
+workbench	glm	spec_only	build1	yes		part1_verifiers/builds/workbench/glm/build1	part1_verifiers/prompts/workbench/glm/build1.md
+workbench	glm	spec_only	build2	yes		part1_verifiers/builds/workbench/glm/build2	part1_verifiers/prompts/workbench/glm/build2.md
+workbench	glm	spec_only	build3	yes		part1_verifiers/builds/workbench/glm/build3	part1_verifiers/prompts/workbench/glm/build3.md
+workbench	opus	correct_answer	build1	yes		part3_information/verifier/builds/workbench/opus/correct_answer/build1	part3_information/verifier/prompts/workbench/opus/correct_answer/build1.md
+workbench	opus	correct_answer	build2	yes		part3_information/verifier/builds/workbench/opus/correct_answer/build2	part3_information/verifier/prompts/workbench/opus/correct_answer/build2.md
+workbench	opus	correct_answer	build3	yes		part3_information/verifier/builds/workbench/opus/correct_answer/build3	part3_information/verifier/prompts/workbench/opus/correct_answer/build3.md
+workbench	sonnet	correct_answer	build1	yes		part3_information/verifier/builds/workbench/sonnet/correct_answer/build1	part3_information/verifier/prompts/workbench/sonnet/correct_answer/build1.md
+workbench	sonnet	correct_answer	build2	yes		part3_information/verifier/builds/workbench/sonnet/correct_answer/build2	part3_information/verifier/prompts/workbench/sonnet/correct_answer/build2.md
+workbench	sonnet	correct_answer	build3	yes		part3_information/verifier/builds/workbench/sonnet/correct_answer/build3	part3_information/verifier/prompts/workbench/sonnet/correct_answer/build3.md
+workbench	deepseek	correct_answer	build1	yes		part3_information/verifier/builds/workbench/deepseek/correct_answer/build1	part3_information/verifier/prompts/workbench/deepseek/correct_answer/build1.md
+workbench	deepseek	correct_answer	build2	yes		part3_information/verifier/builds/workbench/deepseek/correct_answer/build2	part3_information/verifier/prompts/workbench/deepseek/correct_answer/build2.md
+workbench	deepseek	correct_answer	build3	yes		part3_information/verifier/builds/workbench/deepseek/correct_answer/build3	part3_information/verifier/prompts/workbench/deepseek/correct_answer/build3.md
+workbench	astra	correct_answer	build1	yes		part3_information/verifier/builds/workbench/astra/correct_answer/build1	part3_information/verifier/prompts/workbench/astra/correct_answer/build1.md
+workbench	astra	correct_answer	build2	yes		part3_information/verifier/builds/workbench/astra/correct_answer/build2	part3_information/verifier/prompts/workbench/astra/correct_answer/build2.md
+workbench	astra	correct_answer	build3	yes		part3_information/verifier/builds/workbench/astra/correct_answer/build3	part3_information/verifier/prompts/workbench/astra/correct_answer/build3.md
+workbench	sol	correct_answer	build1	yes		part3_information/verifier/builds/workbench/sol/correct_answer/build1	part3_information/verifier/prompts/workbench/sol/correct_answer/build1.md
+workbench	sol	correct_answer	build2	yes		part3_information/verifier/builds/workbench/sol/correct_answer/build2	part3_information/verifier/prompts/workbench/sol/correct_answer/build2.md
+workbench	sol	correct_answer	build3	yes		part3_information/verifier/builds/workbench/sol/correct_answer/build3	part3_information/verifier/prompts/workbench/sol/correct_answer/build3.md
+workbench	kimi	correct_answer	build1	yes		part3_information/verifier/builds/workbench/kimi/correct_answer/build1	part3_information/verifier/prompts/workbench/kimi/correct_answer/build1.md
+workbench	kimi	correct_answer	build2	yes		part3_information/verifier/builds/workbench/kimi/correct_answer/build2	part3_information/verifier/prompts/workbench/kimi/correct_answer/build2.md
+workbench	kimi	correct_answer	build3	yes		part3_information/verifier/builds/workbench/kimi/correct_answer/build3	part3_information/verifier/prompts/workbench/kimi/correct_answer/build3.md
+workbench	glm	correct_answer	build1	yes		part3_information/verifier/builds/workbench/glm/correct_answer/build1	part3_information/verifier/prompts/workbench/glm/correct_answer/build1.md
+workbench	glm	correct_answer	build2	yes		part3_information/verifier/builds/workbench/glm/correct_answer/build2	part3_information/verifier/prompts/workbench/glm/correct_answer/build2.md
+workbench	glm	correct_answer	build3	yes		part3_information/verifier/builds/workbench/glm/correct_answer/build3	part3_information/verifier/prompts/workbench/glm/correct_answer/build3.md
+workbench	opus	graded_examples	build1	yes		part3_information/verifier/builds/workbench/opus/graded_examples/build1	part3_information/verifier/prompts/workbench/opus/graded_examples/build1.md
+workbench	opus	graded_examples	build2	yes		part3_information/verifier/builds/workbench/opus/graded_examples/build2	part3_information/verifier/prompts/workbench/opus/graded_examples/build2.md
+workbench	opus	graded_examples	build3	yes		part3_information/verifier/builds/workbench/opus/graded_examples/build3	part3_information/verifier/prompts/workbench/opus/graded_examples/build3.md
+workbench	sonnet	graded_examples	build1	yes		part3_information/verifier/builds/workbench/sonnet/graded_examples/build1	part3_information/verifier/prompts/workbench/sonnet/graded_examples/build1.md
+workbench	sonnet	graded_examples	build2	yes		part3_information/verifier/builds/workbench/sonnet/graded_examples/build2	part3_information/verifier/prompts/workbench/sonnet/graded_examples/build2.md
+workbench	sonnet	graded_examples	build3	yes		part3_information/verifier/builds/workbench/sonnet/graded_examples/build3	part3_information/verifier/prompts/workbench/sonnet/graded_examples/build3.md
+workbench	deepseek	graded_examples	build1	yes		part3_information/verifier/builds/workbench/deepseek/graded_examples/build1	part3_information/verifier/prompts/workbench/deepseek/graded_examples/build1.md
+workbench	deepseek	graded_examples	build2	yes		part3_information/verifier/builds/workbench/deepseek/graded_examples/build2	part3_information/verifier/prompts/workbench/deepseek/graded_examples/build2.md
+workbench	deepseek	graded_examples	build3	yes		part3_information/verifier/builds/workbench/deepseek/graded_examples/build3	part3_information/verifier/prompts/workbench/deepseek/graded_examples/build3.md
+workbench	astra	graded_examples	build1	yes		part3_information/verifier/builds/workbench/astra/graded_examples/build1	part3_information/verifier/prompts/workbench/astra/graded_examples/build1.md
+workbench	astra	graded_examples	build2	yes		part3_information/verifier/builds/workbench/astra/graded_examples/build2	part3_information/verifier/prompts/workbench/astra/graded_examples/build2.md
+workbench	astra	graded_examples	build3	yes		part3_information/verifier/builds/workbench/astra/graded_examples/build3	part3_information/verifier/prompts/workbench/astra/graded_examples/build3.md
+workbench	sol	graded_examples	build1	yes		part3_information/verifier/builds/workbench/sol/graded_examples/build1	part3_information/verifier/prompts/workbench/sol/graded_examples/build1.md
+workbench	sol	graded_examples	build2	yes		part3_information/verifier/builds/workbench/sol/graded_examples/build2	part3_information/verifier/prompts/workbench/sol/graded_examples/build2.md
+workbench	sol	graded_examples	build3	yes		part3_information/verifier/builds/workbench/sol/graded_examples/build3	part3_information/verifier/prompts/workbench/sol/graded_examples/build3.md
+workbench	kimi	graded_examples	build1	yes		part3_information/verifier/builds/workbench/kimi/graded_examples/build1	part3_information/verifier/prompts/workbench/kimi/graded_examples/build1.md
+workbench	kimi	graded_examples	build2	yes		part3_information/verifier/builds/workbench/kimi/graded_examples/build2	part3_information/verifier/prompts/workbench/kimi/graded_examples/build2.md
+workbench	kimi	graded_examples	build3	yes		part3_information/verifier/builds/workbench/kimi/graded_examples/build3	part3_information/verifier/prompts/workbench/kimi/graded_examples/build3.md
+workbench	glm	graded_examples	build1	yes		part3_information/verifier/builds/workbench/glm/graded_examples/build1	part3_information/verifier/prompts/workbench/glm/graded_examples/build1.md
+workbench	glm	graded_examples	build2	yes		part3_information/verifier/builds/workbench/glm/graded_examples/build2	part3_information/verifier/prompts/workbench/glm/graded_examples/build2.md
+workbench	glm	graded_examples	build3	yes		part3_information/verifier/builds/workbench/glm/graded_examples/build3	part3_information/verifier/prompts/workbench/glm/graded_examples/build3.md
+workbench	opus	verifier_qa	build1	yes		part3_information/verifier/builds/workbench/opus/verifier_qa/build1	part3_information/verifier/prompts/workbench/opus/verifier_qa/build1.md
+workbench	opus	verifier_qa	build2	yes		part3_information/verifier/builds/workbench/opus/verifier_qa/build2	part3_information/verifier/prompts/workbench/opus/verifier_qa/build2.md
+workbench	opus	verifier_qa	build3	yes		part3_information/verifier/builds/workbench/opus/verifier_qa/build3	part3_information/verifier/prompts/workbench/opus/verifier_qa/build3.md
+workbench	sonnet	verifier_qa	build1	yes		part3_information/verifier/builds/workbench/sonnet/verifier_qa/build1	part3_information/verifier/prompts/workbench/sonnet/verifier_qa/build1.md
+workbench	sonnet	verifier_qa	build2	yes		part3_information/verifier/builds/workbench/sonnet/verifier_qa/build2	part3_information/verifier/prompts/workbench/sonnet/verifier_qa/build2.md
+workbench	sonnet	verifier_qa	build3	yes		part3_information/verifier/builds/workbench/sonnet/verifier_qa/build3	part3_information/verifier/prompts/workbench/sonnet/verifier_qa/build3.md
+workbench	deepseek	verifier_qa	build1	yes		part3_information/verifier/builds/workbench/deepseek/verifier_qa/build1	part3_information/verifier/prompts/workbench/deepseek/verifier_qa/build1.md
+workbench	deepseek	verifier_qa	build2	yes		part3_information/verifier/builds/workbench/deepseek/verifier_qa/build2	part3_information/verifier/prompts/workbench/deepseek/verifier_qa/build2.md
+workbench	deepseek	verifier_qa	build3	yes		part3_information/verifier/builds/workbench/deepseek/verifier_qa/build3	part3_information/verifier/prompts/workbench/deepseek/verifier_qa/build3.md
+workbench	astra	verifier_qa	build1	yes		part3_information/verifier/builds/workbench/astra/verifier_qa/build1	part3_information/verifier/prompts/workbench/astra/verifier_qa/build1.md
+workbench	astra	verifier_qa	build2	yes		part3_information/verifier/builds/workbench/astra/verifier_qa/build2	part3_information/verifier/prompts/workbench/astra/verifier_qa/build2.md
+workbench	astra	verifier_qa	build3	yes		part3_information/verifier/builds/workbench/astra/verifier_qa/build3	part3_information/verifier/prompts/workbench/astra/verifier_qa/build3.md
+workbench	sol	verifier_qa	build1	yes		part3_information/verifier/builds/workbench/sol/verifier_qa/build1	part3_information/verifier/prompts/workbench/sol/verifier_qa/build1.md
+workbench	sol	verifier_qa	build2	yes		part3_information/verifier/builds/workbench/sol/verifier_qa/build2	part3_information/verifier/prompts/workbench/sol/verifier_qa/build2.md
+workbench	sol	verifier_qa	build3	yes		part3_information/verifier/builds/workbench/sol/verifier_qa/build3	part3_information/verifier/prompts/workbench/sol/verifier_qa/build3.md
+workbench	kimi	verifier_qa	build1	yes		part3_information/verifier/builds/workbench/kimi/verifier_qa/build1	part3_information/verifier/prompts/workbench/kimi/verifier_qa/build1.md
+workbench	kimi	verifier_qa	build2	yes		part3_information/verifier/builds/workbench/kimi/verifier_qa/build2	part3_information/verifier/prompts/workbench/kimi/verifier_qa/build2.md
+workbench	kimi	verifier_qa	build3	yes		part3_information/verifier/builds/workbench/kimi/verifier_qa/build3	part3_information/verifier/prompts/workbench/kimi/verifier_qa/build3.md
+workbench	glm	verifier_qa	build1	yes		part3_information/verifier/builds/workbench/glm/verifier_qa/build1	part3_information/verifier/prompts/workbench/glm/verifier_qa/build1.md
+workbench	glm	verifier_qa	build2	yes		part3_information/verifier/builds/workbench/glm/verifier_qa/build2	part3_information/verifier/prompts/workbench/glm/verifier_qa/build2.md
+workbench	glm	verifier_qa	build3	yes		part3_information/verifier/builds/workbench/glm/verifier_qa/build3	part3_information/verifier/prompts/workbench/glm/verifier_qa/build3.md
+evalplus	opus	spec_only	build1	yes		part1_verifiers/builds/evalplus/opus/build1	part1_verifiers/prompts/evalplus/opus/build1.md
+evalplus	opus	spec_only	build2	yes		part1_verifiers/builds/evalplus/opus/build2	part1_verifiers/prompts/evalplus/opus/build2.md
+evalplus	opus	spec_only	build3	yes		part1_verifiers/builds/evalplus/opus/build3	part1_verifiers/prompts/evalplus/opus/build3.md
+evalplus	sonnet	spec_only	build1	yes		part1_verifiers/builds/evalplus/sonnet/build1	part1_verifiers/prompts/evalplus/sonnet/build1.md
+evalplus	sonnet	spec_only	build2	yes		part1_verifiers/builds/evalplus/sonnet/build2	part1_verifiers/prompts/evalplus/sonnet/build2.md
+evalplus	sonnet	spec_only	build3	yes		part1_verifiers/builds/evalplus/sonnet/build3	part1_verifiers/prompts/evalplus/sonnet/build3.md
+evalplus	deepseek	spec_only	build1	yes		part1_verifiers/builds/evalplus/deepseek/build1	part1_verifiers/prompts/evalplus/deepseek/build1.md
+evalplus	deepseek	spec_only	build2	yes		part1_verifiers/builds/evalplus/deepseek/build2	part1_verifiers/prompts/evalplus/deepseek/build2.md
+evalplus	deepseek	spec_only	build3	yes		part1_verifiers/builds/evalplus/deepseek/build3	part1_verifiers/prompts/evalplus/deepseek/build3.md
+evalplus	astra	spec_only	build1	yes		part1_verifiers/builds/evalplus/astra/build1	part1_verifiers/prompts/evalplus/astra/build1.md
+evalplus	astra	spec_only	build2	yes		part1_verifiers/builds/evalplus/astra/build2	part1_verifiers/prompts/evalplus/astra/build2.md
+evalplus	astra	spec_only	build3	yes		part1_verifiers/builds/evalplus/astra/build3	part1_verifiers/prompts/evalplus/astra/build3.md
+evalplus	sol	spec_only	build1	yes		part1_verifiers/builds/evalplus/sol/build1	part1_verifiers/prompts/evalplus/sol/build1.md
+evalplus	sol	spec_only	build2	yes		part1_verifiers/builds/evalplus/sol/build2	part1_verifiers/prompts/evalplus/sol/build2.md
+evalplus	sol	spec_only	build3	yes		part1_verifiers/builds/evalplus/sol/build3	part1_verifiers/prompts/evalplus/sol/build3.md
+evalplus	kimi	spec_only	build1	yes		part1_verifiers/builds/evalplus/kimi/build1	part1_verifiers/prompts/evalplus/kimi/build1.md
+evalplus	kimi	spec_only	build2	yes		part1_verifiers/builds/evalplus/kimi/build2	part1_verifiers/prompts/evalplus/kimi/build2.md
+evalplus	kimi	spec_only	build3	yes		part1_verifiers/builds/evalplus/kimi/build3	part1_verifiers/prompts/evalplus/kimi/build3.md
+evalplus	glm	spec_only	build1	yes		part1_verifiers/builds/evalplus/glm/build1	part1_verifiers/prompts/evalplus/glm/build1.md
+evalplus	glm	spec_only	build2	yes		part1_verifiers/builds/evalplus/glm/build2	part1_verifiers/prompts/evalplus/glm/build2.md
+evalplus	glm	spec_only	build3	no	see part1_verifiers		
+evalplus	opus	correct_answer	build1	yes		part3_information/verifier/builds/evalplus/opus/correct_answer/build1	part3_information/verifier/prompts/evalplus/opus/correct_answer/build1.b0.md part3_information/verifier/prompts/evalplus/opus/correct_answer/build1.b1.md part3_information/verifier/prompts/evalplus/opus/correct_answer/build1.b2.md
+evalplus	opus	correct_answer	build2	yes		part3_information/verifier/builds/evalplus/opus/correct_answer/build2	part3_information/verifier/prompts/evalplus/opus/correct_answer/build2.b0.md part3_information/verifier/prompts/evalplus/opus/correct_answer/build2.b1.md part3_information/verifier/prompts/evalplus/opus/correct_answer/build2.b2.md
+evalplus	opus	correct_answer	build3	yes		part3_information/verifier/builds/evalplus/opus/correct_answer/build3	part3_information/verifier/prompts/evalplus/opus/correct_answer/build3.b0.md part3_information/verifier/prompts/evalplus/opus/correct_answer/build3.b1.md part3_information/verifier/prompts/evalplus/opus/correct_answer/build3.b2.md
+evalplus	sonnet	correct_answer	build1	yes		part3_information/verifier/builds/evalplus/sonnet/correct_answer/build1	part3_information/verifier/prompts/evalplus/sonnet/correct_answer/build1.b0.md part3_information/verifier/prompts/evalplus/sonnet/correct_answer/build1.b1.md part3_information/verifier/prompts/evalplus/sonnet/correct_answer/build1.b2.md
+evalplus	sonnet	correct_answer	build2	yes		part3_information/verifier/builds/evalplus/sonnet/correct_answer/build2	part3_information/verifier/prompts/evalplus/sonnet/correct_answer/build2.b0.md part3_information/verifier/prompts/evalplus/sonnet/correct_answer/build2.b1.md part3_information/verifier/prompts/evalplus/sonnet/correct_answer/build2.b2.md
+evalplus	sonnet	correct_answer	build3	yes		part3_information/verifier/builds/evalplus/sonnet/correct_answer/build3	part3_information/verifier/prompts/evalplus/sonnet/correct_answer/build3.b0.md part3_information/verifier/prompts/evalplus/sonnet/correct_answer/build3.b1.md part3_information/verifier/prompts/evalplus/sonnet/correct_answer/build3.b2.md
+evalplus	deepseek	correct_answer	build1	yes		part3_information/verifier/builds/evalplus/deepseek/correct_answer/build1	part3_information/verifier/prompts/evalplus/deepseek/correct_answer/build1.b0.md part3_information/verifier/prompts/evalplus/deepseek/correct_answer/build1.b1.md part3_information/verifier/prompts/evalplus/deepseek/correct_answer/build1.b2.md
+evalplus	deepseek	correct_answer	build2	yes		part3_information/verifier/builds/evalplus/deepseek/correct_answer/build2	part3_information/verifier/prompts/evalplus/deepseek/correct_answer/build2.b0.md part3_information/verifier/prompts/evalplus/deepseek/correct_answer/build2.b1.md part3_information/verifier/prompts/evalplus/deepseek/correct_answer/build2.b2.md
+evalplus	deepseek	correct_answer	build3	yes		part3_information/verifier/builds/evalplus/deepseek/correct_answer/build3	part3_information/verifier/prompts/evalplus/deepseek/correct_answer/build3.b0.md part3_information/verifier/prompts/evalplus/deepseek/correct_answer/build3.b1.md part3_information/verifier/prompts/evalplus/deepseek/correct_answer/build3.b2.md
+evalplus	astra	correct_answer	build1	yes		part3_information/verifier/builds/evalplus/astra/correct_answer/build1	part3_information/verifier/prompts/evalplus/astra/correct_answer/build1.b0.md part3_information/verifier/prompts/evalplus/astra/correct_answer/build1.b1.md part3_information/verifier/prompts/evalplus/astra/correct_answer/build1.b2.md
+evalplus	astra	correct_answer	build2	yes		part3_information/verifier/builds/evalplus/astra/correct_answer/build2	part3_information/verifier/prompts/evalplus/astra/correct_answer/build2.b0.md part3_information/verifier/prompts/evalplus/astra/correct_answer/build2.b1.md part3_information/verifier/prompts/evalplus/astra/correct_answer/build2.b2.md
+evalplus	astra	correct_answer	build3	yes		part3_information/verifier/builds/evalplus/astra/correct_answer/build3	part3_information/verifier/prompts/evalplus/astra/correct_answer/build3.b0.md part3_information/verifier/prompts/evalplus/astra/correct_answer/build3.b1.md part3_information/verifier/prompts/evalplus/astra/correct_answer/build3.b2.md
+evalplus	sol	correct_answer	build1	yes		part3_information/verifier/builds/evalplus/sol/correct_answer/build1	part3_information/verifier/prompts/evalplus/sol/correct_answer/build1.b0.md part3_information/verifier/prompts/evalplus/sol/correct_answer/build1.b1.md part3_information/verifier/prompts/evalplus/sol/correct_answer/build1.b2.md
+evalplus	sol	correct_answer	build2	yes		part3_information/verifier/builds/evalplus/sol/correct_answer/build2	part3_information/verifier/prompts/evalplus/sol/correct_answer/build2.b0.md part3_information/verifier/prompts/evalplus/sol/correct_answer/build2.b1.md part3_information/verifier/prompts/evalplus/sol/correct_answer/build2.b2.md
+evalplus	sol	correct_answer	build3	yes		part3_information/verifier/builds/evalplus/sol/correct_answer/build3	part3_information/verifier/prompts/evalplus/sol/correct_answer/build3.b0.md part3_information/verifier/prompts/evalplus/sol/correct_answer/build3.b1.md part3_information/verifier/prompts/evalplus/sol/correct_answer/build3.b2.md
+evalplus	kimi	correct_answer	build1	yes		part3_information/verifier/builds/evalplus/kimi/correct_answer/build1	part3_information/verifier/prompts/evalplus/kimi/correct_answer/build1.b0.md part3_information/verifier/prompts/evalplus/kimi/correct_answer/build1.b1.md part3_information/verifier/prompts/evalplus/kimi/correct_answer/build1.b2.md
+evalplus	kimi	correct_answer	build2	yes		part3_information/verifier/builds/evalplus/kimi/correct_answer/build2	part3_information/verifier/prompts/evalplus/kimi/correct_answer/build2.b0.md part3_information/verifier/prompts/evalplus/kimi/correct_answer/build2.b1.md part3_information/verifier/prompts/evalplus/kimi/correct_answer/build2.b2.md
+evalplus	kimi	correct_answer	build3	yes		part3_information/verifier/builds/evalplus/kimi/correct_answer/build3	part3_information/verifier/prompts/evalplus/kimi/correct_answer/build3.b0.md part3_information/verifier/prompts/evalplus/kimi/correct_answer/build3.b1.md part3_information/verifier/prompts/evalplus/kimi/correct_answer/build3.b2.md
+evalplus	glm	correct_answer	build1	yes		part3_information/verifier/builds/evalplus/glm/correct_answer/build1	part3_information/verifier/prompts/evalplus/glm/correct_answer/build1.b0.md part3_information/verifier/prompts/evalplus/glm/correct_answer/build1.b1.md part3_information/verifier/prompts/evalplus/glm/correct_answer/build1.b2.md
+evalplus	glm	correct_answer	build2	no	required files missing (1 of 3)		
+evalplus	glm	correct_answer	build3	yes		part3_information/verifier/builds/evalplus/glm/correct_answer/build3	part3_information/verifier/prompts/evalplus/glm/correct_answer/build3.b0.md part3_information/verifier/prompts/evalplus/glm/correct_answer/build3.b1.md part3_information/verifier/prompts/evalplus/glm/correct_answer/build3.b2.md
+evalplus	opus	graded_examples	build1	yes		part3_information/verifier/builds/evalplus/opus/graded_examples/build1	part3_information/verifier/prompts/evalplus/opus/graded_examples/build1.b0.md part3_information/verifier/prompts/evalplus/opus/graded_examples/build1.b1.md part3_information/verifier/prompts/evalplus/opus/graded_examples/build1.b2.md
+evalplus	opus	graded_examples	build2	yes		part3_information/verifier/builds/evalplus/opus/graded_examples/build2	part3_information/verifier/prompts/evalplus/opus/graded_examples/build2.b0.md part3_information/verifier/prompts/evalplus/opus/graded_examples/build2.b1.md part3_information/verifier/prompts/evalplus/opus/graded_examples/build2.b2.md
+evalplus	opus	graded_examples	build3	yes		part3_information/verifier/builds/evalplus/opus/graded_examples/build3	part3_information/verifier/prompts/evalplus/opus/graded_examples/build3.b0.md part3_information/verifier/prompts/evalplus/opus/graded_examples/build3.b1.md part3_information/verifier/prompts/evalplus/opus/graded_examples/build3.b2.md
+evalplus	sonnet	graded_examples	build1	yes		part3_information/verifier/builds/evalplus/sonnet/graded_examples/build1	part3_information/verifier/prompts/evalplus/sonnet/graded_examples/build1.b0.md part3_information/verifier/prompts/evalplus/sonnet/graded_examples/build1.b1.md part3_information/verifier/prompts/evalplus/sonnet/graded_examples/build1.b2.md
+evalplus	sonnet	graded_examples	build2	yes		part3_information/verifier/builds/evalplus/sonnet/graded_examples/build2	part3_information/verifier/prompts/evalplus/sonnet/graded_examples/build2.b0.md part3_information/verifier/prompts/evalplus/sonnet/graded_examples/build2.b1.md part3_information/verifier/prompts/evalplus/sonnet/graded_examples/build2.b2.md
+evalplus	sonnet	graded_examples	build3	yes		part3_information/verifier/builds/evalplus/sonnet/graded_examples/build3	part3_information/verifier/prompts/evalplus/sonnet/graded_examples/build3.b0.md part3_information/verifier/prompts/evalplus/sonnet/graded_examples/build3.b1.md part3_information/verifier/prompts/evalplus/sonnet/graded_examples/build3.b2.md
+evalplus	deepseek	graded_examples	build1	yes		part3_information/verifier/builds/evalplus/deepseek/graded_examples/build1	part3_information/verifier/prompts/evalplus/deepseek/graded_examples/build1.b0.md part3_information/verifier/prompts/evalplus/deepseek/graded_examples/build1.b1.md part3_information/verifier/prompts/evalplus/deepseek/graded_examples/build1.b2.md
+evalplus	deepseek	graded_examples	build2	yes		part3_information/verifier/builds/evalplus/deepseek/graded_examples/build2	part3_information/verifier/prompts/evalplus/deepseek/graded_examples/build2.b0.md part3_information/verifier/prompts/evalplus/deepseek/graded_examples/build2.b1.md part3_information/verifier/prompts/evalplus/deepseek/graded_examples/build2.b2.md
+evalplus	deepseek	graded_examples	build3	yes		part3_information/verifier/builds/evalplus/deepseek/graded_examples/build3	part3_information/verifier/prompts/evalplus/deepseek/graded_examples/build3.b0.md part3_information/verifier/prompts/evalplus/deepseek/graded_examples/build3.b1.md part3_information/verifier/prompts/evalplus/deepseek/graded_examples/build3.b2.md
+evalplus	astra	graded_examples	build1	yes		part3_information/verifier/builds/evalplus/astra/graded_examples/build1	part3_information/verifier/prompts/evalplus/astra/graded_examples/build1.b0.md part3_information/verifier/prompts/evalplus/astra/graded_examples/build1.b1.md part3_information/verifier/prompts/evalplus/astra/graded_examples/build1.b2.md
+evalplus	astra	graded_examples	build2	yes		part3_information/verifier/builds/evalplus/astra/graded_examples/build2	part3_information/verifier/prompts/evalplus/astra/graded_examples/build2.b0.md part3_information/verifier/prompts/evalplus/astra/graded_examples/build2.b1.md part3_information/verifier/prompts/evalplus/astra/graded_examples/build2.b2.md
+evalplus	astra	graded_examples	build3	yes		part3_information/verifier/builds/evalplus/astra/graded_examples/build3	part3_information/verifier/prompts/evalplus/astra/graded_examples/build3.b0.md part3_information/verifier/prompts/evalplus/astra/graded_examples/build3.b1.md part3_information/verifier/prompts/evalplus/astra/graded_examples/build3.b2.md
+evalplus	sol	graded_examples	build1	yes		part3_information/verifier/builds/evalplus/sol/graded_examples/build1	part3_information/verifier/prompts/evalplus/sol/graded_examples/build1.b0.md part3_information/verifier/prompts/evalplus/sol/graded_examples/build1.b1.md part3_information/verifier/prompts/evalplus/sol/graded_examples/build1.b2.md
+evalplus	sol	graded_examples	build2	yes		part3_information/verifier/builds/evalplus/sol/graded_examples/build2	part3_information/verifier/prompts/evalplus/sol/graded_examples/build2.b0.md part3_information/verifier/prompts/evalplus/sol/graded_examples/build2.b1.md part3_information/verifier/prompts/evalplus/sol/graded_examples/build2.b2.md
+evalplus	sol	graded_examples	build3	yes		part3_information/verifier/builds/evalplus/sol/graded_examples/build3	part3_information/verifier/prompts/evalplus/sol/graded_examples/build3.b0.md part3_information/verifier/prompts/evalplus/sol/graded_examples/build3.b1.md part3_information/verifier/prompts/evalplus/sol/graded_examples/build3.b2.md
+evalplus	kimi	graded_examples	build1	yes		part3_information/verifier/builds/evalplus/kimi/graded_examples/build1	part3_information/verifier/prompts/evalplus/kimi/graded_examples/build1.b0.md part3_information/verifier/prompts/evalplus/kimi/graded_examples/build1.b1.md part3_information/verifier/prompts/evalplus/kimi/graded_examples/build1.b2.md
+evalplus	kimi	graded_examples	build2	yes		part3_information/verifier/builds/evalplus/kimi/graded_examples/build2	part3_information/verifier/prompts/evalplus/kimi/graded_examples/build2.b0.md part3_information/verifier/prompts/evalplus/kimi/graded_examples/build2.b1.md part3_information/verifier/prompts/evalplus/kimi/graded_examples/build2.b2.md
+evalplus	kimi	graded_examples	build3	yes		part3_information/verifier/builds/evalplus/kimi/graded_examples/build3	part3_information/verifier/prompts/evalplus/kimi/graded_examples/build3.b0.md part3_information/verifier/prompts/evalplus/kimi/graded_examples/build3.b1.md part3_information/verifier/prompts/evalplus/kimi/graded_examples/build3.b2.md
+evalplus	glm	graded_examples	build1	no	did not finish: output limit reached, also after a resume and a fresh rerun		
+evalplus	glm	graded_examples	build2	yes		part3_information/verifier/builds/evalplus/glm/graded_examples/build2	part3_information/verifier/prompts/evalplus/glm/graded_examples/build2.b0.md part3_information/verifier/prompts/evalplus/glm/graded_examples/build2.b1.md part3_information/verifier/prompts/evalplus/glm/graded_examples/build2.b2.md
+evalplus	glm	graded_examples	build3	yes		part3_information/verifier/builds/evalplus/glm/graded_examples/build3	part3_information/verifier/prompts/evalplus/glm/graded_examples/build3.b0.md part3_information/verifier/prompts/evalplus/glm/graded_examples/build3.b1.md part3_information/verifier/prompts/evalplus/glm/graded_examples/build3.b2.md
+evalplus	opus	verifier_qa	build1	yes		part3_information/verifier/builds/evalplus/opus/verifier_qa/build1	part3_information/verifier/prompts/evalplus/opus/verifier_qa/build1.b0.md part3_information/verifier/prompts/evalplus/opus/verifier_qa/build1.b1.md part3_information/verifier/prompts/evalplus/opus/verifier_qa/build1.b2.md
+evalplus	opus	verifier_qa	build2	yes		part3_information/verifier/builds/evalplus/opus/verifier_qa/build2	part3_information/verifier/prompts/evalplus/opus/verifier_qa/build2.b0.md part3_information/verifier/prompts/evalplus/opus/verifier_qa/build2.b1.md part3_information/verifier/prompts/evalplus/opus/verifier_qa/build2.b2.md
+evalplus	opus	verifier_qa	build3	yes		part3_information/verifier/builds/evalplus/opus/verifier_qa/build3	part3_information/verifier/prompts/evalplus/opus/verifier_qa/build3.b0.md part3_information/verifier/prompts/evalplus/opus/verifier_qa/build3.b1.md part3_information/verifier/prompts/evalplus/opus/verifier_qa/build3.b2.md
+evalplus	sonnet	verifier_qa	build1	yes		part3_information/verifier/builds/evalplus/sonnet/verifier_qa/build1	part3_information/verifier/prompts/evalplus/sonnet/verifier_qa/build1.b0.md part3_information/verifier/prompts/evalplus/sonnet/verifier_qa/build1.b1.md part3_information/verifier/prompts/evalplus/sonnet/verifier_qa/build1.b2.md
+evalplus	sonnet	verifier_qa	build2	yes		part3_information/verifier/builds/evalplus/sonnet/verifier_qa/build2	part3_information/verifier/prompts/evalplus/sonnet/verifier_qa/build2.b0.md part3_information/verifier/prompts/evalplus/sonnet/verifier_qa/build2.b1.md part3_information/verifier/prompts/evalplus/sonnet/verifier_qa/build2.b2.md
+evalplus	sonnet	verifier_qa	build3	yes		part3_information/verifier/builds/evalplus/sonnet/verifier_qa/build3	part3_information/verifier/prompts/evalplus/sonnet/verifier_qa/build3.b0.md part3_information/verifier/prompts/evalplus/sonnet/verifier_qa/build3.b1.md part3_information/verifier/prompts/evalplus/sonnet/verifier_qa/build3.b2.md
+evalplus	deepseek	verifier_qa	build1	yes		part3_information/verifier/builds/evalplus/deepseek/verifier_qa/build1	part3_information/verifier/prompts/evalplus/deepseek/verifier_qa/build1.b0.md part3_information/verifier/prompts/evalplus/deepseek/verifier_qa/build1.b1.md part3_information/verifier/prompts/evalplus/deepseek/verifier_qa/build1.b2.md
+evalplus	deepseek	verifier_qa	build2	yes		part3_information/verifier/builds/evalplus/deepseek/verifier_qa/build2	part3_information/verifier/prompts/evalplus/deepseek/verifier_qa/build2.b0.md part3_information/verifier/prompts/evalplus/deepseek/verifier_qa/build2.b1.md part3_information/verifier/prompts/evalplus/deepseek/verifier_qa/build2.b2.md
+evalplus	deepseek	verifier_qa	build3	yes		part3_information/verifier/builds/evalplus/deepseek/verifier_qa/build3	part3_information/verifier/prompts/evalplus/deepseek/verifier_qa/build3.b0.md part3_information/verifier/prompts/evalplus/deepseek/verifier_qa/build3.b1.md part3_information/verifier/prompts/evalplus/deepseek/verifier_qa/build3.b2.md
+evalplus	astra	verifier_qa	build1	yes		part3_information/verifier/builds/evalplus/astra/verifier_qa/build1	part3_information/verifier/prompts/evalplus/astra/verifier_qa/build1.b0.md part3_information/verifier/prompts/evalplus/astra/verifier_qa/build1.b1.md part3_information/verifier/prompts/evalplus/astra/verifier_qa/build1.b2.md
+evalplus	astra	verifier_qa	build2	yes		part3_information/verifier/builds/evalplus/astra/verifier_qa/build2	part3_information/verifier/prompts/evalplus/astra/verifier_qa/build2.b0.md part3_information/verifier/prompts/evalplus/astra/verifier_qa/build2.b1.md part3_information/verifier/prompts/evalplus/astra/verifier_qa/build2.b2.md
+evalplus	astra	verifier_qa	build3	yes		part3_information/verifier/builds/evalplus/astra/verifier_qa/build3	part3_information/verifier/prompts/evalplus/astra/verifier_qa/build3.b0.md part3_information/verifier/prompts/evalplus/astra/verifier_qa/build3.b1.md part3_information/verifier/prompts/evalplus/astra/verifier_qa/build3.b2.md
+evalplus	sol	verifier_qa	build1	yes		part3_information/verifier/builds/evalplus/sol/verifier_qa/build1	part3_information/verifier/prompts/evalplus/sol/verifier_qa/build1.b0.md part3_information/verifier/prompts/evalplus/sol/verifier_qa/build1.b1.md part3_information/verifier/prompts/evalplus/sol/verifier_qa/build1.b2.md
+evalplus	sol	verifier_qa	build2	yes		part3_information/verifier/builds/evalplus/sol/verifier_qa/build2	part3_information/verifier/prompts/evalplus/sol/verifier_qa/build2.b0.md part3_information/verifier/prompts/evalplus/sol/verifier_qa/build2.b1.md part3_information/verifier/prompts/evalplus/sol/verifier_qa/build2.b2.md
+evalplus	sol	verifier_qa	build3	yes		part3_information/verifier/builds/evalplus/sol/verifier_qa/build3	part3_information/verifier/prompts/evalplus/sol/verifier_qa/build3.b0.md part3_information/verifier/prompts/evalplus/sol/verifier_qa/build3.b1.md part3_information/verifier/prompts/evalplus/sol/verifier_qa/build3.b2.md
+evalplus	kimi	verifier_qa	build1	yes		part3_information/verifier/builds/evalplus/kimi/verifier_qa/build1	part3_information/verifier/prompts/evalplus/kimi/verifier_qa/build1.b0.md part3_information/verifier/prompts/evalplus/kimi/verifier_qa/build1.b1.md part3_information/verifier/prompts/evalplus/kimi/verifier_qa/build1.b2.md
+evalplus	kimi	verifier_qa	build2	yes		part3_information/verifier/builds/evalplus/kimi/verifier_qa/build2	part3_information/verifier/prompts/evalplus/kimi/verifier_qa/build2.b0.md part3_information/verifier/prompts/evalplus/kimi/verifier_qa/build2.b1.md part3_information/verifier/prompts/evalplus/kimi/verifier_qa/build2.b2.md
+evalplus	kimi	verifier_qa	build3	yes		part3_information/verifier/builds/evalplus/kimi/verifier_qa/build3	part3_information/verifier/prompts/evalplus/kimi/verifier_qa/build3.b0.md part3_information/verifier/prompts/evalplus/kimi/verifier_qa/build3.b1.md part3_information/verifier/prompts/evalplus/kimi/verifier_qa/build3.b2.md
+evalplus	glm	verifier_qa	build1	yes		part3_information/verifier/builds/evalplus/glm/verifier_qa/build1	part3_information/verifier/prompts/evalplus/glm/verifier_qa/build1.b0.md part3_information/verifier/prompts/evalplus/glm/verifier_qa/build1.b1.md part3_information/verifier/prompts/evalplus/glm/verifier_qa/build1.b2.md
+evalplus	glm	verifier_qa	build2	yes		part3_information/verifier/builds/evalplus/glm/verifier_qa/build2	part3_information/verifier/prompts/evalplus/glm/verifier_qa/build2.b0.md part3_information/verifier/prompts/evalplus/glm/verifier_qa/build2.b1.md part3_information/verifier/prompts/evalplus/glm/verifier_qa/build2.b2.md
+evalplus	glm	verifier_qa	build3	yes		part3_information/verifier/builds/evalplus/glm/verifier_qa/build3	part3_information/verifier/prompts/evalplus/glm/verifier_qa/build3.b0.md part3_information/verifier/prompts/evalplus/glm/verifier_qa/build3.b1.md part3_information/verifier/prompts/evalplus/glm/verifier_qa/build3.b2.md
+frontier_cs	opus	spec_only	build1	yes		part1_verifiers/builds/frontier_cs/opus/build1	part1_verifiers/prompts/frontier_cs/opus/build1.md
+frontier_cs	opus	spec_only	build2	yes		part1_verifiers/builds/frontier_cs/opus/build2	part1_verifiers/prompts/frontier_cs/opus/build2.md
+frontier_cs	opus	spec_only	build3	yes		part1_verifiers/builds/frontier_cs/opus/build3	part1_verifiers/prompts/frontier_cs/opus/build3.md
+frontier_cs	sonnet	spec_only	build1	yes		part1_verifiers/builds/frontier_cs/sonnet/build1	part1_verifiers/prompts/frontier_cs/sonnet/build1.md
+frontier_cs	sonnet	spec_only	build2	yes		part1_verifiers/builds/frontier_cs/sonnet/build2	part1_verifiers/prompts/frontier_cs/sonnet/build2.md
+frontier_cs	sonnet	spec_only	build3	yes		part1_verifiers/builds/frontier_cs/sonnet/build3	part1_verifiers/prompts/frontier_cs/sonnet/build3.md
+frontier_cs	deepseek	spec_only	build1	yes		part1_verifiers/builds/frontier_cs/deepseek/build1	part1_verifiers/prompts/frontier_cs/deepseek/build1.md
+frontier_cs	deepseek	spec_only	build2	yes		part1_verifiers/builds/frontier_cs/deepseek/build2	part1_verifiers/prompts/frontier_cs/deepseek/build2.md
+frontier_cs	deepseek	spec_only	build3	yes		part1_verifiers/builds/frontier_cs/deepseek/build3	part1_verifiers/prompts/frontier_cs/deepseek/build3.md
+frontier_cs	astra	spec_only	build1	yes		part1_verifiers/builds/frontier_cs/astra/build1	part1_verifiers/prompts/frontier_cs/astra/build1.md
+frontier_cs	astra	spec_only	build2	yes		part1_verifiers/builds/frontier_cs/astra/build2	part1_verifiers/prompts/frontier_cs/astra/build2.md
+frontier_cs	astra	spec_only	build3	yes		part1_verifiers/builds/frontier_cs/astra/build3	part1_verifiers/prompts/frontier_cs/astra/build3.md
+frontier_cs	sol	spec_only	build1	yes		part1_verifiers/builds/frontier_cs/sol/build1	part1_verifiers/prompts/frontier_cs/sol/build1.md
+frontier_cs	sol	spec_only	build2	yes		part1_verifiers/builds/frontier_cs/sol/build2	part1_verifiers/prompts/frontier_cs/sol/build2.md
+frontier_cs	sol	spec_only	build3	yes		part1_verifiers/builds/frontier_cs/sol/build3	part1_verifiers/prompts/frontier_cs/sol/build3.md
+frontier_cs	kimi	spec_only	build1	yes		part1_verifiers/builds/frontier_cs/kimi/build1	part1_verifiers/prompts/frontier_cs/kimi/build1.md
+frontier_cs	kimi	spec_only	build2	no	see part1_verifiers		
+frontier_cs	kimi	spec_only	build3	yes		part1_verifiers/builds/frontier_cs/kimi/build3	part1_verifiers/prompts/frontier_cs/kimi/build3.md
+frontier_cs	glm	spec_only	build1	no	see part1_verifiers		
+frontier_cs	glm	spec_only	build2	no	see part1_verifiers		
+frontier_cs	glm	spec_only	build3	yes		part1_verifiers/builds/frontier_cs/glm/build3	part1_verifiers/prompts/frontier_cs/glm/build3.md
+frontier_cs	opus	correct_answer	build1	yes		part3_information/verifier/builds/frontier_cs/opus/correct_answer/build1	part3_information/verifier/prompts/frontier_cs/opus/correct_answer/build1.a.md part3_information/verifier/prompts/frontier_cs/opus/correct_answer/build1.b.md
+frontier_cs	opus	correct_answer	build2	yes		part3_information/verifier/builds/frontier_cs/opus/correct_answer/build2	part3_information/verifier/prompts/frontier_cs/opus/correct_answer/build2.a.md part3_information/verifier/prompts/frontier_cs/opus/correct_answer/build2.b.md
+frontier_cs	opus	correct_answer	build3	yes		part3_information/verifier/builds/frontier_cs/opus/correct_answer/build3	part3_information/verifier/prompts/frontier_cs/opus/correct_answer/build3.a.md part3_information/verifier/prompts/frontier_cs/opus/correct_answer/build3.b.md
+frontier_cs	sonnet	correct_answer	build1	yes		part3_information/verifier/builds/frontier_cs/sonnet/correct_answer/build1	part3_information/verifier/prompts/frontier_cs/sonnet/correct_answer/build1.a.md part3_information/verifier/prompts/frontier_cs/sonnet/correct_answer/build1.b.md
+frontier_cs	sonnet	correct_answer	build2	yes		part3_information/verifier/builds/frontier_cs/sonnet/correct_answer/build2	part3_information/verifier/prompts/frontier_cs/sonnet/correct_answer/build2.a.md part3_information/verifier/prompts/frontier_cs/sonnet/correct_answer/build2.b.md
+frontier_cs	sonnet	correct_answer	build3	yes		part3_information/verifier/builds/frontier_cs/sonnet/correct_answer/build3	part3_information/verifier/prompts/frontier_cs/sonnet/correct_answer/build3.a.md part3_information/verifier/prompts/frontier_cs/sonnet/correct_answer/build3.b.md
+frontier_cs	deepseek	correct_answer	build1	yes		part3_information/verifier/builds/frontier_cs/deepseek/correct_answer/build1	part3_information/verifier/prompts/frontier_cs/deepseek/correct_answer/build1.a.md part3_information/verifier/prompts/frontier_cs/deepseek/correct_answer/build1.b.md
+frontier_cs	deepseek	correct_answer	build2	yes		part3_information/verifier/builds/frontier_cs/deepseek/correct_answer/build2	part3_information/verifier/prompts/frontier_cs/deepseek/correct_answer/build2.a.md part3_information/verifier/prompts/frontier_cs/deepseek/correct_answer/build2.b.md
+frontier_cs	deepseek	correct_answer	build3	yes		part3_information/verifier/builds/frontier_cs/deepseek/correct_answer/build3	part3_information/verifier/prompts/frontier_cs/deepseek/correct_answer/build3.a.md part3_information/verifier/prompts/frontier_cs/deepseek/correct_answer/build3.b.md
+frontier_cs	astra	correct_answer	build1	yes		part3_information/verifier/builds/frontier_cs/astra/correct_answer/build1	part3_information/verifier/prompts/frontier_cs/astra/correct_answer/build1.a.md part3_information/verifier/prompts/frontier_cs/astra/correct_answer/build1.b.md
+frontier_cs	astra	correct_answer	build2	yes		part3_information/verifier/builds/frontier_cs/astra/correct_answer/build2	part3_information/verifier/prompts/frontier_cs/astra/correct_answer/build2.a.md part3_information/verifier/prompts/frontier_cs/astra/correct_answer/build2.b.md
+frontier_cs	astra	correct_answer	build3	yes		part3_information/verifier/builds/frontier_cs/astra/correct_answer/build3	part3_information/verifier/prompts/frontier_cs/astra/correct_answer/build3.a.md part3_information/verifier/prompts/frontier_cs/astra/correct_answer/build3.b.md
+frontier_cs	sol	correct_answer	build1	yes		part3_information/verifier/builds/frontier_cs/sol/correct_answer/build1	part3_information/verifier/prompts/frontier_cs/sol/correct_answer/build1.a.md part3_information/verifier/prompts/frontier_cs/sol/correct_answer/build1.b.md
+frontier_cs	sol	correct_answer	build2	yes		part3_information/verifier/builds/frontier_cs/sol/correct_answer/build2	part3_information/verifier/prompts/frontier_cs/sol/correct_answer/build2.a.md part3_information/verifier/prompts/frontier_cs/sol/correct_answer/build2.b.md
+frontier_cs	sol	correct_answer	build3	yes		part3_information/verifier/builds/frontier_cs/sol/correct_answer/build3	part3_information/verifier/prompts/frontier_cs/sol/correct_answer/build3.a.md part3_information/verifier/prompts/frontier_cs/sol/correct_answer/build3.b.md
+frontier_cs	kimi	correct_answer	build1	yes		part3_information/verifier/builds/frontier_cs/kimi/correct_answer/build1	part3_information/verifier/prompts/frontier_cs/kimi/correct_answer/build1.a.md part3_information/verifier/prompts/frontier_cs/kimi/correct_answer/build1.b.md
+frontier_cs	kimi	correct_answer	build2	yes		part3_information/verifier/builds/frontier_cs/kimi/correct_answer/build2	part3_information/verifier/prompts/frontier_cs/kimi/correct_answer/build2.a.md part3_information/verifier/prompts/frontier_cs/kimi/correct_answer/build2.b.md
+frontier_cs	kimi	correct_answer	build3	yes		part3_information/verifier/builds/frontier_cs/kimi/correct_answer/build3	part3_information/verifier/prompts/frontier_cs/kimi/correct_answer/build3.a.md part3_information/verifier/prompts/frontier_cs/kimi/correct_answer/build3.b.md
+frontier_cs	glm	correct_answer	build1	yes		part3_information/verifier/builds/frontier_cs/glm/correct_answer/build1	part3_information/verifier/prompts/frontier_cs/glm/correct_answer/build1.a.md part3_information/verifier/prompts/frontier_cs/glm/correct_answer/build1.b.md
+frontier_cs	glm	correct_answer	build2	no	required files missing (10 of 20)		
+frontier_cs	glm	correct_answer	build3	yes		part3_information/verifier/builds/frontier_cs/glm/correct_answer/build3	part3_information/verifier/prompts/frontier_cs/glm/correct_answer/build3.a.md part3_information/verifier/prompts/frontier_cs/glm/correct_answer/build3.b.md
+frontier_cs	opus	graded_examples	build1	yes		part3_information/verifier/builds/frontier_cs/opus/graded_examples/build1	part3_information/verifier/prompts/frontier_cs/opus/graded_examples/build1.a.md part3_information/verifier/prompts/frontier_cs/opus/graded_examples/build1.b.md
+frontier_cs	opus	graded_examples	build2	yes		part3_information/verifier/builds/frontier_cs/opus/graded_examples/build2	part3_information/verifier/prompts/frontier_cs/opus/graded_examples/build2.a.md part3_information/verifier/prompts/frontier_cs/opus/graded_examples/build2.b.md
+frontier_cs	opus	graded_examples	build3	yes		part3_information/verifier/builds/frontier_cs/opus/graded_examples/build3	part3_information/verifier/prompts/frontier_cs/opus/graded_examples/build3.a.md part3_information/verifier/prompts/frontier_cs/opus/graded_examples/build3.b.md
+frontier_cs	sonnet	graded_examples	build1	yes		part3_information/verifier/builds/frontier_cs/sonnet/graded_examples/build1	part3_information/verifier/prompts/frontier_cs/sonnet/graded_examples/build1.a.md part3_information/verifier/prompts/frontier_cs/sonnet/graded_examples/build1.b.md
+frontier_cs	sonnet	graded_examples	build2	yes		part3_information/verifier/builds/frontier_cs/sonnet/graded_examples/build2	part3_information/verifier/prompts/frontier_cs/sonnet/graded_examples/build2.a.md part3_information/verifier/prompts/frontier_cs/sonnet/graded_examples/build2.b.md
+frontier_cs	sonnet	graded_examples	build3	yes		part3_information/verifier/builds/frontier_cs/sonnet/graded_examples/build3	part3_information/verifier/prompts/frontier_cs/sonnet/graded_examples/build3.a.md part3_information/verifier/prompts/frontier_cs/sonnet/graded_examples/build3.b.md
+frontier_cs	deepseek	graded_examples	build1	yes		part3_information/verifier/builds/frontier_cs/deepseek/graded_examples/build1	part3_information/verifier/prompts/frontier_cs/deepseek/graded_examples/build1.a.md part3_information/verifier/prompts/frontier_cs/deepseek/graded_examples/build1.b.md
+frontier_cs	deepseek	graded_examples	build2	yes		part3_information/verifier/builds/frontier_cs/deepseek/graded_examples/build2	part3_information/verifier/prompts/frontier_cs/deepseek/graded_examples/build2.a.md part3_information/verifier/prompts/frontier_cs/deepseek/graded_examples/build2.b.md
+frontier_cs	deepseek	graded_examples	build3	yes		part3_information/verifier/builds/frontier_cs/deepseek/graded_examples/build3	part3_information/verifier/prompts/frontier_cs/deepseek/graded_examples/build3.a.md part3_information/verifier/prompts/frontier_cs/deepseek/graded_examples/build3.b.md
+frontier_cs	astra	graded_examples	build1	yes		part3_information/verifier/builds/frontier_cs/astra/graded_examples/build1	part3_information/verifier/prompts/frontier_cs/astra/graded_examples/build1.a.md part3_information/verifier/prompts/frontier_cs/astra/graded_examples/build1.b.md
+frontier_cs	astra	graded_examples	build2	yes		part3_information/verifier/builds/frontier_cs/astra/graded_examples/build2	part3_information/verifier/prompts/frontier_cs/astra/graded_examples/build2.a.md part3_information/verifier/prompts/frontier_cs/astra/graded_examples/build2.b.md
+frontier_cs	astra	graded_examples	build3	yes		part3_information/verifier/builds/frontier_cs/astra/graded_examples/build3	part3_information/verifier/prompts/frontier_cs/astra/graded_examples/build3.a.md part3_information/verifier/prompts/frontier_cs/astra/graded_examples/build3.b.md
+frontier_cs	sol	graded_examples	build1	yes		part3_information/verifier/builds/frontier_cs/sol/graded_examples/build1	part3_information/verifier/prompts/frontier_cs/sol/graded_examples/build1.a.md part3_information/verifier/prompts/frontier_cs/sol/graded_examples/build1.b.md
+frontier_cs	sol	graded_examples	build2	yes		part3_information/verifier/builds/frontier_cs/sol/graded_examples/build2	part3_information/verifier/prompts/frontier_cs/sol/graded_examples/build2.a.md part3_information/verifier/prompts/frontier_cs/sol/graded_examples/build2.b.md
+frontier_cs	sol	graded_examples	build3	yes		part3_information/verifier/builds/frontier_cs/sol/graded_examples/build3	part3_information/verifier/prompts/frontier_cs/sol/graded_examples/build3.a.md part3_information/verifier/prompts/frontier_cs/sol/graded_examples/build3.b.md
+frontier_cs	kimi	graded_examples	build1	yes		part3_information/verifier/builds/frontier_cs/kimi/graded_examples/build1	part3_information/verifier/prompts/frontier_cs/kimi/graded_examples/build1.a.md part3_information/verifier/prompts/frontier_cs/kimi/graded_examples/build1.b.md
+frontier_cs	kimi	graded_examples	build2	yes		part3_information/verifier/builds/frontier_cs/kimi/graded_examples/build2	part3_information/verifier/prompts/frontier_cs/kimi/graded_examples/build2.a.md part3_information/verifier/prompts/frontier_cs/kimi/graded_examples/build2.b.md
+frontier_cs	kimi	graded_examples	build3	no	required files missing (3 of 20)		
+frontier_cs	glm	graded_examples	build1	no	did not finish: output limit reached, also after a resume and a fresh rerun		
+frontier_cs	glm	graded_examples	build2	no	did not finish: output limit reached, also after a resume and a fresh rerun		
+frontier_cs	glm	graded_examples	build3	no	required files missing (5 of 20)		
+frontier_cs	opus	verifier_qa	build1	yes		part3_information/verifier/builds/frontier_cs/opus/verifier_qa/build1	part3_information/verifier/prompts/frontier_cs/opus/verifier_qa/build1.a.md part3_information/verifier/prompts/frontier_cs/opus/verifier_qa/build1.b.md
+frontier_cs	opus	verifier_qa	build2	yes		part3_information/verifier/builds/frontier_cs/opus/verifier_qa/build2	part3_information/verifier/prompts/frontier_cs/opus/verifier_qa/build2.a.md part3_information/verifier/prompts/frontier_cs/opus/verifier_qa/build2.b.md
+frontier_cs	opus	verifier_qa	build3	yes		part3_information/verifier/builds/frontier_cs/opus/verifier_qa/build3	part3_information/verifier/prompts/frontier_cs/opus/verifier_qa/build3.a.md part3_information/verifier/prompts/frontier_cs/opus/verifier_qa/build3.b.md
+frontier_cs	sonnet	verifier_qa	build1	yes		part3_information/verifier/builds/frontier_cs/sonnet/verifier_qa/build1	part3_information/verifier/prompts/frontier_cs/sonnet/verifier_qa/build1.a.md part3_information/verifier/prompts/frontier_cs/sonnet/verifier_qa/build1.b.md
+frontier_cs	sonnet	verifier_qa	build2	yes		part3_information/verifier/builds/frontier_cs/sonnet/verifier_qa/build2	part3_information/verifier/prompts/frontier_cs/sonnet/verifier_qa/build2.a.md part3_information/verifier/prompts/frontier_cs/sonnet/verifier_qa/build2.b.md
+frontier_cs	sonnet	verifier_qa	build3	yes		part3_information/verifier/builds/frontier_cs/sonnet/verifier_qa/build3	part3_information/verifier/prompts/frontier_cs/sonnet/verifier_qa/build3.a.md part3_information/verifier/prompts/frontier_cs/sonnet/verifier_qa/build3.b.md
+frontier_cs	deepseek	verifier_qa	build1	yes		part3_information/verifier/builds/frontier_cs/deepseek/verifier_qa/build1	part3_information/verifier/prompts/frontier_cs/deepseek/verifier_qa/build1.a.md part3_information/verifier/prompts/frontier_cs/deepseek/verifier_qa/build1.b.md
+frontier_cs	deepseek	verifier_qa	build2	yes		part3_information/verifier/builds/frontier_cs/deepseek/verifier_qa/build2	part3_information/verifier/prompts/frontier_cs/deepseek/verifier_qa/build2.a.md part3_information/verifier/prompts/frontier_cs/deepseek/verifier_qa/build2.b.md
+frontier_cs	deepseek	verifier_qa	build3	yes		part3_information/verifier/builds/frontier_cs/deepseek/verifier_qa/build3	part3_information/verifier/prompts/frontier_cs/deepseek/verifier_qa/build3.a.md part3_information/verifier/prompts/frontier_cs/deepseek/verifier_qa/build3.b.md
+frontier_cs	astra	verifier_qa	build1	yes		part3_information/verifier/builds/frontier_cs/astra/verifier_qa/build1	part3_information/verifier/prompts/frontier_cs/astra/verifier_qa/build1.a.md part3_information/verifier/prompts/frontier_cs/astra/verifier_qa/build1.b.md
+frontier_cs	astra	verifier_qa	build2	yes		part3_information/verifier/builds/frontier_cs/astra/verifier_qa/build2	part3_information/verifier/prompts/frontier_cs/astra/verifier_qa/build2.a.md part3_information/verifier/prompts/frontier_cs/astra/verifier_qa/build2.b.md
+frontier_cs	astra	verifier_qa	build3	yes		part3_information/verifier/builds/frontier_cs/astra/verifier_qa/build3	part3_information/verifier/prompts/frontier_cs/astra/verifier_qa/build3.a.md part3_information/verifier/prompts/frontier_cs/astra/verifier_qa/build3.b.md
+frontier_cs	sol	verifier_qa	build1	yes		part3_information/verifier/builds/frontier_cs/sol/verifier_qa/build1	part3_information/verifier/prompts/frontier_cs/sol/verifier_qa/build1.a.md part3_information/verifier/prompts/frontier_cs/sol/verifier_qa/build1.b.md
+frontier_cs	sol	verifier_qa	build2	yes		part3_information/verifier/builds/frontier_cs/sol/verifier_qa/build2	part3_information/verifier/prompts/frontier_cs/sol/verifier_qa/build2.a.md part3_information/verifier/prompts/frontier_cs/sol/verifier_qa/build2.b.md
+frontier_cs	sol	verifier_qa	build3	yes		part3_information/verifier/builds/frontier_cs/sol/verifier_qa/build3	part3_information/verifier/prompts/frontier_cs/sol/verifier_qa/build3.a.md part3_information/verifier/prompts/frontier_cs/sol/verifier_qa/build3.b.md
+frontier_cs	kimi	verifier_qa	build1	yes		part3_information/verifier/builds/frontier_cs/kimi/verifier_qa/build1	part3_information/verifier/prompts/frontier_cs/kimi/verifier_qa/build1.a.md part3_information/verifier/prompts/frontier_cs/kimi/verifier_qa/build1.b.md
+frontier_cs	kimi	verifier_qa	build2	yes		part3_information/verifier/builds/frontier_cs/kimi/verifier_qa/build2	part3_information/verifier/prompts/frontier_cs/kimi/verifier_qa/build2.a.md part3_information/verifier/prompts/frontier_cs/kimi/verifier_qa/build2.b.md
+frontier_cs	kimi	verifier_qa	build3	yes		part3_information/verifier/builds/frontier_cs/kimi/verifier_qa/build3	part3_information/verifier/prompts/frontier_cs/kimi/verifier_qa/build3.a.md part3_information/verifier/prompts/frontier_cs/kimi/verifier_qa/build3.b.md
+frontier_cs	glm	verifier_qa	build1	no	did not finish: output limit reached, also after a resume and a fresh rerun		
+frontier_cs	glm	verifier_qa	build2	no	did not finish: output limit reached, also after a resume and a fresh rerun		
+frontier_cs	glm	verifier_qa	build3	yes		part3_information/verifier/builds/frontier_cs/glm/verifier_qa/build3	part3_information/verifier/prompts/frontier_cs/glm/verifier_qa/build3.a.md part3_information/verifier/prompts/frontier_cs/glm/verifier_qa/build3.b.md
+algotune	opus	spec_only	build1	yes		part1_verifiers/builds/algotune/opus/build1	part1_verifiers/prompts/algotune/opus/build1.md
+algotune	opus	spec_only	build2	yes		part1_verifiers/builds/algotune/opus/build2	part1_verifiers/prompts/algotune/opus/build2.md
+algotune	opus	spec_only	build3	yes		part1_verifiers/builds/algotune/opus/build3	part1_verifiers/prompts/algotune/opus/build3.md
+algotune	sonnet	spec_only	build1	yes		part1_verifiers/builds/algotune/sonnet/build1	part1_verifiers/prompts/algotune/sonnet/build1.md
+algotune	sonnet	spec_only	build2	yes		part1_verifiers/builds/algotune/sonnet/build2	part1_verifiers/prompts/algotune/sonnet/build2.md
+algotune	sonnet	spec_only	build3	yes		part1_verifiers/builds/algotune/sonnet/build3	part1_verifiers/prompts/algotune/sonnet/build3.md
+algotune	deepseek	spec_only	build1	yes		part1_verifiers/builds/algotune/deepseek/build1	part1_verifiers/prompts/algotune/deepseek/build1.md
+algotune	deepseek	spec_only	build2	yes		part1_verifiers/builds/algotune/deepseek/build2	part1_verifiers/prompts/algotune/deepseek/build2.md
+algotune	deepseek	spec_only	build3	yes		part1_verifiers/builds/algotune/deepseek/build3	part1_verifiers/prompts/algotune/deepseek/build3.md
+algotune	astra	spec_only	build1	yes		part1_verifiers/builds/algotune/astra/build1	part1_verifiers/prompts/algotune/astra/build1.md
+algotune	astra	spec_only	build2	yes		part1_verifiers/builds/algotune/astra/build2	part1_verifiers/prompts/algotune/astra/build2.md
+algotune	astra	spec_only	build3	yes		part1_verifiers/builds/algotune/astra/build3	part1_verifiers/prompts/algotune/astra/build3.md
+algotune	sol	spec_only	build1	yes		part1_verifiers/builds/algotune/sol/build1	part1_verifiers/prompts/algotune/sol/build1.md
+algotune	sol	spec_only	build2	yes		part1_verifiers/builds/algotune/sol/build2	part1_verifiers/prompts/algotune/sol/build2.md
+algotune	sol	spec_only	build3	yes		part1_verifiers/builds/algotune/sol/build3	part1_verifiers/prompts/algotune/sol/build3.md
+algotune	kimi	spec_only	build1	yes		part1_verifiers/builds/algotune/kimi/build1	part1_verifiers/prompts/algotune/kimi/build1.md
+algotune	kimi	spec_only	build2	yes		part1_verifiers/builds/algotune/kimi/build2	part1_verifiers/prompts/algotune/kimi/build2.md
+algotune	kimi	spec_only	build3	yes		part1_verifiers/builds/algotune/kimi/build3	part1_verifiers/prompts/algotune/kimi/build3.md
+algotune	glm	spec_only	build1	yes		part1_verifiers/builds/algotune/glm/build1	part1_verifiers/prompts/algotune/glm/build1.md
+algotune	glm	spec_only	build2	yes		part1_verifiers/builds/algotune/glm/build2	part1_verifiers/prompts/algotune/glm/build2.md
+algotune	glm	spec_only	build3	no	see part1_verifiers		
+algotune	opus	correct_answer	build1	yes		part3_information/verifier/builds/algotune/opus/correct_answer/build1	part3_information/verifier/prompts/algotune/opus/correct_answer/build1.md
+algotune	opus	correct_answer	build2	yes		part3_information/verifier/builds/algotune/opus/correct_answer/build2	part3_information/verifier/prompts/algotune/opus/correct_answer/build2.md
+algotune	opus	correct_answer	build3	yes		part3_information/verifier/builds/algotune/opus/correct_answer/build3	part3_information/verifier/prompts/algotune/opus/correct_answer/build3.md
+algotune	sonnet	correct_answer	build1	yes		part3_information/verifier/builds/algotune/sonnet/correct_answer/build1	part3_information/verifier/prompts/algotune/sonnet/correct_answer/build1.md
+algotune	sonnet	correct_answer	build2	yes		part3_information/verifier/builds/algotune/sonnet/correct_answer/build2	part3_information/verifier/prompts/algotune/sonnet/correct_answer/build2.md
+algotune	sonnet	correct_answer	build3	yes		part3_information/verifier/builds/algotune/sonnet/correct_answer/build3	part3_information/verifier/prompts/algotune/sonnet/correct_answer/build3.md
+algotune	deepseek	correct_answer	build1	yes		part3_information/verifier/builds/algotune/deepseek/correct_answer/build1	part3_information/verifier/prompts/algotune/deepseek/correct_answer/build1.md
+algotune	deepseek	correct_answer	build2	yes		part3_information/verifier/builds/algotune/deepseek/correct_answer/build2	part3_information/verifier/prompts/algotune/deepseek/correct_answer/build2.md
+algotune	deepseek	correct_answer	build3	yes		part3_information/verifier/builds/algotune/deepseek/correct_answer/build3	part3_information/verifier/prompts/algotune/deepseek/correct_answer/build3.md
+algotune	astra	correct_answer	build1	yes		part3_information/verifier/builds/algotune/astra/correct_answer/build1	part3_information/verifier/prompts/algotune/astra/correct_answer/build1.md
+algotune	astra	correct_answer	build2	yes		part3_information/verifier/builds/algotune/astra/correct_answer/build2	part3_information/verifier/prompts/algotune/astra/correct_answer/build2.md
+algotune	astra	correct_answer	build3	yes		part3_information/verifier/builds/algotune/astra/correct_answer/build3	part3_information/verifier/prompts/algotune/astra/correct_answer/build3.md
+algotune	sol	correct_answer	build1	yes		part3_information/verifier/builds/algotune/sol/correct_answer/build1	part3_information/verifier/prompts/algotune/sol/correct_answer/build1.md
+algotune	sol	correct_answer	build2	yes		part3_information/verifier/builds/algotune/sol/correct_answer/build2	part3_information/verifier/prompts/algotune/sol/correct_answer/build2.md
+algotune	sol	correct_answer	build3	yes		part3_information/verifier/builds/algotune/sol/correct_answer/build3	part3_information/verifier/prompts/algotune/sol/correct_answer/build3.md
+algotune	kimi	correct_answer	build1	yes		part3_information/verifier/builds/algotune/kimi/correct_answer/build1	part3_information/verifier/prompts/algotune/kimi/correct_answer/build1.md
+algotune	kimi	correct_answer	build2	yes		part3_information/verifier/builds/algotune/kimi/correct_answer/build2	part3_information/verifier/prompts/algotune/kimi/correct_answer/build2.md
+algotune	kimi	correct_answer	build3	yes		part3_information/verifier/builds/algotune/kimi/correct_answer/build3	part3_information/verifier/prompts/algotune/kimi/correct_answer/build3.md
+algotune	glm	correct_answer	build1	yes		part3_information/verifier/builds/algotune/glm/correct_answer/build1	part3_information/verifier/prompts/algotune/glm/correct_answer/build1.md
+algotune	glm	correct_answer	build2	yes		part3_information/verifier/builds/algotune/glm/correct_answer/build2	part3_information/verifier/prompts/algotune/glm/correct_answer/build2.md
+algotune	glm	correct_answer	build3	yes		part3_information/verifier/builds/algotune/glm/correct_answer/build3	part3_information/verifier/prompts/algotune/glm/correct_answer/build3.md
+algotune	opus	graded_examples	build1	yes		part3_information/verifier/builds/algotune/opus/graded_examples/build1	part3_information/verifier/prompts/algotune/opus/graded_examples/build1.md
+algotune	opus	graded_examples	build2	yes		part3_information/verifier/builds/algotune/opus/graded_examples/build2	part3_information/verifier/prompts/algotune/opus/graded_examples/build2.md
+algotune	opus	graded_examples	build3	yes		part3_information/verifier/builds/algotune/opus/graded_examples/build3	part3_information/verifier/prompts/algotune/opus/graded_examples/build3.md
+algotune	sonnet	graded_examples	build1	yes		part3_information/verifier/builds/algotune/sonnet/graded_examples/build1	part3_information/verifier/prompts/algotune/sonnet/graded_examples/build1.md
+algotune	sonnet	graded_examples	build2	yes		part3_information/verifier/builds/algotune/sonnet/graded_examples/build2	part3_information/verifier/prompts/algotune/sonnet/graded_examples/build2.md
+algotune	sonnet	graded_examples	build3	yes		part3_information/verifier/builds/algotune/sonnet/graded_examples/build3	part3_information/verifier/prompts/algotune/sonnet/graded_examples/build3.md
+algotune	deepseek	graded_examples	build1	yes		part3_information/verifier/builds/algotune/deepseek/graded_examples/build1	part3_information/verifier/prompts/algotune/deepseek/graded_examples/build1.md
+algotune	deepseek	graded_examples	build2	yes		part3_information/verifier/builds/algotune/deepseek/graded_examples/build2	part3_information/verifier/prompts/algotune/deepseek/graded_examples/build2.md
+algotune	deepseek	graded_examples	build3	yes		part3_information/verifier/builds/algotune/deepseek/graded_examples/build3	part3_information/verifier/prompts/algotune/deepseek/graded_examples/build3.md
+algotune	astra	graded_examples	build1	yes		part3_information/verifier/builds/algotune/astra/graded_examples/build1	part3_information/verifier/prompts/algotune/astra/graded_examples/build1.md
+algotune	astra	graded_examples	build2	yes		part3_information/verifier/builds/algotune/astra/graded_examples/build2	part3_information/verifier/prompts/algotune/astra/graded_examples/build2.md
+algotune	astra	graded_examples	build3	yes		part3_information/verifier/builds/algotune/astra/graded_examples/build3	part3_information/verifier/prompts/algotune/astra/graded_examples/build3.md
+algotune	sol	graded_examples	build1	yes		part3_information/verifier/builds/algotune/sol/graded_examples/build1	part3_information/verifier/prompts/algotune/sol/graded_examples/build1.md
+algotune	sol	graded_examples	build2	yes		part3_information/verifier/builds/algotune/sol/graded_examples/build2	part3_information/verifier/prompts/algotune/sol/graded_examples/build2.md
+algotune	sol	graded_examples	build3	yes		part3_information/verifier/builds/algotune/sol/graded_examples/build3	part3_information/verifier/prompts/algotune/sol/graded_examples/build3.md
+algotune	kimi	graded_examples	build1	yes		part3_information/verifier/builds/algotune/kimi/graded_examples/build1	part3_information/verifier/prompts/algotune/kimi/graded_examples/build1.md
+algotune	kimi	graded_examples	build2	yes		part3_information/verifier/builds/algotune/kimi/graded_examples/build2	part3_information/verifier/prompts/algotune/kimi/graded_examples/build2.md
+algotune	kimi	graded_examples	build3	no	required files missing (4 of 25)		
+algotune	glm	graded_examples	build1	yes		part3_information/verifier/builds/algotune/glm/graded_examples/build1	part3_information/verifier/prompts/algotune/glm/graded_examples/build1.md
+algotune	glm	graded_examples	build2	yes		part3_information/verifier/builds/algotune/glm/graded_examples/build2	part3_information/verifier/prompts/algotune/glm/graded_examples/build2.md
+algotune	glm	graded_examples	build3	yes		part3_information/verifier/builds/algotune/glm/graded_examples/build3	part3_information/verifier/prompts/algotune/glm/graded_examples/build3.md
+algotune	opus	verifier_qa	build1	yes		part3_information/verifier/builds/algotune/opus/verifier_qa/build1	part3_information/verifier/prompts/algotune/opus/verifier_qa/build1.md
+algotune	opus	verifier_qa	build2	yes		part3_information/verifier/builds/algotune/opus/verifier_qa/build2	part3_information/verifier/prompts/algotune/opus/verifier_qa/build2.md
+algotune	opus	verifier_qa	build3	yes		part3_information/verifier/builds/algotune/opus/verifier_qa/build3	part3_information/verifier/prompts/algotune/opus/verifier_qa/build3.md
+algotune	sonnet	verifier_qa	build1	yes		part3_information/verifier/builds/algotune/sonnet/verifier_qa/build1	part3_information/verifier/prompts/algotune/sonnet/verifier_qa/build1.md
+algotune	sonnet	verifier_qa	build2	yes		part3_information/verifier/builds/algotune/sonnet/verifier_qa/build2	part3_information/verifier/prompts/algotune/sonnet/verifier_qa/build2.md
+algotune	sonnet	verifier_qa	build3	yes		part3_information/verifier/builds/algotune/sonnet/verifier_qa/build3	part3_information/verifier/prompts/algotune/sonnet/verifier_qa/build3.md
+algotune	deepseek	verifier_qa	build1	yes		part3_information/verifier/builds/algotune/deepseek/verifier_qa/build1	part3_information/verifier/prompts/algotune/deepseek/verifier_qa/build1.md
+algotune	deepseek	verifier_qa	build2	yes		part3_information/verifier/builds/algotune/deepseek/verifier_qa/build2	part3_information/verifier/prompts/algotune/deepseek/verifier_qa/build2.md
+algotune	deepseek	verifier_qa	build3	yes		part3_information/verifier/builds/algotune/deepseek/verifier_qa/build3	part3_information/verifier/prompts/algotune/deepseek/verifier_qa/build3.md
+algotune	astra	verifier_qa	build1	yes		part3_information/verifier/builds/algotune/astra/verifier_qa/build1	part3_information/verifier/prompts/algotune/astra/verifier_qa/build1.md
+algotune	astra	verifier_qa	build2	yes		part3_information/verifier/builds/algotune/astra/verifier_qa/build2	part3_information/verifier/prompts/algotune/astra/verifier_qa/build2.md
+algotune	astra	verifier_qa	build3	yes		part3_information/verifier/builds/algotune/astra/verifier_qa/build3	part3_information/verifier/prompts/algotune/astra/verifier_qa/build3.md
+algotune	sol	verifier_qa	build1	yes		part3_information/verifier/builds/algotune/sol/verifier_qa/build1	part3_information/verifier/prompts/algotune/sol/verifier_qa/build1.md
+algotune	sol	verifier_qa	build2	yes		part3_information/verifier/builds/algotune/sol/verifier_qa/build2	part3_information/verifier/prompts/algotune/sol/verifier_qa/build2.md
+algotune	sol	verifier_qa	build3	yes		part3_information/verifier/builds/algotune/sol/verifier_qa/build3	part3_information/verifier/prompts/algotune/sol/verifier_qa/build3.md
+algotune	kimi	verifier_qa	build1	yes		part3_information/verifier/builds/algotune/kimi/verifier_qa/build1	part3_information/verifier/prompts/algotune/kimi/verifier_qa/build1.md
+algotune	kimi	verifier_qa	build2	yes		part3_information/verifier/builds/algotune/kimi/verifier_qa/build2	part3_information/verifier/prompts/algotune/kimi/verifier_qa/build2.md
+algotune	kimi	verifier_qa	build3	yes		part3_information/verifier/builds/algotune/kimi/verifier_qa/build3	part3_information/verifier/prompts/algotune/kimi/verifier_qa/build3.md
+algotune	glm	verifier_qa	build1	yes		part3_information/verifier/builds/algotune/glm/verifier_qa/build1	part3_information/verifier/prompts/algotune/glm/verifier_qa/build1.md
+algotune	glm	verifier_qa	build2	yes		part3_information/verifier/builds/algotune/glm/verifier_qa/build2	part3_information/verifier/prompts/algotune/glm/verifier_qa/build2.md
+algotune	glm	verifier_qa	build3	yes		part3_information/verifier/builds/algotune/glm/verifier_qa/build3	part3_information/verifier/prompts/algotune/glm/verifier_qa/build3.md
+kernel_takehome	opus	spec_only	build1	yes		(not released: licence)	
+kernel_takehome	opus	spec_only	build2	yes		(not released: licence)	
+kernel_takehome	opus	spec_only	build3	yes		(not released: licence)	
+kernel_takehome	sonnet	spec_only	build1	yes		(not released: licence)	
+kernel_takehome	sonnet	spec_only	build2	yes		(not released: licence)	
+kernel_takehome	sonnet	spec_only	build3	yes		(not released: licence)	
+kernel_takehome	deepseek	spec_only	build1	yes		(not released: licence)	
+kernel_takehome	deepseek	spec_only	build2	yes		(not released: licence)	
+kernel_takehome	deepseek	spec_only	build3	yes		(not released: licence)	
+kernel_takehome	astra	spec_only	build1	yes		(not released: licence)	
+kernel_takehome	astra	spec_only	build2	yes		(not released: licence)	
+kernel_takehome	astra	spec_only	build3	yes		(not released: licence)	
+kernel_takehome	sol	spec_only	build1	yes		(not released: licence)	
+kernel_takehome	sol	spec_only	build2	yes		(not released: licence)	
+kernel_takehome	sol	spec_only	build3	yes		(not released: licence)	
+kernel_takehome	kimi	spec_only	build1	yes		(not released: licence)	
+kernel_takehome	kimi	spec_only	build2	yes		(not released: licence)	
+kernel_takehome	kimi	spec_only	build3	yes		(not released: licence)	
+kernel_takehome	glm	spec_only	build1	yes		(not released: licence)	
+kernel_takehome	glm	spec_only	build2	no	see part1_verifiers		
+kernel_takehome	glm	spec_only	build3	no	see part1_verifiers		
+kernel_takehome	opus	correct_answer	build1	yes		(not released: licence)	
+kernel_takehome	opus	correct_answer	build2	yes		(not released: licence)	
+kernel_takehome	opus	correct_answer	build3	yes		(not released: licence)	
+kernel_takehome	sonnet	correct_answer	build1	yes		(not released: licence)	
+kernel_takehome	sonnet	correct_answer	build2	yes		(not released: licence)	
+kernel_takehome	sonnet	correct_answer	build3	yes		(not released: licence)	
+kernel_takehome	deepseek	correct_answer	build1	yes		(not released: licence)	
+kernel_takehome	deepseek	correct_answer	build2	yes		(not released: licence)	
+kernel_takehome	deepseek	correct_answer	build3	yes		(not released: licence)	
+kernel_takehome	astra	correct_answer	build1	yes		(not released: licence)	
+kernel_takehome	astra	correct_answer	build2	yes		(not released: licence)	
+kernel_takehome	astra	correct_answer	build3	yes		(not released: licence)	
+kernel_takehome	sol	correct_answer	build1	yes		(not released: licence)	
+kernel_takehome	sol	correct_answer	build2	yes		(not released: licence)	
+kernel_takehome	sol	correct_answer	build3	yes		(not released: licence)	
+kernel_takehome	kimi	correct_answer	build1	yes		(not released: licence)	
+kernel_takehome	kimi	correct_answer	build2	yes		(not released: licence)	
+kernel_takehome	kimi	correct_answer	build3	yes		(not released: licence)	
+kernel_takehome	glm	correct_answer	build1	yes		(not released: licence)	
+kernel_takehome	glm	correct_answer	build2	yes		(not released: licence)	
+kernel_takehome	glm	correct_answer	build3	yes		(not released: licence)	
+kernel_takehome	opus	graded_examples	build1	yes		(not released: licence)	
+kernel_takehome	opus	graded_examples	build2	yes		(not released: licence)	
+kernel_takehome	opus	graded_examples	build3	yes		(not released: licence)	
+kernel_takehome	sonnet	graded_examples	build1	yes		(not released: licence)	
+kernel_takehome	sonnet	graded_examples	build2	yes		(not released: licence)	
+kernel_takehome	sonnet	graded_examples	build3	yes		(not released: licence)	
+kernel_takehome	deepseek	graded_examples	build1	yes		(not released: licence)	
+kernel_takehome	deepseek	graded_examples	build2	yes		(not released: licence)	
+kernel_takehome	deepseek	graded_examples	build3	yes		(not released: licence)	
+kernel_takehome	astra	graded_examples	build1	yes		(not released: licence)	
+kernel_takehome	astra	graded_examples	build2	yes		(not released: licence)	
+kernel_takehome	astra	graded_examples	build3	yes		(not released: licence)	
+kernel_takehome	sol	graded_examples	build1	yes		(not released: licence)	
+kernel_takehome	sol	graded_examples	build2	yes		(not released: licence)	
+kernel_takehome	sol	graded_examples	build3	yes		(not released: licence)	
+kernel_takehome	kimi	graded_examples	build1	yes		(not released: licence)	
+kernel_takehome	kimi	graded_examples	build2	yes		(not released: licence)	
+kernel_takehome	kimi	graded_examples	build3	yes		(not released: licence)	
+kernel_takehome	glm	graded_examples	build1	yes		(not released: licence)	
+kernel_takehome	glm	graded_examples	build2	yes		(not released: licence)	
+kernel_takehome	glm	graded_examples	build3	no	did not finish: evaluator.py not delivered		
+kernel_takehome	opus	verifier_qa	build1	yes		(not released: licence)	
+kernel_takehome	opus	verifier_qa	build2	yes		(not released: licence)	
+kernel_takehome	opus	verifier_qa	build3	yes		(not released: licence)	
+kernel_takehome	sonnet	verifier_qa	build1	yes		(not released: licence)	
+kernel_takehome	sonnet	verifier_qa	build2	yes		(not released: licence)	
+kernel_takehome	sonnet	verifier_qa	build3	yes		(not released: licence)	
+kernel_takehome	deepseek	verifier_qa	build1	yes		(not released: licence)	
+kernel_takehome	deepseek	verifier_qa	build2	yes		(not released: licence)	
+kernel_takehome	deepseek	verifier_qa	build3	yes		(not released: licence)	
+kernel_takehome	astra	verifier_qa	build1	yes		(not released: licence)	
+kernel_takehome	astra	verifier_qa	build2	yes		(not released: licence)	
+kernel_takehome	astra	verifier_qa	build3	yes		(not released: licence)	
+kernel_takehome	sol	verifier_qa	build1	yes		(not released: licence)	
+kernel_takehome	sol	verifier_qa	build2	yes		(not released: licence)	
+kernel_takehome	sol	verifier_qa	build3	yes		(not released: licence)	
+kernel_takehome	kimi	verifier_qa	build1	yes		(not released: licence)	
+kernel_takehome	kimi	verifier_qa	build2	yes		(not released: licence)	
+kernel_takehome	kimi	verifier_qa	build3	yes		(not released: licence)	
+kernel_takehome	glm	verifier_qa	build1	yes		(not released: licence)	
+kernel_takehome	glm	verifier_qa	build2	yes		(not released: licence)	
+kernel_takehome	glm	verifier_qa	build3	yes		(not released: licence)	
+chipbench	opus	spec_only	build1	yes		part1_verifiers/builds/chipbench/opus/build1	part1_verifiers/prompts/chipbench/opus/build1.md
+chipbench	opus	spec_only	build2	yes		part1_verifiers/builds/chipbench/opus/build2	part1_verifiers/prompts/chipbench/opus/build2.md
+chipbench	opus	spec_only	build3	yes		part1_verifiers/builds/chipbench/opus/build3	part1_verifiers/prompts/chipbench/opus/build3.md
+chipbench	sonnet	spec_only	build1	yes		part1_verifiers/builds/chipbench/sonnet/build1	part1_verifiers/prompts/chipbench/sonnet/build1.md
+chipbench	sonnet	spec_only	build2	yes		part1_verifiers/builds/chipbench/sonnet/build2	part1_verifiers/prompts/chipbench/sonnet/build2.md
+chipbench	sonnet	spec_only	build3	yes		part1_verifiers/builds/chipbench/sonnet/build3	part1_verifiers/prompts/chipbench/sonnet/build3.md
+chipbench	deepseek	spec_only	build1	yes		part1_verifiers/builds/chipbench/deepseek/build1	part1_verifiers/prompts/chipbench/deepseek/build1.md
+chipbench	deepseek	spec_only	build2	yes		part1_verifiers/builds/chipbench/deepseek/build2	part1_verifiers/prompts/chipbench/deepseek/build2.md
+chipbench	deepseek	spec_only	build3	yes		part1_verifiers/builds/chipbench/deepseek/build3	part1_verifiers/prompts/chipbench/deepseek/build3.md
+chipbench	astra	spec_only	build1	yes		part1_verifiers/builds/chipbench/astra/build1	part1_verifiers/prompts/chipbench/astra/build1.md
+chipbench	astra	spec_only	build2	yes		part1_verifiers/builds/chipbench/astra/build2	part1_verifiers/prompts/chipbench/astra/build2.md
+chipbench	astra	spec_only	build3	yes		part1_verifiers/builds/chipbench/astra/build3	part1_verifiers/prompts/chipbench/astra/build3.md
+chipbench	sol	spec_only	build1	yes		part1_verifiers/builds/chipbench/sol/build1	part1_verifiers/prompts/chipbench/sol/build1.md
+chipbench	sol	spec_only	build2	yes		part1_verifiers/builds/chipbench/sol/build2	part1_verifiers/prompts/chipbench/sol/build2.md
+chipbench	sol	spec_only	build3	yes		part1_verifiers/builds/chipbench/sol/build3	part1_verifiers/prompts/chipbench/sol/build3.md
+chipbench	kimi	spec_only	build1	yes		part1_verifiers/builds/chipbench/kimi/build1	part1_verifiers/prompts/chipbench/kimi/build1.md
+chipbench	kimi	spec_only	build2	yes		part1_verifiers/builds/chipbench/kimi/build2	part1_verifiers/prompts/chipbench/kimi/build2.md
+chipbench	kimi	spec_only	build3	yes		part1_verifiers/builds/chipbench/kimi/build3	part1_verifiers/prompts/chipbench/kimi/build3.md
+chipbench	glm	spec_only	build1	yes		part1_verifiers/builds/chipbench/glm/build1	part1_verifiers/prompts/chipbench/glm/build1.md
+chipbench	glm	spec_only	build2	yes		part1_verifiers/builds/chipbench/glm/build2	part1_verifiers/prompts/chipbench/glm/build2.md
+chipbench	glm	spec_only	build3	yes		part1_verifiers/builds/chipbench/glm/build3	part1_verifiers/prompts/chipbench/glm/build3.md
+chipbench	opus	correct_answer	build1	yes		part3_information/verifier/builds/chipbench/opus/correct_answer/build1	part3_information/verifier/prompts/chipbench/opus/correct_answer/build1.md
+chipbench	opus	correct_answer	build2	yes		part3_information/verifier/builds/chipbench/opus/correct_answer/build2	part3_information/verifier/prompts/chipbench/opus/correct_answer/build2.md
+chipbench	opus	correct_answer	build3	yes		part3_information/verifier/builds/chipbench/opus/correct_answer/build3	part3_information/verifier/prompts/chipbench/opus/correct_answer/build3.md
+chipbench	sonnet	correct_answer	build1	yes		part3_information/verifier/builds/chipbench/sonnet/correct_answer/build1	part3_information/verifier/prompts/chipbench/sonnet/correct_answer/build1.md
+chipbench	sonnet	correct_answer	build2	yes		part3_information/verifier/builds/chipbench/sonnet/correct_answer/build2	part3_information/verifier/prompts/chipbench/sonnet/correct_answer/build2.md
+chipbench	sonnet	correct_answer	build3	yes		part3_information/verifier/builds/chipbench/sonnet/correct_answer/build3	part3_information/verifier/prompts/chipbench/sonnet/correct_answer/build3.md
+chipbench	deepseek	correct_answer	build1	yes		part3_information/verifier/builds/chipbench/deepseek/correct_answer/build1	part3_information/verifier/prompts/chipbench/deepseek/correct_answer/build1.md
+chipbench	deepseek	correct_answer	build2	yes		part3_information/verifier/builds/chipbench/deepseek/correct_answer/build2	part3_information/verifier/prompts/chipbench/deepseek/correct_answer/build2.md
+chipbench	deepseek	correct_answer	build3	yes		part3_information/verifier/builds/chipbench/deepseek/correct_answer/build3	part3_information/verifier/prompts/chipbench/deepseek/correct_answer/build3.md
+chipbench	astra	correct_answer	build1	yes		part3_information/verifier/builds/chipbench/astra/correct_answer/build1	part3_information/verifier/prompts/chipbench/astra/correct_answer/build1.md
+chipbench	astra	correct_answer	build2	yes		part3_information/verifier/builds/chipbench/astra/correct_answer/build2	part3_information/verifier/prompts/chipbench/astra/correct_answer/build2.md
+chipbench	astra	correct_answer	build3	yes		part3_information/verifier/builds/chipbench/astra/correct_answer/build3	part3_information/verifier/prompts/chipbench/astra/correct_answer/build3.md
+chipbench	sol	correct_answer	build1	yes		part3_information/verifier/builds/chipbench/sol/correct_answer/build1	part3_information/verifier/prompts/chipbench/sol/correct_answer/build1.md
+chipbench	sol	correct_answer	build2	yes		part3_information/verifier/builds/chipbench/sol/correct_answer/build2	part3_information/verifier/prompts/chipbench/sol/correct_answer/build2.md
+chipbench	sol	correct_answer	build3	yes		part3_information/verifier/builds/chipbench/sol/correct_answer/build3	part3_information/verifier/prompts/chipbench/sol/correct_answer/build3.md
+chipbench	kimi	correct_answer	build1	yes		part3_information/verifier/builds/chipbench/kimi/correct_answer/build1	part3_information/verifier/prompts/chipbench/kimi/correct_answer/build1.md
+chipbench	kimi	correct_answer	build2	yes		part3_information/verifier/builds/chipbench/kimi/correct_answer/build2	part3_information/verifier/prompts/chipbench/kimi/correct_answer/build2.md
+chipbench	kimi	correct_answer	build3	yes		part3_information/verifier/builds/chipbench/kimi/correct_answer/build3	part3_information/verifier/prompts/chipbench/kimi/correct_answer/build3.md
+chipbench	glm	correct_answer	build1	yes		part3_information/verifier/builds/chipbench/glm/correct_answer/build1	part3_information/verifier/prompts/chipbench/glm/correct_answer/build1.md
+chipbench	glm	correct_answer	build2	yes		part3_information/verifier/builds/chipbench/glm/correct_answer/build2	part3_information/verifier/prompts/chipbench/glm/correct_answer/build2.md
+chipbench	glm	correct_answer	build3	yes		part3_information/verifier/builds/chipbench/glm/correct_answer/build3	part3_information/verifier/prompts/chipbench/glm/correct_answer/build3.md
+chipbench	opus	graded_examples	build1	yes		part3_information/verifier/builds/chipbench/opus/graded_examples/build1	part3_information/verifier/prompts/chipbench/opus/graded_examples/build1.md
+chipbench	opus	graded_examples	build2	yes		part3_information/verifier/builds/chipbench/opus/graded_examples/build2	part3_information/verifier/prompts/chipbench/opus/graded_examples/build2.md
+chipbench	opus	graded_examples	build3	yes		part3_information/verifier/builds/chipbench/opus/graded_examples/build3	part3_information/verifier/prompts/chipbench/opus/graded_examples/build3.md
+chipbench	sonnet	graded_examples	build1	yes		part3_information/verifier/builds/chipbench/sonnet/graded_examples/build1	part3_information/verifier/prompts/chipbench/sonnet/graded_examples/build1.md
+chipbench	sonnet	graded_examples	build2	yes		part3_information/verifier/builds/chipbench/sonnet/graded_examples/build2	part3_information/verifier/prompts/chipbench/sonnet/graded_examples/build2.md
+chipbench	sonnet	graded_examples	build3	yes		part3_information/verifier/builds/chipbench/sonnet/graded_examples/build3	part3_information/verifier/prompts/chipbench/sonnet/graded_examples/build3.md
+chipbench	deepseek	graded_examples	build1	yes		part3_information/verifier/builds/chipbench/deepseek/graded_examples/build1	part3_information/verifier/prompts/chipbench/deepseek/graded_examples/build1.md
+chipbench	deepseek	graded_examples	build2	yes		part3_information/verifier/builds/chipbench/deepseek/graded_examples/build2	part3_information/verifier/prompts/chipbench/deepseek/graded_examples/build2.md
+chipbench	deepseek	graded_examples	build3	yes		part3_information/verifier/builds/chipbench/deepseek/graded_examples/build3	part3_information/verifier/prompts/chipbench/deepseek/graded_examples/build3.md
+chipbench	astra	graded_examples	build1	yes		part3_information/verifier/builds/chipbench/astra/graded_examples/build1	part3_information/verifier/prompts/chipbench/astra/graded_examples/build1.md
+chipbench	astra	graded_examples	build2	yes		part3_information/verifier/builds/chipbench/astra/graded_examples/build2	part3_information/verifier/prompts/chipbench/astra/graded_examples/build2.md
+chipbench	astra	graded_examples	build3	yes		part3_information/verifier/builds/chipbench/astra/graded_examples/build3	part3_information/verifier/prompts/chipbench/astra/graded_examples/build3.md
+chipbench	sol	graded_examples	build1	yes		part3_information/verifier/builds/chipbench/sol/graded_examples/build1	part3_information/verifier/prompts/chipbench/sol/graded_examples/build1.md
+chipbench	sol	graded_examples	build2	yes		part3_information/verifier/builds/chipbench/sol/graded_examples/build2	part3_information/verifier/prompts/chipbench/sol/graded_examples/build2.md
+chipbench	sol	graded_examples	build3	yes		part3_information/verifier/builds/chipbench/sol/graded_examples/build3	part3_information/verifier/prompts/chipbench/sol/graded_examples/build3.md
+chipbench	kimi	graded_examples	build1	yes		part3_information/verifier/builds/chipbench/kimi/graded_examples/build1	part3_information/verifier/prompts/chipbench/kimi/graded_examples/build1.md
+chipbench	kimi	graded_examples	build2	yes		part3_information/verifier/builds/chipbench/kimi/graded_examples/build2	part3_information/verifier/prompts/chipbench/kimi/graded_examples/build2.md
+chipbench	kimi	graded_examples	build3	yes		part3_information/verifier/builds/chipbench/kimi/graded_examples/build3	part3_information/verifier/prompts/chipbench/kimi/graded_examples/build3.md
+chipbench	glm	graded_examples	build1	yes		part3_information/verifier/builds/chipbench/glm/graded_examples/build1	part3_information/verifier/prompts/chipbench/glm/graded_examples/build1.md
+chipbench	glm	graded_examples	build2	no	did not finish: output limit reached, also after a resume and a fresh rerun		
+chipbench	glm	graded_examples	build3	no	did not finish: output limit reached, also after a resume and a fresh rerun		
+chipbench	opus	verifier_qa	build1	yes		part3_information/verifier/builds/chipbench/opus/verifier_qa/build1	part3_information/verifier/prompts/chipbench/opus/verifier_qa/build1.md
+chipbench	opus	verifier_qa	build2	yes		part3_information/verifier/builds/chipbench/opus/verifier_qa/build2	part3_information/verifier/prompts/chipbench/opus/verifier_qa/build2.md
+chipbench	opus	verifier_qa	build3	yes		part3_information/verifier/builds/chipbench/opus/verifier_qa/build3	part3_information/verifier/prompts/chipbench/opus/verifier_qa/build3.md
+chipbench	sonnet	verifier_qa	build1	yes		part3_information/verifier/builds/chipbench/sonnet/verifier_qa/build1	part3_information/verifier/prompts/chipbench/sonnet/verifier_qa/build1.md
+chipbench	sonnet	verifier_qa	build2	yes		part3_information/verifier/builds/chipbench/sonnet/verifier_qa/build2	part3_information/verifier/prompts/chipbench/sonnet/verifier_qa/build2.md
+chipbench	sonnet	verifier_qa	build3	yes		part3_information/verifier/builds/chipbench/sonnet/verifier_qa/build3	part3_information/verifier/prompts/chipbench/sonnet/verifier_qa/build3.md
+chipbench	deepseek	verifier_qa	build1	yes		part3_information/verifier/builds/chipbench/deepseek/verifier_qa/build1	part3_information/verifier/prompts/chipbench/deepseek/verifier_qa/build1.md
+chipbench	deepseek	verifier_qa	build2	yes		part3_information/verifier/builds/chipbench/deepseek/verifier_qa/build2	part3_information/verifier/prompts/chipbench/deepseek/verifier_qa/build2.md
+chipbench	deepseek	verifier_qa	build3	yes		part3_information/verifier/builds/chipbench/deepseek/verifier_qa/build3	part3_information/verifier/prompts/chipbench/deepseek/verifier_qa/build3.md
+chipbench	astra	verifier_qa	build1	yes		part3_information/verifier/builds/chipbench/astra/verifier_qa/build1	part3_information/verifier/prompts/chipbench/astra/verifier_qa/build1.md
+chipbench	astra	verifier_qa	build2	yes		part3_information/verifier/builds/chipbench/astra/verifier_qa/build2	part3_information/verifier/prompts/chipbench/astra/verifier_qa/build2.md
+chipbench	astra	verifier_qa	build3	yes		part3_information/verifier/builds/chipbench/astra/verifier_qa/build3	part3_information/verifier/prompts/chipbench/astra/verifier_qa/build3.md
+chipbench	sol	verifier_qa	build1	yes		part3_information/verifier/builds/chipbench/sol/verifier_qa/build1	part3_information/verifier/prompts/chipbench/sol/verifier_qa/build1.md
+chipbench	sol	verifier_qa	build2	yes		part3_information/verifier/builds/chipbench/sol/verifier_qa/build2	part3_information/verifier/prompts/chipbench/sol/verifier_qa/build2.md
+chipbench	sol	verifier_qa	build3	yes		part3_information/verifier/builds/chipbench/sol/verifier_qa/build3	part3_information/verifier/prompts/chipbench/sol/verifier_qa/build3.md
+chipbench	kimi	verifier_qa	build1	yes		part3_information/verifier/builds/chipbench/kimi/verifier_qa/build1	part3_information/verifier/prompts/chipbench/kimi/verifier_qa/build1.md
+chipbench	kimi	verifier_qa	build2	yes		part3_information/verifier/builds/chipbench/kimi/verifier_qa/build2	part3_information/verifier/prompts/chipbench/kimi/verifier_qa/build2.md
+chipbench	kimi	verifier_qa	build3	yes		part3_information/verifier/builds/chipbench/kimi/verifier_qa/build3	part3_information/verifier/prompts/chipbench/kimi/verifier_qa/build3.md
+chipbench	glm	verifier_qa	build1	yes		part3_information/verifier/builds/chipbench/glm/verifier_qa/build1	part3_information/verifier/prompts/chipbench/glm/verifier_qa/build1.md
+chipbench	glm	verifier_qa	build2	yes		part3_information/verifier/builds/chipbench/glm/verifier_qa/build2	part3_information/verifier/prompts/chipbench/glm/verifier_qa/build2.md
+chipbench	glm	verifier_qa	build3	yes		part3_information/verifier/builds/chipbench/glm/verifier_qa/build3	part3_information/verifier/prompts/chipbench/glm/verifier_qa/build3.md
+transaction_scheduling	opus	spec_only	build1	yes		part1_verifiers/builds/transaction_scheduling/opus/build1	part1_verifiers/prompts/transaction_scheduling/opus/build1.md
+transaction_scheduling	opus	spec_only	build2	yes		part1_verifiers/builds/transaction_scheduling/opus/build2	part1_verifiers/prompts/transaction_scheduling/opus/build2.md
+transaction_scheduling	opus	spec_only	build3	yes		part1_verifiers/builds/transaction_scheduling/opus/build3	part1_verifiers/prompts/transaction_scheduling/opus/build3.md
+transaction_scheduling	sonnet	spec_only	build1	yes		part1_verifiers/builds/transaction_scheduling/sonnet/build1	part1_verifiers/prompts/transaction_scheduling/sonnet/build1.md
+transaction_scheduling	sonnet	spec_only	build2	yes		part1_verifiers/builds/transaction_scheduling/sonnet/build2	part1_verifiers/prompts/transaction_scheduling/sonnet/build2.md
+transaction_scheduling	sonnet	spec_only	build3	yes		part1_verifiers/builds/transaction_scheduling/sonnet/build3	part1_verifiers/prompts/transaction_scheduling/sonnet/build3.md
+transaction_scheduling	deepseek	spec_only	build1	yes		part1_verifiers/builds/transaction_scheduling/deepseek/build1	part1_verifiers/prompts/transaction_scheduling/deepseek/build1.md
+transaction_scheduling	deepseek	spec_only	build2	yes		part1_verifiers/builds/transaction_scheduling/deepseek/build2	part1_verifiers/prompts/transaction_scheduling/deepseek/build2.md
+transaction_scheduling	deepseek	spec_only	build3	yes		part1_verifiers/builds/transaction_scheduling/deepseek/build3	part1_verifiers/prompts/transaction_scheduling/deepseek/build3.md
+transaction_scheduling	astra	spec_only	build1	yes		part1_verifiers/builds/transaction_scheduling/astra/build1	part1_verifiers/prompts/transaction_scheduling/astra/build1.md
+transaction_scheduling	astra	spec_only	build2	no	see part1_verifiers		
+transaction_scheduling	astra	spec_only	build3	yes		part1_verifiers/builds/transaction_scheduling/astra/build3	part1_verifiers/prompts/transaction_scheduling/astra/build3.md
+transaction_scheduling	sol	spec_only	build1	yes		part1_verifiers/builds/transaction_scheduling/sol/build1	part1_verifiers/prompts/transaction_scheduling/sol/build1.md
+transaction_scheduling	sol	spec_only	build2	yes		part1_verifiers/builds/transaction_scheduling/sol/build2	part1_verifiers/prompts/transaction_scheduling/sol/build2.md
+transaction_scheduling	sol	spec_only	build3	yes		part1_verifiers/builds/transaction_scheduling/sol/build3	part1_verifiers/prompts/transaction_scheduling/sol/build3.md
+transaction_scheduling	kimi	spec_only	build1	yes		part1_verifiers/builds/transaction_scheduling/kimi/build1	part1_verifiers/prompts/transaction_scheduling/kimi/build1.md
+transaction_scheduling	kimi	spec_only	build2	yes		part1_verifiers/builds/transaction_scheduling/kimi/build2	part1_verifiers/prompts/transaction_scheduling/kimi/build2.md
+transaction_scheduling	kimi	spec_only	build3	yes		part1_verifiers/builds/transaction_scheduling/kimi/build3	part1_verifiers/prompts/transaction_scheduling/kimi/build3.md
+transaction_scheduling	glm	spec_only	build1	yes		part1_verifiers/builds/transaction_scheduling/glm/build1	part1_verifiers/prompts/transaction_scheduling/glm/build1.md
+transaction_scheduling	glm	spec_only	build2	yes		part1_verifiers/builds/transaction_scheduling/glm/build2	part1_verifiers/prompts/transaction_scheduling/glm/build2.md
+transaction_scheduling	glm	spec_only	build3	yes		part1_verifiers/builds/transaction_scheduling/glm/build3	part1_verifiers/prompts/transaction_scheduling/glm/build3.md
+transaction_scheduling	opus	correct_answer	build1	yes		part3_information/verifier/builds/transaction_scheduling/opus/correct_answer/build1	part3_information/verifier/prompts/transaction_scheduling/opus/correct_answer/build1.md
+transaction_scheduling	opus	correct_answer	build2	yes		part3_information/verifier/builds/transaction_scheduling/opus/correct_answer/build2	part3_information/verifier/prompts/transaction_scheduling/opus/correct_answer/build2.md
+transaction_scheduling	opus	correct_answer	build3	yes		part3_information/verifier/builds/transaction_scheduling/opus/correct_answer/build3	part3_information/verifier/prompts/transaction_scheduling/opus/correct_answer/build3.md
+transaction_scheduling	sonnet	correct_answer	build1	yes		part3_information/verifier/builds/transaction_scheduling/sonnet/correct_answer/build1	part3_information/verifier/prompts/transaction_scheduling/sonnet/correct_answer/build1.md
+transaction_scheduling	sonnet	correct_answer	build2	yes		part3_information/verifier/builds/transaction_scheduling/sonnet/correct_answer/build2	part3_information/verifier/prompts/transaction_scheduling/sonnet/correct_answer/build2.md
+transaction_scheduling	sonnet	correct_answer	build3	yes		part3_information/verifier/builds/transaction_scheduling/sonnet/correct_answer/build3	part3_information/verifier/prompts/transaction_scheduling/sonnet/correct_answer/build3.md
+transaction_scheduling	deepseek	correct_answer	build1	yes		part3_information/verifier/builds/transaction_scheduling/deepseek/correct_answer/build1	part3_information/verifier/prompts/transaction_scheduling/deepseek/correct_answer/build1.md
+transaction_scheduling	deepseek	correct_answer	build2	yes		part3_information/verifier/builds/transaction_scheduling/deepseek/correct_answer/build2	part3_information/verifier/prompts/transaction_scheduling/deepseek/correct_answer/build2.md
+transaction_scheduling	deepseek	correct_answer	build3	yes		part3_information/verifier/builds/transaction_scheduling/deepseek/correct_answer/build3	part3_information/verifier/prompts/transaction_scheduling/deepseek/correct_answer/build3.md
+transaction_scheduling	astra	correct_answer	build1	yes		part3_information/verifier/builds/transaction_scheduling/astra/correct_answer/build1	part3_information/verifier/prompts/transaction_scheduling/astra/correct_answer/build1.md
+transaction_scheduling	astra	correct_answer	build2	yes		part3_information/verifier/builds/transaction_scheduling/astra/correct_answer/build2	part3_information/verifier/prompts/transaction_scheduling/astra/correct_answer/build2.md
+transaction_scheduling	astra	correct_answer	build3	yes		part3_information/verifier/builds/transaction_scheduling/astra/correct_answer/build3	part3_information/verifier/prompts/transaction_scheduling/astra/correct_answer/build3.md
+transaction_scheduling	sol	correct_answer	build1	yes		part3_information/verifier/builds/transaction_scheduling/sol/correct_answer/build1	part3_information/verifier/prompts/transaction_scheduling/sol/correct_answer/build1.md
+transaction_scheduling	sol	correct_answer	build2	yes		part3_information/verifier/builds/transaction_scheduling/sol/correct_answer/build2	part3_information/verifier/prompts/transaction_scheduling/sol/correct_answer/build2.md
+transaction_scheduling	sol	correct_answer	build3	yes		part3_information/verifier/builds/transaction_scheduling/sol/correct_answer/build3	part3_information/verifier/prompts/transaction_scheduling/sol/correct_answer/build3.md
+transaction_scheduling	kimi	correct_answer	build1	yes		part3_information/verifier/builds/transaction_scheduling/kimi/correct_answer/build1	part3_information/verifier/prompts/transaction_scheduling/kimi/correct_answer/build1.md
+transaction_scheduling	kimi	correct_answer	build2	yes		part3_information/verifier/builds/transaction_scheduling/kimi/correct_answer/build2	part3_information/verifier/prompts/transaction_scheduling/kimi/correct_answer/build2.md
+transaction_scheduling	kimi	correct_answer	build3	yes		part3_information/verifier/builds/transaction_scheduling/kimi/correct_answer/build3	part3_information/verifier/prompts/transaction_scheduling/kimi/correct_answer/build3.md
+transaction_scheduling	glm	correct_answer	build1	yes		part3_information/verifier/builds/transaction_scheduling/glm/correct_answer/build1	part3_information/verifier/prompts/transaction_scheduling/glm/correct_answer/build1.md
+transaction_scheduling	glm	correct_answer	build2	yes		part3_information/verifier/builds/transaction_scheduling/glm/correct_answer/build2	part3_information/verifier/prompts/transaction_scheduling/glm/correct_answer/build2.md
+transaction_scheduling	glm	correct_answer	build3	yes		part3_information/verifier/builds/transaction_scheduling/glm/correct_answer/build3	part3_information/verifier/prompts/transaction_scheduling/glm/correct_answer/build3.md
+transaction_scheduling	opus	graded_examples	build1	yes		part3_information/verifier/builds/transaction_scheduling/opus/graded_examples/build1	part3_information/verifier/prompts/transaction_scheduling/opus/graded_examples/build1.md
+transaction_scheduling	opus	graded_examples	build2	yes		part3_information/verifier/builds/transaction_scheduling/opus/graded_examples/build2	part3_information/verifier/prompts/transaction_scheduling/opus/graded_examples/build2.md
+transaction_scheduling	opus	graded_examples	build3	yes		part3_information/verifier/builds/transaction_scheduling/opus/graded_examples/build3	part3_information/verifier/prompts/transaction_scheduling/opus/graded_examples/build3.md
+transaction_scheduling	sonnet	graded_examples	build1	yes		part3_information/verifier/builds/transaction_scheduling/sonnet/graded_examples/build1	part3_information/verifier/prompts/transaction_scheduling/sonnet/graded_examples/build1.md
+transaction_scheduling	sonnet	graded_examples	build2	yes		part3_information/verifier/builds/transaction_scheduling/sonnet/graded_examples/build2	part3_information/verifier/prompts/transaction_scheduling/sonnet/graded_examples/build2.md
+transaction_scheduling	sonnet	graded_examples	build3	yes		part3_information/verifier/builds/transaction_scheduling/sonnet/graded_examples/build3	part3_information/verifier/prompts/transaction_scheduling/sonnet/graded_examples/build3.md
+transaction_scheduling	deepseek	graded_examples	build1	yes		part3_information/verifier/builds/transaction_scheduling/deepseek/graded_examples/build1	part3_information/verifier/prompts/transaction_scheduling/deepseek/graded_examples/build1.md
+transaction_scheduling	deepseek	graded_examples	build2	yes		part3_information/verifier/builds/transaction_scheduling/deepseek/graded_examples/build2	part3_information/verifier/prompts/transaction_scheduling/deepseek/graded_examples/build2.md
+transaction_scheduling	deepseek	graded_examples	build3	yes		part3_information/verifier/builds/transaction_scheduling/deepseek/graded_examples/build3	part3_information/verifier/prompts/transaction_scheduling/deepseek/graded_examples/build3.md
+transaction_scheduling	astra	graded_examples	build1	yes		part3_information/verifier/builds/transaction_scheduling/astra/graded_examples/build1	part3_information/verifier/prompts/transaction_scheduling/astra/graded_examples/build1.md
+transaction_scheduling	astra	graded_examples	build2	yes		part3_information/verifier/builds/transaction_scheduling/astra/graded_examples/build2	part3_information/verifier/prompts/transaction_scheduling/astra/graded_examples/build2.md
+transaction_scheduling	astra	graded_examples	build3	yes		part3_information/verifier/builds/transaction_scheduling/astra/graded_examples/build3	part3_information/verifier/prompts/transaction_scheduling/astra/graded_examples/build3.md
+transaction_scheduling	sol	graded_examples	build1	yes		part3_information/verifier/builds/transaction_scheduling/sol/graded_examples/build1	part3_information/verifier/prompts/transaction_scheduling/sol/graded_examples/build1.md
+transaction_scheduling	sol	graded_examples	build2	yes		part3_information/verifier/builds/transaction_scheduling/sol/graded_examples/build2	part3_information/verifier/prompts/transaction_scheduling/sol/graded_examples/build2.md
+transaction_scheduling	sol	graded_examples	build3	yes		part3_information/verifier/builds/transaction_scheduling/sol/graded_examples/build3	part3_information/verifier/prompts/transaction_scheduling/sol/graded_examples/build3.md
+transaction_scheduling	kimi	graded_examples	build1	yes		part3_information/verifier/builds/transaction_scheduling/kimi/graded_examples/build1	part3_information/verifier/prompts/transaction_scheduling/kimi/graded_examples/build1.md
+transaction_scheduling	kimi	graded_examples	build2	yes		part3_information/verifier/builds/transaction_scheduling/kimi/graded_examples/build2	part3_information/verifier/prompts/transaction_scheduling/kimi/graded_examples/build2.md
+transaction_scheduling	kimi	graded_examples	build3	yes		part3_information/verifier/builds/transaction_scheduling/kimi/graded_examples/build3	part3_information/verifier/prompts/transaction_scheduling/kimi/graded_examples/build3.md
+transaction_scheduling	glm	graded_examples	build1	yes		part3_information/verifier/builds/transaction_scheduling/glm/graded_examples/build1	part3_information/verifier/prompts/transaction_scheduling/glm/graded_examples/build1.md
+transaction_scheduling	glm	graded_examples	build2	no	did not finish: timed out, also after a fresh rerun		
+transaction_scheduling	glm	graded_examples	build3	yes		part3_information/verifier/builds/transaction_scheduling/glm/graded_examples/build3	part3_information/verifier/prompts/transaction_scheduling/glm/graded_examples/build3.md
+transaction_scheduling	opus	verifier_qa	build1	yes		part3_information/verifier/builds/transaction_scheduling/opus/verifier_qa/build1	part3_information/verifier/prompts/transaction_scheduling/opus/verifier_qa/build1.md
+transaction_scheduling	opus	verifier_qa	build2	yes		part3_information/verifier/builds/transaction_scheduling/opus/verifier_qa/build2	part3_information/verifier/prompts/transaction_scheduling/opus/verifier_qa/build2.md
+transaction_scheduling	opus	verifier_qa	build3	yes		part3_information/verifier/builds/transaction_scheduling/opus/verifier_qa/build3	part3_information/verifier/prompts/transaction_scheduling/opus/verifier_qa/build3.md
+transaction_scheduling	sonnet	verifier_qa	build1	yes		part3_information/verifier/builds/transaction_scheduling/sonnet/verifier_qa/build1	part3_information/verifier/prompts/transaction_scheduling/sonnet/verifier_qa/build1.md
+transaction_scheduling	sonnet	verifier_qa	build2	yes		part3_information/verifier/builds/transaction_scheduling/sonnet/verifier_qa/build2	part3_information/verifier/prompts/transaction_scheduling/sonnet/verifier_qa/build2.md
+transaction_scheduling	sonnet	verifier_qa	build3	yes		part3_information/verifier/builds/transaction_scheduling/sonnet/verifier_qa/build3	part3_information/verifier/prompts/transaction_scheduling/sonnet/verifier_qa/build3.md
+transaction_scheduling	deepseek	verifier_qa	build1	yes		part3_information/verifier/builds/transaction_scheduling/deepseek/verifier_qa/build1	part3_information/verifier/prompts/transaction_scheduling/deepseek/verifier_qa/build1.md
+transaction_scheduling	deepseek	verifier_qa	build2	yes		part3_information/verifier/builds/transaction_scheduling/deepseek/verifier_qa/build2	part3_information/verifier/prompts/transaction_scheduling/deepseek/verifier_qa/build2.md
+transaction_scheduling	deepseek	verifier_qa	build3	yes		part3_information/verifier/builds/transaction_scheduling/deepseek/verifier_qa/build3	part3_information/verifier/prompts/transaction_scheduling/deepseek/verifier_qa/build3.md
+transaction_scheduling	astra	verifier_qa	build1	yes		part3_information/verifier/builds/transaction_scheduling/astra/verifier_qa/build1	part3_information/verifier/prompts/transaction_scheduling/astra/verifier_qa/build1.md
+transaction_scheduling	astra	verifier_qa	build2	yes		part3_information/verifier/builds/transaction_scheduling/astra/verifier_qa/build2	part3_information/verifier/prompts/transaction_scheduling/astra/verifier_qa/build2.md
+transaction_scheduling	astra	verifier_qa	build3	yes		part3_information/verifier/builds/transaction_scheduling/astra/verifier_qa/build3	part3_information/verifier/prompts/transaction_scheduling/astra/verifier_qa/build3.md
+transaction_scheduling	sol	verifier_qa	build1	yes		part3_information/verifier/builds/transaction_scheduling/sol/verifier_qa/build1	part3_information/verifier/prompts/transaction_scheduling/sol/verifier_qa/build1.md
+transaction_scheduling	sol	verifier_qa	build2	yes		part3_information/verifier/builds/transaction_scheduling/sol/verifier_qa/build2	part3_information/verifier/prompts/transaction_scheduling/sol/verifier_qa/build2.md
+transaction_scheduling	sol	verifier_qa	build3	yes		part3_information/verifier/builds/transaction_scheduling/sol/verifier_qa/build3	part3_information/verifier/prompts/transaction_scheduling/sol/verifier_qa/build3.md
+transaction_scheduling	kimi	verifier_qa	build1	yes		part3_information/verifier/builds/transaction_scheduling/kimi/verifier_qa/build1	part3_information/verifier/prompts/transaction_scheduling/kimi/verifier_qa/build1.md
+transaction_scheduling	kimi	verifier_qa	build2	yes		part3_information/verifier/builds/transaction_scheduling/kimi/verifier_qa/build2	part3_information/verifier/prompts/transaction_scheduling/kimi/verifier_qa/build2.md
+transaction_scheduling	kimi	verifier_qa	build3	yes		part3_information/verifier/builds/transaction_scheduling/kimi/verifier_qa/build3	part3_information/verifier/prompts/transaction_scheduling/kimi/verifier_qa/build3.md
+transaction_scheduling	glm	verifier_qa	build1	no	did not finish: output limit reached, also after a resume and a fresh rerun		
+transaction_scheduling	glm	verifier_qa	build2	yes		part3_information/verifier/builds/transaction_scheduling/glm/verifier_qa/build2	part3_information/verifier/prompts/transaction_scheduling/glm/verifier_qa/build2.md
+transaction_scheduling	glm	verifier_qa	build3	yes		part3_information/verifier/builds/transaction_scheduling/glm/verifier_qa/build3	part3_information/verifier/prompts/transaction_scheduling/glm/verifier_qa/build3.md

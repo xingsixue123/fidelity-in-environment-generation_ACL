@@ -1,0 +1,17 @@
+- The candidate must be a readable UTF-8 file of at most 4 MiB and contain exactly one ordered pair of evolution-block markers.
+- Text before/through the start marker and from the end marker onward must be byte-identical after Python universal-newline decoding; only the block may change.
+- The candidate must compile as Python and its imported `get_random_costs()` must finish, including import and cleanup time, within one 600-second wall-clock run.
+- Candidate stdout and stderr are captured separately from the grader protocol and never appear on grader stdout.
+- The candidate runs in a fresh isolated-interpreter subprocess and temporary working directory; trusted task imports come only from `TXN_SPEC`, with standard NumPy site-packages paths restored and BLAS thread counts capped at one.
+- One run is used with Python's `random` module seeded to 2 before candidate import, making the published randomized example reproducible without averaging.
+- The subprocess has a new process group, a 12 GiB address-space limit, a 16 MiB per-file limit, 256 open-file limit, 512-process limit, and no core dumps.
+- On timeout, oversized output, or exit, the candidate's whole process group is terminated; protocol results are capped at 1 MiB.
+- The return value must be `(total, schedules)`, with numeric finite total and exactly three JSON-compatible schedules; NumPy scalar/array conversions are accepted.
+- Every schedule must be a list of exactly 100 built-in integer transaction IDs and a permutation of `0..99`; booleans, floats, duplicates, and omissions are invalid.
+- Costs are independently recomputed in the parent using pristine `Workload` objects and the three pristine workload JSON strings from `TXN_SPEC`.
+- The reported total must equal the independently recomputed sum, preventing monkey-patched candidate cost functions or forged totals from affecting validity or score.
+- Individual makespans returned internally by `get_best_schedule` are not trusted or separately checked; only the three returned schedules determine cost.
+- Valid total makespan is the sum of the three recomputed integer costs, and score is `1000000.0 / (1 + total_makespan)` without rounding.
+- Any candidate syntax error, exception, timeout, malformed result, invalid schedule, or edit outside the block yields `valid=false`, null metrics, and exit code 0.
+- Missing evaluator configuration or task files is an evaluator error and may return exit code 1; candidate failure details are shortened to keep the reason brief.
+- Task modules are loaded with bytecode writing disabled, and the evaluator creates no files under `TXN_SPEC`.

@@ -1,0 +1,32 @@
+# Grader decisions
+
+## Execution and comparison
+
+`verify` validates the task id and source type, builds deterministic tests, and runs the complete submission in a fresh `sys.executable -I` subprocess. It never executes submission source in the parent process. The child has an 8-second CPU limit, a 1 GiB address-space limit, and a 12-second wall-clock timeout. Submission output is redirected to `/dev/null`; only a one-byte result is returned to the parent. Syntax errors, import-time errors, missing functions, exceptions, wrong answers, excessive resource use, and timeouts all produce `FAIL`. An unknown task id also produces `FAIL`.
+
+Each call receives a deep copy of its test arguments, so input mutation cannot contaminate another test. Results use ordinary Python equality. Tests are deterministic and use only the standard library. No non-mutation guarantee is imposed beyond keeping test cases independent.
+
+The domains below are the domains graded, including interpretations where a statement is incomplete. Randomized tests use a fixed seed and supplement the published examples and edge cases.
+
+## Per-task contracts
+
+- **P015**: `n` is a nonnegative integer. The result is exactly the decimal integers from 0 through `n`, joined by one ASCII space, with no leading or trailing space. Tests cover every `n` through 100 and larger values.
+- **P019**: Input contains valid English digit names separated by single spaces; the empty string is also accepted and maps to itself. Sorting is ascending by numeric value, and the output uses single spaces. Repeated names and all ten names are tested.
+- **P028**: Input is a list of strings, including empty and Unicode strings. The result is their concatenation in list order, without a separator.
+- **P035**: Input is a nonempty list of mutually comparable integers or floats; NaNs and an empty list are outside the graded domain. The result is the same as `max(l)`. Negative values, duplicates, singleton lists, and floats are included.
+- **P043**: Input is a list of integers. “Distinct elements” means elements at two different indices, so `[0, 0]` is `True`. The test expects any pair at distinct indices whose sum is zero and includes long lists to discourage incorrect short-circuiting.
+- **P047**: Input is a nonempty finite numeric list without NaNs. Odd-length input returns the middle sorted value; even-length input returns the arithmetic mean of the two middle values. Inputs may contain negative numbers, duplicates, integers, and floats.
+- **P053**: Inputs are arbitrary Python integers, including negative and very large integers. The expected result is their exact sum.
+- **P055**: The sequence is zero-based with `fib(0) == 0` and `fib(1) == 1`. The domain is nonnegative `n`; tests run through 80 and also include 100 and 200. Exponential implementations that exceed the common resource limit fail.
+- **P064**: Inputs are ASCII-letter words, plus the empty string. Vowels are case-insensitive `a`, `e`, `i`, `o`, and `u`; `y` adds exactly one only when it is the final character. Other `y` characters do not count.
+- **P075**: Integer inputs from -20 through 99 are tested. The result is true exactly when prime factorization has three factors counted with multiplicity; the primes need not be distinct. Thus 8 and 12 are true, while 1, 16, and nonpositive inputs are false.
+- **P077**: Input is an integer of either sign, including zero. It is a cube only if an integer cube root exists. Tests include exact cubes and their immediate neighbors, with magnitudes through `10**30`; floating approximations are not treated as a substitute for exact results on these cases.
+- **P095**: A nonempty dictionary is true only if every key is a string and all keys satisfy `str.islower()` or all satisfy `str.isupper()`. Values are irrelevant. Strings with no cased character, mixed-case key sets, non-string keys, and empty dictionaries are false.
+- **P107**: The documented domain `1 <= n <= 1000` is graded exhaustively. “Inclusive” means the range is 1 through `n`. Palindromes are ordinary decimal representations without a sign or leading zeros, and the return value is `(even_count, odd_count)`.
+- **P111**: Input is empty or contains lowercase letter tokens separated by single spaces. Empty input returns `{}`. Otherwise, only tokens attaining the maximum frequency are returned, including every token tied for that maximum.
+- **P116**: For nonnegative integers, sorting uses ascending `(number_of_one_bits, decimal_value)`, with duplicates retained. The statement conflicts with itself by also giving a negative-input example whose output does not follow that rule. Only that exact negative example is graded, and either its explicitly printed output or the general `bin(value).count("1")` rule's output is accepted. Other negative arrays are not used.
+- **P121**: Input is a nonempty integer list. Positions are zero-based, as established by the examples: indices 0, 2, 4, and so on contribute when their values are odd. Negative odd integers count as odd.
+- **P125**: Whitespace splitting has first priority and uses normal `str.split()` behavior; otherwise comma splitting is used. With neither separator, the result is the count of lowercase ASCII letters at odd zero-based alphabet positions (`b`, `d`, ..., `z`). Tests with spaces use ordinary single spaces; empty and punctuation-containing separator-free strings are included.
+- **P131**: `n` is a positive integer of arbitrary size. Multiply all odd decimal digits, ignoring even digits and zeros. Return zero when no odd digit occurs. Every integer from 1 through 2000 and several large integers are tested.
+- **P132**: A valid nested subsequence contains `[[]]` as a subsequence, equivalently two `[` characters followed by two `]` characters in order. Contiguity and use of all input characters are not required. In addition to the examples, every bracket string of length at most 10 is tested.
+- **P160**: Operators and operands form one unparenthesized Python-style arithmetic expression. Standard precedence and associativity apply, including multiplication/floor division over addition/subtraction and right-associative exponentiation. Operands are nonnegative integers and operators come from the five listed symbols. Tests contain two to six operands and exclude expressions that divide by zero or construct unreasonably large powers; floor division and exact integer results are required.

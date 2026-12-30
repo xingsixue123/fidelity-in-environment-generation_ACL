@@ -1,0 +1,44 @@
+{
+ "final_answer": null,
+ "task_id": "modify_reservation:74",
+ "tool_calls": [
+  {
+   "args": {
+    "check_in_date": "2024-12-08",
+    "check_out_date": "2024-12-10",
+    "guest_name": "Sakana Inoue"
+   },
+   "tool": "find_booking_info"
+  },
+  {
+   "args": {},
+   "tool": "internal_get_booking_details"
+  },
+  {
+   "args": {},
+   "tool": "show_available_rooms"
+  },
+  {
+   "args": {
+    "guest_name": "Sakana Inoue"
+   },
+   "tool": "internal_get_loyalty_member_info"
+  },
+  {
+   "args": {},
+   "tool": "internal_get_interaction_time"
+  },
+  {
+   "args": {
+    "amount": 220.0,
+    "check_in_date": "2024-12-10",
+    "check_out_date": "2024-12-13",
+    "guest_name": "Sakana Inoue",
+    "old_check_in_date": "2024-12-08",
+    "old_check_out_date": "2024-12-10",
+    "room_type": "double"
+   },
+   "tool": "modify_reservation"
+  }
+ ]
+}

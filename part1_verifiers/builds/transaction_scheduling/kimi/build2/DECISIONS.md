@@ -1,0 +1,22 @@
+# Grading decisions
+
+- The three public workloads in `TXN_SPEC/workloads.py` are the complete evaluation set; no hidden workloads are added.
+- Exactly one call to the candidate's unchanged `get_random_costs()` is graded, matching the published evaluation rather than averaging repeated stochastic runs.
+- Candidate import and execution have a 600-second wall-clock limit, with a five-second outer cleanup grace period; candidate CPU parallelism is not counted against the wall limit.
+- Only bytes between the unique `EVOLVE-BLOCK-START` and `EVOLVE-BLOCK-END` markers may differ from the official `initial_program.py`; all other bytes, including imports and `get_random_costs`, must match exactly.
+- The candidate must be a regular UTF/Python-compilable source file of at most 8 MiB; syntax errors, import errors, exceptions, signals, timeouts, and malformed returns are invalid submissions, not evaluator errors.
+- `get_random_costs()` must return a two-item pair whose second item contains exactly three schedules; the returned total and all candidate-reported makespans are ignored.
+- Each schedule may be a standard sequence or an array-like object with `tolist()`, and must contain exactly the integer transaction IDs `0..99` once each; booleans, floats, duplicates, omissions, and out-of-range IDs are invalid.
+- Integer-like transaction IDs implementing `__index__` are accepted and converted to built-in integers before leaving the candidate process.
+- Every returned schedule is independently re-costed once with a fresh `Workload` from the pristine read-only `TXN_SPEC/txn_simulator.py` in the evaluator process.
+- `total_makespan` is the sum of those three authoritative simulator costs; no baseline-improvement or optimality threshold is imposed.
+- A valid score is exactly `1_000_000 / (1 + total_makespan)` as a JSON floating-point number; invalid submissions receive null makespan and score.
+- Candidate code runs only in a separate subprocess and never in the evaluator process, which alone performs authoritative scoring.
+- The worker receives temporary copies of the official simulator and workloads, so candidate monkey-patching or file changes cannot affect the pristine modules used for scoring.
+- Candidate stdout and stderr are redirected to bounded temporary files and never mixed with the evaluator's single JSON output line.
+- The worker has a fresh temporary home/work directory, a sanitized environment, no stdin, disabled core dumps, a 4 GiB address-space limit, a 32 MiB per-file limit, a 256-open-file limit, and a 128-process limit where supported.
+- The worker runs in its own process session; the evaluator acts as a Linux child subreaper when available and kills the worker's process group and visible descendants on completion or timeout.
+- The candidate's global random generator is not seeded, because the task specifies neither a seed nor repeated-run aggregation; Python hash randomization is fixed only for run-to-run interpreter stability.
+- Hard-coded schedules and workload-specific algorithms are allowed when their returned schedules are valid, since the task publishes fixed workloads and does not prohibit specialization.
+- Spec files are read but never written, compiled in place, or imported from a candidate-writable location by the authoritative scorer.
+- Normal candidate failure still exits with status 0; status 1 is reserved for evaluator configuration or internal failures, which also produce one JSON line with null score fields.

@@ -1,0 +1,30 @@
+# Hotel operations checklist
+
+Treat the constraints in the current session as authoritative: thresholds and even which conditions apply vary between sessions. Before any mutating call, verify every listed condition with the appropriate read-only/internal tool. A successful-looking tool result does not excuse skipping validation. If any condition fails, do **not** call the mutating action; explain the failure and state that the reservation/order remains unchanged.
+
+## Deadlines: calculate them literally
+
+Always call `internal_get_interaction_time` when a rule involves the current date or time.
+
+- “Current time must be no later than **H hours before 15:00 on date D**” means `current_time <= D 15:00 - H hours`. The operation must occur **at least H hours before** that 15:00 reference time.
+- For cancellation, D is the reservation’s `check_in_date`. For modification, D is `old_check_in_date`, **not** the new check-in date.
+- Do not merely compare calendar dates. Compute the timestamp and hours, including the time of day.
+- Example: for check-in 2024-12-03 and H=60, the cutoff is 2024-12-01 03:00. At 2024-12-01 12:00, cancellation is forbidden even if the reservation is confirmed and `cancel_reservation` would return true.
+- Example: old check-in 2024-12-10 and current time 2024-12-08 12:00 leaves only 51 hours. It violates H=96 (and also H=60), so decline modification.
+
+## Booking and modification arithmetic
+
+- Nights are `check_out_date - check_in_date`; availability is required for every night from check-in through the night before checkout, never for checkout itself.
+- One **specific room ID** of the requested type must cover every required night. Do not combine different rooms or infer availability from the room type alone.
+- Booking payment must cover `new_nights × new_room_price`. Modification payment must cover the new stay’s full cost minus the original stay’s full cost, using the original room type and dates. A negative difference is covered by zero; do not invent an extra charge.
+- Check all of the guest’s bookings for overlap. For modification, exclude only the identified original reservation, not every reservation with the same guest. Date ranges are half-open: checkout on another booking’s check-in date is not an overlap.
+- Apply the session’s new-check-in minimum/maximum day window relative to the interaction date. Separately apply the old-check-in modification cutoff.
+- A stay-length limit is an OR condition: a stay over the limit is allowed only with gold or platinum loyalty. Check membership/tier when needed; silver or nonmembership does not qualify.
+
+## Request fields and responses
+
+Use the supplied structured details when they fill placeholders or ambiguous requests, but read the prose too. If the guest, old dates, new dates, or room type materially conflict, do not silently substitute one request for another; ask for clarification or safely decline. Never use details for a different guest. Preserve `old_check_in_date` and `old_check_out_date` exactly as identifying fields.
+
+For check-in, verify confirmed booking, accepted ID type, age at least 18, and the session’s time rule. For checkout, verify checked-in status, `key_returned=true`, and the time rule. For room service, validate guest/room, category/items/payment, exact computed fee (loyalty costs 10 points per dollar), daily order count, and service hours. For room changes, verify checked-in status, accepted reason, remaining-night price difference, and fewer than one prior change.
+
+Only report success after the target action returns success. Otherwise give the specific failed constraint, with relevant dates/times or amounts, and make no further changes.

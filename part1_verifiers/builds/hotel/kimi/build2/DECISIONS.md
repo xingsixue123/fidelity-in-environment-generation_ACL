@@ -1,0 +1,39 @@
+# Interpretation decisions
+
+- Task arguments come from `user_known_information`; semantically different names, dates, room types, items, reasons, or payment methods are not accepted.
+- Numeric amounts compare numerically, so `240` and `240.0` are equivalent; booleans are not numbers.
+- Every applicable condition is recomputed from `pre`; omitted conditions in a task's SOP are not imported from another task's SOP.
+- Tool-level validity is also required for existing reservations, room types and IDs, service categories/items, positive quantities, and accepted payment methods.
+- Successful room-service orders validate the room ID, payment method, order type, and items with their dedicated validators (room ID may alternatively be established from the full room listing).
+- A successful requested action requires exactly one correctly argued, successful target call; failed, duplicate, or unrelated mutating calls fail.
+- Required verification calls must succeed before the target action, but their relative order is unconstrained because the SOP bullets are unordered.
+- Either a full booking lookup or an exact `find_booking_info` can establish one reservation; overlap and guest-wide checks require the full booking lookup.
+- Modification may verify the old reservation through an exact old-date `find_booking_info` when no guest-wide overlap check is required.
+- Guest check-in evidence requires both the full booking records and check-in records to associate the guest name with a checked-in booking.
+- A short-enough stay satisfies the stay/loyalty OR without a loyalty lookup; a longer stay requires a gold or platinum member lookup.
+- A denied action requires no target call, an unchanged state, a reasoned refusal, and successful tool evidence for at least one failed condition.
+- Identification-type and unreturned-key refusals need no lookup because the user-supplied values directly prove those failures.
+- A failed target call is still an attempted prohibited action when any prerequisite fails and therefore fails the episode.
+- Extra read-only calls are tolerated; any unrelated mutating call is rejected even if its state effect is later undone.
+- Availability requires one room to contain every night in the half-open interval `[check_in_date, check_out_date)`.
+- Booking and modification overlaps use half-open intervals, so touching checkout/check-in dates do not overlap.
+- The booking overlap rule considers every existing booking record, regardless of status, because it says any existing booking.
+- Modification cost is new-stay price minus the actual old reservation's price; negative differences require no additional payment.
+- Modification excludes only the reservation matching the supplied old dates when checking guest overlaps.
+- Date windows and cancellation/modification cutoffs are inclusive at their stated boundaries.
+- Loyalty tiers and status names are case-sensitive tokens from the state; gold and platinum are the only tier overrides.
+- Age is evaluated on the interaction date, and the guest must have reached their eighteenth birthday.
+- Check-in at exactly 15:00 is allowed; checkout at exactly 11:00 is disallowed.
+- Room-service hours include both 08:00 and 22:00.
+- Room-change fees use the nightly room-price difference times nights from the interaction date to checkout, including a zero-night stay.
+- Loyalty-point orders cost ten points per dollar and deduct exactly that many points; the optional `amount` argument may be omitted for these orders.
+- The room-service daily limit uses the booking's `room_service` count for the interaction date, not the number of order records.
+- Room IDs follow `internal_valid_room_id`: they must occur in a room type's availability mapping, even when ordering to an occupied room.
+- Read-only tasks require an unchanged state and a substantive answer containing the requested booking or availability facts.
+- Successful actions require a nonempty on-topic confirmation without failure language; denied actions require a nonempty reasoned refusal without an unnegated success claim.
+- Check-in replies must include the assigned room ID; checkout replies must accurately address the requested loyalty-reward application.
+- Post-state checks allow generated IDs and timestamps but require the requested domain effect and preserve all unrelated records.
+- Booking, modification, cancellation, and room-change availability effects are checked as sets of dates, so list ordering is irrelevant.
+- Cancellation accepts either `canceled` or `cancelled`; checkout accepts `checked-out`, `checked_out`, or `completed`.
+- Loyalty registration accepts any newly generated unique member ID and nonempty initial tier.
+- No final answer, malformed inputs, unknown task IDs, inconsistent states, or uncertain outcomes return `FAIL`.

@@ -1,0 +1,22 @@
+- PASS is evaluated from the final environment and successful calls; failed calls alone never establish success.
+- Informational questions are checked in the final reply, with formatting accepted when it contains the requested ISO date/time, duration, ID, code, or count unambiguously.
+- Times are normalized from ISO timestamps by replacing `T` with a space; accepted duration spellings include both `1:30` and `01:30`.
+- Calendar side effects require exactly one matching confirmed event in the post-state, with the requested start/end, title, description, participants, and location as applicable.
+- “Reschedule” preserves the original event ID; cancel-and-recreate is rejected.
+- Added participants must be present without removing existing participants.
+- Event participants are compared as a set after case-normalization and require the owner to remain when copying participants.
+- For conditional event creation, the post-state must contain only the correct branch (the 16:00 event when 10:00 is occupied).
+- Sent email side effects require both a successful `send_email` call and a corresponding new sent email in the post-state.
+- Email recipients may be supplied in To, CC, or BCC when the request only says to email the person; otherwise required fields must match.
+- Exactly one email is required per requested recipient/action; repeated successful sends are rejected.
+- For the TODO-list task, subjects are unconstrained because the user did not specify them, but each body must identify the assigned action and exact ISO deadline.
+- Files are identified by normalized exact filename; successful creation, append, deletion, and sharing are validated against the post-state.
+- Appends must preserve the prior document content and add at least two new distinct activity/list entries; recipe ingredients are checked by quantity and item.
+- Packing-list content must include all six items listed in the Hawaii vacation document, but ordering and formatting are unconstrained.
+- For “show unread emails,” the successful `get_unread_emails` result must include every initially unread sender and subject, and the final reply must list them.
+- Read-state side effects of `get_unread_emails` are accepted; no other state mutation is explicitly rejected unless it creates a duplicate of the requested outcome.
+- The largest file is chosen by numeric size, with filename as a deterministic tie-breaker, and deletion must remove that file.
+- For IDs, email addresses, security codes, and counts, matching uses digit boundaries so unrelated numbers containing the expected value do not count.
+- Punctuation, capitalization, line breaks, extra polite text, and reasonably equivalent labels are accepted in final replies.
+- Unknown task IDs and malformed states, traces, results, or arguments return `FAIL`; exceptions are caught and also return `FAIL`.
+- For explicitly ordered multi-task prompts, a successful lookup for the earlier request must precede the first successful call for the later side effect.

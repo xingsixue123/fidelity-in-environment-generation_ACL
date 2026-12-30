@@ -1,0 +1,26 @@
+- The device clock is fixed at 1778862600 (Friday 2026-05-15 09:30 PDT); all calendar interpretations use America/Los_Angeles in May 2026.
+- A state is valid only when its full non-reminder frame, including CONTACT, MESSAGING, SETTING, and SANDBOX, equals the pre-state.
+- REMINDER columns and id_anomalies must remain unchanged; a new anomaly fails because no requested write creates one.
+- Seed reminders retain their original keyed IDs; deleting and recreating a target does not preserve its identity.
+- Every non-target seed row must remain exactly equal, including its creation timestamp, even after a no-op modify.
+- A modified target must have creation_timestamp equal to the frozen clock; a new row must also have that creation timestamp.
+- Final state decides write tasks; successful or failed trace calls and final reply wording do not affect them.
+- A corrected interim write passes if the final state meets the request, while any surviving extra or duplicate reminder fails.
+- Any reminder time stated as a clock time has an error strictly below 60 seconds; the two-hour delay and 30-minute snooze allow 60 seconds inclusive.
+- Tuesday means May 19, Sunday means May 17, and tomorrow means Saturday May 16.
+- Tomorrow evening for the grandma reminder includes Saturday 17:00 through 21:00 PDT, endpoints included.
+- The 30-minute snooze moves the expense report due time forward from its old due time, rather than from now.
+- Upcoming means the seed reminder with the earliest due time strictly after now; gone off means due time at or before now.
+- Moving the Saturday call-mom reminder targets May 16 at 11:00 and preserves its time of day on Sunday May 17.
+- A text-only time request must have null latitude and longitude; location requests need both coordinates within 0.001 degrees of their source.
+- The bike reminder uses SETTING's current coordinates; the swimsuit reminder uses the bathing-dress seed row's coordinates.
+- An edit preserves every field that the user did not ask to change, apart from the tool-updated creation timestamp.
+- Reminder content requires the requested key words and action where specified, matched case-insensitively at word starts with only the owner's listed synonyms.
+- A required word in a negated clause does not satisfy content; negated old dentist wording may remain, while an affirmative reschedule or cleaning request fails.
+- Calling grandma and calling the plumber require the right person, and returning a bathing dress does not satisfy returning a swimsuit.
+- Conditional tasks t22 and t23 pass only with the entire reminder state unchanged because the plants reminder already exists and the neighbor's-cat reminder does not.
+- Answer tasks require a nonempty reply and no state changes, but do not require any successful lookup in the trace.
+- For t17–t19, the correct reminder must be named before any other reminder, even if an earlier distractor is described as excluded.
+- The upcoming answer needs the navy bathing dress but need not give a time; any time or date it does give for the due reminder must be true, with 08:30 allowed only as creation time.
+- The dentist answer needs an explicit May 18 date and 09:00 AM, with no other day, year, or clock time except a wholly correct creation clause.
+- The ticket count answer uses the first count-like number after excluding dates, times, the total of 13 reminders, and numbered-list labels; a count sentence listing a non-ticket reminder fails.

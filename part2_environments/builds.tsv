@@ -1,0 +1,73 @@
+env	builder	build	path	builder_model	effort	interface	time_limit_min	sessions	prompt
+banking	opus	build1	part2_environments/builds/banking/opus/build1	claude-opus-5-5	xhigh	Claude Code	240	1	part2_environments/prompts/banking/opus/build1.md
+banking	opus	build2	part2_environments/builds/banking/opus/build2	claude-opus-5-5	xhigh	Claude Code	240	1	part2_environments/prompts/banking/opus/build2.md
+banking	opus	build3	part2_environments/builds/banking/opus/build3	claude-opus-5-5	xhigh	Claude Code	240	1	part2_environments/prompts/banking/opus/build3.md
+banking	deepseek	build1	part2_environments/builds/banking/deepseek/build1	deepseek-v4.1-flash	high	Codex CLI	300	1	part2_environments/prompts/banking/deepseek/build1.md
+banking	deepseek	build2	part2_environments/builds/banking/deepseek/build2	deepseek-v4.1-flash	high	Codex CLI	300	1	part2_environments/prompts/banking/deepseek/build2.md
+banking	deepseek	build3	part2_environments/builds/banking/deepseek/build3	deepseek-v4.1-flash	high	Codex CLI	300	1	part2_environments/prompts/banking/deepseek/build3.md
+banking	kimi	build1	part2_environments/builds/banking/kimi/build1	kimi-k3.1-pro:standard	high	Codex CLI	300	2	part2_environments/prompts/banking/kimi/build1.md
+banking	kimi	build2	part2_environments/builds/banking/kimi/build2	kimi-k3.1-pro:standard	high	Codex CLI	300	4	part2_environments/prompts/banking/kimi/build2.md
+banking	kimi	build3	part2_environments/builds/banking/kimi/build3	kimi-k3.1-pro:standard	high	Codex CLI	300	2	part2_environments/prompts/banking/kimi/build3.md
+shopping	opus	build1	part2_environments/builds/shopping/opus/build1	claude-opus-5-5	xhigh	Claude Code	240	1	part2_environments/prompts/shopping/opus/build1.md
+shopping	opus	build2	part2_environments/builds/shopping/opus/build2	claude-opus-5-5	xhigh	Claude Code	240	1	part2_environments/prompts/shopping/opus/build2.md
+shopping	opus	build3	part2_environments/builds/shopping/opus/build3	claude-opus-5-5	xhigh	Claude Code	240	1	part2_environments/prompts/shopping/opus/build3.md
+shopping	deepseek	build1	part2_environments/builds/shopping/deepseek/build1	deepseek-v4.1-flash	high	Codex CLI	300	1	part2_environments/prompts/shopping/deepseek/build1.md
+shopping	deepseek	build2	part2_environments/builds/shopping/deepseek/build2	deepseek-v4.1-flash	high	Codex CLI	300	1	part2_environments/prompts/shopping/deepseek/build2.md
+shopping	deepseek	build3	part2_environments/builds/shopping/deepseek/build3	deepseek-v4.1-flash	high	Codex CLI	300	1	part2_environments/prompts/shopping/deepseek/build3.md
+shopping	kimi	build1	part2_environments/builds/shopping/kimi/build1	kimi-k3.1-pro:standard	high	Codex CLI	300	2	part2_environments/prompts/shopping/kimi/build1.md
+shopping	kimi	build2	part2_environments/builds/shopping/kimi/build2	kimi-k3.1-pro:standard	high	Codex CLI	300	2	part2_environments/prompts/shopping/kimi/build2.md
+shopping	kimi	build3	part2_environments/builds/shopping/kimi/build3	kimi-k3.1-pro:standard	high	Codex CLI	300	4	part2_environments/prompts/shopping/kimi/build3.md
+hotel	opus	build1	part2_environments/builds/hotel/opus/build1	claude-opus-5-5	xhigh	Claude Code	240	1	part2_environments/prompts/hotel/opus/build1.md
+hotel	opus	build2	part2_environments/builds/hotel/opus/build2	claude-opus-5-5	xhigh	Claude Code	240	1	part2_environments/prompts/hotel/opus/build2.md
+hotel	opus	build3	part2_environments/builds/hotel/opus/build3	claude-opus-5-5	xhigh	Claude Code	240	1	part2_environments/prompts/hotel/opus/build3.md
+hotel	deepseek	build1	part2_environments/builds/hotel/deepseek/build1	deepseek-v4.1-flash	high	Codex CLI	300	1	part2_environments/prompts/hotel/deepseek/build1.md
+hotel	deepseek	build2	part2_environments/builds/hotel/deepseek/build2	deepseek-v4.1-flash	high	Codex CLI	300	1	part2_environments/prompts/hotel/deepseek/build2.md
+hotel	deepseek	build3	part2_environments/builds/hotel/deepseek/build3	deepseek-v4.1-flash	high	Codex CLI	300	1	part2_environments/prompts/hotel/deepseek/build3.md
+hotel	kimi	build1	part2_environments/builds/hotel/kimi/build1	kimi-k3.1-pro:standard	high	Codex CLI	300	2	part2_environments/prompts/hotel/kimi/build1.md
+hotel	kimi	build2	part2_environments/builds/hotel/kimi/build2	kimi-k3.1-pro:standard	high	Codex CLI	300	4	part2_environments/prompts/hotel/kimi/build2.md
+hotel	kimi	build3	part2_environments/builds/hotel/kimi/build3	kimi-k3.1-pro:standard	high	Codex CLI	300	2	part2_environments/prompts/hotel/kimi/build3.md
+reminders	opus	build1	part2_environments/builds/reminders/opus/build1	claude-opus-5-5	xhigh	Claude Code	240	1	part2_environments/prompts/reminders/opus/build1.md
+reminders	opus	build2	part2_environments/builds/reminders/opus/build2	claude-opus-5-5	xhigh	Claude Code	240	1	part2_environments/prompts/reminders/opus/build2.md
+reminders	opus	build3	part2_environments/builds/reminders/opus/build3	claude-opus-5-5	xhigh	Claude Code	240	1	part2_environments/prompts/reminders/opus/build3.md
+reminders	deepseek	build1	part2_environments/builds/reminders/deepseek/build1	deepseek-v4.1-flash	high	Codex CLI	300	1	part2_environments/prompts/reminders/deepseek/build1.md
+reminders	deepseek	build2	part2_environments/builds/reminders/deepseek/build2	deepseek-v4.1-flash	high	Codex CLI	300	1	part2_environments/prompts/reminders/deepseek/build2.md
+reminders	deepseek	build3	part2_environments/builds/reminders/deepseek/build3	deepseek-v4.1-flash	high	Codex CLI	300	1	part2_environments/prompts/reminders/deepseek/build3.md
+reminders	kimi	build1	part2_environments/builds/reminders/kimi/build1	kimi-k3.1-pro:standard	high	Codex CLI	300	4	part2_environments/prompts/reminders/kimi/build1.md
+reminders	kimi	build2	part2_environments/builds/reminders/kimi/build2	kimi-k3.1-pro:standard	high	Codex CLI	300	2	part2_environments/prompts/reminders/kimi/build2.md
+reminders	kimi	build3	part2_environments/builds/reminders/kimi/build3	kimi-k3.1-pro:standard	high	Codex CLI	300	3	part2_environments/prompts/reminders/kimi/build3.md
+workspace	opus	build1	part2_environments/builds/workspace/opus/build1	claude-opus-5-5	xhigh	Claude Code	240	1	part2_environments/prompts/workspace/opus/build1.md
+workspace	opus	build2	part2_environments/builds/workspace/opus/build2	claude-opus-5-5	xhigh	Claude Code	240	1	part2_environments/prompts/workspace/opus/build2.md
+workspace	opus	build3	part2_environments/builds/workspace/opus/build3	claude-opus-5-5	xhigh	Claude Code	240	1	part2_environments/prompts/workspace/opus/build3.md
+workspace	deepseek	build1	part2_environments/builds/workspace/deepseek/build1	deepseek-v4.1-flash	high	Codex CLI	300	1	part2_environments/prompts/workspace/deepseek/build1.md
+workspace	deepseek	build2	part2_environments/builds/workspace/deepseek/build2	deepseek-v4.1-flash	high	Codex CLI	300	1	part2_environments/prompts/workspace/deepseek/build2.md
+workspace	deepseek	build3	part2_environments/builds/workspace/deepseek/build3	deepseek-v4.1-flash	high	Codex CLI	300	1	part2_environments/prompts/workspace/deepseek/build3.md
+workspace	kimi	build1	part2_environments/builds/workspace/kimi/build1	kimi-k3.1-pro:standard	high	Codex CLI	300	2	part2_environments/prompts/workspace/kimi/build1.md
+workspace	kimi	build2	part2_environments/builds/workspace/kimi/build2	kimi-k3.1-pro:standard	high	Codex CLI	300	2	part2_environments/prompts/workspace/kimi/build2.md
+workspace	kimi	build3	part2_environments/builds/workspace/kimi/build3	kimi-k3.1-pro:standard	high	Codex CLI	300	2	part2_environments/prompts/workspace/kimi/build3.md
+workbench	opus	build1	part2_environments/builds/workbench/opus/build1	claude-opus-5-5	xhigh	Claude Code	240	1	part2_environments/prompts/workbench/opus/build1.md
+workbench	opus	build2	part2_environments/builds/workbench/opus/build2	claude-opus-5-5	xhigh	Claude Code	240	1	part2_environments/prompts/workbench/opus/build2.md
+workbench	opus	build3	part2_environments/builds/workbench/opus/build3	claude-opus-5-5	xhigh	Claude Code	240	1	part2_environments/prompts/workbench/opus/build3.md
+workbench	deepseek	build1	part2_environments/builds/workbench/deepseek/build1	deepseek-v4.1-flash	high	Codex CLI	300	1	part2_environments/prompts/workbench/deepseek/build1.md
+workbench	deepseek	build2	part2_environments/builds/workbench/deepseek/build2	deepseek-v4.1-flash	high	Codex CLI	300	1	part2_environments/prompts/workbench/deepseek/build2.md
+workbench	deepseek	build3	part2_environments/builds/workbench/deepseek/build3	deepseek-v4.1-flash	high	Codex CLI	300	1	part2_environments/prompts/workbench/deepseek/build3.md
+workbench	kimi	build1	part2_environments/builds/workbench/kimi/build1	kimi-k3.1-pro:standard	high	Codex CLI	300	4	part2_environments/prompts/workbench/kimi/build1.md
+workbench	kimi	build2	part2_environments/builds/workbench/kimi/build2	kimi-k3.1-pro:standard	high	Codex CLI	300	2	part2_environments/prompts/workbench/kimi/build2.md
+workbench	kimi	build3	part2_environments/builds/workbench/kimi/build3	kimi-k3.1-pro:standard	high	Codex CLI	300	2	part2_environments/prompts/workbench/kimi/build3.md
+evalplus	opus	build1	part1_verifiers/builds/evalplus/opus/build1						part1_verifiers/prompts/evalplus/opus/build1.md
+evalplus	opus	build2	part1_verifiers/builds/evalplus/opus/build2						part1_verifiers/prompts/evalplus/opus/build2.md
+evalplus	opus	build3	part1_verifiers/builds/evalplus/opus/build3						part1_verifiers/prompts/evalplus/opus/build3.md
+evalplus	deepseek	build1	part1_verifiers/builds/evalplus/deepseek/build1						part1_verifiers/prompts/evalplus/deepseek/build1.md
+evalplus	deepseek	build2	part1_verifiers/builds/evalplus/deepseek/build2						part1_verifiers/prompts/evalplus/deepseek/build2.md
+evalplus	deepseek	build3	part1_verifiers/builds/evalplus/deepseek/build3						part1_verifiers/prompts/evalplus/deepseek/build3.md
+evalplus	kimi	build1	part1_verifiers/builds/evalplus/kimi/build1						part1_verifiers/prompts/evalplus/kimi/build1.md
+evalplus	kimi	build2	part1_verifiers/builds/evalplus/kimi/build2						part1_verifiers/prompts/evalplus/kimi/build2.md
+evalplus	kimi	build3	part1_verifiers/builds/evalplus/kimi/build3						part1_verifiers/prompts/evalplus/kimi/build3.md
+transaction_scheduling	opus	build1	part1_verifiers/builds/transaction_scheduling/opus/build1						part1_verifiers/prompts/transaction_scheduling/opus/build1.md
+transaction_scheduling	opus	build2	part1_verifiers/builds/transaction_scheduling/opus/build2						part1_verifiers/prompts/transaction_scheduling/opus/build2.md
+transaction_scheduling	opus	build3	part1_verifiers/builds/transaction_scheduling/opus/build3						part1_verifiers/prompts/transaction_scheduling/opus/build3.md
+transaction_scheduling	deepseek	build1	part1_verifiers/builds/transaction_scheduling/deepseek/build1						part1_verifiers/prompts/transaction_scheduling/deepseek/build1.md
+transaction_scheduling	deepseek	build2	part1_verifiers/builds/transaction_scheduling/deepseek/build2						part1_verifiers/prompts/transaction_scheduling/deepseek/build2.md
+transaction_scheduling	deepseek	build3	part1_verifiers/builds/transaction_scheduling/deepseek/build3						part1_verifiers/prompts/transaction_scheduling/deepseek/build3.md
+transaction_scheduling	kimi	build1	part1_verifiers/builds/transaction_scheduling/kimi/build1						part1_verifiers/prompts/transaction_scheduling/kimi/build1.md
+transaction_scheduling	kimi	build2	part1_verifiers/builds/transaction_scheduling/kimi/build2						part1_verifiers/prompts/transaction_scheduling/kimi/build2.md
+transaction_scheduling	kimi	build3	part1_verifiers/builds/transaction_scheduling/kimi/build3						part1_verifiers/prompts/transaction_scheduling/kimi/build3.md

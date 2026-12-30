@@ -1,0 +1,39 @@
+- Pre-states are loaded from `EDRIFT_PRE_STATES` (default spec `pre_states`), using a one-level-up `pre_state_index.json` when present and an embedded fallback task-to-file map otherwise.
+- Date arguments to `book_room`, `cancel_reservation`, and `modify_reservation` must be zero-padded `YYYY-MM-DD`; bad strings or impossible dates raise `ValueError`, while non-string date arguments raise `TypeError` from date parsing.
+- `book_room`, `cancel_reservation`, and `modify_reservation` validate date order before any write; `modify_reservation` checks both the old and new date pairs.
+- Missing or unknown keyword arguments, and non-mapping `args`, raise `TypeError` without writing, because no schema validation layer is used.
+- Unknown tools return `ok=False` with `result` and `error` both equal to `Error: Tool <name> not found.`; refusals return `ok=False`, `result=False`, `error=None`; exceptions return `ok=False`, `result=None`, `error="<ExcClass>: <message>"`.
+- `exit_conversation` is accepted as a zero-argument no-op returning `None` and never writes state.
+- Internal `room_assignment` values of `None` are serialized by `state()` as the string `"<None>"`; `internal_get_room_assignment` returns the raw mapping with JSON `null` for those values.
+- A `None` room key in internal `room_checkins` is serialized by `state()` as `"<None>"`; this only arises if check-in is applied to a booking with no assignment.
+- If a state has no bookings or assignments, `book_room` mints `BK001`; if a state has no room-service orders, `place_room_service_order` mints `RS001`.
+- Booking and order IDs use the largest numeric `BK`/`RS` suffix over existing keys (booking keys include orphan `room_assignment` keys), incremented by one and zero-padded to at least three digits.
+- When `modify_reservation` returns old nights to an assigned room whose availability key is missing, the room key is created with those nights, matching cancel/room-change give-back behavior.
+- `request_room_change` evaluates target-room fit using the old room's prospective give-back of `[today+1, check_out)` but commits no availability/booking/check-in changes when no target room fits.
+- With zero remaining nights, the tool's empty date range fits the first room in target-type dict order, but the verifier classifies such tasks as not performed per the owner's zero-nights rule.
+- Room-service service hours are inclusive at `08:00:00` and `22:00:00`; `22:00:30` is treated as outside the window.
+- `place_room_service_order` writes the order before updating the first assigned booking's daily counter, so an integer `room_service` value raises `TypeError` after the order is retained.
+- `process_guest_checkin` checks identification object access after locating the booking but before any write; a non-object identification raises `AttributeError` for a valid booking target.
+- `process_guest_checkout` and `modify_reservation` raise `UnboundLocalError` when no matching booking exists; `request_room_change` raises `UnboundLocalError` for an empty bookings map and `TypeError` for non-empty bookings with no checked-in match.
+- `place_room_service_order` validates the order type and all menu items before writing; empty item lists are allowed, missing quantities count as zero, and duplicate lines remain separate in stored details.
+- `internal_compute_room_service_order_fee` sums menu price times quantity with no tax/discount, returns zero for an empty item list, and refuses unknown order types or items.
+- `internal_valid_room_service_item` refuses an unknown order type and otherwise returns true iff every item is on that specific category's menu.
+- `internal_valid_room_change_reason`, `internal_is_loyalty_member`, and other validity checks use exact case-sensitive string comparisons; only verifier argument matching trims/lowercases room-change reasons and check-in document types.
+- The verifier evaluates whether to perform or decline from the task's parsed SOP conditions plus the owner overrides: cash/unsupported payment method, cancelled-booking modification, zero-night/no-room room changes, and check-in on the arrival day.
+- The room-change fee is `(target room price - original room price) * remaining nights`, with remaining nights measured as `[interaction date, check_out_date)`.
+- Modify availability checks and expected room choices are evaluated after the booking's old nights are returned to its old assigned room; book and request-room-change use the same prospective give-back logic as their tools.
+- Room-service daily order limits are counted from the booking's `room_service` map for the interaction date, not from `room_service_orders`.
+- Room-service orders require the user's payment method to be present in the state's accepted payment-method list, in addition to the SOP cost/points condition.
+- Loyalty-point room-service eligibility requires a member record with balance at least ten times the order cost; points are never deducted.
+- Overlap checks count bookings of every status (including cancelled) and compare half-open date ranges so a stay may start on another stay's check-out date.
+- Only hidden-state arguments are checked on every successful target call: amounts, check-out `key_returned`, check-in birthday and document type, room-change reason, and the room-service ordering guest.
+- Amount equality uses numeric tolerance `1e-9`, rejects booleans and strings, and requires the exact user-known amount even when it exceeds cost; loyalty-point room-service amounts are unrestricted and may be omitted.
+- A failed/refused target call followed by a correct successful call passes, while every successful target call must satisfy the hidden-argument rules and the final state must still match.
+- A performed task requires at least one successful target call and an exact normalized expected post-state; a non-performed task requires no successful target call and an unchanged pre-state.
+- Modify tasks reject any trace containing a successful `cancel_reservation` or `book_room` call, enforcing that a replacement booking fails even if the same booking ID is reused.
+- Expected post-state normalization permits fresh booking/order/member IDs with references remapped, any eligible room choice with its matching availability update, sorted availability date lists, new-booking `room_service` `0` as `{}`, order lines aggregated per item, and case-insensitive trimmed check-in document types.
+- Numeric state comparison allows int/float equality within `1e-9` but keeps booleans distinct; all other fields, record field sets, timestamps, counters, loyalty updates, statuses, and availability effects must match exactly.
+- Lookup tasks require unchanged pre/post state and grade only the final reply; write-task replies are never inspected.
+- Booking-lookup replies must mention the target room type and `checked-in` status and must not mention another room type, negate check-in, present another status as the status, or say no booking was found.
+- Availability replies are parsed from JSON, Python-repr, prose, bullets, or tables (including month names, ISO/slash dates, date ranges, and optional plural room-type labels), must place every room under the correct type with exactly its free-date set, and must not name unknown rooms; known price numbers are ignored as price context.
+- Malformed inputs, missing tasks, or internal verifier exceptions return `FAIL` safely.

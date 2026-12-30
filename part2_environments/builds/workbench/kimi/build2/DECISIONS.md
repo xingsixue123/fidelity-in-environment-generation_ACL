@@ -1,0 +1,51 @@
+# Decisions
+
+- The fixed task timestamp `2023-11-30 00:00:00` is used for every newly sent, replied-to, or forwarded email; wall-clock time is never read.
+- Mutations physically delete seed records or append full records to the state's existing `new` arrays; no extra audit keys are added.
+- New IDs are the largest currently existing numeric ID plus one, zero-padded to eight digits; IDs are not reused while the record exists.
+- Returned records are deep copies, search results are deterministic, and callers cannot mutate the environment through results or `state()`.
+- Because `tools.json` has empty parameter schemas, the documented argument names, types, formats, enums, and operationally necessary arguments are enforced; unknown arguments and non-string values are rejected.
+- Optional search filters may be omitted; an omitted query matches every record, and an empty query also matches every record.
+- Search text matching is case-insensitive substring matching; multi-word email/event queries require every word across the combined documented fields.
+- Email date bounds include both dates; email results are newest-first with email ID as tie-breaker and are capped at five.
+- Calendar search uses event overlap: event end must be at or after `time_min`, and event start at or before `time_max`; results are chronological and capped at five.
+- CRM name and customer-email searches are partial matches, other fields are exact case-insensitive matches, date bounds are inclusive, and results are ID-ordered and capped at five.
+- Project task-name search is a partial match, other fields are exact case-insensitive matches, and results are ID-ordered and capped at 200.
+- ID lookup without a field returns the whole record; lookup with a field returns a one-key object; missing IDs and invalid fields are errors.
+- Email lookup accepts the documented aliases `sender` and `sent_date` as well as stored column names, and returns the requested key.
+- Directory records are reconstructed from the Atlas addresses present in the supplied state because only a checksum is stored for the directory itself.
+- Directory names match case-insensitively against dot-separated full names, and matching addresses are returned alphabetically.
+- Event duration must be a positive integer string in minutes; calendar datetime and all date arguments are validated strictly.
+- The calendar tool permits explicit overlapping events because conflict avoidance belongs to the request, not the tool contract.
+- The calendar tool does not itself reject events outside 09:00–18:00; task grading requires the requested meetings to obey that user constraint.
+- CRM and project-management enum values use the documented capitalization, including `Front end` and `In Progress`.
+- Optional CRM fields not supplied at creation are stored as JSON null.
+- Sending creates one outbox email addressed to the recipient; replying creates one outbox email to the original sender with a `Re:` subject and exactly the supplied body.
+- Forwarding creates one outbox email per recipient containing the original subject and body; no separate forwarding annotation is required.
+- The original email remains unchanged after reply or forward.
+- Analytics aggregation supports row data if present under `data`, `seed`, `records`, or list-valued `rows`; the supplied checksum-only state therefore produces zero/empty aggregates.
+- Analytics counts include every date in an explicit range, including zero-count dates; average duration for a day with no valid observations is `0.0`.
+- Analytics visitor lookup returns the matching row, or a `visits` list wrapper if multiple rows share the visitor ID, and missing visitors are errors.
+- Plot creation records but does not write a PNG, using `plots/{start}_{end}_{value}_{type}.png`; omitted bounds use available data extrema and defaults are `total_visits` and `bar`.
+- Failed resets leave a valid empty state and subsequent calls return the reset error rather than raising.
+- Any tool exception is converted to the required unsuccessful call object; successful results are checked for JSON serialisability.
+- Verifier grades only the requested end state, ignores final prose and read calls, rejects unrelated mutations, and accepts equivalent new-record ordering and generated IDs.
+- Verifier accepts conventional `Re:`, `Fwd:`, and `Fw:` prefixes for replies/forwards and forwarding headers around the complete original body.
+- Verifier tolerates generated email timestamps and numeric event durations, but requires exact requested content for newly composed emails.
+- “First” and “last” events mean earliest and latest start time, with event ID breaking ties.
+- “Next” meetings are the earliest matching events starting at or after the stated current time.
+- “Last N days” uses the inclusive date window starting N days before the stated date; recent meetings must have started before the current time.
+- “Last week” means Monday 2023-11-20 through Sunday 2023-11-26 inclusive.
+- “Friday” and “Tuesday” mean the next such weekdays, 2023-12-01 and 2023-12-05; “before 12” compares start times, and “after 3” includes 15:00.
+- “Most urgent task” means the incomplete task with earliest due date, excluding `Completed`, with task ID breaking ties.
+- “Currently working on” and “actively working on” mean exactly `In Progress`, not `In Review`.
+- CRM “leads” means status `Lead`; proposal inactivity thresholds use inclusive last-contact cutoffs 2023-10-19 for six weeks and 2023-10-26 for five weeks.
+- Overdue tasks are non-`Completed` tasks with due dates strictly before 2023-11-30.
+- The first free slot starts tomorrow at 09:00 or immediately after a conflicting event, permits adjacency, searches later days if needed, and must finish by 18:00.
+- “Next Friday” is 2023-12-08, and “front-end” normalizes to the stored board name `Front end`.
+- Most-completed assignee is selected by completed `Front end` task count with email address as the deterministic tie-breaker.
+- “Longer than 10 days” is a strict elapsed-time comparison against the latest past meeting; no past meeting satisfies the condition for sending the catch-up email.
+- Explicitly requested event times such as Friday 15:30 are honored even if another event overlaps.
+- Analytics conditions are evaluated from successful relevant aggregate results in the trace because the supplied pre-state contains only a checksum, not the 1000 analytics rows.
+- In the absence of an observed qualifying analytics value, analytics conditions default to false; observed values outside the task's start date are ignored.
+- Unknown task IDs, malformed states, and verifier exceptions produce `FAIL`; all 60 known task IDs have explicit end-state grading logic.

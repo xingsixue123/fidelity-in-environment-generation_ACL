@@ -1,0 +1,54 @@
+# Formalization decisions (non-obvious choices only)
+
+- aime_1994_p3: `f : ℝ → ℝ` because the text says "for each real number x". "Remainder 561 when divided by 1000" is stated as `∃ k : ℤ, f 94 = 1000 * k + 561`. This also forces f 94 to be an integer, and 0 ≤ 561 < 1000 makes it the remainder.
+- algebra_cubrtrp1oncubrtreq3_rcubp1onrcubeq5778: the cube root is `r ^ ((1:ℝ)/3)` (rpow). rpow of a negative base is not the real cube root, so with no restriction the claim is false for some r < 0. I added `0 < r`. Under the real-cube-root reading this is implied, since c + 1/c = 3 forces c > 0 and hence r > 0, so nothing is lost.
+- algebra_ineq_nto1onlt2m1on: n ≥ 1 is a hypothesis. Everything is cast to ℝ, so the exponent 1/n is real division.
+- amc12a_2019_p12: `Real.logb y 16` is the base-y log. x, y > 0 and x ≠ 1, y ≠ 1 are the problem's hypotheses. The conclusion is the value 20 of the chosen option (B), not the letter.
+- amc12a_2020_p10: `Real.logb` is total (log 0 = 0), so n = 1 would satisfy the equation (0 = 0) and break the claim. I added the definedness conditions of the nested logs, `0 < logb 16 n` and `0 < logb 4 n` (equivalent to n > 1). The digit sum is `(Nat.digits 10 n).sum = 13`.
+- amc12a_2020_p7: no surface-area notion is available, so the tower is modelled. `s i` is the side of the i-th cube from the bottom (index 0 = bottom). The sides are positive and strictly decreasing, which encodes "volumes decrease bottom to top", and the set of cubed sides is exactly {1, 8, …, 343}. Each cube's bottom face lies fully on the cube below, so the contact area between cube i and cube i+1 is `s (i+1)^2`. Surface area = Σ 6 s_i² − 2 Σ contact areas, stated as = 658 (value of option B).
+- amc12a_2021_p18: f is defined only on positive rationals, so `f : ℚ → ℝ` with the multiplicativity hypothesis restricted to 0 < a, b. The codomain is unspecified in the text; ℝ is the most general natural choice. "For which x is f(x) < 0" is stated for the chosen option: `f (25/11) < 0`.
+- amc12a_2021_p25: d(n) is `(Nat.divisors n).card`. f is given by a defining hypothesis over all n, with real cube root `n ^ (1/3 : ℝ)`. "Unique N with f(N) > f(n) for all n ≠ N" becomes: N > 0 and ∀ positive n ≠ N, f n < f N. The conclusion is the digit sum 9.
+- amc12a_2021_p9: the equivalent expression is stated as an equality with option (C), `3^128 - 2^128`. It is in ℤ to avoid truncated subtraction.
+- amc12b_2002_p4: "the sum is an integer" is `∃ k : ℤ` in ℚ. "Which statement is NOT true" with answer (E) is stated as `¬ (n > 84)`.
+- imo_1982_p1: f : ℕ → ℕ, constrained only at positive arguments (m, n > 0), since f is defined on the positive integers. The condition "f(m+n) − f(m) − f(n) ∈ {0, 1}" is written without subtraction as f(m+n) = f m + f n ∨ f(m+n) = f m + f n + 1, to avoid truncation. f 0 is unconstrained.
+- induction_pord1p1on2powklt5on2 / induction_prod1p1onk3le3m1onn: the products run over `Finset.Icc 1 n` in ℝ, with n > 0 as a hypothesis. They are written with `1 / ...` in ℝ so there is no ℕ division.
+- mathd_algebra_158: the integers are in ℤ (even integers, not necessarily positive). The five consecutive evens are a, a+2, …, a+8 with `Even a`. The sum of the first 8 odd counting numbers is Σ_{k<8} (2k+1), and "4 less than" is subtraction in ℤ.
+- mathd_algebra_275: the 4th root is `(11:ℝ)^((1:ℝ)/4)`, raised to real powers via rpow. The base is positive, so there is no rpow issue.
+- mathd_algebra_314: n is a natural number n = 11, and the expression is evaluated in ℝ, so 1/4 is not ℕ division.
+- mathd_algebra_342: the first 5 and 10 terms are Σ_{k<5} (a + k d) and Σ_{k<10} (a + k d) over ℝ, with first term a and common difference d. The answer is a = 42/5.
+- mathd_numbertheory_343: "odd integers between 0 and 12" is `(Finset.Ioo 0 12).filter Odd` (strict bounds, so 1, 3, …, 11). The "units digit" is `% 10`.
+- mathd_numbertheory_618: p is stated over ℤ (`p n = n^2 - n + 41`) so there is no truncated subtraction. "Share a common factor > 1" is `1 < Int.gcd (p n) (p (n+1))`. The least positive n is stated as `IsLeast … 41`.
+- algebra_apbon2pownleqapownpbpowon2: a, b > 0 and n > 0 are hypotheses; the inequality is over ℝ.
+- algebra_sum1onsqrt2to1onsqrt10000lt198: the index is pinned to ℕ (`Finset.Icc (2:ℕ) 10000`) and cast into `Real.sqrt`.
+- amc12_2000_p6: "could be obtained" is an existential over two distinct primes p, q with 4 < p, q < 18 (strict, though 4 and 18 are not prime anyway). The value is `p*q − (p+q) = 119` in ℤ, which is the chosen option (C).
+- amc12a_2008_p25: the sequence is 1-indexed in the text, so the recurrences are required only for n > 0. This keeps the value at index 0 free and tied to nothing. The conclusion is `a 1 + b 1 = 1/2^98`, the value of option (D).
+- amc12a_2020_p15: A and B are given as sets of complex roots. The "greatest distance between a point of A and a point of B" is `IsGreatest {d | ∃ a ∈ A, ∃ b ∈ B, d = dist a b} (2 * √21)`, using `dist` on ℂ (the Euclidean distance).
+- amc12a_2021_p14: the logs are `Real.logb (5^k) (3^(k^2))` and so on, with real bases and ℕ exponents. The product of the two sums is stated equal to 21000 (option E).
+- amc12a_2021_p22: "the roots of P are the three cosines" is stated as P(cos(2π/7)) = P(cos(4π/7)) = P(cos(6π/7)) = 0 with P(x) = x³ + a x² + b x + c. The three values are distinct, so this forces P to be the product of the three linear factors. The conclusion is abc = 1/32.
+- amc12b_2020_p21: the count is `Set.ncard {n : ℕ | 0 < n ∧ (n+1000)/70 = ⌊√n⌋} = 6`. The equation is in ℝ (the floor is cast to ℝ), so the division is not truncated. ncard of an infinite set is 0, so 6 forces finiteness.
+- amc12b_2020_p22: "maximum value for real t" is `IsGreatest` of the set of values (2^t − 3t)·t / 4^t (rpow) with value 1/12.
+- imo_1962_p2: "determine all real x" is a set equality with the interval [−1, 1 − √127/32). Real.sqrt of a negative number is 0, so the natural domain of the nested radicals is made explicit by requiring −1 ≤ x ≤ 3. Without it, x < −1 would spuriously satisfy the inequality.
+- imo_1974_p3: n : ℕ (any n ≥ 0), sum over k = 0..n via `Finset.range (n+1)`, stated as `¬ 5 ∣ ...` in ℕ.
+- mathd_algebra_113: "what x gives the minimum" is stated as an iff, "x is a global minimizer of x²−14x+3 over ℝ ↔ x = 7". It asserts that 7 is a minimizer and the only one.
+- mathd_algebra_129: a⁻¹ is Lean's inverse (0⁻¹ = 0), but a = 0 does not satisfy the equation (1/2 − 0 ≠ 1), so I did not add `a ≠ 0` as a hypothesis. The statement is that the equation implies a = −2.
+- mathd_algebra_139: the star operation is a function `s` with the defining equation over all reals (total division). Only the instance 3 ⋆ 11, where everything is well defined, matters.
+- mathd_algebra_170: counts the integers in the set with `Set.ncard {x : ℤ | |(x:ℝ) − 2| ≤ 5.6} = 11` (the interval is −3..7, so 11).
+- mathd_algebra_263: no ≥ 0 hypothesis is added, because Real.sqrt of a negative is 0 ≠ 7 and so gives no spurious solutions.
+- mathd_algebra_289: "positive integer solutions k, t" are ℕ variables with 0 < t < k, each satisfying the quadratic (equation in ℤ to avoid truncated subtraction). m, n are prime. Two distinct roots of the monic quadratic are exactly its roots, so Vieta holds. The conclusion is m^n + n^m + k^t + t^k = 20.
+- mathd_algebra_313: `V I Z : ℂ` with V = I * Z, V = 1 + Complex.I, Z = 2 − Complex.I. The variable I is the current; the imaginary unit is written `Complex.I`.
+- mathd_algebra_332: the geometric mean is `√(x*y) = √19`. Lean's sqrt is total, but sqrt(xy) = √19 > 0 forces xy = 19, so nothing is lost.
+- mathd_algebra_354: the sequence is 1-indexed with common difference d, so the recurrence is stated for n > 0 and a 7 = 30, a 11 = 60. The answer is a 21 = 135.
+- mathd_algebra_412: the problem does not say which number is larger or which way the difference goes, so the statement is symmetric: x + y = 25, |x − y| = 11, conclusion `max x y = 18`.
+- mathd_numbertheory_222: a, b : ℕ with lcm = 3720, gcd = 8, a = 120, conclusion b = 248. No extra positivity is needed, since lcm 120 0 = 0 ≠ 3720.
+- mathd_numbertheory_227: n family members, `m i` and `c i` are the milk and coffee in member i's cup (Fin n → ℝ). Each cup is 8 oz and neither amount is zero (positive). Angela is a member `a`, with m a = (total milk)/4 and c a = (total coffee)/6. The conclusion is n = 5. "Varied from cup to cup" is descriptive and not formalized (it would only weaken the theorem).
+- mathd_numbertheory_233: the modular inverse is stated as the unique b in [0, 11²) with 24 b ≡ 1 [MOD 11²], using `Nat.ModEq` and the hypothesis b < 11^2. The conclusion is b = 116.
+- mathd_numbertheory_447: the multiples of 3 strictly between 0 and 50, and `k % 10` as the units digit.
+- mathd_numbertheory_451: `Finset.filter` would need a decidability instance for the ∃ over m. Instead the nice numbers in {2010..2019} are a Finset S given by a membership characterization, `n ∈ S ↔ 2010 ≤ n ≤ 2019 ∧ ∃ m, (divisors m).card = 4 ∧ Σ divisors = n`, and the conclusion is `∑ n ∈ S, n = 2016`.
+- mathd_numbertheory_457: stated as `IsLeast {n | 0 < n ∧ 80325 ∣ n!} 17`.
+- mathd_numbertheory_483: `Nat.fib 100 % 4 = 3`. Mathlib's fib has fib 1 = fib 2 = 1, so fib 100 is the 100th term of 1, 1, 2, 3, ….
+- mathd_numbertheory_5: ℤ, since the text says "integer". The set is {n | 10 < n ∧ n is a perfect square ∧ n is a perfect cube}, with `IsLeast … 64`.
+- mathd_numbertheory_517: ℕ product mod 4 (no subtraction involved).
+- mathd_numbertheory_711: `IsLeast` of the set of sums m + n over positive m, n with gcd 8 and lcm 112.
+- mathd_numbertheory_728: stated in ℤ (so the subtraction cannot truncate; in ℕ it would be harmless since 29^13 > 5^13).
+- numbertheory_2pownm1prime_nprime: ℕ subtraction in `2^n - 1` is harmless, since 2^n ≥ 1. n > 0 is a hypothesis.
+- numbertheory_fxeq4powxp6powxp9powx_f2powmdvdf2pown: f is only ever evaluated at positive integers (2^m), so `f : ℕ → ℕ` with f x = 4^x + 6^x + 9^x. m, n are positive naturals with m ≤ n, and the conclusion is `f (2^m) ∣ f (2^n)`.

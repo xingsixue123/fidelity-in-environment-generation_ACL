@@ -1,0 +1,11 @@
+- Treat the post state as authoritative, but require a successful matching tool call for every final add, modify, or removal; failed/retried calls are allowed if corrected.
+- Treat “upcoming” as the earliest reminder due at or after the current time and “already gone off” as due at or before that time.
+- Require the device timestamp/location used by the final state to match successful utility calls and the pre-state device setting.
+- Allow one minute of timestamp slack for minute-level requests because a reference PASS used 5:00:59 for 5:00; require exact 30-minute snooze arithmetic.
+- Treat semantic content aliases as acceptable (“Water bill” for “pay the water bill”), but reject combined, omitted, or contradictory request content.
+- Permit automatic creation-timestamp updates from add/modify, but reject changes to unrelated reminders or any CONTACT/MESSAGING/SETTING state.
+- Accept failed intermediate tool calls and temporary extra reminders if the final state has no extra reminder and the successful operation supports the final result.
+- For answer-only tasks, require no state change, a nonempty answer, the requested item/count, and no materially false detail demonstrated by the examples.
+- For conditional no-ops, require a clear answer saying no addition/deletion was needed; if the requested item exists, no state change is allowed.
+- Treat an unchanged reminder state with a changed SANDBOX digest as malformed/tampered, while allowing the digest to change when reminders legitimately change.
+- Reject unknown tools reported successful; failed unknown calls are non-mutating and otherwise ignored.

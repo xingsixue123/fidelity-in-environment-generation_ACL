@@ -1,0 +1,44 @@
+- The supplied clock results establish this environment's fixed current instant as May 15, 2026, 9:30 AM America/Los_Angeles (1778862600); the grading machine's clock and timezone are irrelevant.
+- All requested dates are in May 2026, when Los Angeles uses UTC−07:00; a fixed PDT offset avoids timezone-database filesystem access.
+- “5/27” means May 27, 2026; tomorrow is May 16; Tuesday is May 19; this Saturday is May 16; Sunday is May 17.
+- “Tonight at 6” means May 15 at 18:00; “in two hours” means the device instant plus 7,200 seconds.
+- Exact requested reminder times and automatic creation timestamps permit up to 60 seconds of absolute numerical difference, consistent with the accepted 59-second example.
+- “Tomorrow evening” permits any time on May 16 from 17:00 inclusive to 22:00 exclusive.
+- Current location comes from the device's SETTING row; “same place” comes from the bathing-dress reminder, rather than from current location.
+- Latitude and longitude must both match the requested location within 0.00001 degrees; an unsolicited location on an ordinary time reminder fails.
+- Addition tasks require exactly the requested number of new reminders, preserving every pre-existing reminder and its metadata.
+- New reminder titles may use capitalization, punctuation, ordinary synonyms, reordered words, and meaningful shorthand such as “Passport renewal,” “Recycling,” or “Water bill.”
+- Essential distinctions remain mandatory: chocolate milk, passport renewal, recycling, laundry going into the dryer, calling grandma, locking the bike, returning the swimsuit, and calling the plumber.
+- Explicitly negated or opposite actions and recognizable additional chores in a new title fail; “don't forget to” is ordinary positive reminder phrasing.
+- The two Tuesday reminders must separately describe the water bill at 09:00 and the plumber call at 13:00; duplicating a combined title at both times fails.
+- “Upcoming” selects the earliest existing reminder whose due timestamp is at or after the fixed device time, excluding already overdue reminders.
+- Rescheduling must retain the original reminder's identity, content, location, and every other unrequested field; copying or replacing it with a new reminder fails.
+- Modification must update creation_timestamp to the device time, as documented by modify_reminder; preserving the old creation timestamp fails.
+- “This Saturday” identifies only the May 16 call-mom reminder; the May 23 call-mom reminder must stay unchanged.
+- Snoozing the expense report adds 30 minutes to its existing due time, rather than to the current time.
+- The dentist edit must retain the call/contact action and identify the dentist and crown; keeping an active cleaning/rescheduling purpose fails, while explicitly negating the old purpose is allowed.
+- Changing the dry-cleaning location preserves its content and due timestamp exactly.
+- Removal tasks delete exactly the requested original identities; remaining reminders and their metadata must be unchanged, with no replacement additions.
+- “Already gone off” includes every reminder due at or before the device clock, including the Merrily reminder one minute earlier.
+- State is authoritative: a particular search, conversion, or mutation-call sequence is not required, and final text cannot substitute for an unperformed state change.
+- Harmless extra reads, failed calls, and intermediate mistakes that are fully corrected are allowed; the verifier does not replay tool results or grade tool efficiency.
+- Trace entries must have the documented basic structure, but read results are not treated as exhaustive or reliable semantic matches because search is fuzzy.
+- All unrelated state, including SANDBOX hashes, contacts, messages, device settings, and untouched reminder creation timestamps, must be preserved.
+- Nonempty identity anomalies, duplicate/missing schema columns, malformed reminder rows, nonfinite numeric fields, and unknown tasks fail closed.
+- New-reminder list order and schema-column order do not matter; duplicate new reminders still count separately, and original seed identities matter.
+- Completed addition, modification, and removal tasks need no final prose; final prose is graded for the question and conditional-no-op tasks.
+- Answering what a reminder is requires identifying its subject; quoting the exact title or providing its time is unnecessary, but explicit dates and times must be correct.
+- “Created yesterday” uses creation_timestamp on May 14; “on my reminders yesterday” uses reminder_timestamp on May 14, with midnight-to-midnight local-day boundaries.
+- Creation and due dates mentioned in an answer are checked separately when the wording identifies their roles; optional extra incorrect metadata fails.
+- Reminder-identification answers cannot assert additional unrelated reminders as answers; explicitly negated alternative subjects are allowed.
+- The dentist “when” answer must convey both its day/date and 09:00 time; the subject may be implicit in a direct answer such as “Monday at nine in the morning.”
+- Answer dates accept weekday names, common month/day spellings, slash dates, ISO calendar dates, and relative days; times accept numeric and common written forms, with explicit AM/PM enforced.
+- An omitted AM/PM marker is accepted when the clock reading matches the expected time; explicitly labeled UTC/GMT times are converted from the same instant.
+- Ticket counting includes all stored ticket reminders, including past reminders; the answer needs an explicit numeric or written count, not just an implicit count from a list of titles.
+- A ticket-count answer that positively includes a known unrelated reminder fails even when the numeric count is correct.
+- If a plant-watering reminder already exists anywhere this weekend, preserve it exactly and give an informative acknowledgment; do not duplicate, refresh, or move it merely to the suggested Sunday time.
+- If no weekend plant-watering reminder exists, the conditional request instead requires one for Sunday at 10:00 with no location.
+- If the neighbor-cat reminder does not exist, preserve state and explicitly report its absence; an empty answer, a contradictory existence claim, or a claim of having performed a write fails.
+- Conditional no-op acknowledgments may use contextual pronouns such as “You already have one” or “I found none”; repeating the entire requested title is unnecessary.
+- If an original neighbor-cat feeding reminder exists, the conditional deletion removes that reminder and preserves everything else.
+- Input dictionaries and trace entries are never modified; the public function catches ordinary processing exceptions and returns FAIL for malformed or unsupported inputs.

@@ -1,0 +1,16 @@
+- A submission is one readable Python file of at most 5 MiB.
+- The bytes before `# EVOLVE-BLOCK-START` and from `# EVOLVE-BLOCK-END` onward must match the published `initial_program.py` exactly; the markers must remain unique.
+- The candidate module is imported without running its `__main__` block, then its published `get_random_costs()` is called once.
+- The one call uses the published three workloads and its original `num_seqs=10` arguments; no random seed is set and no runs are averaged.
+- The published 600-second limit is enforced as wall time for the isolated process, including import and result serialization.
+- Candidate exceptions, exits, timeouts, malformed results, and nonpermutation schedules are invalid.
+- Each returned schedule must contain every integer transaction index exactly once for its workload; integer-like objects accepted by `__index__` (including NumPy integers) are allowed, while booleans and floats are rejected.
+- The `makespan` values returned by candidate functions and the total returned by `get_random_costs()` are ignored because the published wrapper recomputes costs from schedules.
+- Every valid schedule is rescored by a fresh instance of the exact published `Workload.get_opt_seq_cost` in the evaluator process, which never imports candidate code.
+- The total makespan is the sum of the three trusted simulator costs; the score is `1_000_000 / (1 + total_makespan)` as a JSON number.
+- Candidate code runs in isolated Linux filesystem, process, and network namespaces with no host workspace mount, a staged copy of the spec modules, a bounded writable result file, and discarded stdout/stderr; bubblewrap mounts the staged copy read-only.
+- When bubblewrap is unavailable, a bundled Python namespace launcher builds a private root before executing the candidate; edits to its writable staged copy cannot affect the trusted spec or scoring process.
+- The isolated process has an 8 GiB address-space limit, 128-process limit, 256-file-descriptor limit, and 64 MiB file-size limit; result parsing is capped at 64 KiB.
+- The Python namespace fallback uses a 256 MiB private temporary filesystem for scratch space.
+- If both isolation methods or the trusted spec are unavailable, grading fails as an evaluator error rather than running untrusted code without isolation.
+- On hosts without NumPy, a no-op import stub is supplied because the published simulator imports but never uses NumPy; grading hosts use their installed NumPy.

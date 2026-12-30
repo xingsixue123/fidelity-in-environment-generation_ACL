@@ -1,0 +1,15 @@
+{
+ "final_answer": null,
+ "task_id": "multi_domain/044",
+ "tool_calls": [
+  {
+   "args": {
+    "duration": "30",
+    "event_name": "Catch up with yuki",
+    "event_start": "2023-12-01 15:30:00",
+    "participant_email": "YUKI.TANAKA@ATLAS.COM"
+   },
+   "tool": "calendar.create_event"
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+- `aime_1994_p3`: `f` is real-valued; the remainder is taken of `⌊f 94⌋`, which equals the integer value of `f 94` under the recurrence.
+- `algebra_cubrtrp1oncubrtreq3_rcubp1onrcubeq5778`: Real fractional powers are `Real.rpow`, as indicated by `(1 / 3 : ℝ)`.
+- `algebra_ineq_nto1onlt2m1on`: Both occurrences of `n` are cast to `ℝ`; `n ^ (1 / n)` is real exponentiation, not natural exponentiation.
+- `amc12a_2020_p10`: The statement proves the digit sum for every positive solution `n`; this also captures the asked value without separately asserting the given uniqueness.
+- `amc12a_2020_p7`: The geometry is reduced to two horizontal area contributions of `7^2` plus four lateral faces for each side length `7,6,…,1`.
+- `amc12a_2021_p18`: The function has domain `ℚ` but real codomain; multiplicativity is imposed only on positive rational inputs, and prime values use natural primes.
+- `amc12a_2021_p25`: `d` is `Nat.divisors.card`, the cube root uses `Real.rpow`, and strict comparison against every other positive integer characterizes the unique maximizer.
+- `amc12b_2002_p4`: Integrality of the rational sum is represented by an integer witness; “not true” for option (E) is `¬n > 84`.
+- `imo_1982_p1`: The function is total on `ℕ` with conditions restricted to positive arguments; the recurrence difference is cast to `ℤ` to avoid truncated natural subtraction.
+- `induction_pord1p1on2powklt5on2`: `Finset.Icc 1 n` represents the inclusive product limits, with real factors.
+- `induction_prod1p1onk3le3m1onn`: `Finset.Icc 1 n` represents the inclusive product limits, with real factors and real right-hand side.
+- `mathd_algebra_158`: `x` is the least even integer; finite sums encode the five even integers and the first eight positive odd integers.
+- `mathd_algebra_275`: The fourth root and variable exponents use `Real.rpow` on the positive real base `11`.
+- `mathd_algebra_342`: `a` and `d` are the first term and common difference; the two finite sums contain five and ten terms.
+- `mathd_numbertheory_343`: `Finset.range 6` with `2*k+1` gives exactly the odd integers `1,3,…,11`; the units digit is modulo `10`.
+- `mathd_numbertheory_618`: `IsLeast` captures both minimality and satisfaction; natural subtraction is safe for positive `n` because `n^2 ≥ n`.
+- `algebra_sum1onsqrt2to1onsqrt10000lt198`: The summation endpoints are naturals in the inclusive interval `2,…,10000`, cast to real for square roots.
+- `amc12_2000_p6`: The selected possible value is expressed by existence of two distinct primes strictly between `4` and `18`; arithmetic is in `ℤ` to preserve subtraction.
+- `amc12a_2008_p25`: Sequences are indexed by `ℕ`, with the recurrence imposed for `n ≥ 1` and the initial term at index `1`.
+- `amc12a_2020_p15`: The distance set consists of norms between all complex solutions, and `IsGreatest` requires the claimed bound to be attained.
+- `amc12a_2021_p14`: Logarithms use `Real.logb`; inclusive finite intervals implement both sums and `k^2` is the exponent of `3`.
+- `amc12a_2021_p22`: The monic cubic is identified with the product of its three stated linear factors, which expresses the root hypothesis including multiplicities.
+- `amc12b_2020_p21`: `Set.ncard` counts positive natural solutions, with the floor of the real square root cast back to `ℝ` in the equation.
+- `amc12b_2020_p22`: `IsGreatest (Set.range …)` states that `1/12` is attained and bounds every real value; variable powers are `Real.rpow`.
+- `imo_1962_p2`: The answer is a set equality with `Set.Ico`, namely closed at `-1` and open at `1 - √127/32`; Lean's total square root is constrained by the strict inequality.
+- `imo_1974_p3`: `n : ℕ` supplies `n ≥ 0`; `Finset.range (n+1)` gives exactly `k = 0,…,n`.
+- `mathd_algebra_113`: The conclusion says that evaluating at `x = 7` minimizes the quadratic over all real `x`, rather than asserting the minimum value itself.
+- `mathd_algebra_170`: `Set.ncard` counts integer solutions after casting the absolute-value inequality to `ℝ`; `5.6` is Lean's exact rational decimal notation.
+- `mathd_algebra_289`: Root equations are in `ℤ` to avoid natural subtraction, while the requested exponential expression remains in `ℕ`.
+- `mathd_algebra_332`: Geometric mean is represented directly as `Real.sqrt (x*y) = Real.sqrt 19`, without adding unstated positivity hypotheses.
+- `mathd_algebra_354`: `a` is the first term and `d` the common difference, so terms `7`, `11`, and `21` are `a+6d`, `a+10d`, and `a+20d`.
+- `mathd_algebra_412`: The variables are oriented by `x-y=11`, making `x` the larger number whose value is requested.
+- `mathd_numbertheory_222`: The numbers are naturals and use `Nat.lcm` and `Nat.gcd`; `120` is placed as the first argument without loss of generality.
+- `mathd_numbertheory_227`: `M` and `C` are total milk and coffee amounts; total volume is `8N`, Angela's nonzero mixture is `M/4+C/6=8`, and positivity yields the family size.
+- `mathd_numbertheory_233`: Congruence uses `Int.ModEq`; the two bounds select the representative in `0,…,11^2-1`.
+- `mathd_numbertheory_447`: The filtered inclusive finite set contains all multiples of `3` between `0` and `50`, and each summand is its units digit modulo `10`.
+- `mathd_numbertheory_451`: Niceness uses `Nat.divisors`; the search is bounded by `1 ≤ m ≤ n`, which follows because `m` itself occurs among the positive divisors summing to `n`.
+- `mathd_numbertheory_457`: `IsLeast` characterizes the least positive integer whose factorial is divisible by `80325`.
+- `mathd_numbertheory_483`: Mathlib's `Nat.fib 100` is the `100`th term of `1,1,2,…` because indexing starts with `fib 0 = 0`.
+- `mathd_numbertheory_5`: Natural numbers suffice since the sought integer exceeds `10`; `IsLeast` and two natural power witnesses capture the square-and-cube condition.
+- `mathd_numbertheory_711`: `IsLeast` ranges over all sums of positive natural pairs with the stated gcd and lcm.
+- `numbertheory_2pownm1prime_nprime`: Natural subtraction is used in `2^n-1`, but primality ensures the expression is greater than one and hence untruncated.
+- `numbertheory_fxeq4powxp6powxp9powx_f2powmdvdf2pown`: All powers and divisibility are natural-number operations, with positivity of both exponents retained as hypotheses.

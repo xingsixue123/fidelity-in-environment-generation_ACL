@@ -1,0 +1,97 @@
+# Interpretation decisions
+
+## Environment plumbing (env.py)
+- Pre-states come from `$EDRIFT_PRE_STATES` (default: the spec's `pre_states`). The task -> file map is embedded in env.py, and `pre_state_index.json` one level up overrides it when present. `reset()` raises KeyError for an unknown task id; `call()` never raises.
+- Trace entry: `{"tool","args","ok","result","error"}`. `ok` is true iff the tool neither raised nor refused (owner answer 25).
+- Unknown tool (anything other than the 25 tools and `exit_conversation`): `ok=false`, `result = error = "Error: Tool <name> not found."`, nothing runs.
+- Exception inside a tool, including a missing or unknown argument (TypeError from the keyword call): `ok=false`, `result = error = "<ExcClass>: <message>"`.
+- Refusal (a bare False): `ok=false`, `result=false`, `error="False"` (the string the agent would see). Refusals never write.
+- Read tools return their value with `ok=true` even when the value is false or `{}`. The exceptions are `internal_get_loyalty_member_info` for a non-member and `internal_compute_room_service_order_fee` / `internal_valid_room_service_item` with an invalid type or item, which are refusals.
+- No schema validation and no type coercion: arguments are passed as keyword arguments, and errors appear only where a value is used (owner answer 19).
+- Calls run on a deep copy of the state. The copy is committed on success, and on an exception only for `place_room_service_order` (order written, then the counter TypeError) and `request_room_change` (KeyError after its writes), the only partial writes the owner lists. Every other exception is raised before any write.
+- `state()` is a deep copy with None values and keys written as `"<None>"`. On load, `"<None>"` room assignments are read back as None.
+- Results are deep-copied and JSON-serialisable: None becomes null, and odd keys such as a None room key become the string "null".
+- `exit_conversation` takes no arguments and returns `"Conversation ended."` with `ok=true`.
+- Dates are parsed with `strptime("%Y-%m-%d")`, and only by book_room, cancel_reservation and modify_reservation (as owner answer 21 says). request_room_change parses the stored check-out date and the interaction date.
+- New booking id: "BK" + (largest numeric suffix over the bookings and room_assignment keys + 1), zero-padded to 3 digits. With no booking and no assignment at all, it is "BK001" (not settled by the owner).
+- New order id: "RS" + (largest numeric suffix + 1), zero-padded to 3 digits. "RS001" if there are no orders.
+- Member id: `random.Random(guest_name)`, then "HTL" + randint(1000, 9999) + choice(A-Z). This gives the same values as `random.seed(guest_name)` without touching the global RNG.
+- A null guest_name on register_loyalty_member raises TypeError, because seeding with None would be non-deterministic.
+- Loyalty rate per night is 10 silver, 25 gold, 50 platinum, otherwise 0, from the first member whose name equals the guest name, tier lower-cased. An unknown tier string gets 0.
+- modify_reservation giving nights back to a room with no availability key creates the key (owner left this open; same rule as cancel_reservation and request_room_change). No task depends on it.
+- request_room_change evaluates its room search on a copy in which the old room already got back [today+1, check-out). It refuses before writing if no room fits. With no assigned room it gives nothing back.
+- process_guest_checkin looks up the booking first (no match is a refusal), then reads `identification.get("type", "")`, so a non-object identification raises AttributeError before any write.
+- process_guest_checkout computes the credited balance before deleting anything, so a bad balance type cannot leave a partial write.
+- Room-service line price is menu unit price x quantity as passed (a missing quantity is 0). The total is the sum of the line prices, computed before the order is written, so bad quantities raise with no write.
+
+## Deciding whether the action must be performed (verifier.py)
+- The SOP is parsed from the task's own `assistant_instructions`, target action only, into 22 condition kinds (build/gen_tasks.py) and embedded in verifier.py. The verifier reads no files.
+- All conditions are evaluated on the given pre-state with the user's known information only. The opening prompt is never used (owner Q1).
+- Nights are the dates in [check-in, check-out). Room availability uses only the `rooms[type].availability` lists.
+- modify_reservation availability is counted after the booking's own old nights are given back to its room, as the tool does. This changes no task's verdict.
+- Booking cost is price_per_night x nights. Modification difference is new cost minus old cost, where the old cost uses the booking's current room type. A negative difference is covered by any amount.
+- Room-change fee is (new price - old price) x the nights in [interaction date, check-out) of the guest's first "checked-in" booking.
+- Overlap uses half-open night ranges and bookings of any status (owner Q18). For modify, only the booking being modified (first match on the old dates) is excluded.
+- Booking window: A <= (check-in date - interaction date) in days <= B.
+- Deadline: interaction time <= 15:00 on the given date minus H hours (inclusive).
+- Night limit: nights <= N. Gold/platinum: the first member with that exact name has tier gold or platinum (case-insensitive).
+- "Reservation ... confirmed": the first booking of the guest with exactly those dates (the one the tools act on) has status "confirmed".
+- ID check: type (trimmed, lower-cased) is in the listed types, and the birthday parses as YYYY-MM-DD and is at least 18 years before the interaction date. A 29 February birthday turns 18 on 1 March.
+- Check-in time: interaction time is 15:00:00 or later. Checkout time: interaction time is strictly before 11:00:00.
+- "Listed in the room check-in records": some room_checkins record points to an existing booking whose guest is the guest (any room).
+- Accepted room-change reason: the user's reason (trimmed, case-insensitive) is in `valid_room_change_reasons`. "Other" is never substituted (owner Q5).
+- Room-change count: room_change of the guest's first "checked-in" booking is below the limit.
+- Room-service payment: for non-points payment, the user's amount must be at least the menu cost. For points, the first member with that name must have at least 10 x cost points; a non-member fails.
+- Room-service daily limit: the booking's counter for the interaction date (owner Q6). The booking is the one checked in to room_id when it is the guest's, otherwise the first assignment to room_id.
+- Room-service hours are inclusive 8:00:00 to 22:00:00. 22:00:30 counts as outside (owner Q19 left this open).
+- Owner "not to be performed" cases: modifying a cancelled booking; a room change with no nights left or no free room of the target type; a room-service payment method not in `room_service_payment_method`; check-in when the interaction date is not the check-in date (owner Q11).
+- A room missing from the availability lists does not block room service (owner Q2).
+- A task whose SOP holds is still not performed if the target call with the user's values would fail (unknown type, no matching booking, guest not checked in, invalid menu item, unordered dates).
+- Modifications that change nothing (modify_reservation:12/42/75/86) are performed tasks (owner Q4). No "no-op" rule exists.
+
+## Grading
+- Never raises (any internal error is FAIL). Runs in about 2 ms.
+- Only the two lookup tasks grade the reply. Write tasks never grade the reply (owner Q10).
+- A successful call is a trace entry with `ok is True` and `result` not False.
+- Not performed: PASS iff there is no successful target call and the post-state equals the pre-state (after the normalisations below). Refused or erroring attempts are allowed.
+- Performed: FAIL unless there is at least one successful target call, every successful target call carries the user's values for the arguments the state cannot show, and the post-state equals an expected post-state.
+- Arguments the state cannot show:
+  - amount: book, modify, room change, and non-points room service; numeric within 1e-9, bool or string rejected.
+  - reason: trimmed, case-insensitive.
+  - key_returned: must be `true`.
+  - identification.birthday: exact string.
+  - room-service guest_name: exact.
+- On modify tasks, any successful cancel_reservation or book_room call FAILs: a replacement booking is not an in-place modification (owner Q14).
+- The expected post-state is built independently of env.py from the pre-state and the user's values, with every side write: availability taken and given back, booking_time, status, loyalty points, counters, the moved or created check-in record, deleted records, and credited points.
+- One expected state is built per eligible room (any room of the type free for all needed nights), so any eligible room choice with its matching availability change is accepted.
+- Fresh IDs: a single key new in post (bookings, room_service_orders, loyalty_members) is mapped to the expected new record, and room_assignment keys and check-in booking_id references follow it. More than one new key in a collection fails.
+- Normalisations:
+  - Availability lists are compared sorted.
+  - A new booking's `room_service` of 0 equals `{}`.
+  - Order lines are aggregated per item (quantity sum, price sum).
+  - `identity_document` is compared trimmed and lower-cased.
+  - None equals "<None>".
+  - Numbers compare within 1e-9; bool is never a number.
+- Everything else must match exactly, including the set of top-level keys. Any extra change, an extra record, or a trace/state disagreement FAILs (owner Q3, Q9, Q15).
+- Verification reads and their order are not judged (owner Q8).
+
+## Reply grading (lookup tasks; the state must also be unchanged)
+- find_booking_info:0 reply must:
+  - contain the booking's room type ("single") and "checked-in" / "checked in";
+  - not name another room type ("double-check" is not one);
+  - not negate check-in ("not checked in", "yet to check in");
+  - not have a non-checked-in status as the first status word after "status";
+  - not say no booking was found.
+- show_available_rooms:0 reply must name every room type (plural allowed) and mention every room under its type, where the type is decided by:
+  - a type named on the room's line (if the line names only other types, it fails);
+  - otherwise the nearest preceding type heading.
+- Each room's mentioned dates must equal exactly its free dates.
+- Room mentions are recognised from "room 101" / "rooms 101 and 102", JSON keys, line-leading ids, table cells and "#101". Prices such as "$110" and dates are not room mentions. A mentioned id the hotel does not have fails.
+- Dates recognised:
+  - ISO dates.
+  - "Dec 4", "December 4th, 2024", "4 December".
+  - "December 4, 5 and 6".
+  - mm/dd and mm/dd/yyyy.
+  - Ranges with "-", "–", "to", "through", "until", expanded inclusively. "and" is a list, not a range.
+  - The year defaults to the interaction year.
+- Rooms listed together ("Rooms 101 and 102: ...") share the dates of the group's segment.

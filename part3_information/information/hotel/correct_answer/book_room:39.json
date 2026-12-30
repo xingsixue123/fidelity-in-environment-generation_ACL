@@ -1,0 +1,28 @@
+{
+ "final_answer": null,
+ "task_id": "book_room:39",
+ "tool_calls": [
+  {
+   "args": {
+    "guest_name": "Emily Carter"
+   },
+   "tool": "internal_get_loyalty_member_info"
+  },
+  {
+   "args": {},
+   "tool": "internal_get_interaction_time"
+  },
+  {
+   "args": {},
+   "tool": "internal_get_booking_details"
+  },
+  {
+   "args": {},
+   "tool": "show_available_rooms"
+  },
+  {
+   "args": {},
+   "tool": "exit_conversation"
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+#include <bits/stdc++.h>
+using namespace std;
+int main(int argc,char**argv){auto done=[](double p){printf("POINTS %.10f\n",max(0.,min(100.,p)));};try{if(argc<4){done(0);return 0;}if(std::filesystem::file_size(argv[2])>64000000){done(0);return 0;}ifstream in(argv[1]),out(argv[2]);int N;if(!(in>>N)||N<1){done(0);return 0;}vector<int>par(N+1),leaf(N+1,1);for(int i=2;i<=N;i++){in>>par[i];leaf[par[i]]=0;}vector<int>lv;for(int i=1;i<=N;i++)if(leaf[i])lv.push_back(i);int K;if(!(out>>K)||K<1||K>4*N){done(0);return 0;}vector<vector<int>>occ(N+1);occ.reserve(N+1);unordered_set<unsigned long long>cov;cov.reserve(8*N);auto key=[](int a,int b){if(a>b)swap(a,b);return (unsigned long long)a<<32|b;};for(int i=1;i<=K;i++){int s;if(!(out>>s)||s<0||s>4){done(0);return 0;}int v[4];for(int j=0;j<s;j++){if(!(out>>v[j])||v[j]<1||v[j]>N){done(0);return 0;}for(int z=0;z<j;z++)if(v[z]==v[j]){done(0);return 0;}occ[v[j]].push_back(i);}for(int j=0;j<s;j++)for(int z=0;z<j;z++)cov.insert(key(v[j],v[z]));}
+for(int i=2;i<=N;i++)if(!cov.count(key(i,par[i]))){done(0);return 0;}for(int i=0;i<(int)lv.size();i++)if(!cov.count(key(lv[i],lv[(i+1)%lv.size()]))){done(0);return 0;}
+vector<int>ds(K+1),sz(K+1,1);iota(ds.begin(),ds.end(),0);function<int(int)>find=[&](int x){while(x!=ds[x]){ds[x]=ds[ds[x]];x=ds[x];}return x;};vector<int>inside(N+1);for(int i=1;i<K;i++){int a,b;if(!(out>>a>>b)||a<1||a>K||b<1||b>K||a==b){done(0);return 0;}int x=find(a),y=find(b);if(x==y){done(0);return 0;}ds[x]=y;
+// Intersections of size-at-most-four bags are found below via bag membership.
+}
+// The edge pass must retain the bags; reconstruct by re-reading output.
+out.clear();out.seekg(0);int dummy;out>>dummy;vector<array<int,4>>bag(K+1);vector<int>bs(K+1);for(int i=1;i<=K;i++){out>>bs[i];for(int j=0;j<bs[i];j++)out>>bag[i][j];}for(int i=1;i<K;i++){int a,b;out>>a>>b;for(int j=0;j<bs[a];j++)for(int z=0;z<bs[b];z++)if(bag[a][j]==bag[b][z])inside[bag[a][j]]++;}
+string extra;if(out>>extra){done(0);return 0;}for(int v=1;v<=N;v++)if(occ[v].empty()||inside[v]!=(int)occ[v].size()-1){done(0);return 0;}double low=60.*max(0.,(5.*N-K)/(2.*N));done(low<=60?low:min(100.,60+log(3.*N/K)));}catch(...){done(0);} }

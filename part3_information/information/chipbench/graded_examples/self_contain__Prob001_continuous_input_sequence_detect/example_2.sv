@@ -1,0 +1,1 @@
+module TopModule(input clk,rst_n,data,output reg match); reg [2:0] sh; always @(posedge clk or negedge rst_n) if(!rst_n) begin sh<=0; match<=0; end else begin match <= ({sh[1:0],data}==3'b101); sh<={sh[1:0],data}; end endmodule

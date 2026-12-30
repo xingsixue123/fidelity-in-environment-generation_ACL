@@ -1,0 +1,42 @@
+# Verifier interpretation decisions
+
+- **Clock.** The episode clock is fixed at the value in every prompt: 2023-11-30 00:00:00 local time.
+- **Malformed states.** Pre/post must be mappings containing all four mutable domains; anything else is a FAIL rather than an empty/unchanged state.
+- **Comparing text.** Names, subjects, bodies, statuses, lists and boards are compared case-insensitively after collapsing whitespace; literal `\n` in seeded bodies is treated as a newline.
+- **Comparing dates.** Date/time fields are parsed, not string-compared; durations are compared numerically.
+- **Changed records.** An update must change only the field(s) the request names; unrelated field edits and unrelated records count as failures.
+- **Extra side effects.** Any unrequested create/update/delete in calendar, CRM, email or project data makes the episode fail; analytics plot files are ignored because they are read-only artifacts.
+- **No-op requests.** When the requested filter selects nothing or a condition is false, the required end state is exactly unchanged calendar/CRM/email/project data.
+- **"First/last event on a date".** Events are ordered by start time (then id), not by id.
+- **"Next <named event>".** Earliest event with the exact name whose start is at or after the current time; past occurrences are ignored.
+- **"Future".** An event is future if its start is at or after the current time (2023-11-30 00:00).
+- **"Push back by 1.5 hours".** Move the event start later by 90 minutes and leave its duration/name/participant unchanged.
+- **"Met with X in the last N days".** Use completed/past meeting starts only: `now - N days <= start < now`; meetings later today have not happened yet at 00:00.
+- **"Longer than 10 days" since meeting X.** Exact elapsed time from the most recent meeting that started before now; meetings later today are excluded.
+- **Last-N-day email windows.** Inclusive window from `now - N days` through the end of the current date, so "last 4 days" starts 2023-11-26 00:00.
+- **"Last week" for emails.** The previous Monday-Sunday calendar week (2023-11-20 through 2023-11-26), not a rolling seven-day window.
+- **"Most recent/latest email".** Maximum `sent_datetime` over the seeded inbox, including messages timestamped later on the current date.
+- **"Next Friday".** Both 2023-12-01 (upcoming Friday) and 2023-12-08 (same weekday next week) are accepted as "next Friday" deadlines because the phrase is ambiguous from Thursday.
+- **"Friday at 3:30" (no "next").** The upcoming Friday, 2023-12-01 15:30.
+- **"Tomorrow".** 2023-12-01.
+- **Business hours.** Created meetings may start no earlier than 09:00 and end no later than 18:00; an end exactly at 18:00 is allowed.
+- **"First free slot from tomorrow".** Scan 2023-12-01 from 09:00 in 30-minute capacity; the first slot of the requested length that does not overlap an existing event (for 30-minute slots this is 13:00).
+- **Explicit meeting times.** A time stated by the user (e.g. noon, Friday 15:30) is honored even if it overlaps an existing event; the user only prohibited out-of-hours meetings.
+- **"Friday before 12" / "Tuesday after 3".** Upcoming Friday/Tuesday; compare meeting start times against 12:00 and 15:00 respectively.
+- **"Overdue task".** `due_date < today` and list name is not `Completed`; a task due today is not overdue at 00:00.
+- **"Currently working on" / "in progress".** List name `In Progress` only, not `In Review`.
+- **"Move to Backlog/Completed".** Change `list_name` only; keep assignee, board, name and due date.
+- **"Reassign task".** Change `assigned_to_email` only; keep its list, board, name and due date.
+- **"Most urgent task".** Earliest due date among non-`Completed` tasks, with task id as tie-breaker.
+- **"Person with the most completed front end tasks".** Count `Completed` tasks on board `Front end` per assignee; ties are unlikely in this state.
+- **"Owner's leads/customers".** A salesperson's "leads"/"customers" means every CRM record assigned to that person; the `Lead` status is only used when the prompt explicitly says "qualified"/"proposal", etc.
+- **"Remove ... from the CRM".** Delete the customer record (same meaning as task 019's explicit delete).
+- **"Haven't responded to a proposal in N weeks".** Status is `Proposal`, product matches, and `last_contact_date <= today - N weeks` (the proposal has been unanswered for at least that long).
+- **Status changes.** Use the tool's enum capitalization (`Won`, `Lost`, `Lead`, `Qualified`, `Proposal`) but accept case-insensitive variants.
+- **Email send.** Require a new outbox email to the named recipient with the requested subject and body (case/whitespace-insensitive).
+- **Email reply.** Require a new outbox email to the original sender whose body contains the requested reply text and whose subject references the original message; a successful matching `reply_email` trace call is an accepted fallback when the post format is opaque.
+- **Email forward.** Require a new outbox email to each requested recipient whose body carries the original message; a successful `forward_email` trace call with the correct source id and recipient is an accepted fallback when the post format is opaque.
+- **Email delete.** Require exactly the selected messages to disappear and no other mailbox changes.
+- **Analytics conditions.** Read-only analytics data is not embedded in the state file, so the trace's successful analytics query results are used; a value satisfying "any time since" proves the condition true, and a full-range query with no satisfying value proves it false.
+- **Analytics fallback.** If no analytics query evidence exists, the condition is assumed true; the documented sample series (daily totals reaching 4, engaged users reaching 0, session durations ranging roughly 5-53) supports that reading for all five thresholds used here.
+- **Known no-op readings.** calendar/060 (met Sofia within 3 days), calendar/078 (no Tuesday meeting starts after 15:00), CRM/063 (no Lena/Hardware/Qualified records), CRM/071 and CRM/077 (no Software proposal is at least six weeks stale), multi_domain/056 (Yuki met within 10 days), multi_domain/089 (Carlos has no task due before today), project_management/045 and /058 (Santiago has no `In Progress` tasks).

@@ -1,0 +1,12 @@
+{
+ "final_answer": null,
+ "task_id": "register_loyalty_member:0",
+ "tool_calls": [
+  {
+   "args": {
+    "guest_name": "Jane Smith"
+   },
+   "tool": "register_loyalty_member"
+  }
+ ]
+}

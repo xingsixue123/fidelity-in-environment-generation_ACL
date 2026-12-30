@@ -1,0 +1,60 @@
+{"name":"P01","prefix":"","statement":"theorem P01 : ∀ {G : Type*} [Group G] (a b : G), ∃ r : G, r * (a * b) * r⁻¹ = b * a"}
+{"name":"P02","prefix":"","statement":"theorem P02 : ∀ p : ℝ, p ≤ 1 → ¬ Summable (fun k : ℕ => 1 / ((k : ℝ) * Real.log (k : ℝ) ^ p))"}
+{"name":"P03","prefix":"","statement":"theorem P03 : ∀ {G : Type*} [Group G] [Finite G], Nat.card G = 351 → ∃ p : ℕ, (p = 3 ∨ p = 7) ∧ ∃ P : Sylow p G, Subgroup.Normal (P : Subgroup G)"}
+{"name":"P04","prefix":"","statement":"theorem P04 : IsField (GaussianInt ⧸ (Ideal.span ({(⟨1, 1⟩ : GaussianInt)} : Set GaussianInt))) ∧ Nat.card (GaussianInt ⧸ (Ideal.span ({(⟨1, 1⟩ : GaussianInt)} : Set GaussianInt))) = 2"}
+{"name":"P05","prefix":"","statement":"theorem P05 : ∀ p : ℕ, p.Prime → p % 4 = 3 → ∀ a : (ZMod p)ˣ, (∀ b : (ZMod p)ˣ, ∃ n : ℕ, a ^ n = b) ↔ orderOf (-a : (ZMod p)ˣ) = (p - 1) / 2"}
+{"name":"P06","prefix":"","statement":"theorem P06 : ∀ {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {p : X → Y} (hp : IsOpenMap p) (A : Set X) (hA : IsOpen A), ∀ U : Set X, U ⊆ A → IsOpen U → IsOpen {y : ↥(p '' A) | ∃ x : X, x ∈ U ∧ p x = y.val}"}
+{"name":"P07","prefix":"","statement":"theorem P07 : ∀ {G : Type*} [Group G] [Finite G] [Nontrivial G], Nat.card G = 6 → (∀ a b : G, a * b ≠ b * a) → Nonempty (G ≃* Equiv.Perm (Fin 3))"}
+{"name":"P08","prefix":"","statement":"theorem P08 : ∀ {a b : ℝ}, a ≤ b → ∀ f : ↥(Set.Icc a b) → ℝ, ((∃ μ : ℝ → ℝ, StrictMonoOn μ (Set.Ioi 0) ∧ ContinuousOn μ (Set.Ioi 0) ∧ Filter.Tendsto μ (nhdsWithin 0 (Set.Ioi 0)) (nhds 0) ∧ ∀ s t : ↥(Set.Icc a b), |f s - f t| ≤ μ |s.val - t.val|) ↔ UniformContinuous f)"}
+{"name":"P09","prefix":"","statement":"theorem P09 : ∀ (f g : ℝ → ℝ) (x : ℝ), DifferentiableAt ℝ f x → DifferentiableAt ℝ g x → deriv g x ≠ 0 → f x = 0 → g x = 0 → Filter.Tendsto (fun t => f t / g t) (𝓝[≠] x) (𝓝 (deriv f x / deriv g x))"}
+{"name":"P10","prefix":"","statement":"theorem P10 : ∀ {G : Type*} [Group G] (p : ℕ) (P : Sylow p G), Subgroup.Normal (P : Subgroup G) → ∀ Q : Sylow p G, P = Q"}
+{"name":"P11","prefix":"","statement":"theorem P11 : ∀ {G : Type*} [Group G] [Finite G], Nat.card G = 105 → (∃ P : Sylow 5 G, Subgroup.Normal (P : Subgroup G)) ∧ (∃ P : Sylow 7 G, Subgroup.Normal (P : Subgroup G))"}
+{"name":"P12","prefix":"","statement":"theorem P12 : ∀ p : ℕ, p.Prime → p % 4 = 1 → ∀ a : (ZMod p)ˣ, (∀ b : (ZMod p)ˣ, ∃ n : ℕ, a ^ n = b) ↔ (∀ b : (ZMod p)ˣ, ∃ n : ℕ, (-a : (ZMod p)ˣ) ^ n = b)"}
+{"name":"P13","prefix":"","statement":"theorem P13 : ∀ f : ℝ → ℝ, (∀ x > 0, DifferentiableAt ℝ f x) → Filter.Tendsto (deriv f) (nhdsWithin 0 (Set.Ioi 0)) (nhds 0) → Filter.Tendsto (fun x => f (x + 1) - f x) Filter.atTop (nhds 0)"}
+{"name":"P14","prefix":"","statement":"theorem P14 : ∀ {G : Type*} [Group G] [Finite G], Nat.card G = 224 → IsSimpleGroup G → False"}
+{"name":"P15","prefix":"","statement":"theorem P15 : ∀ (p : Polynomial ℂ) (m : ℕ), p.natDegree = m → ((p.roots.Nodup ∧ p.roots.card = m) ↔ ∀ z : ℂ, p.eval z = 0 → p.derivative.eval z ≠ 0)"}
+{"name":"P16","prefix":"","statement":"theorem P16 : ∀ {G : Type*} [Group G] (x : G), orderOf x = 0 → ∀ m n : ℤ, x ^ m = x ^ n → m = n"}
+{"name":"P17","prefix":"","statement":"theorem P17 : ∀ {E : Set ℝ}, (∃ C : ℝ, ∀ x y : ↥E, dist x.val y.val ≤ C) → ∀ f : ↥E → ℝ, UniformContinuous f → ∃ C : ℝ, ∀ x : ↥E, |f x| ≤ C"}
+{"name":"P18","prefix":"","statement":"theorem P18 : ∀ n : ℕ, 3 ≤ n → Subgroup.closure ({DihedralGroup.r ((1 : ZMod n))} : Set (DihedralGroup n)) ≠ ⊤ ∧ ∀ K : Subgroup (DihedralGroup n), Subgroup.closure ({DihedralGroup.r ((1 : ZMod n))} : Set (DihedralGroup n)) ≤ K → K = Subgroup.closure ({DihedralGroup.r ((1 : ZMod n))} : Set (DihedralGroup n)) ∨ K = ⊤"}
+{"name":"P19","prefix":"","statement":"theorem P19 : ∀ f : ℝ → ℝ, ContDiff ℝ 3 f → (∀ x : ℝ, 0 < f x) → (∀ x : ℝ, 0 < deriv f x) → (∀ x : ℝ, 0 < (deriv^[2] f) x) → (∀ x : ℝ, 0 < (deriv^[3] f) x) → (∀ x : ℝ, (deriv^[3] f) x ≤ f x) → ∀ x : ℝ, (deriv f) x < 2 * f x"}
+{"name":"P20","prefix":"","statement":"theorem P20 : ∀ {X : Type*} [TopologicalSpace X] (p : ℕ → X) (f : ℕ → ℕ), Function.Injective f → ∀ x : X, Filter.Tendsto p Filter.atTop (nhds x) → Filter.Tendsto (fun k => p (f k)) Filter.atTop (nhds x)"}
+{"name":"P21","prefix":"","statement":"theorem P21 : ∀ {F V : Type*} [Field F] [AddCommGroup V] [Module F V], ∀ s : Finset (Submodule F V), (∀ U ∈ s, U ≠ ⊤) → ∃ v : V, ∀ U ∈ s, v ∉ U"}
+{"name":"P22","prefix":"","statement":"theorem P22 : ∀ {X : Type*} [TopologicalSpace X], NormalSpace X → ∀ A B : Set X, IsClosed A → IsClosed B → Disjoint A B → ∃ U V : Set X, IsOpen U ∧ IsOpen V ∧ A ⊆ U ∧ B ⊆ V ∧ Disjoint (closure U) (closure V)"}
+{"name":"P23","prefix":"","statement":"theorem P23 : ∀ n : ℕ, 0 < n → (∑ d ∈ n.divisors, ((ArithmeticFunction.moebius (n / d) : ℤ) : ℝ) * Real.log d) = ArithmeticFunction.vonMangoldt n"}
+{"name":"P24","prefix":"","statement":"theorem P24 : ∀ (p n : ℕ) (q : Polynomial (ZMod p)), p.Prime → Irreducible q → q.natDegree = n → IsField (AdjoinRoot q) ∧ Nonempty (AdjoinRoot q) ∧ Nat.card (AdjoinRoot q) = p ^ n"}
+{"name":"P25","prefix":"","statement":"theorem P25 : ∀ {X : Type*} [TopologicalSpace X] (s : ℕ → X), Dense (Set.range s) → ∀ S : Set (Set X), (∀ U ∈ S, IsOpen U) → (∀ U ∈ S, ∀ V ∈ S, U ∩ V ≠ ∅ → U = V) → Set.Countable S"}
+{"name":"P26","prefix":"","statement":"theorem P26 : ∀ {K : Type*} [Field K] (S : Subring K), (1 : K) ∈ S → IsDomain S"}
+{"name":"P27","prefix":"","statement":"theorem P27 : ∀ {F : Type*} [Field F] (p : ℕ) (n : ℕ), ringChar F = p → p.Prime → ∀ a b : F, (a + b) ^ (p ^ n) = a ^ (p ^ n) + b ^ (p ^ n)"}
+{"name":"P28","prefix":"","statement":"theorem P28 : ∀ {F V : Type*} [Field F] [AddCommGroup V] [Module F V] (S T : V →ₗ[F] V), S ∘ₗ T = T ∘ₗ S → ∀ lambda : F, ∀ mu : V, T mu - lambda • mu = 0 → S mu - lambda • mu = 0"}
+{"name":"P29","prefix":"","statement":"theorem P29 : ∀ {Ω : Set ℂ}, IsOpen Ω → (∃ C : ℝ, ∀ x ∈ Ω, ∀ y ∈ Ω, dist x y ≤ C) → ∀ φ : ℂ → ℂ, AnalyticOn ℂ φ Ω → (∀ z ∈ Ω, φ z ∈ Ω) → ∃ z₀ ∈ Ω, φ z₀ = z₀ ∧ deriv φ z₀ = 1 → ∃ a b : ℂ, ∀ z ∈ Ω, φ z = a * z + b"}
+{"name":"P30","prefix":"","statement":"theorem P30 : ∀ (j k : ℕ), 0 < j → 0 < k → j ≠ k → IsCoprime (∑ i ∈ Finset.range j, (Polynomial.C ((i + 1 : ℝ)) * Polynomial.X ^ i)) (∑ i ∈ Finset.range k, (Polynomial.C ((i + 1 : ℝ)) * Polynomial.X ^ i))"}
+{"name":"P31","prefix":"","statement":"theorem P31 : ∀ q : ℚ, q ^ 2 ≠ 12"}
+{"name":"P32","prefix":"","statement":"theorem P32 : ∀ {R : Type*} [CommRing R] (I J : Ideal R) (x : R), x ∈ I → x ∈ J → IsNilpotent (Ideal.Quotient.mk (I * J) x)"}
+{"name":"P33","prefix":"","statement":"theorem P33 : ∀ {R G : Type*} [Ring R] [Group G] [Fintype G], ∀ h : MonoidAlgebra R G, (∑ g : G, MonoidAlgebra.of R G g) * h = h * (∑ g : G, MonoidAlgebra.of R G g)"}
+{"name":"P34","prefix":"","statement":"theorem P34 : ∀ {G : Type*} [CommGroup G] [Finite G] (p q : ℕ), p ≠ q → p.Prime → q.Prime → Nat.card G = p * q → IsCyclic G"}
+{"name":"P35","prefix":"","statement":"theorem P35 : ∀ z₁ z₂ z₃ z₄ : ℂ, Real.sqrt (Complex.normSq z₁) = 1 → Real.sqrt (Complex.normSq z₂) = 1 → Real.sqrt (Complex.normSq z₃) = 1 → Real.sqrt (Complex.normSq z₄) = 1 → z₁ ≠ 1 → z₂ ≠ 1 → z₃ ≠ 1 → z₄ ≠ 1 → 3 - z₁ - z₂ - z₃ - z₄ + z₁ * z₂ * z₃ * z₄ ≠ 0"}
+{"name":"P36","prefix":"","statement":"theorem P36 : ∀ {X : Type*} [TopologicalSpace X] (A : Set X), IsConnected A → ∀ As : Set (Set X), (∀ A' ∈ As, IsConnected A' ∧ A ∩ A' ≠ ∅) → IsConnected (A ∪ ⋃₀ As)"}
+{"name":"P37","prefix":"","statement":"theorem P37 : ∀ {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] (A : Set X) (B : Set Y), IsConnected (Set.univ : Set X) → IsConnected (Set.univ : Set Y) → A ≠ Set.univ → B ≠ Set.univ → IsConnected ((Set.univ : Set (X × Y)) \\ (A ×ˢ B))"}
+{"name":"P38","prefix":"","statement":"theorem P38 : ∀ {G : Type*} [Group G], (∀ a b : G, a * b = b * a) ↔ ∃ invHom : G →* G, ∀ g : G, invHom g = g⁻¹"}
+{"name":"P39","prefix":"","statement":"theorem P39 : ∀ {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {p : X → Y}, Continuous p → Function.Surjective p → (∀ U : Set Y, IsOpen (p ⁻¹' U) ↔ IsOpen U) → IsConnected (Set.univ : Set Y) → (∀ y : Y, IsConnected (p ⁻¹' {y})) → IsConnected (Set.univ : Set X)"}
+{"name":"P40","prefix":"","statement":"theorem P40 : ∀ {X : Type*} [TopologicalSpace X], RegularSpace X → ∀ x y : X, x ≠ y → ∃ U V : Set X, IsOpen U ∧ IsOpen V ∧ x ∈ U ∧ y ∈ V ∧ Disjoint (closure U) (closure V)"}
+{"name":"P41","prefix":"","statement":"theorem P41 : ∀ q : ℕ, q.Prime → q % 4 = 3 → IsField (GaussianInt ⧸ (Ideal.span ({(⟨q, 0⟩ : GaussianInt)} : Set GaussianInt))) ∧ Nat.card (GaussianInt ⧸ (Ideal.span ({(⟨q, 0⟩ : GaussianInt)} : Set GaussianInt))) = q ^ 2"}
+{"name":"P42","prefix":"","statement":"theorem P42 : ∀ (p q n : ℕ), p.Prime → q.Prime → p ≠ q → p % 2 = 1 → q % 2 = 1 → (p - 1) ∣ (q - 1) → Nat.gcd n (p * q) = 1 → ((n : ZMod (p * q)) ^ (q - 1) = 1)"}
+{"name":"P43","prefix":"","statement":"theorem P43 : ∀ {G : Type*} [Group G] (x y : G), (x * y = y * x ↔ y⁻¹ * x * y = x) ∧ (x * y = y * x ↔ x⁻¹ * y⁻¹ * x * y = 1)"}
+{"name":"P44","prefix":"","statement":"theorem P44 : ∀ {G : Type*} [Group G] [Nontrivial G], (∀ H : Subgroup G, H = ⊥ ∨ H = ⊤) → ∃ p : ℕ, p.Prime ∧ IsCyclic G ∧ Nat.card G = p"}
+{"name":"P45","prefix":"","statement":"theorem P45 : ∀ {G : Type*} [Group G] (n : ℕ), 1 < n → (∀ a b : G, (a * b) ^ n = a ^ n * b ^ n) → ∀ a b : G, (a * b * a⁻¹ * b⁻¹) ^ (n * (n - 1)) = 1"}
+{"name":"P46","prefix":"","statement":"theorem P46 : ∀ (H : AddSubgroup ℚ), (∀ x : ↥H, x.val ≠ 0 → (1 / x.val : ℚ) ∈ H) → H = ⊥ ∨ H = ⊤"}
+{"name":"P47","prefix":"","statement":"theorem P47 : ∀ {F V : Type*} [Field F] [AddCommGroup V] [Module F V] (T : V →ₗ[F] V), (∀ v : V, ∃ lambda : F, T v = lambda • v) → ∃ lambda : F, T = lambda • LinearMap.id"}
+{"name":"P48","prefix":"","statement":"theorem P48 : Filter.Tendsto (fun R : ℝ => ∫ x in (0 : ℝ)..R, Real.sin x / x) Filter.atTop (nhds (π / 2))"}
+{"name":"P49","prefix":"","statement":"theorem P49 : ∀ {G H : Type*} [Group G] [Group H] (g : G) (h : H), (∀ z : G × H, (g, h) * z = z * (g, h)) ↔ ((∀ z : G, g * z = z * g) ∧ (∀ z : H, h * z = z * h))"}
+{"name":"P50","prefix":"","statement":"theorem P50 : ∀ {G : Type*} [Group G] [Finite G] (σ : G ≃* G), (∀ g : G, σ g = g ↔ g = 1) → σ^2 = 1 → ∀ a b : G, a * b = b * a"}
+{"name":"P51","prefix":"","statement":"theorem P51 : ∀ (a : ℕ → ℝ), (∀ n : ℕ, 0 ≤ a n) → Summable a → Summable (fun n => Real.sqrt (a n) / n)"}
+{"name":"P52","prefix":"","statement":"theorem P52 : ∀ U : Set ℝ, IsOpen U → ∃ S : Set (Set ℝ), Set.Countable S ∧ (∀ I ∈ S, IsOpen I ∧ IsConnected I) ∧ (∀ I ∈ S, ∀ J ∈ S, I ∩ J ≠ ∅ → I = J) ∧ ⋃₀ S = U"}
+{"name":"P53","prefix":"","statement":"theorem P53 : ∀ {Ω : Set ℂ}, IsOpen Ω → ∀ f : ℂ → ℂ, AnalyticOn ℂ f Ω → (∃ c : ℝ, ∀ z ∈ Ω, (f z).im = c) → ∀ z ∈ Ω, ∀ w ∈ Ω, f z = f w"}
+{"name":"P54","prefix":"","statement":"theorem P54 : ∀ {X : Type*} [MetricSpace X], (∀ s : Set X, s.Infinite → ∃ x : X, ∀ ε > 0, ∃ y ∈ s, y ≠ x ∧ dist y x < ε) → ∃ s : Set X, Set.Countable s ∧ Dense s"}
+{"name":"P55","prefix":"","statement":"theorem P55 : ∀ (n : ℕ) (a b : Fin n → ℝ), ((∑ i : Fin n, a i * b i) ^ 2 ≤ (∑ i : Fin n, ((i : ℝ) + 1) * a i ^ 2) * (∑ i : Fin n, b i ^ 2 / ((i : ℝ) + 1)))"}
+{"name":"P56","prefix":"","statement":"theorem P56 : ∀ f : ℝ → ℝ, ContDiff ℝ (⊤ : ℕ∞) f → f 0 = 0 → f 1 = 1 → (∀ x : ℝ, 0 ≤ f x) → ∃ n : ℕ, 0 < n ∧ ∃ x : ℝ, (Nat.iterate deriv n f) x < 0"}
+{"name":"P57","prefix":"","statement":"theorem P57 : ∀ {G : Type*} [Group G] (H : Subgroup G) (n : ℕ), Nat.card (G ⧸ H) = n → ∃ K : Subgroup G, Subgroup.Normal K ∧ K ≤ H ∧ Nat.card (G ⧸ K) ≤ n.factorial"}
+{"name":"P58","prefix":"","statement":"theorem P58 : ∀ {ι : Type*} {X : ι → Type*} [∀ α, TopologicalSpace (X α)] (x : ℕ → ∀ α, X α) (z : ∀ α, X α), Filter.Tendsto x Filter.atTop (nhds z) ↔ ∀ alpha : ι, Filter.Tendsto (fun i => x i alpha) Filter.atTop (nhds (z alpha))"}
+{"name":"P59","prefix":"","statement":"theorem P59 : Irreducible (Polynomial.X ^ 2 + Polynomial.X + 1 : Polynomial (ZMod 2))"}
+{"name":"P60","prefix":"","statement":"theorem P60 : ∀ {G : Type*} [Group G] [Finite G], Nat.card G = 312 → ∃ p : ℕ, (p = 2 ∨ p = 3 ∨ p = 13) ∧ ∃ P : Sylow p G, Subgroup.Normal (P : Subgroup G)"}

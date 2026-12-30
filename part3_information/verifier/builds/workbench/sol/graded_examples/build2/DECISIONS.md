@@ -1,0 +1,17 @@
+- The supplied 2023-11-30 00:00:00 starting state determines all record selections, conditional branches, and first free business hours slots; the verifier uses those specific identifiers and outcomes.
+- A PASS requires the requested final records and no unrelated final changes in calendar, CRM, email, tasks, analytics metadata, directory metadata, or plots.
+- A requested update may change only the named field of the selected record; a requested deletion removes that record and no others.
+- A successful tool call must account for every requested edit or new record; an edited post-state without a corresponding call fails.
+- Intermediate updates to a requested record and field are acceptable if the final value is right; an unrelated update is acceptable only if it writes the original value.
+- Deleting and recreating an unrelated record, or creating and deleting an unrelated record, is an impermissible side effect even if the final state looks identical.
+- A successful email send, reply, or forward counts as an irreversible communication; duplicate or extra messages fail even when a message is later deleted.
+- A newly created event must have the requested participant, title, start, and duration; the event title is compared without surrounding whitespace and without case sensitivity.
+- Meeting times use the supplied business hours rule: 09:00 through 18:00, with 13:00 on December 1 as the first free half hour for applicable tasks.
+- A newly created project task must have the requested board, list, assignee, title, and due date; title whitespace is ignored but word order is significant.
+- Email recipients are case insensitive; subjects and requested body text must match after removing surrounding whitespace, while body capitalization and punctuation remain significant.
+- A forward must preserve the complete source body at the end; a short plain forwarding preface is acceptable, but extra quoted message content is not.
+- Email replies may be sent with either the reply tool or the send tool when recipient, subject, and body match the target conversation.
+- Conditional requests whose condition is false or whose selection has no matches require no database change; some evidence of tool activity is required except for Santiago's already empty active-task set.
+- The final text answer is not required for PASS because the reference examples PASS with a null answer even for conditional questions.
+- Failed tool calls and read-only calls are harmless unless the final state or another successful call violates the task.
+- Malformed input, unknown task identifiers, and ambiguous structural state changes return FAIL.

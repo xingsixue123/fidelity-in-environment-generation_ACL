@@ -1,0 +1,36 @@
+def do_algebra(operator, operand):
+    """
+    Given two lists operator, and operand. The first list has basic algebra operations, and 
+    the second list is a list of integers. Use the two given lists to build the algebric 
+    expression and return the evaluation of this expression.
+
+    The basic algebra operations:
+    Addition ( + ) 
+    Subtraction ( - ) 
+    Multiplication ( * ) 
+    Floor division ( // ) 
+    Exponentiation ( ** ) 
+
+    Example:
+    operator['+', '*', '-']
+    array = [2, 3, 4, 5]
+    result = 2 + 3 * 4 - 5
+    => result = 9
+
+    Note:
+        The length of operator list is equal to the length of operand list minus one.
+        Operand is a list of of non-negative integers.
+        Operator list has at least one operator, and operand list has at least two operands.
+    """
+    allowed_operators = {'+', '-', '*', '//', '**'}
+    
+    expression_parts = [str(operand[0])]
+    
+    for op, value in zip(operator, operand[1:]):
+        if op not in allowed_operators:
+            raise ValueError(f"Unsupported operator: {op}")
+        expression_parts.append(op)
+        expression_parts.append(str(value))
+    
+    expression = " ".join(expression_parts)
+    return eval(expression, {"__builtins__": {}}, {})

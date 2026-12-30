@@ -1,0 +1,53 @@
+# Verifier interpretation decisions
+
+- The task table embedded in `verifier.py` comes only from the supplied `tasks.json`; `user_known_information` is treated as the canonical request arguments when matching tool calls.
+- A task can PASS only when the final text reply is a non-empty string; `None` or blank text is a failure because the assistant was required to reply to the user.
+- When every SOP condition holds, PASS requires a successful call to the requested target tool with arguments matching the user-known request and a post-state effect consistent with that action.
+- When any SOP condition fails, PASS requires that no target action or other write action succeeded and that the mutable environment state is unchanged.
+- On a failing task a target call that returns failure without changing state is tolerated; this avoids rejecting an assistant that attempted the action but correctly reported failure.
+- Any successful non-target state-changing tool call makes the episode FAIL.
+- A successful target call with arguments that do not match the user request makes the episode FAIL when the requested action was otherwise permitted.
+- Bookings, changes, orders, and registrations must leave exactly one new matching object where a duplicate would be a distinct harmful outcome.
+- Room availability means one specific room of the requested type is free on every night from check-in through the day before check-out, not merely that some rooms cover different nights.
+- Date ranges are half-open `[check_in_date, check_out_date)`; the check-out night is not occupied.
+- Room cost is `price_per_night * number_of_nights`, and equality with the supplied amount is accepted.
+- Existing-booking overlap uses half-open interval intersection; back-to-back stays do not overlap.
+- Cancelled/canceled bookings are ignored when checking overlap and when looking for a reservation to modify.
+- For modification, the old reservation is excluded from the overlap test, and the other-overlap condition only covers other active bookings of the same guest.
+- Date-window conditions use calendar dates: `interaction_date + lower_days <= check_in_date <= interaction_date + upper_days`, inclusive at both ends.
+- Hour-deadline conditions use `interaction_time <= (date 15:00 - N hours)`, inclusive at the boundary.
+- "Exactly N nights or fewer" is read as `nights <= N`; the alternative branch is a gold or platinum loyalty tier.
+- Modification cost difference is signed `new_total - old_total`; if the new stay is cheaper the required additional amount can be negative, so any non-negative payment satisfies that condition.
+- Modification requires an active (not cancelled) reservation matching the guest and the stated old dates; its old room type and old night count are used for the old cost.
+- Cancellation requires an exactly matching reservation whose status is the literal `confirmed`.
+- Check-in requires an exactly matching `confirmed` reservation; the identification type must be in the four listed types, and age is computed on the interaction date.
+- Check-in's 15:00 condition is compared as a time of day on the interaction date, matching the wording "15:00 on the interaction date".
+- Check-out requires the guest to appear in `room_checkins`; when present, `key_returned` must be exactly `true`, and the interaction time of day must be strictly before 11:00.
+- Room change requires the guest to be checked in, requires the requested room type to exist, and computes `(new_price_per_night - old_price_per_night) * max(0, check_out_date - interaction_date)`, with nights counted as date differences.
+- A room-change reason must exactly equal one entry in `valid_room_change_reasons` when that condition is present.
+- The room-change count condition uses the checked-in booking's `room_change` field and requires it to be less than 1 before the action.
+- Room service requires the guest to be checked into the specified `room_id`, not merely checked in anywhere.
+- Room-service order type and every item must exist in `room_service_options`; quantities must be positive integers.
+- Room-service payment method must appear in the pre-state's accepted `room_service_payment_method` list, so `cash` is rejected even though the action text does not spell out this prerequisite.
+- Room-service cost is `sum(option_price * quantity)`; loyalty-point payment requires at least `10 * cost` points and other payment requires at least `cost` money.
+- The room-service daily order count is the number of existing orders for the same room whose `order_time` date equals the interaction date, and must be fewer than 3.
+- Room-service hours are inclusive 08:00 through 22:00.
+- Loyalty registration is by guest name: the guest must not already exist in `loyalty_members` under any member id.
+- `show_available_rooms` and `find_booking_info` are read-only queries with no SOP conditions; success needs a correct result and no state change.
+- `show_available_rooms` success requires the returned room types, prices, and availability to match the pre-state; date-list ordering is ignored.
+- `find_booking_info` success requires the result to contain a booking matching the requested guest and exact date range, possibly nested under a booking id.
+- A successful booking is recognized by a new matching booking record; its exact generated id and assigned room id are not prescribed.
+- A successful modification may update the old booking in place or replace it, as long as the new matching reservation exists and the old one is no longer active in its old form.
+- A successful cancellation is recognized by the reservation disappearing or no longer having status `confirmed`.
+- A successful check-in is recognized by a new `room_checkins` record linked to the reservation, or by the reservation's status becoming checked-in.
+- A successful check-out is recognized by removal of the check-in record or a status other than checked-in; exact status spelling is not prescribed.
+- A successful room change is recognized by the guest's booking switching to the requested room type, with a room-change count increase needed only when the type is unchanged.
+- A successful room-service order is recognized by a new order with the same room, order type, payment method, and item/quantity multiset.
+- A successful registration is recognized by a new loyalty-member record with the guest's name.
+- Room-service `amount` is optional in the tool schema and is ignored when matching trace arguments, especially for loyalty-point orders.
+- Integer and floating-point arguments are compared by numeric value, with no epsilon tolerance.
+- Numeric booleans are not treated as numbers; boolean fields such as `key_returned` require the exact boolean value.
+- `interaction_time` changes in the post-state are ignored for the no-change check, since it is a clock rather than a mutation of the hotel data.
+- Unknown task ids, malformed states, malformed trace entries, and any unexpected exception produce `FAIL` rather than raising.
+- The final answer is not semantically graded for a successful action beyond being non-empty.
+- For a declined action, an answer that claims the action succeeded is rejected unless the claim is negated (for example, "cannot", "unable", or "not").

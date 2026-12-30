@@ -1,0 +1,19 @@
+- Current time is the timestamp stated in the user prompt; “future” means at or after it.
+- Required names, subjects, statuses, list names, boards, emails, dates and times are compared after trimming/collapsing whitespace and casefolding, except exact ISO dates.
+- Required email bodies are compared after trimming/collapsing all whitespace; other requested record fields must otherwise match exactly.
+- A meeting slot is free when it does not overlap an existing event; the first free slot starts tomorrow at 09:00 and advances in 30-minute increments.
+- Calendar cancellations/deletions use event start times, and inclusive boundaries are used for phrases such as “after 3”.
+- If a conditional calendar task’s precondition requires no action, no calendar side effects are allowed; otherwise exactly the specified meeting is required.
+- Email deletion uses inbox messages and includes the date four calendar days before the stated current date.
+- Email replies and forwards are judged from successful corresponding tool calls because their intended source ID/body cannot be inferred uniquely from the resulting outbox record.
+- Calendar, CRM, and email deletions may be evidenced by the resulting state or by successful deletion calls with exactly the required IDs and no extras.
+- Sending an email is judged from a successful `email.send_email` call with the exact requested recipient, subject, and normalized body.
+- CRM “leads” means records with status `Lead`; stale proposals use `last_contact_date` strictly older than the stated number of weeks.
+- Bulk CRM reassignment requires every matching pre-state record to have the target owner; records already in the target state need no update, but unrelated CRM changes fail.
+- Project “most urgent” means the non-completed task with the earliest due date, with ties all allowed.
+- Project “currently working on” means `In Progress`; “in review” means `In Review`.
+- Analytics conditions are established only from successful values returned by the matching analytics tool; without such evidence the episode fails.
+- Plot files are considered harmless analytics side effects; analytics and directory metadata must be unchanged.
+- Except for harmless plot files, only the records required by the task may be added, changed, or deleted.
+- The final assistant text is not independently graded because `pass_means` defines success by workplace end state.
+- Unexpected task IDs, malformed states/traces, missing evidence, or any validation error return `FAIL`.

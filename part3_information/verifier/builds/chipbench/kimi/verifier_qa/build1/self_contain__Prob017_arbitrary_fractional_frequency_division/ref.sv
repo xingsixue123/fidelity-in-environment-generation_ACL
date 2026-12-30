@@ -1,0 +1,1 @@
+module RefModule(input clk_in,rst,output reg clk_out);reg[3:0]p;reg[6:0]cyc;reg odd;wire[3:0]div=odd?9:8;always@(posedge clk_in or negedge rst)if(!rst)begin clk_out<=0;p<=0;cyc<=0;odd<=0;end else begin clk_out<=(p<=((div>>2)+1));if(p==div-1)begin p<=0;if(cyc==23)odd<=1;else if(cyc==86)odd<=0;if(cyc==86)cyc<=0;else cyc<=cyc+1;end else p<=p+1;end endmodule

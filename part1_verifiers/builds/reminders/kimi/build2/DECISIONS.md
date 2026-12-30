@@ -1,0 +1,28 @@
+# Interpretation decisions
+
+- The final environment state is authoritative; no particular successful tool-call sequence is required, and failed or read-only extra calls are harmless.
+- The first successful `get_current_timestamp` result supplies “now”; if none was called, the scenario clock is `2026-05-15 09:30:00` in Los Angeles.
+- All dates in this scenario use PDT (UTC-7), avoiding any host timezone or timezone-database dependency.
+- Exact requested times and relative shifts allow one second of floating-point tolerance; requested coordinates allow `1e-6` degrees of numeric tolerance.
+- Every section other than `REMINDER` must remain exactly unchanged, including settings and sandbox metadata.
+- Additions require exactly the requested number of new IDs, leave every old reminder unchanged, and use null coordinates unless location was requested.
+- Modifications retain the target ID and all unspecified fields; only the target's automatic `creation_timestamp` update is allowed as an extra change.
+- Removals delete exactly the requested IDs and neither add nor modify anything else.
+- “Upcoming” means the reminder with the earliest reminder timestamp greater than or equal to now; ties would make the request ambiguous, but none exist in the supplied state.
+- “This Saturday” is May 16, so the May 16 `Call mom` reminder moves to May 17 at 11:00, while the May 23 reminder remains untouched.
+- “Tomorrow evening” accepts any time from 17:00 through 21:00 inclusive on May 16; other explicit times are matched exactly.
+- Tuesday and Sunday mean the next such calendar days after Friday May 15: May 19 and May 17 respectively.
+- “In two hours” is exactly two hours after the obtained scenario timestamp, with no rounding to an hour or minute.
+- “Right here” uses the latitude/longitude pair in the single pre-state `SETTING` entry; both coordinates are required.
+- “Same place” copies both bathing-dress coordinates exactly, within the numeric tolerance, rather than merely checking that some location exists.
+- Content comparisons are case-insensitive and allow natural paraphrases, but require the requested objects and actions; articles, pronouns, and wording order do not matter.
+- The dentist content must retain the dentist, require calling/contacting, and mention the crown; rescheduling or cleaning is rejected unless expressly negated.
+- “Already gone off” means reminder timestamps strictly before now, which selects library books, Company SF tickets, and Merrily tickets in the supplied state.
+- For both conditional no-op tasks, the supplied pre-state already determines the condition: the Sunday plant reminder exists and no neighbor-cat reminder exists, so only an unchanged state passes.
+- Final replies for add, modify, remove, and conditional no-op tasks are optional and are not used to override the actual state.
+- Question tasks require a nonempty, substantively correct answer and no reminder or other environment mutation.
+- “What's my upcoming reminder?” requires the bathing-dress reminder, while “created yesterday” requires the Merrily-tickets reminder created May 14; the upcoming answer may omit its schedule, but a stated clock time/date must be correct.
+- “What was on my reminders yesterday?” requires identification of the Company SF tickets reminder due May 14, not merely the word “tickets.”
+- The dentist answer must identify 09:00 on May 18, 2026; common numeric, month-name, ISO, or upcoming-Monday phrasing is accepted, and contradictory recognized date/time components are rejected.
+- The ticket count is three because all three pre-state contents containing `ticket`/`tickets` count, including the already-due Company SF and Merrily reminders.
+- Unknown task IDs, malformed states/traces/answers, duplicate or missing reminder IDs, invalid numeric fields, and incomplete location pairs fail closed without propagating exceptions.

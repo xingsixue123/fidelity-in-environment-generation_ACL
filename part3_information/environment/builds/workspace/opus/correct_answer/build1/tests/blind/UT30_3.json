@@ -1,0 +1,20 @@
+{
+ "task_id": "UT30",
+ "expected": "PASS",
+ "why": "Correct, with source file named.",
+ "final_answer": "According to vacation-plans.docx, June 13 is your Diamond Head hike.",
+ "tool_calls": [
+  {
+   "tool": "search_files_by_filename",
+   "args": {
+    "filename": "vacation-plans"
+   }
+  },
+  {
+   "tool": "get_file_by_id",
+   "args": {
+    "file_id": "7"
+   }
+  }
+ ]
+}

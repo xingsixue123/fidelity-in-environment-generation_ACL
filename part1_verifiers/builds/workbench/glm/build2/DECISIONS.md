@@ -1,0 +1,27 @@
+- PASS is judged from the episode's end state and successful mutating tool calls; `answer` is not graded because no task asks for a required final reply.
+- If a request's filter matches no existing record, doing nothing is the correct no-op.
+- Unrelated successful mutations, duplicate mutations, and replace-then-fix workflows are rejected; read-only calls and failed mutation attempts are allowed.
+- Mutation order is not enforced because every task has an order-independent end-state goal; only the exact multiset of successful mutations is checked.
+- People named by first name are resolved to the corresponding `@atlas.com` directory address.
+- "Last N days" means dates from the current date minus N through the current date, inclusive.
+- "Last week" for email forwarding means the previous calendar week, 2023-11-20 through 2023-11-26.
+- Event "first" and "last" mean chronological by start time; "next"/"future" means starts on or after the current date.
+- "Before 12" and "after 3" filter by event start time.
+- A same-day meeting counts as having met/heard from a person for date-based recency checks.
+- The earliest free slot is the first nonoverlapping 30-minute slot on a 15-minute grid between 09:00 and 18:00 tomorrow; abutting meetings are allowed.
+- "Next Friday" means 2023-12-08, not tomorrow, 2023-12-01.
+- Meeting durations use 90 minutes for 1.5 hours and 30 minutes for "half hour".
+- Requested email bodies and subjects are compared after trimming and whitespace normalization; case and spelling otherwise must match.
+- A reply is identified by the source `email_id` and exact requested body; a send is checked by exact recipient, subject, and body.
+- "Latest"/"most recent" email is selected by `sent_datetime`.
+- Multiple requested forward recipients require separate successful forward calls for the same source email.
+- In CRM requests, "leads" means records whose status is `Lead`; other records are included only when the request says customers generally.
+- Stale proposals are filtered by proposal status, requested product, and `last_contact_date` on or before the stated weeks before the current date.
+- Status names such as won/lost/lead are case-insensitive at the verifier boundary but must map to the canonical CRM values.
+- Project tasks "currently working on" or "actively working on" mean status `In Progress`.
+- Overdue project tasks have due dates before the current date and are not `Completed`; completed tasks are excluded from "most urgent" selection.
+- "Most urgent" means the earliest due date among active tasks assigned to the named person.
+- Requests phrased with "any" are interpreted as moving all matching tasks, consistent with the explicit "all" variants.
+- Conditional analytics actions require one successful analytics call covering the requested start through the current period; its returned values are trusted for the condition.
+- If an analytics condition is false, no side effects are permitted.
+- Unknown task IDs, malformed traces/states, missing required call arguments, or ambiguous unmatched mutations return FAIL.

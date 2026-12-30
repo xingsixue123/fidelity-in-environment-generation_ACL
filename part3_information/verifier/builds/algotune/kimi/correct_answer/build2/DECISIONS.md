@@ -1,0 +1,27 @@
+# Validator decisions
+
+- `convex_hull`: Recomputes the strict SciPy hull; accepts any cyclic rotation but not reversal, repeated/collinear vertices, or mismatched coordinates. Coordinates use `rtol=atol=1e-10`.
+- `gzip_compression`: Requires a bytes gzip stream that exactly reproduces the plaintext and is no longer than level-9 `mtime=0` reference output. Decompression is bounded to the plaintext size plus one byte; alternate valid gzip encodings are accepted.
+- `shortest_path_dijkstra`: Recomputes undirected Dijkstra distances. Accepts `None` or positive infinity for unreachable pairs and uses `rtol=atol=1e-8` elsewhere.
+- `max_flow_min_cost`: Checks edge support, capacities, conservation, maximum source-sink value, and minimum cost against NetworkX. Floating feasibility tolerance is `1e-8` scaled by capacity, with `1e-7` relative cost slack.
+- `eigenvectors_real`: Checks descending eigenvalues, row-wise eigenvector residuals, and orthonormality; signs and bases within repeated eigenspaces are unrestricted. Residual/orthogonality tolerance is `1e-6` with matrix-scaled eigenvalue slack.
+- `psd_cone_projection`: Recomputes the unique spectral projection and also checks symmetry and positive semidefiniteness. Uses approximately `1e-6` relative and `1e-7` matrix-scaled absolute tolerances.
+- `kmeans`: Requires `k` nonempty integral clusters and induced mean centroids, then compares SSE with a deterministic 10-init reference using 10% slack for stochastic KMeans variants; better objectives and label permutations are accepted.
+- `procrustes`: Checks orthogonality (`1e-6`) and the SVD-certified optimal squared Frobenius objective with `1e-7` scaled slack, allowing any optimizer in degenerate cases.
+- `pca`: Checks component shape, row orthonormality (`1e-6`), and captured centered variance within `1e-6` relative slack of the leading-SVD optimum; signs and tied subspace bases are unrestricted.
+- `ode_lotkavolterra`: Reintegrates with DOP853 at `rtol=1e-11`, `atol=1e-12`; requires positive finite endpoints and uses `rtol=2e-6`, `atol=1e-8`.
+- `polynomial_mixed`: Compares the complete, reference-ordered root list using the specified `1e-6` relative tolerance (`1e-8` absolute) and verifies real-then-imaginary descending ordering.
+- `lu_factorization`: Accepts any valid pivot choice; checks a genuine permutation, unit lower/upper triangular factors, and `A=PLU`. Reconstruction uses `1e-6` relative and `1e-7` matrix-scaled absolute slack.
+- `ode_stiff_robertson`: Reintegrates with Radau (`rtol=1e-10`, `atol=1e-12`), checks nonnegative species and mass conservation, and compares endpoints with `rtol=2e-5`, `atol=2e-9` for the tiny intermediate species.
+- `spectral_clustering`: Runs deterministic sklearn spectral clustering and accepts exactly the same partition up to label permutation. Requires the declared `n_clusters` and exactly that many nonempty label groups.
+- `minimum_volume_ellipsoid`: Checks symmetric positive-definite parameters, containment to `1+5e-6`, reported `-logdet(X)`, and optimal volume against CLARABEL with `5e-5` scaled slack.
+- `minimum_spanning_tree`: Checks sorted original edges, acyclicity, component connectivity, and minimum total weight (`1e-8`). Disconnected generated graphs are interpreted as minimum spanning forests, matching the reference.
+- `tsp`: Requires a tour `[0,...,0]` visiting every city once and compares directed tour cost to an exact CP-SAT optimum with `1e-7` scaled slack; rotations are fixed at city 0, while equal optimal tours are accepted.
+- `lasso`: Checks dimension and finiteness, then compares the stated no-intercept objective (`alpha=0.1` unless supplied) with a high-accuracy sklearn fit using `1e-6` scaled slack; any optimal coefficient vector is accepted.
+- `kernel_density_estimation`: Recomputes sklearn KDE log densities with the requested kernel/bandwidth. Finite entries use `rtol=atol=1e-6`; only expected negative infinities are accepted as nonfinite output.
+- `qr_factorization`: Requires reduced shapes, orthonormal columns (`1e-6`), upper triangular `R`, and reconstruction with `1e-6` relative and `1e-7` matrix-scaled absolute slack; column sign changes are accepted.
+- `matrix_sqrt`: Checks `X@X=A` (`1e-6` scaled residual) and agreement with SciPy's principal root (`2e-5` relative, `2e-6` scaled absolute), rejecting nonprincipal square roots; complex values and strings are supported.
+- `randomized_svd`: Checks shapes, nonnegative descending values, and both orthonormal bases (`2e-5`). Reconstruction error may exceed deterministic randomized-SVD error by 5%, plus `2e-6` matrix-scaled absolute slack; exact SVD and tied subspaces are accepted.
+- `vertex_cover`: Checks unique in-range vertices and coverage of every edge, then compares cardinality with exact CP-SAT; any ordering and any minimum cover are accepted.
+- `capacitated_facility_location`: Checks binary status/assignments, one facility per customer, linking, capacities, and reported cost. Re-solves the MILP with HiGHS and allows `1e-6` scaled objective slack.
+- `kd_tree`: Checks distinct valid neighbors, nearest-neighbor cutoffs, and distance ordering using float32 coordinates like FAISS. Both description-specified Euclidean distances and reference FAISS squared-L2 distances are accepted (`2e-4` relative, `2e-5` absolute).

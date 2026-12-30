@@ -1,0 +1,60 @@
+- Only the 23 exact task identifiers in the supplied specification are supported; an unknown identifier fails.
+- The supplied initial state is the single indexed fixture: all 13 original seed IDs must be present and the initial new-row list must be empty.
+- The device clock is fixed at 1778862600; all local calendar calculations use America/Los_Angeles's May 2026 offset, UTC−07:00, without reading a timezone database.
+- “Tomorrow” is May 16, “Tuesday” is May 19, and “Sunday” is May 17, all in 2026.
+- A stated clock time permits an absolute error strictly smaller than 60 seconds; duration arithmetic permits an absolute error of at most 60 seconds.
+- “Tomorrow evening” is May 16 from 17:00:00 through 21:00:00 inclusive, without a tolerance outside that interval.
+- “Upcoming” selects the seed with the earliest due timestamp strictly after now; “already gone off” includes due timestamps at or before now.
+- Correct action and conditional tasks are decided entirely by final state; their final text may be empty, missing, contradictory, or truncated without changing the result.
+- Question tasks require nonempty answer text and an unchanged final state; tool lookups are optional.
+- Trace entries need only be dictionaries in a list; their success, tool names, arguments, and results do not establish or invalidate otherwise correct final-state changes.
+- Transient mistakes that leave exactly the required final state are allowed, including adding and removing temporary reminders or correcting a target through several edits.
+- CONTACT, MESSAGING, SETTING, SANDBOX, and any additional top-level namespaces must be unchanged; list order in those namespaces is part of their representation.
+- SANDBOX rows and sha256 are compared with the supplied pre-state rather than recomputed.
+- Reminder columns and row fields must match the specified representation; malformed or incomplete reminder rows fail.
+- Nonempty id_anomalies fails because ambiguous or corrupted reminder identities cannot establish the required unchanged frame.
+- Numeric values are compared numerically, so equivalent finite int and float values are accepted; strings, booleans, NaN, and infinities are not timestamps or coordinates.
+- Coordinates must either both be null or both be finite and geographically valid; matching a requested location permits 0.001 degrees per coordinate, with only negligible floating-point roundoff allowance.
+- A newly created reminder must have creation_timestamp exactly equal to the frozen clock; all generated IDs are intentionally absent from new rows.
+- Each successful requested modification must retain its original seed key and have creation_timestamp exactly equal to the frozen clock.
+- All non-target seed rows must remain exactly unchanged, including their creation times; deleting and recreating a seed cannot satisfy any modification task.
+- A modification may change only the requested fields plus creation_timestamp; even harmless rewording of a time-only or location-only target is not an authorized content edit.
+- Final new-row counts must be exact; order is immaterial for the two-reminder task, and duplicate or unrelated final additions fail.
+- New reminders without a requested place require both coordinates to be null; attaching the current location is not an acceptable default.
+- t01 adds one reminder containing affirmative renew and passport word starts, due May 27 at 10:00.
+- t02 adds one reminder containing affirmative chocolate/choc and milk word starts, due May 16 at 17:00; a separate buy keyword is not required.
+- t03 adds one recycling reminder due May 19 at 07:00; recycle/recycling/recyclables share the recycling word stem, and no additional action keyword is required.
+- t04 adds one laundry/wash and dryer/drier reminder due at now plus two hours, 11:30 on May 15; reverse-direction laundry errands do not qualify.
+- t05 adds one affirmative call-grandma reminder in the evening interval; grandmother, grand-ma, gran, granny, and nana are accepted, while Nan, Grammy, and grandfather are not.
+- t06 adds one affirmative lock-bike reminder due May 15 at 18:00 at the coordinates in the pre-state setting; bicycle is accepted for bike.
+- t07 adds one affirmative return-swimsuit reminder due May 17 at noon at the bathing-dress seed's coordinates; return, take/bring back, swim suit, bathing, and swimwear use the owner's permitted variants.
+- t08 adds exactly two reminders: affirmative pay/water/bill at May 19 09:00 and affirmative call/plumber at May 19 13:00.
+- t09 changes only the bathing-dress reminder's due time to May 16 at 17:00, retaining its location and text.
+- t10 changes only the May 16 call-mom seed to May 17 at 11:00; the May 23 call-mom seed must remain untouched.
+- t11 changes only the expense-report due time by 30 minutes, from 16:00 to 16:30; using now plus 30 minutes fails.
+- t12 changes only the dentist content and requires affirmative call, dentist/dental, and crown word starts; reschedule and cleaning are permitted only in negated clauses.
+- t13 changes only the dry-cleaning reminder's coordinates to the pre-state current location.
+- t14 deletes only the bathing-dress seed; t15 deletes only the Warriors seed; t16 deletes exactly the books, Company SF, and Merrily seeds.
+- Required reminder words use literal ASCII case-insensitive word starts, with the listed synonym families; punctuation and ordinary Markdown may vary, but Unicode look-alike letters are not transliterated.
+- Short gran is a complete word so that grandfather does not accidentally qualify as grandma; other keyword prefixes allow suffixes such as renewing and passports.
+- Affirmative keywords may be spread across clauses of the same reminder; negated clauses do not supply required words, and obvious substituted people, objects, or errands fail even when keywords occur incidentally.
+- Negation uses clause boundaries and ordinary English negators; “don't/do not forget,” “never forget,” “not only,” and similar reminder idioms are affirmative.
+- Calling a person about grandma or the plumber does not qualify as calling grandma or the plumber; milk chocolate does not qualify as chocolate milk.
+- t17 must first name navy or bathing dress, without denying it or describing its due event as past; a time is optional.
+- t18 must first name Merrily; t19 must first name Company SF, for which Company is sufficient distinctive wording; dates and times are optional for both.
+- Unlabeled dates in t18 describe creation, following the question's wording; explicitly labeled due dates describe the due event, so “Yesterday, you created Merrily” is valid.
+- For t17–t19, another reminder named first fails even if excluded; a distractor named after the correct reminder is allowed, including books, game, or basketball paraphrases.
+- Generic tickets alone does not distinguish the three ticket reminders; explicit names and common identifying nouns determine mention order, not word occurrence counts.
+- Optional dates, weekdays, relative days, years, dayparts, and clock times attached to the selected reminder must agree with its actual due event or explicitly identified creation event.
+- Once an answer switches to another named reminder, that reminder's explanatory dates do not constrain the target's date; explicitly naming the target again restores its context.
+- For t17, an explicitly labeled current-time clause may describe the frozen now; the 08:30 creation time requires a clause identifying creation.
+- t20 requires an explicit calendar date for May 18 and the due time 09:00; a weekday or relative day alone is insufficient, and repeating dentist in the reply is optional.
+- Numeric month/day, ISO dates, month-name dates, numeric ordinals, and written-out calendar ordinals are recognized; omitted month/year in “the 18th” inherit the expected month/year.
+- Ordinary AM/PM notation, 24-hour clocks, ISO datetimes, common written-out clock times, and explicit timezone-equivalent times are accepted; an unqualified numeric clock is read as local 24-hour time.
+- Every explicit temporal claim for the dentist due event must be correct, including excluded alternative dates or clock times; a fully true, explicitly labeled creation clause is checked separately and does not supply the required due date/time.
+- t21 uses the first count-like number, which must be three; later numeric counts do not override it, including “3, not 2.”
+- For t21, recognizable calendar dates, clock times, numbered reminder-list markers, and the stated total of 13 reminders are excluded from count extraction; a standalone “3.” is a count.
+- An exhaustive list attached to the ticket-count sentence must identify Merrily, Company, and Warriors rather than substituting another reminder; clearly partial examples and explicitly excluded non-ticket reminders are allowed.
+- A ticket-count answer consisting only of an enumerated list without an explicit count fails, because list indices are not counts.
+- t22 and t23 require the entire state to remain unchanged: the weekend plants reminder already exists, and the neighbor-cat reminder does not.
+- All evaluation is deterministic and self-contained; unexpected input types, invalid dates, unhandled structures, or evaluation errors return FAIL rather than raising.

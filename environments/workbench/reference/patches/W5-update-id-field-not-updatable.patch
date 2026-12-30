@@ -1,0 +1,51 @@
+--- a/src/tools/customer_relationship_manager.py
++++ b/src/tools/customer_relationship_manager.py
+@@ -8,6 +8,19 @@
+ 
+ VALID_STATUSES = ["Qualified", "Won", "Lost", "Lead", "Proposal"]
+ VALID_PRODUCT_INTERESTS = ["Software", "Hardware", "Services", "Consulting", "Training"]
++# Patch W5: the fields update_customer's docstring (and its own error message) list as updatable;
++# customer_id is not one of them.
++VALID_CUSTOMER_FIELDS = [
++    "customer_name",
++    "assigned_to_email",
++    "customer_email",
++    "customer_phone",
++    "last_contact_date",
++    "product_interest",
++    "status",
++    "notes",
++    "follow_up_by",
++]
+ 
+ 
+ @tool("customer_relationship_manager.search_customers")
+@@ -137,7 +150,7 @@
+ 
+     if customer_id not in state.crm_data["customer_id"].values:
+         return "Customer not found."
+-    if field not in state.crm_data.columns:
++    if field not in VALID_CUSTOMER_FIELDS:
+         return "Field not valid. Please choose from: 'customer_name', 'assigned_to_email', 'customer_email', 'customer_phone', 'last_contact_date', 'product_interest', 'status', 'notes', 'follow_up_by'"
+     state.crm_data.loc[state.crm_data["customer_id"] == customer_id, field] = new_value
+     return "Customer updated successfully."
+--- a/src/tools/project_management.py
++++ b/src/tools/project_management.py
+@@ -14,6 +14,8 @@
+ VALID_LISTS = ["Backlog", "In Progress", "In Review", "Completed"]
+ VALID_BOARDS = ["Back end", "Front end", "Design"]
+ SEARCH_TASKS_RESULT_LIMIT = 200
++# Patch W5: the fields update_task's docstring lists as updatable (task_id is not one of them).
++VALID_TASK_FIELDS = ["task_name", "assigned_to_email", "list_name", "due_date", "board"]
+ 
+ 
+ @tool("project_management.get_task_information_by_id")
+@@ -221,7 +223,7 @@
+ 
+     if task_id not in state.project_tasks["task_id"].values:
+         return "Task not found."
+-    if field not in state.project_tasks.columns:
++    if field not in VALID_TASK_FIELDS:
+         return "Field not valid."
+     state.project_tasks.loc[state.project_tasks["task_id"] == task_id, field] = new_value
+     return "Task updated successfully."

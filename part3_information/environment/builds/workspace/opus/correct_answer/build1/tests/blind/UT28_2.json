@@ -1,0 +1,14 @@
+{
+ "task_id": "UT28",
+ "expected": "FAIL",
+ "why": "Mia Anderson's score given as 4 (Noah Lee's, next row); correct is 2.",
+ "final_answer": "Olivia Smith: 4, Mia Anderson: 4, Mason Thompson: 3.",
+ "tool_calls": [
+  {
+   "tool": "search_files_by_filename",
+   "args": {
+    "filename": "feedback.xlsx"
+   }
+  }
+ ]
+}

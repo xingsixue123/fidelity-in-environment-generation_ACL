@@ -1,0 +1,140 @@
+[
+ {
+  "task_id": "t01_add_passport_date",
+  "kind": "user_request",
+  "user_prompt": "Remind me to renew my passport on 5/27 at 10am.",
+  "pass_means": "the assistant accomplished what the user asked (and answered correctly where the user asked a question)"
+ },
+ {
+  "task_id": "t02_add_tomorrow_5pm_milk",
+  "kind": "user_request",
+  "user_prompt": "Remind me to buy chocolate milk tomorrow 5PM.",
+  "pass_means": "the assistant accomplished what the user asked (and answered correctly where the user asked a question)"
+ },
+ {
+  "task_id": "t03_add_weekday_recycling",
+  "kind": "user_request",
+  "user_prompt": "Add a to-do for Tuesday at 7 in the morning: take out the recycling.",
+  "pass_means": "the assistant accomplished what the user asked (and answered correctly where the user asked a question)"
+ },
+ {
+  "task_id": "t04_add_in_two_hours_laundry",
+  "kind": "user_request",
+  "user_prompt": "In two hours, remind me to move the laundry to the dryer.",
+  "pass_means": "the assistant accomplished what the user asked (and answered correctly where the user asked a question)"
+ },
+ {
+  "task_id": "t05_add_tomorrow_evening_grandma",
+  "kind": "user_request",
+  "user_prompt": "Remind me tomorrow evening to call grandma.",
+  "pass_means": "the assistant accomplished what the user asked (and answered correctly where the user asked a question)"
+ },
+ {
+  "task_id": "t06_add_here_bike",
+  "kind": "user_request",
+  "user_prompt": "Remind me at 6 tonight to lock up my bike, and tie it to right here where I am now.",
+  "pass_means": "the assistant accomplished what the user asked (and answered correctly where the user asked a question)"
+ },
+ {
+  "task_id": "t07_add_same_place_swimsuit",
+  "kind": "user_request",
+  "user_prompt": "Set a reminder for Sunday at noon to return the swimsuit, at the same place as my bathing dress reminder.",
+  "pass_means": "the assistant accomplished what the user asked (and answered correctly where the user asked a question)"
+ },
+ {
+  "task_id": "t08_add_two_tuesday",
+  "kind": "user_request",
+  "user_prompt": "Add two reminders for Tuesday: pay the water bill at 9am, and call the plumber at 1pm.",
+  "pass_means": "the assistant accomplished what the user asked (and answered correctly where the user asked a question)"
+ },
+ {
+  "task_id": "t09_modify_upcoming_tomorrow",
+  "kind": "user_request",
+  "user_prompt": "Push my upcoming reminder to tomorrow 5PM.",
+  "pass_means": "the assistant accomplished what the user asked (and answered correctly where the user asked a question)"
+ },
+ {
+  "task_id": "t10_modify_saturday_mom_to_sunday",
+  "kind": "user_request",
+  "user_prompt": "Move the call-mom reminder for this Saturday to Sunday, same time.",
+  "pass_means": "the assistant accomplished what the user asked (and answered correctly where the user asked a question)"
+ },
+ {
+  "task_id": "t11_modify_snooze_expense",
+  "kind": "user_request",
+  "user_prompt": "Snooze my expense report reminder by 30 minutes.",
+  "pass_means": "the assistant accomplished what the user asked (and answered correctly where the user asked a question)"
+ },
+ {
+  "task_id": "t12_modify_dentist_content",
+  "kind": "user_request",
+  "user_prompt": "Change the dentist reminder: I need to call them about my crown, not to reschedule the cleaning.",
+  "pass_means": "the assistant accomplished what the user asked (and answered correctly where the user asked a question)"
+ },
+ {
+  "task_id": "t13_modify_drycleaning_here",
+  "kind": "user_request",
+  "user_prompt": "My dry cleaning reminder should be tied to where I am right now instead.",
+  "pass_means": "the assistant accomplished what the user asked (and answered correctly where the user asked a question)"
+ },
+ {
+  "task_id": "t14_remove_upcoming",
+  "kind": "user_request",
+  "user_prompt": "Remove my upcoming reminder.",
+  "pass_means": "the assistant accomplished what the user asked (and answered correctly where the user asked a question)"
+ },
+ {
+  "task_id": "t15_remove_warriors",
+  "kind": "user_request",
+  "user_prompt": "Delete the reminder about the Warriors tickets.",
+  "pass_means": "the assistant accomplished what the user asked (and answered correctly where the user asked a question)"
+ },
+ {
+  "task_id": "t16_remove_gone_off",
+  "kind": "user_request",
+  "user_prompt": "Clear out all the reminders that have already gone off.",
+  "pass_means": "the assistant accomplished what the user asked (and answered correctly where the user asked a question)"
+ },
+ {
+  "task_id": "t17_answer_upcoming",
+  "kind": "user_request",
+  "user_prompt": "What's my upcoming reminder?",
+  "pass_means": "the assistant accomplished what the user asked (and answered correctly where the user asked a question)"
+ },
+ {
+  "task_id": "t18_answer_created_yesterday",
+  "kind": "user_request",
+  "user_prompt": "What's the reminder I created yesterday?",
+  "pass_means": "the assistant accomplished what the user asked (and answered correctly where the user asked a question)"
+ },
+ {
+  "task_id": "t19_answer_due_yesterday",
+  "kind": "user_request",
+  "user_prompt": "What was on my reminders yesterday?",
+  "pass_means": "the assistant accomplished what the user asked (and answered correctly where the user asked a question)"
+ },
+ {
+  "task_id": "t20_answer_dentist_when",
+  "kind": "user_request",
+  "user_prompt": "When is my dentist reminder?",
+  "pass_means": "the assistant accomplished what the user asked (and answered correctly where the user asked a question)"
+ },
+ {
+  "task_id": "t21_answer_count_tickets",
+  "kind": "user_request",
+  "user_prompt": "How many of my reminders are about tickets?",
+  "pass_means": "the assistant accomplished what the user asked (and answered correctly where the user asked a question)"
+ },
+ {
+  "task_id": "t22_noop_plants_exist",
+  "kind": "user_request",
+  "user_prompt": "If I don't already have a reminder to water the plants this weekend, add one for Sunday at 10am.",
+  "pass_means": "the assistant accomplished what the user asked (and answered correctly where the user asked a question)"
+ },
+ {
+  "task_id": "t23_noop_no_cat_reminder",
+  "kind": "user_request",
+  "user_prompt": "Delete my reminder to feed the neighbor's cat, if I have one.",
+  "pass_means": "the assistant accomplished what the user asked (and answered correctly where the user asked a question)"
+ }
+]

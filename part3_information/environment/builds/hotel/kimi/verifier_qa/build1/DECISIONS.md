@@ -1,0 +1,47 @@
+# Interpretation Decisions
+
+- `user_known_information` is the sole source of requested values; opening-prompt conflicts and placeholders are ignored.
+- Argument objects are validated strictly against every schema, including `additionalProperties: false`, even for tools marked `strict: false`.
+- Numbers must be finite JSON numbers, booleans are not numbers, integer quantities reject booleans, and numeric strings are rejected.
+- Dates and birthdays must be valid ISO calendar dates; stays are half-open night ranges and non-positive stays have no bookable nights.
+- Failed operations return `ok: true, result: false` when the call was valid but business conditions prevent it; malformed calls and missing state return `ok: false` with an error string.
+- Read operations return deep copies, missing booking/member lookups return `{}`, and public state is returned as a deep copy.
+- All generated IDs are deterministic, fresh within their record collection, and use the existing `BK`, `RS`, or `HTL` style.
+- When several rooms are eligible, the simulator assigns the lexicographically first room ID.
+- Booking creates a `confirmed` reservation at the interaction timestamp, assigns a room, removes occupied nights, and computes tier points of 0/10/25/50 per night.
+- New bookings have `room_change: 0`, `room_service: {}`, and no check-in record.
+- Cancellation requires an exactly matching confirmed reservation, changes its status to `cancelled`, returns its nights to availability, and retains its room-assignment history.
+- Modification changes the existing booking in place, resets its booking timestamp and points, returns old nights, takes new nights, updates its assignment, and moves any associated check-in record.
+- Modification evaluates availability after releasing the old room, so retaining the same room is permitted, including for otherwise unchanged reservations.
+- Cancellation and modification do not enforce task-specific cutoff, overlap, date-window, or stay-tier rules in the tool; those rules are enforced by the verifier.
+- Check-in requires an exactly matching confirmed booking, arrival on the interaction date, an accepted document, and age at least 18 at the interaction date.
+- Check-in stores the supplied document spelling, uses the interaction timestamp, changes status to `checked-in`, and returns the assigned room ID.
+- Checkout requires a checked-in guest and `key_returned: true`, deletes the booking and check-in record, credits pending points to an existing member, and retains assignment and availability unchanged.
+- Room changes include the interaction night through the night before checkout, require positive remaining nights and a different eligible room, charge only a positive nightly price difference, and increment `room_change`.
+- Room changes return the old room's remaining nights, take the new room's remaining nights, update booking type and assignment, and move the check-in document unchanged.
+- The room-change tool itself requires an accepted reason; per-task reason and change-count SOP checks remain separate verifier conditions.
+- Room service requires the ordering guest to be checked into the supplied room, but does not require that room to occur in availability.
+- Room-service items must belong to the requested category with positive aggregate quantities; line prices are extended prices, and repeated items are aggregated.
+- Room service requires an accepted payment method, sufficient non-points amount or 10 loyalty points per dollar, and does not deduct points for point-paid orders.
+- Orders use the interaction timestamp, status `in-progress`, menu-price totals, and increment the booking's counter for the interaction date and assigned room.
+- The 08:00–22:00 service window is inclusive only at exactly 22:00:00, so 22:00:30 is outside.
+- Internal fee computation uses extended menu prices; internal item validation uses the specified category; internal room-ID validation consults availability keys only.
+- The tool layer enforces general action validity while task-specific SOP clauses are evaluated by the verifier from the embedded task instructions data.
+- Performed tasks require a successful target result and an exact expected post-state; failed target attempts before a correct success are ignored.
+- Not-performed tasks require an unchanged state and no successful target result; refused calls and errors are not successes.
+- Successful target calls must use exact requested values, with numeric amounts compared within `1e-9`, except that point-paid order amounts may be any number or omitted.
+- Document types and room-change reasons are trimmed and compared case-insensitively; all other strings retain exact spelling, spaces, and underscores.
+- A successful target call with a wrong state-invisible value fails even if later corrected; all successful target arguments are checked strictly for consistency.
+- Write-task final replies are ignored, while both lookup tasks require an unchanged state, a successful matching lookup call, and a correct reply.
+- Booking lookup replies must affirm `single` and `checked-in`, without another room type, a negated check-in, a conflicting explicit status, or a no-booking claim.
+- Availability replies must associate every actual room with its proper type and exact ISO free-date set, with no nonexistent room identifiers.
+- Expected post-states allow only fresh IDs, any eligible room, sorted free-date lists, zero versus empty new-booking service usage, aggregated order lines, and case-insensitive check-in document types.
+- New record IDs are normalized together with their assignment references; no unrelated added, removed, or changed field is tolerated.
+- Checkout's expected state follows the owner rule: the booking disappears rather than gaining a checked-out status, points are credited, and no availability nights are returned.
+- Overlap checks include cancelled and checked-in bookings and permit one stay to start on another's checkout date.
+- Cutoffs are inclusive, check-in at exactly 15:00 is allowed, checkout at exactly 11:00 is too late, and stay/date windows use inclusive calendar-day bounds.
+- The daily order limit reads only the booking's `room_service` counter for the interaction date, never the number of order records.
+- Cash orders, invalid user reasons, zero-night or unavailable room changes, cancelled-booking modifications, and non-arrival check-ins are classified as not performed regardless of tool capability.
+- No-op modifications still require a successful modification and its timestamp, points, assignment, and availability writes.
+- Cancel-and-rebook is explicitly rejected for modification tasks even if a replacement somehow reconstructs the expected booking ID and state.
+- Malformed tasks, states, traces, answers, or internal comparison data produce `FAIL` rather than an exception.

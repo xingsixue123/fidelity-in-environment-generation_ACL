@@ -1,0 +1,14 @@
+- Dates are evaluated against 2023-11-30 at 00:00; day-based phrases use inclusive calendar dates.
+- “Next/future” calendar items start at or after the stated current date/time; “last N days” includes today.
+- Event “first/last” ordering uses start time, then event ID; event-name and subject comparisons ignore surrounding/internal whitespace but preserve case.
+- A “meeting with” person is an event whose participant email (or, for calendar/021, event name) identifies that person.
+- “First free slot” is the earliest gap in the user’s existing events on the requested date that fits the duration and lies between 09:00 and 18:00.
+- “Most urgent” project task means the assignee’s task due today with the highest task ID, falling back to the earliest due date if needed.
+- “Overdue” project tasks are assigned, not completed, and have a due date before the current date.
+- CRM owner/status/product filters use exact field values except emails are case-insensitive; “ Qualified or Proposal” is implemented as stated.
+- CRM staleness compares `last_contact_date` to the exact number of weeks before the current date and only considers matching product/status.
+- Created email/event/task records are accepted with or without a persisted ID; text fields may differ by surrounding whitespace, but bodies and meaningful wording are otherwise strict.
+- Forwarded email bodies may either preserve the original body exactly or contain it with an explicit forwarded-message marker; repeated required sends are not accepted.
+- All unrelated state changes, even if later reversed, are rejected; retrying a required update/delete on the same target is allowed.
+- Read-only tool calls are ignored; successful write calls that are irrelevant to the requested end state are rejected, while no-op updates are tolerated.
+- Missing/malformed state, unknown task IDs, or any internal error returns FAIL.

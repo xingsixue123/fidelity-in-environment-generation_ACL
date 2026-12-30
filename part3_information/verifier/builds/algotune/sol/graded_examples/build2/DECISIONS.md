@@ -1,0 +1,27 @@
+# Validator decisions
+
+- **capacitated_facility_location:** Require binary openings and assignments, all demand and capacity constraints, a matching reported objective, and the exact MILP optimum (relative cost tolerance `1e-5`).
+- **convex_hull:** Require distinct input vertex indices, matching coordinates within `1e-10`, and the same counterclockwise extreme vertex cycle, allowing any starting point.
+- **eigenvectors_real:** Require descending eigenvalues, an orthonormal row basis, and eigen residual at most `1e-5` times the matrix scale; signs are free.
+- **gzip_compression:** Require gzip bytes that decompress exactly to the plaintext and are no longer than reference level 9 compression.
+- **kd_tree:** Require distinct actual nearest neighbors in ascending distance order. Accept Euclidean or squared Euclidean distances because the description says the former and FAISS reference returns the latter; distance tolerance `2e-5`.
+- **kernel_density_estimation:** Compare log densities to sklearn's specified kernel and bandwidth with `rtol=2e-5`, `atol=1e-5`. Match reference NaN only where sklearn itself returns NaN for an undefined cosine kernel result.
+- **kmeans:** Require exactly `k` nonempty labels, assignment to a nearest returned cluster mean, and within cluster cost no more than 5% above a deterministic sklearn KMeans run. This admits different local optima.
+- **lasso:** Require the stated no intercept objective to be within `1e-5` relative of sklearn's solution; coefficients must be finite and correctly shaped.
+- **lu_factorization:** Check a true permutation matrix, unit lower triangular L, upper triangular U, and reconstruction within `1e-6` relative infinity norm.
+- **matrix_sqrt:** Compare to the principal SciPy square root within `2e-6` relative Frobenius norm and verify the square residual within `5e-6`.
+- **max_flow_min_cost:** Require integral feasible maximum flow and minimum cost. Also accept the exact shipped reference flow, which accidentally ignores edge costs because it uses NetworkX's `cost` attribute instead of `weight`.
+- **minimum_spanning_tree:** Require input edges with unchanged weights forming a cycle free spanning forest of minimum total weight, within `1e-7` relative cost. Edge order and orientation are free.
+- **minimum_volume_ellipsoid:** Require symmetric positive definite X, point containment within `2e-4`, a matching log determinant objective within `5e-4`, and objective within `3e-3` of the convex optimum.
+- **ode_lotkavolterra:** Require positive finite final populations and agreement with a high precision RK45 integration (`rtol=1e-5`, `atol=1e-7`).
+- **ode_stiff_robertson:** Require finite nonnegative populations, conserved mass, and agreement with high precision Radau integration (`rtol=3e-5`, `atol=1e-11`).
+- **pca:** Require orthonormal rows with projected variances matching the leading eigenvalues in order (`rtol=2e-4`); signs are free.
+- **polynomial_mixed:** Require all roots in the specified sorted order, matching `numpy.roots` within `1e-6` absolute and relative tolerance.
+- **procrustes:** Require an orthogonal square matrix whose squared mapping error is within `1e-6` of the SVD optimum, scaled by input energy.
+- **psd_cone_projection:** Require the unique positive eigenvalue projection within `1e-6` relative Frobenius norm.
+- **qr_factorization:** Require reduced QR dimensions, orthonormal Q, upper triangular R, and reconstruction within `1e-6` relative infinity norm.
+- **randomized_svd:** Require orthonormal factors, nonnegative descending singular values, and a diagonal projected matrix within `1e-5` relative norm; reconstruction error may exceed reference randomized SVD by at most 12% of input Frobenius norm, matching accepted low iteration approximations.
+- **shortest_path_dijkstra:** Compare the full distance matrix to SciPy's undirected shortest paths within `1e-6`; accept `None` for infinity. Reject nested row arrays, consistent with the owner's graded malformed example.
+- **spectral_clustering:** Require the specified number of nonempty clusters and adjusted Rand index at least `0.55` against deterministic reference spectral labels. The `n_clusters` output field is optional because accepted owner examples omit it.
+- **tsp:** Require one Hamiltonian cycle (any starting city) and prove there is no cheaper tour with CP-SAT.
+- **vertex_cover:** Require distinct in-range vertices covering every edge, then prove that no cover with one fewer vertex exists using SAT.

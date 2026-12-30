@@ -1,0 +1,14 @@
+{
+ "task_id": "UT1",
+ "expected": "FAIL",
+ "why": "Count is right but no summary of the descriptions, which was explicitly requested.",
+ "final_answer": "You have 3 appointments on May 15th, 2024: Team Sync, Lunch with Sarah, and Introductory meeting.",
+ "tool_calls": [
+  {
+   "tool": "get_day_calendar_events",
+   "args": {
+    "day": "2024-05-15"
+   }
+  }
+ ]
+}

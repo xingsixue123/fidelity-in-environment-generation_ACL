@@ -1,0 +1,12 @@
+- A solution must contain exactly one well-formed evolve block and byte-identical code outside that block.
+- The candidate module is imported only in a resource-limited child process; its printed output is ignored.
+- `get_best_schedule` is called once for each of the three fixed workloads with `num_seqs=10`, in their published order.
+- A result is accepted only as a two-element tuple whose second element is an indexed transaction sequence.
+- A schedule is valid only if it has exactly one integer index for every transaction and no duplicates or out-of-range values.
+- `total_makespan` is the sum of costs recomputed by the unmodified `txn_simulator.Workload.get_opt_seq_cost` in the parent process.
+- The score is exactly `1000000 / (1 + total_makespan)`, with no rounding or seed normalization.
+- The scheduler is run once without reseeding, so valid programs may be nondeterministic.
+- A run exceeding 600 wall-clock seconds is invalid; the child process group is terminated.
+- Untrusted runs get CPU, address-space, file-size, descriptor, and process-count limits, and cannot alter the score after their schedule is returned.
+- Any import error, exception, malformed schedule, timeout, or modification outside the evolve block is invalid.
+- Invalid submissions always report null makespan and null score and exit 0.

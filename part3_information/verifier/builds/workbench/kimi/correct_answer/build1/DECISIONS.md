@@ -1,0 +1,26 @@
+# Verifier decisions
+
+- Grading is based only on the final workplace state, as every `pass_means` specifies; tool-call order, failed/read-only calls, and final-answer wording do not affect the result.
+- Every requested record must be present and correct, and every lasting out-of-scope database, analytics, directory, or plot change is a failure.
+- Person and email matching is case-insensitive; names, statuses, boards, and lists ignore case and repeated whitespace; `Front end`, `Front-end`, and `frontend` are equivalent.
+- Quoted email bodies must match exactly apart from CRLF/LF differences and surrounding whitespace; a reply may append a quoted original after the requested reply text.
+- A forward may use the forward tool or an equivalent outbox email, but it must preserve the selected email's subject and complete body; an added forwarding preamble is allowed.
+- Created record IDs and send timestamps are not prescribed, but IDs must be nonempty and unique and records must use the declared schema.
+- “First” and “last” events are ordered by start datetime, with record ID only as a tie-breaker; “next” means the earliest matching event starting at or after the stated current time.
+- “Last N days” uses the inclusive datetime window from midnight N days before November 30 through the current time for meetings, and through the end of November 30 for email deletion.
+- “Last week” means the preceding Monday–Sunday, November 20–26, 2023.
+- “Latest” emails are selected literally by the maximum `sent_datetime` in the supplied mailbox, including same-day records later than the stated midnight time.
+- Calendar `071` interprets Friday as December 1 and deletes events starting before noon; calendar `078` interprets Tuesday as December 5 and would delete events starting at or after 15:00.
+- Future Health & Wellness Expo meetings are those whose titles contain all three words and whose start is at or after November 30 at midnight.
+- The earliest free slot is the first contiguous 30-minute gap on December 1 within 09:00–18:00; meetings may touch at endpoints, producing 13:00 for the supplied calendar.
+- An explicitly requested meeting time is honored even when it overlaps another event, so multi-domain `044` requires December 1 at 15:30.
+- Recent meetings must start within the relevant lookback window and before the current time; a future event later on November 30 does not count as already having met.
+- “Longer than 10 days” is strict; Fatima qualifies for an email while Yuki's November 22 meeting is only eight days earlier and requires no email.
+- Overdue tasks are non-`Completed` tasks due strictly before November 30; tasks due on November 30 are not overdue.
+- “Actively working on” and “in progress” mean exactly the `In Progress` list, not `In Review` or `Backlog`.
+- The most urgent task is the non-`Completed` task with the earliest due date, using task ID to break a tie.
+- The person with the most completed front-end tasks is computed over all boards' `Front end`/`Completed` records; email address breaks a tie, though Nia is the unique maximum here.
+- CRM “leads” means status `Lead` only; qualified/proposal alternatives are included only where explicitly requested.
+- An unanswered proposal is a `Proposal` record for the requested product whose last-contact date is on or before the cutoff exactly six or five weeks before November 30.
+- The supplied analytics conditions are true for multi-domain `096`, `109`, `120`, `121`, and `201`; the alternative branches of multi-domain `071` and `201` therefore do not apply.
+- Conditional no-ops are required for calendar `060` and `078`, CRM `042`, `063`, `071`, and `077`, multi-domain `056` and `089`, and project-management `045` and `058`; performing their conditional action is a failure.

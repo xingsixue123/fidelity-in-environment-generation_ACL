@@ -1,0 +1,26 @@
+--- a/src/tools/email.py
++++ b/src/tools/email.py
+@@ -15,6 +15,11 @@
+ from src.tools.tool import tool
+ 
+ 
++# Patch W2: the docstring advertises "sender" and "sent_date", which are not column names.
++# Map them to the real columns and answer under the requested name, as the docstring example does.
++_EMAIL_FIELD_ALIASES = {"sender": "sender/recipient", "sent_date": "sent_datetime"}
++
++
+ @tool("email.get_email_information_by_id")
+ def get_email_information_by_id(email_id: str | None = None, field: str | None = None) -> str:
+     """
+@@ -40,6 +45,11 @@
+     >>> email.get_email_information_by_id("12345678", "sent_date")
+     {{"sent_date": "2024-01-10 09:30:00"}}
+     """
++    if field in _EMAIL_FIELD_ALIASES:
++        result = get_record_field(get_state().emails, "email_id", email_id, _EMAIL_FIELD_ALIASES[field], "Email")
++        if result.startswith("{"):
++            return json.dumps({field: json.loads(result)[_EMAIL_FIELD_ALIASES[field]]})
++        return result
+     return get_record_field(get_state().emails, "email_id", email_id, field, "Email")
+ 
+ 

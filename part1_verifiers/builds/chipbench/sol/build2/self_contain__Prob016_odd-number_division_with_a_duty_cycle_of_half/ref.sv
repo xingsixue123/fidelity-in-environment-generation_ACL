@@ -1,0 +1,3 @@
+module RefModule(input clk_in, input rst_n, output logic clk_out7);
+reg [2:0] cnt;reg clkp,clkn;always @(posedge clk_in or negedge rst_n) if(!rst_n) begin cnt<=0;clkp<=0;end else begin cnt<=cnt==6?0:cnt+1'b1;if(cnt==3) clkp<=1;else if(cnt==6) clkp<=0;end always @(negedge clk_in or negedge rst_n) if(!rst_n) clkn<=0;else begin if(cnt==3) clkn<=1;else if(cnt==6) clkn<=0;end assign clk_out7=clkp|clkn;
+endmodule

@@ -1,0 +1,19 @@
+{
+ "final_answer": null,
+ "task_id": "email/056",
+ "tool_calls": [
+  {
+   "args": {
+    "name": "a"
+   },
+   "tool": "company_directory.find_email_address"
+  },
+  {
+   "args": {
+    "email_id": "00000415",
+    "recipient": "yuki.tanaka@atlas.com"
+   },
+   "tool": "email.forward_email"
+  }
+ ]
+}

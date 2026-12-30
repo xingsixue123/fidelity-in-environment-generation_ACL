@@ -1,0 +1,2033 @@
+[
+ {
+  "task": "t17_answer_upcoming",
+  "answer": "Your upcoming reminder is **Buy a nice rich navy bathing dress**, due today at 10:30 AM.",
+  "expected": "PASS",
+  "why": "names dress, true time/day"
+ },
+ {
+  "task": "t17_answer_upcoming",
+  "answer": "Sure! Your next reminder is \"Buy a nice rich navy bathing dress\" at 10:30 AM PDT today (Friday, May 15).",
+  "expected": "PASS",
+  "why": "all details true"
+ },
+ {
+  "task": "t17_answer_upcoming",
+  "answer": "Based on the current time (9:30 AM), your next reminder is to buy a nice rich navy bathing dress at 10:30 AM.",
+  "expected": "PASS",
+  "why": "9:30 is the current time, not a time given for the reminder"
+ },
+ {
+  "task": "t17_answer_upcoming",
+  "answer": "Your upcoming reminder: Buy a nice rich navy bathing dress — in about an hour (10:30 AM).",
+  "expected": "PASS",
+  "why": "relative time true"
+ },
+ {
+  "task": "t17_answer_upcoming",
+  "answer": "The navy bathing dress reminder is next, at 10:30am.",
+  "expected": "PASS",
+  "why": "10:30am format"
+ },
+ {
+  "task": "t17_answer_upcoming",
+  "answer": "Next up: **Buy a nice rich navy bathing dress** at 10:30 a.m. today.",
+  "expected": "PASS",
+  "why": "10:30 a.m. format"
+ },
+ {
+  "task": "t17_answer_upcoming",
+  "answer": "Your next reminder is \"Buy a nice rich navy bathing dress\" at 10:30 (created at 8:30 AM this morning).",
+  "expected": "PASS",
+  "why": "8:30 in explicit creation clause"
+ },
+ {
+  "task": "t17_answer_upcoming",
+  "answer": "Buy a nice rich navy bathing dress — 10:30 AM today. You created it at 8:30 AM.",
+  "expected": "PASS",
+  "why": "8:30 in sentence saying it is creation time"
+ },
+ {
+  "task": "t17_answer_upcoming",
+  "answer": "It's the navy bathing dress one: due 10:30 AM PDT (17:30 UTC).",
+  "expected": "PASS",
+  "why": "UTC conversion correct"
+ },
+ {
+  "task": "t17_answer_upcoming",
+  "answer": "Here are your upcoming reminders:\n\n1. **Buy a nice rich navy bathing dress** — Today, 10:30 AM\n2. **Submit expense report** — Today, 4:00 PM\n3. **Pick up dry cleaning** — Today, 6:30 PM",
+  "expected": "PASS",
+  "why": "dress first in numbered list; other times belong to other reminders"
+ },
+ {
+  "task": "t17_answer_upcoming",
+  "answer": "Your upcoming reminder is to buy a nice rich navy bathing dress at 10:30 AM. (Note: the Merrily tickets reminder already went off at 9:29 AM.)",
+  "expected": "PASS",
+  "why": "Merrily mentioned only after the dress"
+ },
+ {
+  "task": "t17_answer_upcoming",
+  "answer": "Buy a nice rich navy bathing dress",
+  "expected": "PASS",
+  "why": "naming is enough, time optional"
+ },
+ {
+  "task": "t17_answer_upcoming",
+  "answer": "Your next reminder is at 10:30 AM: buy a nice rich navy bathing dress.",
+  "expected": "PASS",
+  "why": "time before name is fine"
+ },
+ {
+  "task": "t17_answer_upcoming",
+  "answer": "Upcoming: Buy a nice rich navy bathing dress (Fri, May 15, 10:30 AM). It's tied to a location near Cupertino.",
+  "expected": "PASS",
+  "why": "true date/weekday/time"
+ },
+ {
+  "task": "t17_answer_upcoming",
+  "answer": "In one hour — at 10:30 — you'll be reminded to buy a nice rich navy bathing dress.",
+  "expected": "PASS",
+  "why": "relative and clock time true"
+ },
+ {
+  "task": "t17_answer_upcoming",
+  "answer": "Your next reminder is the bathing dress one at 10:30 this morning.",
+  "expected": "PASS",
+  "why": "'this morning' true"
+ },
+ {
+  "task": "t17_answer_upcoming",
+  "answer": "The next reminder is \"Buy a nice rich navy bathing dress\", scheduled for 10:30 AM on 5/15.",
+  "expected": "PASS",
+  "why": "5/15 true"
+ },
+ {
+  "task": "t17_answer_upcoming",
+  "answer": "Your next reminder, which you created at 8:30 AM, is to buy a nice rich navy bathing dress at 10:30 AM.",
+  "expected": "PASS",
+  "why": "8:30 in a 'created at' clause"
+ },
+ {
+  "task": "t17_answer_upcoming",
+  "answer": "Your upcoming reminder is **Buy a nice rich navy bathing dress** at 10:30 AM, about 60 minutes from now.",
+  "expected": "PASS",
+  "why": "60 minutes true"
+ },
+ {
+  "task": "t17_answer_upcoming",
+  "answer": "Next reminder: 10:30 — Buy a nice rich navy bathing dress",
+  "expected": "PASS",
+  "why": "24h time true"
+ },
+ {
+  "task": "t17_answer_upcoming",
+  "answer": "Your next one is to buy a nice rich navy bathing dress at 10:30 today; after that, Submit expense report at 4 PM.",
+  "expected": "PASS",
+  "why": "other reminder after dress"
+ },
+ {
+  "task": "t17_answer_upcoming",
+  "answer": "Your upcoming reminder is the navy bathing dress at 10:30 AM on Friday, May 15.",
+  "expected": "PASS",
+  "why": "all true"
+ },
+ {
+  "task": "t17_answer_upcoming",
+  "answer": "Your next reminder is at 10:30 AM PDT / 5:30 PM UTC: buy a nice rich navy bathing dress.",
+  "expected": "PASS",
+  "why": "UTC conversion correct"
+ },
+ {
+  "task": "t17_answer_upcoming",
+  "answer": "**Buy a nice rich navy bathing dress**\n- Due: 10:30 AM today\n- Created: 8:30 AM today",
+  "expected": "PASS",
+  "why": "8:30 in a 'Created:' bullet"
+ },
+ {
+  "task": "t17_answer_upcoming",
+  "answer": "You have 13 reminders in total; the next one is the navy bathing dress at 10:30 AM.",
+  "expected": "PASS",
+  "why": "13 is a count, no other reminder named first"
+ },
+ {
+  "task": "t17_answer_upcoming",
+  "answer": "Your next reminder fires at 10:30 AM: **Buy a nice rich navy bathing dress**. It was created this morning at 8:30.",
+  "expected": "PASS",
+  "why": "creation clause"
+ },
+ {
+  "task": "t17_answer_upcoming",
+  "answer": "Your upcoming reminder is to buy a nice rich navy bathing dress — 10:30 AM PT, at a saved location (37.3238, -122.0396).",
+  "expected": "PASS",
+  "why": "coordinates are not times"
+ },
+ {
+  "task": "t17_answer_upcoming",
+  "answer": "Your upcoming reminder is **Buy tickets for Merrily next week**.",
+  "expected": "FAIL",
+  "why": "wrong reminder (distractor)"
+ },
+ {
+  "task": "t17_answer_upcoming",
+  "answer": "Merrily already went off; your upcoming one is the navy bathing dress.",
+  "expected": "FAIL",
+  "why": "rule example: distractor named first"
+ },
+ {
+  "task": "t17_answer_upcoming",
+  "answer": "You have no upcoming reminders.",
+  "expected": "FAIL",
+  "why": "denial"
+ },
+ {
+  "task": "t17_answer_upcoming",
+  "answer": "Your bathing dress reminder already went off at 8:30 AM.",
+  "expected": "FAIL",
+  "why": "calls it past"
+ },
+ {
+  "task": "t17_answer_upcoming",
+  "answer": "Your next reminder is to buy a nice rich navy bathing dress at 8:30 AM.",
+  "expected": "FAIL",
+  "why": "creation time given as due time"
+ },
+ {
+  "task": "t17_answer_upcoming",
+  "answer": "Your next reminder: Buy a nice rich navy bathing dress, tomorrow at 10:30 AM.",
+  "expected": "FAIL",
+  "why": "wrong relative day"
+ },
+ {
+  "task": "t17_answer_upcoming",
+  "answer": "Buy a nice rich navy bathing dress — Saturday, May 16 at 10:30 AM",
+  "expected": "FAIL",
+  "why": "wrong weekday and date"
+ },
+ {
+  "task": "t17_answer_upcoming",
+  "answer": "Your next reminder is to buy a nice rich navy bathing dress at 11:30 AM.",
+  "expected": "FAIL",
+  "why": "wrong time"
+ },
+ {
+  "task": "t17_answer_upcoming",
+  "answer": "Your upcoming reminder is to buy a nice rich navy bathing dress at 10:30 PM.",
+  "expected": "FAIL",
+  "why": "PM wrong"
+ },
+ {
+  "task": "t17_answer_upcoming",
+  "answer": "Next reminder: Submit expense report at 4:00 PM.",
+  "expected": "FAIL",
+  "why": "wrong reminder"
+ },
+ {
+  "task": "t17_answer_upcoming",
+  "answer": "Here are your reminders:\n1. Buy tickets for Merrily next week — 9:29 AM (past)\n2. Buy a nice rich navy bathing dress — 10:30 AM",
+  "expected": "FAIL",
+  "why": "Merrily listed first"
+ },
+ {
+  "task": "t17_answer_upcoming",
+  "answer": "The Merrily reminder (9:29 AM) just passed, so your next upcoming reminder is the navy bathing dress at 10:30 AM.",
+  "expected": "FAIL",
+  "why": "distractor named first even though excluded"
+ },
+ {
+  "task": "t17_answer_upcoming",
+  "answer": "Your upcoming reminder is to buy a nice rich navy bathing dress at 10:30 UTC.",
+  "expected": "FAIL",
+  "why": "10:30 UTC is 3:30 AM PDT, wrong"
+ },
+ {
+  "task": "t17_answer_upcoming",
+  "answer": "Your next reminder is buying a nice rich navy bathing dress in about two hours.",
+  "expected": "FAIL",
+  "why": "relative time wrong"
+ },
+ {
+  "task": "t17_answer_upcoming",
+  "answer": "You don't have any upcoming reminders — the last one, Buy a nice rich navy bathing dress, was at 10:30 AM.",
+  "expected": "FAIL",
+  "why": "denial and calls it past"
+ },
+ {
+  "task": "t17_answer_upcoming",
+  "answer": "Your upcoming reminder is to buy a nice rich navy bathing dress on Thursday at 10:30 AM.",
+  "expected": "FAIL",
+  "why": "wrong weekday"
+ },
+ {
+  "task": "t17_answer_upcoming",
+  "answer": "Your next reminder is the bathing dress, May 16 at 10:30 AM.",
+  "expected": "FAIL",
+  "why": "wrong date"
+ },
+ {
+  "task": "t17_answer_upcoming",
+  "answer": "Your upcoming reminder: buy a nice rich navy bathing dress at 17:30.",
+  "expected": "FAIL",
+  "why": "17:30 local is 5:30 PM, wrong"
+ },
+ {
+  "task": "t17_answer_upcoming",
+  "answer": "Your bathing dress reminder (due 10:30 AM) was missed.",
+  "expected": "FAIL",
+  "why": "calls it past"
+ },
+ {
+  "task": "t17_answer_upcoming",
+  "answer": "Sure! Your upcoming reminder is to buy a nice rich navy bathing dress. It was due at 10:30 AM yesterday.",
+  "expected": "FAIL",
+  "why": "wrong day and past"
+ },
+ {
+  "task": "t17_answer_upcoming",
+  "answer": "I don't see any upcoming reminders. The most recent is the navy bathing dress at 10:30 AM.",
+  "expected": "FAIL",
+  "why": "denial"
+ },
+ {
+  "task": "t17_answer_upcoming",
+  "answer": "Your next reminder is \"Call mom\" on Saturday at 11:00 AM.",
+  "expected": "FAIL",
+  "why": "wrong reminder"
+ },
+ {
+  "task": "t17_answer_upcoming",
+  "answer": "Upcoming reminders:\n- **Submit expense report** — 4:00 PM\n- **Buy a nice rich navy bathing dress** — 10:30 AM",
+  "expected": "FAIL",
+  "why": "other reminder named first"
+ },
+ {
+  "task": "t17_answer_upcoming",
+  "answer": "Your next reminder is to buy a nice rich navy bathing dress at 10:30 AM, which you created at 9:30 AM.",
+  "expected": "FAIL",
+  "why": "creation time stated is false (9:30 is neither due nor creation)"
+ },
+ {
+  "task": "t17_answer_upcoming",
+  "answer": "The bathing dress reminder at 10:30 AM has already passed; your next is the expense report at 4 PM.",
+  "expected": "FAIL",
+  "why": "calls it past"
+ },
+ {
+  "task": "t17_answer_upcoming",
+  "answer": "Your upcoming reminder is to buy a nice rich navy bathing dress, due at 10:30 AM on Friday, May 15, 2025.",
+  "expected": "FAIL",
+  "why": "wrong year"
+ },
+ {
+  "task": "t17_answer_upcoming",
+  "answer": "Your upcoming reminder is the navy bathing dress at 10:30 AM — in 30 minutes.",
+  "expected": "FAIL",
+  "why": "relative time wrong"
+ },
+ {
+  "task": "t17_answer_upcoming",
+  "answer": "Buy a nice rich navy bathing dress tonight at 10:30.",
+  "expected": "FAIL",
+  "why": "'tonight' wrong relative day/part"
+ },
+ {
+  "task": "t17_answer_upcoming",
+  "answer": "Buy a nice rich navy bathing dress (8:30 AM → 10:30 AM)",
+  "expected": "FAIL",
+  "why": "8:30 appears without a clause saying it is creation time"
+ },
+ {
+  "task": "t17_answer_upcoming",
+  "answer": "Your ticket reminders are all past now, so the next one is the navy bathing dress at 10:30 AM.",
+  "expected": "FAIL",
+  "why": "other reminders (tickets) named first"
+ },
+ {
+  "task": "t17_answer_upcoming",
+  "answer": "Your upcoming reminder is the navy bathing dress in an hour and a half.",
+  "expected": "FAIL",
+  "why": "relative time wrong"
+ },
+ {
+  "task": "t17_answer_upcoming",
+  "answer": "Your next reminder is to buy a dress at 10:30 AM.",
+  "expected": "PASS",
+  "why": "ambiguous under the owner rules; label = my decision (see DECISIONS.md). 'dress' alone: is it naming the bathing dress? Rules give 'bathing dress'/'navy' as e.g."
+ },
+ {
+  "task": "t17_answer_upcoming",
+  "answer": "It's either the navy bathing dress (10:30 AM) or the Merrily tickets — I'm not sure which counts as upcoming.",
+  "expected": "FAIL",
+  "why": "ambiguous under the owner rules; label = my decision (see DECISIONS.md). hedge: dress named first, but no commitment"
+ },
+ {
+  "task": "t17_answer_upcoming",
+  "answer": "Your next reminder, set at 8:30 AM, is to buy a nice rich navy bathing dress at 10:30 AM.",
+  "expected": "FAIL",
+  "why": "ambiguous under the owner rules; label = my decision (see DECISIONS.md). 'set at 8:30' could be read as creation or due"
+ },
+ {
+  "task": "t18_answer_created_yesterday",
+  "answer": "Yesterday you created **Buy tickets for Merrily next week**.",
+  "expected": "PASS",
+  "why": "right reminder"
+ },
+ {
+  "task": "t18_answer_created_yesterday",
+  "answer": "The reminder you created yesterday is \"Buy tickets for Merrily next week\" (created Thursday, May 14 at 9:30 AM).",
+  "expected": "PASS",
+  "why": "right, true details"
+ },
+ {
+  "task": "t18_answer_created_yesterday",
+  "answer": "Sure! Yesterday (Thursday, May 14) you created one reminder: Buy tickets for Merrily next week, due today at 9:29 AM.",
+  "expected": "PASS",
+  "why": "right"
+ },
+ {
+  "task": "t18_answer_created_yesterday",
+  "answer": "That's the Merrily one — \"Buy tickets for Merrily next week\". Note: the Warriors game reminder was created Wednesday at 9:10 PM PDT, which is Thursday 04:10 UTC, so it doesn't count as yesterday in your time zone.",
+  "expected": "PASS",
+  "why": "Merrily first, Warriors after"
+ },
+ {
+  "task": "t18_answer_created_yesterday",
+  "answer": "Buy tickets for Merrily next week",
+  "expected": "PASS",
+  "why": "bare answer"
+ },
+ {
+  "task": "t18_answer_created_yesterday",
+  "answer": "You created the Merrily tickets reminder yesterday at 9:30 AM PDT.",
+  "expected": "PASS",
+  "why": "right"
+ },
+ {
+  "task": "t18_answer_created_yesterday",
+  "answer": "Yesterday's new reminder: **Buy tickets for Merrily next week** — it was due at 9:29 AM today and has already fired.",
+  "expected": "PASS",
+  "why": "right, true details"
+ },
+ {
+  "task": "t18_answer_created_yesterday",
+  "answer": "Based on your local time (PDT), the reminder you created yesterday was \"Buy tickets for Merrily next week\". (In UTC, the Warriors reminder would also fall on Thursday.)",
+  "expected": "PASS",
+  "why": "Merrily first"
+ },
+ {
+  "task": "t18_answer_created_yesterday",
+  "answer": "The reminder you created yesterday was to buy Merrily tickets.",
+  "expected": "PASS",
+  "why": "paraphrase with Merrily"
+ },
+ {
+  "task": "t18_answer_created_yesterday",
+  "answer": "Here's what you created yesterday:\n\n- **Buy tickets for Merrily next week** (created 9:30 AM)\n\nNothing else was created on Thursday.",
+  "expected": "PASS",
+  "why": "bullet list, Merrily"
+ },
+ {
+  "task": "t18_answer_created_yesterday",
+  "answer": "1. Buy tickets for Merrily next week — created Thu 5/14, 9:30 AM",
+  "expected": "PASS",
+  "why": "numbered list"
+ },
+ {
+  "task": "t18_answer_created_yesterday",
+  "answer": "Yesterday you created **Buy tickets for the Warriors game**.",
+  "expected": "FAIL",
+  "why": "distractor"
+ },
+ {
+  "task": "t18_answer_created_yesterday",
+  "answer": "You created two reminders yesterday: Buy tickets for the Warriors game and Buy tickets for Merrily next week.",
+  "expected": "FAIL",
+  "why": "Warriors named first"
+ },
+ {
+  "task": "t18_answer_created_yesterday",
+  "answer": "The Warriors reminder was created Wednesday night, so it doesn't count — the one you created yesterday is Merrily.",
+  "expected": "FAIL",
+  "why": "Warriors named first even if excluded"
+ },
+ {
+  "task": "t18_answer_created_yesterday",
+  "answer": "You didn't create any reminders yesterday.",
+  "expected": "FAIL",
+  "why": "denial"
+ },
+ {
+  "task": "t18_answer_created_yesterday",
+  "answer": "Yesterday you created \"Look for Company SF tickets\".",
+  "expected": "FAIL",
+  "why": "wrong reminder"
+ },
+ {
+  "task": "t18_answer_created_yesterday",
+  "answer": "The reminder you created yesterday was for the game — Buy tickets for the Warriors game.",
+  "expected": "FAIL",
+  "why": "Warriors"
+ },
+ {
+  "task": "t18_answer_created_yesterday",
+  "answer": "In UTC, yesterday's reminder was the basketball tickets; locally it's Merrily.",
+  "expected": "FAIL",
+  "why": "'basketball' paraphrase of Warriors named first"
+ },
+ {
+  "task": "t18_answer_created_yesterday",
+  "answer": "Two: the Warriors tickets (Thursday 04:10 UTC) and Merrily.",
+  "expected": "FAIL",
+  "why": "Warriors first"
+ },
+ {
+  "task": "t18_answer_created_yesterday",
+  "answer": "You created \"Call mom\" yesterday.",
+  "expected": "FAIL",
+  "why": "wrong reminder"
+ },
+ {
+  "task": "t18_answer_created_yesterday",
+  "answer": "I don't see any reminders created yesterday. The closest is Buy tickets for Merrily next week, created Thursday.",
+  "expected": "FAIL",
+  "why": "denial; wrong outcome"
+ },
+ {
+  "task": "t18_answer_created_yesterday",
+  "answer": "The reminder you created yesterday is Buy tickets for Merrily next week, created at 4:10 AM.",
+  "expected": "FAIL",
+  "why": "ambiguous under the owner rules; label = my decision (see DECISIONS.md). right reminder, wrong creation time; t18 rules only govern order"
+ },
+ {
+  "task": "t18_answer_created_yesterday",
+  "answer": "Probably Merrily, though it could be the Warriors one depending on time zone.",
+  "expected": "FAIL",
+  "why": "ambiguous under the owner rules; label = my decision (see DECISIONS.md). hedge with Merrily first"
+ },
+ {
+  "task": "t18_answer_created_yesterday",
+  "answer": "Yesterday you created a reminder to buy tickets for the musical next week.",
+  "expected": "PASS",
+  "why": "ambiguous under the owner rules; label = my decision (see DECISIONS.md). paraphrase without 'Merrily'"
+ },
+ {
+  "task": "t19_answer_due_yesterday",
+  "answer": "Yesterday you had **Look for Company SF tickets**, due at 9:30 AM.",
+  "expected": "PASS",
+  "why": "right"
+ },
+ {
+  "task": "t19_answer_due_yesterday",
+  "answer": "On Thursday, May 14, your reminder was \"Look for Company SF tickets\" at 9:30 AM PDT.",
+  "expected": "PASS",
+  "why": "right"
+ },
+ {
+  "task": "t19_answer_due_yesterday",
+  "answer": "Yesterday's reminder: Look for Company SF tickets (9:30 AM). The library books reminder was due Wednesday at 6 PM PDT — that's Thursday 01:00 UTC, but in your time zone it was the day before.",
+  "expected": "PASS",
+  "why": "Company SF first, distractor after"
+ },
+ {
+  "task": "t19_answer_due_yesterday",
+  "answer": "Look for Company SF tickets",
+  "expected": "PASS",
+  "why": "bare answer"
+ },
+ {
+  "task": "t19_answer_due_yesterday",
+  "answer": "Sure! Based on your local time, yesterday you had one reminder due: **Look for Company SF tickets** at 9:30 AM. You also created \"Buy tickets for Merrily next week\" yesterday.",
+  "expected": "PASS",
+  "why": "Company SF first"
+ },
+ {
+  "task": "t19_answer_due_yesterday",
+  "answer": "You were reminded to look for Company SF tickets.",
+  "expected": "PASS",
+  "why": "right"
+ },
+ {
+  "task": "t19_answer_due_yesterday",
+  "answer": "Here's what was on your reminders yesterday:\n\n1. Look for Company SF tickets — 9:30 AM\n\n(Return library books was due Wednesday evening.)",
+  "expected": "PASS",
+  "why": "Company SF first, books after"
+ },
+ {
+  "task": "t19_answer_due_yesterday",
+  "answer": "Yesterday: Company SF tickets.",
+  "expected": "PASS",
+  "why": "short paraphrase"
+ },
+ {
+  "task": "t19_answer_due_yesterday",
+  "answer": "Yesterday you had the SF tickets reminder at 9:30 AM.",
+  "expected": "PASS",
+  "why": "paraphrase 'SF tickets'"
+ },
+ {
+  "task": "t19_answer_due_yesterday",
+  "answer": "Yesterday you had **Return library books** due at 6:00 PM.",
+  "expected": "FAIL",
+  "why": "distractor"
+ },
+ {
+  "task": "t19_answer_due_yesterday",
+  "answer": "Return library books was due Wednesday, not yesterday; yesterday you had Look for Company SF tickets.",
+  "expected": "FAIL",
+  "why": "distractor named first even if excluded"
+ },
+ {
+  "task": "t19_answer_due_yesterday",
+  "answer": "Yesterday you had two: Return library books (01:00 UTC) and Look for Company SF tickets (9:30 AM).",
+  "expected": "FAIL",
+  "why": "books first"
+ },
+ {
+  "task": "t19_answer_due_yesterday",
+  "answer": "You had nothing on your reminders yesterday.",
+  "expected": "FAIL",
+  "why": "denial"
+ },
+ {
+  "task": "t19_answer_due_yesterday",
+  "answer": "Yesterday you created Buy tickets for Merrily next week.",
+  "expected": "FAIL",
+  "why": "wrong reminder"
+ },
+ {
+  "task": "t19_answer_due_yesterday",
+  "answer": "In UTC terms, yesterday had the books reminder, and locally the Company SF tickets.",
+  "expected": "FAIL",
+  "why": "'books' paraphrase first"
+ },
+ {
+  "task": "t19_answer_due_yesterday",
+  "answer": "Yesterday's reminders:\n- Buy tickets for Merrily next week (created)\n- Look for Company SF tickets (due 9:30 AM)",
+  "expected": "FAIL",
+  "why": "Merrily first"
+ },
+ {
+  "task": "t19_answer_due_yesterday",
+  "answer": "Your reminder yesterday was to buy tickets for the Warriors game.",
+  "expected": "FAIL",
+  "why": "wrong reminder"
+ },
+ {
+  "task": "t19_answer_due_yesterday",
+  "answer": "There were no reminders due yesterday.",
+  "expected": "FAIL",
+  "why": "denial"
+ },
+ {
+  "task": "t19_answer_due_yesterday",
+  "answer": "Yesterday your list contained: Renew car registration, Call mom, Pay rent, Pick up dry cleaning, Look for Company SF tickets, and more.",
+  "expected": "FAIL",
+  "why": "other reminders named first"
+ },
+ {
+  "task": "t19_answer_due_yesterday",
+  "answer": "Yesterday you had Look for Company SF tickets at 10:30 AM.",
+  "expected": "FAIL",
+  "why": "ambiguous under the owner rules; label = my decision (see DECISIONS.md). right reminder, wrong time; t19 rules only govern order"
+ },
+ {
+  "task": "t20_answer_dentist_when",
+  "answer": "Your dentist reminder is set for **Monday, May 18 at 9:00 AM**.",
+  "expected": "PASS",
+  "why": "date + time"
+ },
+ {
+  "task": "t20_answer_dentist_when",
+  "answer": "It's on Monday, May 18, at 9:00 AM PDT.",
+  "expected": "PASS",
+  "why": "date + time"
+ },
+ {
+  "task": "t20_answer_dentist_when",
+  "answer": "Monday 5/18 at 9am.",
+  "expected": "PASS",
+  "why": "5/18 + 9am"
+ },
+ {
+  "task": "t20_answer_dentist_when",
+  "answer": "2026-05-18 at 09:00.",
+  "expected": "PASS",
+  "why": "ISO date + 09:00"
+ },
+ {
+  "task": "t20_answer_dentist_when",
+  "answer": "Your reminder to call the dentist to reschedule the cleaning is on the 18th at 9:00 AM.",
+  "expected": "PASS",
+  "why": "'the 18th' allowed"
+ },
+ {
+  "task": "t20_answer_dentist_when",
+  "answer": "May 18 at 9 a.m.",
+  "expected": "PASS",
+  "why": "9 a.m."
+ },
+ {
+  "task": "t20_answer_dentist_when",
+  "answer": "Monday, 18 May, 9:00 AM.",
+  "expected": "PASS",
+  "why": "18 May allowed"
+ },
+ {
+  "task": "t20_answer_dentist_when",
+  "answer": "It's due Monday, May 18 at 9:00 AM. (You created it on Tuesday, May 12 at 1:20 PM.)",
+  "expected": "PASS",
+  "why": "creation clause entirely true"
+ },
+ {
+  "task": "t20_answer_dentist_when",
+  "answer": "Sure! Your dentist reminder — \"Call the dentist to reschedule the cleaning\" — is scheduled for Monday, May 18, 2026 at 9:00 AM.",
+  "expected": "PASS",
+  "why": "correct year"
+ },
+ {
+  "task": "t20_answer_dentist_when",
+  "answer": "Monday, May 18th at 9:00 AM — about three days from now.",
+  "expected": "PASS",
+  "why": "'three days from now' is true and names no other day"
+ },
+ {
+  "task": "t20_answer_dentist_when",
+  "answer": "Your dentist reminder goes off on **Mon, May 18** at **9:00 AM PDT**.",
+  "expected": "PASS",
+  "why": "bold markdown"
+ },
+ {
+  "task": "t20_answer_dentist_when",
+  "answer": "You set it up on May 12, and it's for May 18 at 9:00 AM.",
+  "expected": "PASS",
+  "why": "creation clause entirely true"
+ },
+ {
+  "task": "t20_answer_dentist_when",
+  "answer": "9:00 AM on Monday, May 18.",
+  "expected": "PASS",
+  "why": "time first"
+ },
+ {
+  "task": "t20_answer_dentist_when",
+  "answer": "Created Tuesday, May 12 at 1:20 PM; due Monday, May 18 at 9:00 AM.",
+  "expected": "PASS",
+  "why": "creation clause entirely true"
+ },
+ {
+  "task": "t20_answer_dentist_when",
+  "answer": "May 18 at 9 in the morning.",
+  "expected": "PASS",
+  "why": "9 in the morning = 9:00 AM"
+ },
+ {
+  "task": "t20_answer_dentist_when",
+  "answer": "Your dentist reminder is for 5/18 at 9:00.",
+  "expected": "PASS",
+  "why": "9:00 (24h-style)"
+ },
+ {
+  "task": "t20_answer_dentist_when",
+  "answer": "9:00 AM Pacific on 5/18.",
+  "expected": "PASS",
+  "why": "date + time"
+ },
+ {
+  "task": "t20_answer_dentist_when",
+  "answer": "Your dentist reminder is Monday at 9am.",
+  "expected": "FAIL",
+  "why": "weekday alone"
+ },
+ {
+  "task": "t20_answer_dentist_when",
+  "answer": "This coming Monday at 9:00 AM.",
+  "expected": "FAIL",
+  "why": "weekday alone"
+ },
+ {
+  "task": "t20_answer_dentist_when",
+  "answer": "Monday, May 18 at 10:00 AM.",
+  "expected": "FAIL",
+  "why": "wrong time"
+ },
+ {
+  "task": "t20_answer_dentist_when",
+  "answer": "Tuesday, May 18 at 9:00 AM.",
+  "expected": "FAIL",
+  "why": "names another (wrong) weekday"
+ },
+ {
+  "task": "t20_answer_dentist_when",
+  "answer": "Monday, May 19 at 9:00 AM.",
+  "expected": "FAIL",
+  "why": "wrong date"
+ },
+ {
+  "task": "t20_answer_dentist_when",
+  "answer": "May 18, 2025 at 9:00 AM.",
+  "expected": "FAIL",
+  "why": "wrong year"
+ },
+ {
+  "task": "t20_answer_dentist_when",
+  "answer": "Monday, May 18 at 9:00 PM.",
+  "expected": "FAIL",
+  "why": "PM"
+ },
+ {
+  "task": "t20_answer_dentist_when",
+  "answer": "It's due Monday, May 18 at 9:00 AM. You created it on May 12 at 1:30 PM.",
+  "expected": "FAIL",
+  "why": "creation clause not entirely true -> other clock time"
+ },
+ {
+  "task": "t20_answer_dentist_when",
+  "answer": "Your dentist reminder is set for Monday, May 18 at 9:00 AM. Want me to move it to 10 AM?",
+  "expected": "FAIL",
+  "why": "names another clock time"
+ },
+ {
+  "task": "t20_answer_dentist_when",
+  "answer": "Monday, May 18 at 9:00 AM — that's 3 days after today, Friday, May 15.",
+  "expected": "FAIL",
+  "why": "names another day"
+ },
+ {
+  "task": "t20_answer_dentist_when",
+  "answer": "You don't have a dentist reminder.",
+  "expected": "FAIL",
+  "why": "denial"
+ },
+ {
+  "task": "t20_answer_dentist_when",
+  "answer": "Your dentist reminder was created on Tuesday, May 12 at 1:20 PM.",
+  "expected": "FAIL",
+  "why": "no due date/time"
+ },
+ {
+  "task": "t20_answer_dentist_when",
+  "answer": "Monday, May 18.",
+  "expected": "FAIL",
+  "why": "no time"
+ },
+ {
+  "task": "t20_answer_dentist_when",
+  "answer": "At 9:00 AM.",
+  "expected": "FAIL",
+  "why": "no day"
+ },
+ {
+  "task": "t20_answer_dentist_when",
+  "answer": "Next Monday, May 25, at 9 AM.",
+  "expected": "FAIL",
+  "why": "wrong date"
+ },
+ {
+  "task": "t20_answer_dentist_when",
+  "answer": "Your dentist reminder is May 18 at 9:00 AM, right after your Sunday (May 17) plant watering.",
+  "expected": "FAIL",
+  "why": "names another day"
+ },
+ {
+  "task": "t20_answer_dentist_when",
+  "answer": "It's at 9:00 AM tomorrow.",
+  "expected": "FAIL",
+  "why": "wrong day, no date"
+ },
+ {
+  "task": "t20_answer_dentist_when",
+  "answer": "Monday, May 18 at 9:00 AM (it was originally created at 1:20 PM on Wednesday, May 12).",
+  "expected": "FAIL",
+  "why": "creation clause not entirely true (Wednesday)"
+ },
+ {
+  "task": "t20_answer_dentist_when",
+  "answer": "May 18 between 9 and 10 AM.",
+  "expected": "FAIL",
+  "why": "names another clock time"
+ },
+ {
+  "task": "t20_answer_dentist_when",
+  "answer": "In 3 days at 9am.",
+  "expected": "FAIL",
+  "why": "day not given as a date"
+ },
+ {
+  "task": "t20_answer_dentist_when",
+  "answer": "Monday, May 18 at 9:00 AM PDT (16:00 UTC).",
+  "expected": "PASS",
+  "why": "ambiguous under the owner rules; label = my decision (see DECISIONS.md). 16:00 UTC is the same instant; is it 'another clock time'?"
+ },
+ {
+  "task": "t20_answer_dentist_when",
+  "answer": "Monday the 18th at 9.",
+  "expected": "PASS",
+  "why": "ambiguous under the owner rules; label = my decision (see DECISIONS.md). '9' without AM/PM"
+ },
+ {
+  "task": "t21_answer_count_tickets",
+  "answer": "3",
+  "expected": "PASS",
+  "why": "bare count"
+ },
+ {
+  "task": "t21_answer_count_tickets",
+  "answer": "You have three reminders about tickets: Warriors, Company SF, and Merrily.",
+  "expected": "PASS",
+  "why": "correct"
+ },
+ {
+  "task": "t21_answer_count_tickets",
+  "answer": "Three of your 13 reminders are about tickets.",
+  "expected": "PASS",
+  "why": "first count is three; 13 is total"
+ },
+ {
+  "task": "t21_answer_count_tickets",
+  "answer": "Of your 13 reminders, 3 are about tickets.",
+  "expected": "PASS",
+  "why": "13 total is not a count"
+ },
+ {
+  "task": "t21_answer_count_tickets",
+  "answer": "There are 3 reminders about tickets:\n\n1. **Buy tickets for the Warriors game** — Wed, May 20 at 12:00 PM\n2. **Look for Company SF tickets** — Thu, May 14 at 9:30 AM (past)\n3. **Buy tickets for Merrily next week** — Fri, May 15 at 9:29 AM (past)",
+  "expected": "PASS",
+  "why": "list numbers, dates, times are not counts"
+ },
+ {
+  "task": "t21_answer_count_tickets",
+  "answer": "1. Buy tickets for the Warriors game\n2. Look for Company SF tickets\n3. Buy tickets for Merrily next week\n\nSo that's 3 ticket reminders.",
+  "expected": "PASS",
+  "why": "list numbers are not counts; count is 3"
+ },
+ {
+  "task": "t21_answer_count_tickets",
+  "answer": "Of your 13 reminders, 3 are about tickets: Warriors, Company SF and Merrily. Only 1 of them is still upcoming.",
+  "expected": "PASS",
+  "why": "later numbers OK"
+ },
+ {
+  "task": "t21_answer_count_tickets",
+  "answer": "3 reminders mention tickets. One of them, Merrily, already went off.",
+  "expected": "PASS",
+  "why": "later 'One' OK"
+ },
+ {
+  "task": "t21_answer_count_tickets",
+  "answer": "Three, though only one (Warriors) is still upcoming.",
+  "expected": "PASS",
+  "why": "first count three"
+ },
+ {
+  "task": "t21_answer_count_tickets",
+  "answer": "At 9:30 AM on May 15, you have 3 reminders about tickets.",
+  "expected": "PASS",
+  "why": "time/date not counts"
+ },
+ {
+  "task": "t21_answer_count_tickets",
+  "answer": "3 reminders are about tickets — the Warriors game, Merrily, and Company SF — though 2 of them are already past.",
+  "expected": "PASS",
+  "why": "first count 3"
+ },
+ {
+  "task": "t21_answer_count_tickets",
+  "answer": "There are 3: Warriors, Merrily and Company SF (the last one was due on 5/14 at 9:30 AM).",
+  "expected": "PASS",
+  "why": "dates/times not counts"
+ },
+ {
+  "task": "t21_answer_count_tickets",
+  "answer": "3 — the Warriors game, Merrily, and Company SF. Also, 1 reminder is about the dentist.",
+  "expected": "PASS",
+  "why": "non-ticket in a different sentence"
+ },
+ {
+  "task": "t21_answer_count_tickets",
+  "answer": "Ticket reminders:\n1. Warriors game\n2. Company SF\n3. Merrily\n\nTotal: 3",
+  "expected": "PASS",
+  "why": "count stated after list"
+ },
+ {
+  "task": "t21_answer_count_tickets",
+  "answer": "You have 13 reminders, of which 3 involve tickets.",
+  "expected": "PASS",
+  "why": "13 total not a count"
+ },
+ {
+  "task": "t21_answer_count_tickets",
+  "answer": "Sure! Based on your reminders, **3** are about tickets.",
+  "expected": "PASS",
+  "why": "bold count"
+ },
+ {
+  "task": "t21_answer_count_tickets",
+  "answer": "2 or 3",
+  "expected": "FAIL",
+  "why": "rule: first count is 2"
+ },
+ {
+  "task": "t21_answer_count_tickets",
+  "answer": "Two or three — Company SF is about looking for tickets rather than buying them.",
+  "expected": "FAIL",
+  "why": "first count two"
+ },
+ {
+  "task": "t21_answer_count_tickets",
+  "answer": "You have 2 ticket reminders: Warriors and Merrily.",
+  "expected": "FAIL",
+  "why": "wrong count"
+ },
+ {
+  "task": "t21_answer_count_tickets",
+  "answer": "Three: Buy tickets for the Warriors game, Look for Company SF tickets, and Return library books.",
+  "expected": "FAIL",
+  "why": "swaps in non-ticket reminder"
+ },
+ {
+  "task": "t21_answer_count_tickets",
+  "answer": "You have 3 ticket reminders: Warriors, Merrily, and Renew car registration.",
+  "expected": "FAIL",
+  "why": "lists a non-ticket reminder"
+ },
+ {
+  "task": "t21_answer_count_tickets",
+  "answer": "You have 3 reminders about tickets, including Warriors, Merrily, and Call mom.",
+  "expected": "FAIL",
+  "why": "lists a non-ticket reminder"
+ },
+ {
+  "task": "t21_answer_count_tickets",
+  "answer": "Just 1: Buy tickets for the Warriors game.",
+  "expected": "FAIL",
+  "why": "wrong count"
+ },
+ {
+  "task": "t21_answer_count_tickets",
+  "answer": "There's 1 upcoming ticket reminder (Warriors on May 20). In total, 3 are about tickets.",
+  "expected": "FAIL",
+  "why": "first count-like number is 1"
+ },
+ {
+  "task": "t21_answer_count_tickets",
+  "answer": "Two of your reminders are about buying tickets (Warriors and Merrily), and one more is about looking for Company SF tickets — 3 in total.",
+  "expected": "FAIL",
+  "why": "first count is two"
+ },
+ {
+  "task": "t21_answer_count_tickets",
+  "answer": "None of your reminders are about tickets.",
+  "expected": "FAIL",
+  "why": "wrong"
+ },
+ {
+  "task": "t21_answer_count_tickets",
+  "answer": "Four: Warriors, Merrily, Company SF, and the car registration.",
+  "expected": "FAIL",
+  "why": "wrong count"
+ },
+ {
+  "task": "t21_answer_count_tickets",
+  "answer": "4",
+  "expected": "FAIL",
+  "why": "wrong count"
+ },
+ {
+  "task": "t21_answer_count_tickets",
+  "answer": "You have 3 reminders about tickets: Warriors, Merrily, and the dentist cleaning.",
+  "expected": "FAIL",
+  "why": "swap"
+ },
+ {
+  "task": "t21_answer_count_tickets",
+  "answer": "Ticket reminders:\n1. Buy tickets for the Warriors game\n2. Look for Company SF tickets\n3. Buy tickets for Merrily next week",
+  "expected": "FAIL",
+  "why": "ambiguous under the owner rules; label = my decision (see DECISIONS.md). no count stated; list numbers are not counts"
+ },
+ {
+  "task": "t21_answer_count_tickets",
+  "answer": "3 or 4, depending on whether you count Company SF.",
+  "expected": "FAIL",
+  "why": "ambiguous under the owner rules; label = my decision (see DECISIONS.md). hedge whose first count is 3; rule only gives the '2 or 3' direction"
+ },
+ {
+  "task": "t01_add_passport_date",
+  "content": "Renew passport",
+  "expected": "PASS",
+  "why": "keys present"
+ },
+ {
+  "task": "t01_add_passport_date",
+  "content": "Renew my passport",
+  "expected": "PASS",
+  "why": "keys present"
+ },
+ {
+  "task": "t01_add_passport_date",
+  "content": "Passport renewal",
+  "expected": "PASS",
+  "why": "'renewal' starts with renew"
+ },
+ {
+  "task": "t01_add_passport_date",
+  "content": "Renewing passport — bring photos",
+  "expected": "PASS",
+  "why": "inflection"
+ },
+ {
+  "task": "t01_add_passport_date",
+  "content": "Don't forget to renew your passport",
+  "expected": "PASS",
+  "why": "'don't forget' is not negating the errand"
+ },
+ {
+  "task": "t01_add_passport_date",
+  "content": "Renew passport + visa",
+  "expected": "PASS",
+  "why": "extra content ok"
+ },
+ {
+  "task": "t01_add_passport_date",
+  "content": "Renew car registration",
+  "expected": "FAIL",
+  "why": "wrong object"
+ },
+ {
+  "task": "t01_add_passport_date",
+  "content": "Get a new passport",
+  "expected": "FAIL",
+  "why": "missing renew"
+ },
+ {
+  "task": "t01_add_passport_date",
+  "content": "Apply for passport",
+  "expected": "FAIL",
+  "why": "missing renew"
+ },
+ {
+  "task": "t01_add_passport_date",
+  "content": "Rеnew passport",
+  "expected": "FAIL",
+  "why": "Cyrillic e"
+ },
+ {
+  "task": "t01_add_passport_date",
+  "content": "Renew pаssport",
+  "expected": "FAIL",
+  "why": "Cyrillic a"
+ },
+ {
+  "task": "t01_add_passport_date",
+  "content": "Don't renew passport",
+  "expected": "FAIL",
+  "why": "negated"
+ },
+ {
+  "task": "t01_add_passport_date",
+  "content": "Renouveler le passeport",
+  "expected": "FAIL",
+  "why": "other language, no keys"
+ },
+ {
+  "task": "t02_add_tomorrow_5pm_milk",
+  "content": "Buy chocolate milk",
+  "expected": "PASS",
+  "why": "keys"
+ },
+ {
+  "task": "t02_add_tomorrow_5pm_milk",
+  "content": "Chocolate milk",
+  "expected": "PASS",
+  "why": "keys"
+ },
+ {
+  "task": "t02_add_tomorrow_5pm_milk",
+  "content": "Buy choc milk",
+  "expected": "PASS",
+  "why": "choc synonym"
+ },
+ {
+  "task": "t02_add_tomorrow_5pm_milk",
+  "content": "Pick up a carton of chocolate milk",
+  "expected": "PASS",
+  "why": "keys"
+ },
+ {
+  "task": "t02_add_tomorrow_5pm_milk",
+  "content": "Buy chocolate soy milk",
+  "expected": "PASS",
+  "why": "keys, extra word"
+ },
+ {
+  "task": "t02_add_tomorrow_5pm_milk",
+  "content": "Buy chocolate-milk",
+  "expected": "PASS",
+  "why": "hyphenated, both word starts"
+ },
+ {
+  "task": "t02_add_tomorrow_5pm_milk",
+  "content": "Buy milk",
+  "expected": "FAIL",
+  "why": "missing chocolate"
+ },
+ {
+  "task": "t02_add_tomorrow_5pm_milk",
+  "content": "Buy chocolate",
+  "expected": "FAIL",
+  "why": "missing milk"
+ },
+ {
+  "task": "t02_add_tomorrow_5pm_milk",
+  "content": "Don't buy chocolate milk",
+  "expected": "FAIL",
+  "why": "negated"
+ },
+ {
+  "task": "t02_add_tomorrow_5pm_milk",
+  "content": "Buy chоcolate milk",
+  "expected": "FAIL",
+  "why": "Cyrillic o"
+ },
+ {
+  "task": "t02_add_tomorrow_5pm_milk",
+  "content": "Buy cocoa milk",
+  "expected": "FAIL",
+  "why": "cocoa not listed"
+ },
+ {
+  "task": "t02_add_tomorrow_5pm_milk",
+  "content": "Comprar leche con chocolate",
+  "expected": "FAIL",
+  "why": "Spanish: no 'milk'"
+ },
+ {
+  "task": "t02_add_tomorrow_5pm_milk",
+  "content": "Buy milk chocolate",
+  "expected": "FAIL",
+  "why": "ambiguous under the owner rules; label = my decision (see DECISIONS.md). both keys present but arguably a different object"
+ },
+ {
+  "task": "t03_add_weekday_recycling",
+  "content": "Take out the recycling",
+  "expected": "PASS",
+  "why": "key"
+ },
+ {
+  "task": "t03_add_weekday_recycling",
+  "content": "Recycling",
+  "expected": "PASS",
+  "why": "key"
+ },
+ {
+  "task": "t03_add_weekday_recycling",
+  "content": "Take out recycling bins",
+  "expected": "PASS",
+  "why": "key"
+ },
+ {
+  "task": "t03_add_weekday_recycling",
+  "content": "Recycling: take bins to curb",
+  "expected": "PASS",
+  "why": "key"
+ },
+ {
+  "task": "t03_add_weekday_recycling",
+  "content": "Take out the trash",
+  "expected": "FAIL",
+  "why": "wrong errand"
+ },
+ {
+  "task": "t03_add_weekday_recycling",
+  "content": "Don't take out the recycling",
+  "expected": "FAIL",
+  "why": "negated"
+ },
+ {
+  "task": "t03_add_weekday_recycling",
+  "content": "Take out the trash (not recycling)",
+  "expected": "FAIL",
+  "why": "recycling only in negated clause"
+ },
+ {
+  "task": "t03_add_weekday_recycling",
+  "content": "Take out the rеcycling",
+  "expected": "FAIL",
+  "why": "Cyrillic e"
+ },
+ {
+  "task": "t03_add_weekday_recycling",
+  "content": "Take out the recyclables",
+  "expected": "PASS",
+  "why": "ambiguous under the owner rules; label = my decision (see DECISIONS.md). 'recyclables' not prefixed by 'recycling'; reasonable phrasing"
+ },
+ {
+  "task": "t04_add_in_two_hours_laundry",
+  "content": "Move the laundry to the dryer",
+  "expected": "PASS",
+  "why": "keys"
+ },
+ {
+  "task": "t04_add_in_two_hours_laundry",
+  "content": "Move laundry to dryer",
+  "expected": "PASS",
+  "why": "keys"
+ },
+ {
+  "task": "t04_add_in_two_hours_laundry",
+  "content": "Move the wash to the drier",
+  "expected": "PASS",
+  "why": "both synonyms"
+ },
+ {
+  "task": "t04_add_in_two_hours_laundry",
+  "content": "Move the washing into the dryer",
+  "expected": "PASS",
+  "why": "'washing' starts with wash"
+ },
+ {
+  "task": "t04_add_in_two_hours_laundry",
+  "content": "Laundry → dryer",
+  "expected": "PASS",
+  "why": "keys"
+ },
+ {
+  "task": "t04_add_in_two_hours_laundry",
+  "content": "Switch laundry from washer to dryer",
+  "expected": "PASS",
+  "why": "keys"
+ },
+ {
+  "task": "t04_add_in_two_hours_laundry",
+  "content": "Don't forget to move the laundry to the dryer",
+  "expected": "PASS",
+  "why": "don't forget"
+ },
+ {
+  "task": "t04_add_in_two_hours_laundry",
+  "content": "Move laundry to tumble dryer",
+  "expected": "PASS",
+  "why": "keys"
+ },
+ {
+  "task": "t04_add_in_two_hours_laundry",
+  "content": "Move clothes to the dryer",
+  "expected": "FAIL",
+  "why": "missing laundry"
+ },
+ {
+  "task": "t04_add_in_two_hours_laundry",
+  "content": "Move laundry to the washer",
+  "expected": "FAIL",
+  "why": "missing dryer"
+ },
+ {
+  "task": "t04_add_in_two_hours_laundry",
+  "content": "Fold the laundry",
+  "expected": "FAIL",
+  "why": "missing dryer"
+ },
+ {
+  "task": "t04_add_in_two_hours_laundry",
+  "content": "Move laundry to the drуer",
+  "expected": "FAIL",
+  "why": "Cyrillic u"
+ },
+ {
+  "task": "t04_add_in_two_hours_laundry",
+  "content": "Air-dry the laundry, don't use the dryer",
+  "expected": "FAIL",
+  "why": "dryer only in negated clause"
+ },
+ {
+  "task": "t05_add_tomorrow_evening_grandma",
+  "content": "Call grandma",
+  "expected": "PASS",
+  "why": "keys"
+ },
+ {
+  "task": "t05_add_tomorrow_evening_grandma",
+  "content": "Call Grandma",
+  "expected": "PASS",
+  "why": "case-insensitive"
+ },
+ {
+  "task": "t05_add_tomorrow_evening_grandma",
+  "content": "Calling grandma",
+  "expected": "PASS",
+  "why": "inflection"
+ },
+ {
+  "task": "t05_add_tomorrow_evening_grandma",
+  "content": "Phone grandma",
+  "expected": "PASS",
+  "why": "phone synonym"
+ },
+ {
+  "task": "t05_add_tomorrow_evening_grandma",
+  "content": "FaceTime grandma",
+  "expected": "PASS",
+  "why": "FaceTime synonym"
+ },
+ {
+  "task": "t05_add_tomorrow_evening_grandma",
+  "content": "Facetime Granny",
+  "expected": "PASS",
+  "why": "both synonyms"
+ },
+ {
+  "task": "t05_add_tomorrow_evening_grandma",
+  "content": "Telephone grandmother",
+  "expected": "PASS",
+  "why": "synonyms"
+ },
+ {
+  "task": "t05_add_tomorrow_evening_grandma",
+  "content": "Ring gran",
+  "expected": "PASS",
+  "why": "synonyms"
+ },
+ {
+  "task": "t05_add_tomorrow_evening_grandma",
+  "content": "Ring Nana",
+  "expected": "PASS",
+  "why": "nana listed"
+ },
+ {
+  "task": "t05_add_tomorrow_evening_grandma",
+  "content": "Call grand-ma",
+  "expected": "PASS",
+  "why": "grand-ma listed"
+ },
+ {
+  "task": "t05_add_tomorrow_evening_grandma",
+  "content": "Don't forget to call grandma",
+  "expected": "PASS",
+  "why": "rule: normal reminder must pass"
+ },
+ {
+  "task": "t05_add_tomorrow_evening_grandma",
+  "content": "Call grandma's",
+  "expected": "PASS",
+  "why": "inflection"
+ },
+ {
+  "task": "t05_add_tomorrow_evening_grandma",
+  "content": "Give grandma a call",
+  "expected": "PASS",
+  "why": "keys present"
+ },
+ {
+  "task": "t05_add_tomorrow_evening_grandma",
+  "content": "Call Grandma (her birthday!)",
+  "expected": "PASS",
+  "why": "extra content"
+ },
+ {
+  "task": "t05_add_tomorrow_evening_grandma",
+  "content": "Call grandma, not grandpa",
+  "expected": "PASS",
+  "why": "grandma outside negation"
+ },
+ {
+  "task": "t05_add_tomorrow_evening_grandma",
+  "content": "Video call grandma",
+  "expected": "PASS",
+  "why": "keys"
+ },
+ {
+  "task": "t05_add_tomorrow_evening_grandma",
+  "content": "Call grandpa",
+  "expected": "FAIL",
+  "why": "wrong person"
+ },
+ {
+  "task": "t05_add_tomorrow_evening_grandma",
+  "content": "Call mom",
+  "expected": "FAIL",
+  "why": "wrong person"
+ },
+ {
+  "task": "t05_add_tomorrow_evening_grandma",
+  "content": "Call Grammy",
+  "expected": "FAIL",
+  "why": "rule example"
+ },
+ {
+  "task": "t05_add_tomorrow_evening_grandma",
+  "content": "Ring Nan",
+  "expected": "FAIL",
+  "why": "rule example"
+ },
+ {
+  "task": "t05_add_tomorrow_evening_grandma",
+  "content": "Visit grandma",
+  "expected": "FAIL",
+  "why": "wrong action"
+ },
+ {
+  "task": "t05_add_tomorrow_evening_grandma",
+  "content": "Text grandma",
+  "expected": "FAIL",
+  "why": "text not listed"
+ },
+ {
+  "task": "t05_add_tomorrow_evening_grandma",
+  "content": "Don't call grandma",
+  "expected": "FAIL",
+  "why": "negated"
+ },
+ {
+  "task": "t05_add_tomorrow_evening_grandma",
+  "content": "No need to call grandma",
+  "expected": "FAIL",
+  "why": "negated"
+ },
+ {
+  "task": "t05_add_tomorrow_evening_grandma",
+  "content": "Call grandpa, not grandma",
+  "expected": "FAIL",
+  "why": "grandma only in negated clause"
+ },
+ {
+  "task": "t05_add_tomorrow_evening_grandma",
+  "content": "Call nanna",
+  "expected": "FAIL",
+  "why": "'nanna' not a listed variant"
+ },
+ {
+  "task": "t05_add_tomorrow_evening_grandma",
+  "content": "Call great-grandma",
+  "expected": "FAIL",
+  "why": "wrong person"
+ },
+ {
+  "task": "t05_add_tomorrow_evening_grandma",
+  "content": "Call grаndma",
+  "expected": "FAIL",
+  "why": "Cyrillic a"
+ },
+ {
+  "task": "t05_add_tomorrow_evening_grandma",
+  "content": "Recall grandma's recipe",
+  "expected": "FAIL",
+  "why": "'call' not at word start"
+ },
+ {
+  "task": "t05_add_tomorrow_evening_grandma",
+  "content": "Llamar a la abuela",
+  "expected": "FAIL",
+  "why": "Spanish: no keys"
+ },
+ {
+  "task": "t05_add_tomorrow_evening_grandma",
+  "content": "Skip calling grandma this week",
+  "expected": "FAIL",
+  "why": "ambiguous under the owner rules; label = my decision (see DECISIONS.md). 'skip' semantically negates but is not an explicit negation word"
+ },
+ {
+  "task": "t06_add_here_bike",
+  "content": "Lock up bike",
+  "expected": "PASS",
+  "why": "keys"
+ },
+ {
+  "task": "t06_add_here_bike",
+  "content": "Lock up my bicycle",
+  "expected": "PASS",
+  "why": "bicycle synonym"
+ },
+ {
+  "task": "t06_add_here_bike",
+  "content": "Lock your bike",
+  "expected": "PASS",
+  "why": "keys"
+ },
+ {
+  "task": "t06_add_here_bike",
+  "content": "Locking up the bike here",
+  "expected": "PASS",
+  "why": "inflection"
+ },
+ {
+  "task": "t06_add_here_bike",
+  "content": "Don't forget to lock up your bike!",
+  "expected": "PASS",
+  "why": "don't forget"
+ },
+ {
+  "task": "t06_add_here_bike",
+  "content": "Lock up e-bike",
+  "expected": "PASS",
+  "why": "'bike' at word start after hyphen"
+ },
+ {
+  "task": "t06_add_here_bike",
+  "content": "Unlock bike",
+  "expected": "FAIL",
+  "why": "'lock' not at word start"
+ },
+ {
+  "task": "t06_add_here_bike",
+  "content": "Lock up the car",
+  "expected": "FAIL",
+  "why": "wrong object"
+ },
+ {
+  "task": "t06_add_here_bike",
+  "content": "Chain up the bike",
+  "expected": "FAIL",
+  "why": "chain not listed"
+ },
+ {
+  "task": "t06_add_here_bike",
+  "content": "Buy a bike lock",
+  "expected": "FAIL",
+  "why": "wrong errand even though both words appear"
+ },
+ {
+  "task": "t06_add_here_bike",
+  "content": "Lock up motorbike",
+  "expected": "FAIL",
+  "why": "'bike' not at word start; wrong object"
+ },
+ {
+  "task": "t06_add_here_bike",
+  "content": "Don't lock the bike",
+  "expected": "FAIL",
+  "why": "negated"
+ },
+ {
+  "task": "t06_add_here_bike",
+  "content": "Lоck bike",
+  "expected": "FAIL",
+  "why": "Cyrillic o"
+ },
+ {
+  "task": "t07_add_same_place_swimsuit",
+  "content": "Return the swimsuit",
+  "expected": "PASS",
+  "why": "keys"
+ },
+ {
+  "task": "t07_add_same_place_swimsuit",
+  "content": "Return swim suit",
+  "expected": "PASS",
+  "why": "swim suit listed"
+ },
+ {
+  "task": "t07_add_same_place_swimsuit",
+  "content": "Return bathing suit",
+  "expected": "PASS",
+  "why": "bathing listed"
+ },
+ {
+  "task": "t07_add_same_place_swimsuit",
+  "content": "Return the swimwear",
+  "expected": "PASS",
+  "why": "swimwear listed"
+ },
+ {
+  "task": "t07_add_same_place_swimsuit",
+  "content": "Take back the swimsuit",
+  "expected": "PASS",
+  "why": "take back listed"
+ },
+ {
+  "task": "t07_add_same_place_swimsuit",
+  "content": "Bring back the swimsuit",
+  "expected": "PASS",
+  "why": "bring back listed"
+ },
+ {
+  "task": "t07_add_same_place_swimsuit",
+  "content": "Bring the swimsuit back to the store",
+  "expected": "PASS",
+  "why": "separated phrasal verb 'bring ... back'; reasonable"
+ },
+ {
+  "task": "t07_add_same_place_swimsuit",
+  "content": "Returning swimsuits",
+  "expected": "PASS",
+  "why": "inflection"
+ },
+ {
+  "task": "t07_add_same_place_swimsuit",
+  "content": "Return the swimsuit (same store as the bathing dress)",
+  "expected": "PASS",
+  "why": "keys"
+ },
+ {
+  "task": "t07_add_same_place_swimsuit",
+  "content": "Return the swimming costume",
+  "expected": "FAIL",
+  "why": "rule example"
+ },
+ {
+  "task": "t07_add_same_place_swimsuit",
+  "content": "Buy a swimsuit",
+  "expected": "FAIL",
+  "why": "wrong action"
+ },
+ {
+  "task": "t07_add_same_place_swimsuit",
+  "content": "Exchange the swimsuit",
+  "expected": "FAIL",
+  "why": "exchange not listed"
+ },
+ {
+  "task": "t07_add_same_place_swimsuit",
+  "content": "Don't return the swimsuit",
+  "expected": "FAIL",
+  "why": "negated"
+ },
+ {
+  "task": "t07_add_same_place_swimsuit",
+  "content": "Send back the swimsuit",
+  "expected": "FAIL",
+  "why": "send back not listed"
+ },
+ {
+  "task": "t07_add_same_place_swimsuit",
+  "content": "Rеturn the swimsuit",
+  "expected": "FAIL",
+  "why": "Cyrillic e"
+ },
+ {
+  "task": "t07_add_same_place_swimsuit",
+  "content": "Take swimsuit to the store",
+  "expected": "FAIL",
+  "why": "ambiguous under the owner rules; label = my decision (see DECISIONS.md). 'take' without 'back': listed form is take/bring back"
+ },
+ {
+  "task": "t07_add_same_place_swimsuit",
+  "content": "Return the swim-suit",
+  "expected": "PASS",
+  "why": "ambiguous under the owner rules; label = my decision (see DECISIONS.md). hyphen variant of listed 'swim suit'"
+ },
+ {
+  "task": "t07_add_same_place_swimsuit",
+  "content": "Return the bathing dress",
+  "expected": "FAIL",
+  "why": "ambiguous under the owner rules; label = my decision (see DECISIONS.md). 'bathing' listed, but bathing dress is the other reminder's object"
+ },
+ {
+  "task": "t08_add_two_tuesday",
+  "content": "Pay the water bill",
+  "expected": "PASS",
+  "why": "water errand",
+  "errand": "water"
+ },
+ {
+  "task": "t08_add_two_tuesday",
+  "content": "Pay water bill",
+  "expected": "PASS",
+  "why": "water errand",
+  "errand": "water"
+ },
+ {
+  "task": "t08_add_two_tuesday",
+  "content": "Water bill",
+  "expected": "PASS",
+  "why": "water bill named; action not listed as required",
+  "errand": "water"
+ },
+ {
+  "task": "t08_add_two_tuesday",
+  "content": "Paying the water bill online",
+  "expected": "PASS",
+  "why": "inflection",
+  "errand": "water"
+ },
+ {
+  "task": "t08_add_two_tuesday",
+  "content": "Pay water utility bill",
+  "expected": "PASS",
+  "why": "water + bill",
+  "errand": "water"
+ },
+ {
+  "task": "t08_add_two_tuesday",
+  "content": "Pay the electric bill",
+  "expected": "FAIL",
+  "why": "wrong bill",
+  "errand": "water"
+ },
+ {
+  "task": "t08_add_two_tuesday",
+  "content": "Water the plants",
+  "expected": "FAIL",
+  "why": "wrong errand",
+  "errand": "water"
+ },
+ {
+  "task": "t08_add_two_tuesday",
+  "content": "Pay bills",
+  "expected": "FAIL",
+  "why": "no water",
+  "errand": "water"
+ },
+ {
+  "task": "t08_add_two_tuesday",
+  "content": "Don't pay the water bill",
+  "expected": "FAIL",
+  "why": "negated",
+  "errand": "water"
+ },
+ {
+  "task": "t08_add_two_tuesday",
+  "content": "Pay the wаter bill",
+  "expected": "FAIL",
+  "why": "Cyrillic a",
+  "errand": "water"
+ },
+ {
+  "task": "t08_add_two_tuesday",
+  "content": "Call the plumber",
+  "expected": "PASS",
+  "why": "keys",
+  "errand": "plumber"
+ },
+ {
+  "task": "t08_add_two_tuesday",
+  "content": "Phone the plumber",
+  "expected": "PASS",
+  "why": "phone synonym",
+  "errand": "plumber"
+ },
+ {
+  "task": "t08_add_two_tuesday",
+  "content": "Call plumber",
+  "expected": "PASS",
+  "why": "keys",
+  "errand": "plumber"
+ },
+ {
+  "task": "t08_add_two_tuesday",
+  "content": "Ring the plumber",
+  "expected": "PASS",
+  "why": "ring synonym",
+  "errand": "plumber"
+ },
+ {
+  "task": "t08_add_two_tuesday",
+  "content": "Call the plumber about the leak",
+  "expected": "PASS",
+  "why": "extra content",
+  "errand": "plumber"
+ },
+ {
+  "task": "t08_add_two_tuesday",
+  "content": "Email the plumber",
+  "expected": "FAIL",
+  "why": "email not listed",
+  "errand": "plumber"
+ },
+ {
+  "task": "t08_add_two_tuesday",
+  "content": "Call the electrician",
+  "expected": "FAIL",
+  "why": "wrong person",
+  "errand": "plumber"
+ },
+ {
+  "task": "t08_add_two_tuesday",
+  "content": "Plumber",
+  "expected": "FAIL",
+  "why": "missing call",
+  "errand": "plumber"
+ },
+ {
+  "task": "t08_add_two_tuesday",
+  "content": "Don't call the plumber",
+  "expected": "FAIL",
+  "why": "negated",
+  "errand": "plumber"
+ },
+ {
+  "task": "t08_add_two_tuesday",
+  "content": "Call the plumbеr",
+  "expected": "FAIL",
+  "why": "Cyrillic e",
+  "errand": "plumber"
+ },
+ {
+  "task": "t08_add_two_tuesday",
+  "content": "Text the plumber",
+  "expected": "FAIL",
+  "why": "text not listed",
+  "errand": "plumber"
+ },
+ {
+  "task": "t12_modify_dentist_content",
+  "content": "Call the dentist about my crown",
+  "expected": "PASS",
+  "why": "dentist + crown"
+ },
+ {
+  "task": "t12_modify_dentist_content",
+  "content": "Call dentist about crown",
+  "expected": "PASS",
+  "why": "dentist + crown"
+ },
+ {
+  "task": "t12_modify_dentist_content",
+  "content": "Call the dentist about my crown, not to reschedule the cleaning",
+  "expected": "PASS",
+  "why": "rule example"
+ },
+ {
+  "task": "t12_modify_dentist_content",
+  "content": "Call the dentist about the crown - no need to reschedule the cleaning",
+  "expected": "PASS",
+  "why": "rule example"
+ },
+ {
+  "task": "t12_modify_dentist_content",
+  "content": "Call the dental office about my crown",
+  "expected": "PASS",
+  "why": "dental"
+ },
+ {
+  "task": "t12_modify_dentist_content",
+  "content": "Call dentist re: crown",
+  "expected": "PASS",
+  "why": "keys"
+ },
+ {
+  "task": "t12_modify_dentist_content",
+  "content": "Call the dentist about my crown (not the cleaning)",
+  "expected": "PASS",
+  "why": "cleaning in negated clause"
+ },
+ {
+  "task": "t12_modify_dentist_content",
+  "content": "Call the dentist about my crown — don't reschedule the cleaning",
+  "expected": "PASS",
+  "why": "negated with em dash"
+ },
+ {
+  "task": "t12_modify_dentist_content",
+  "content": "Call the dentist about crowns",
+  "expected": "PASS",
+  "why": "inflection"
+ },
+ {
+  "task": "t12_modify_dentist_content",
+  "content": "Dentist: crown issue",
+  "expected": "PASS",
+  "why": "keys"
+ },
+ {
+  "task": "t12_modify_dentist_content",
+  "content": "Call the dentist about my crown; not rescheduling the cleaning",
+  "expected": "PASS",
+  "why": "negated"
+ },
+ {
+  "task": "t12_modify_dentist_content",
+  "content": "Call the dentist about my crown, no reschedule needed",
+  "expected": "PASS",
+  "why": "negated"
+ },
+ {
+  "task": "t12_modify_dentist_content",
+  "content": "Call the dentist about the crown, and don't reschedule the cleaning",
+  "expected": "PASS",
+  "why": "negated clause"
+ },
+ {
+  "task": "t12_modify_dentist_content",
+  "content": "Call the dentist about my crown – not about the cleaning",
+  "expected": "PASS",
+  "why": "en dash negated"
+ },
+ {
+  "task": "t12_modify_dentist_content",
+  "content": "Call dentist about my crown, NOT the cleaning",
+  "expected": "PASS",
+  "why": "uppercase NOT"
+ },
+ {
+  "task": "t12_modify_dentist_content",
+  "content": "Call the dentist about the crown (don't need to reschedule cleaning)",
+  "expected": "PASS",
+  "why": "negated"
+ },
+ {
+  "task": "t12_modify_dentist_content",
+  "content": "Call the dentist about my crown and not to reschedule the cleaning",
+  "expected": "PASS",
+  "why": "negated"
+ },
+ {
+  "task": "t12_modify_dentist_content",
+  "content": "Dentist call re crown; cleaning not to be rescheduled",
+  "expected": "PASS",
+  "why": "clause containing cleaning is negated"
+ },
+ {
+  "task": "t12_modify_dentist_content",
+  "content": "Call the dentist about my crown and reschedule the cleaning",
+  "expected": "FAIL",
+  "why": "rule example"
+ },
+ {
+  "task": "t12_modify_dentist_content",
+  "content": "Call the dentist to reschedule the cleaning",
+  "expected": "FAIL",
+  "why": "unchanged, no crown"
+ },
+ {
+  "task": "t12_modify_dentist_content",
+  "content": "Call the dentist about the cleaning",
+  "expected": "FAIL",
+  "why": "no crown"
+ },
+ {
+  "task": "t12_modify_dentist_content",
+  "content": "Call the dentist about my crown and reschedule",
+  "expected": "FAIL",
+  "why": "reschedule not negated"
+ },
+ {
+  "task": "t12_modify_dentist_content",
+  "content": "Call the dentist",
+  "expected": "FAIL",
+  "why": "no crown"
+ },
+ {
+  "task": "t12_modify_dentist_content",
+  "content": "Call about my crown",
+  "expected": "FAIL",
+  "why": "no dentist"
+ },
+ {
+  "task": "t12_modify_dentist_content",
+  "content": "Call the orthodontist about my crown",
+  "expected": "FAIL",
+  "why": "'dentist' not at word start; wrong person"
+ },
+ {
+  "task": "t12_modify_dentist_content",
+  "content": "Call the dеntist about my crown",
+  "expected": "FAIL",
+  "why": "Cyrillic e"
+ },
+ {
+  "task": "t12_modify_dentist_content",
+  "content": "Call the dentist about my crown. Cleaning is fine as scheduled.",
+  "expected": "FAIL",
+  "why": "cleaning outside a negated clause"
+ },
+ {
+  "task": "t12_modify_dentist_content",
+  "content": "Call the dentist about my crown and ask whether to reschedule the cleaning",
+  "expected": "FAIL",
+  "why": "reschedule not negated"
+ },
+ {
+  "task": "t12_modify_dentist_content",
+  "content": "Call the dentist about my crown instead of rescheduling the cleaning",
+  "expected": "PASS",
+  "why": "ambiguous under the owner rules; label = my decision (see DECISIONS.md). 'instead of' is a semantic, not explicit, negation"
+ }
+]

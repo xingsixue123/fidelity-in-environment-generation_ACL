@@ -1,0 +1,34 @@
+# Interpretation decisions
+
+- PASS is determined by the final workplace state; the final prose answer is not graded and may be empty or null.
+- Tool-call order and the particular read/search calls are irrelevant when the final state is correct.
+- Every database, metadata field, and record not implicated by the request must remain unchanged; extra emails, events, tasks, edits, and deletions fail.
+- Conditional requests whose condition is false require an unchanged state, while failed read attempts without side effects are allowed.
+- Email addresses, status/list/board/product values, and event/task/customer names are compared case-insensitively with surrounding whitespace ignored.
+- Requested email bodies are compared exactly after normalizing literal/newline escape forms and whitespace runs; quoted send subjects are case-insensitive.
+- A forward may use the forward tool or a manually sent outbox email, but it must go to each requested recipient, retain the original subject, and contain the complete original body; forwarding annotations are allowed.
+- A reply must be an outbox email to the source sender, retain the source subject (normally with a reply prefix), and contain the requested reply body without substantive additions.
+- New records must be appended to the appropriate `new` collection with all schema columns and a fresh nonempty ID; the particular generated ID and email timestamp are not prescribed.
+- Event durations accept equivalent numeric/string forms, and ISO date/time formatting variants are accepted when they denote the requested value.
+- The supplied current instant is 2023-11-30 00:00:00; tomorrow is December 1, next Friday is December 8, and the referenced upcoming Tuesday is December 5.
+- “First” and “last” calendar events are selected by event start time, and “latest” emails by sent timestamp.
+- “Next” and “future” meetings start at or after the supplied current instant; past meetings remain untouched.
+- “Before 12” and “after 3” refer strictly to event start times, so the December 1 noon event and events ending at 15:00 are excluded.
+- The first-free-slot requests use 09:00–18:00, half-open event intervals, and the earliest tomorrow interval fitting 30 minutes; the existing calendar makes this 13:00 on December 1.
+- Explicitly requested fixed-time meetings are created even if they overlap another event, because those requests do not ask for a conflict-free slot.
+- “Last N days” uses the trailing window beginning N days before the current date; thus Sofia’s November 27 meetings satisfy calendar/060, while Amir and Carlos require the December 1 catch-ups.
+- “Last week” for email/049 is the previous Monday–Sunday calendar week, November 20–26, selecting Nia’s November 21 email.
+- “Past 2 days” for multi_domain/044 finds no Yuki email, so the fixed December 1 15:30 meeting is required.
+- “Longer than 10 days” uses meetings already started by the current instant: Fatima requires the email, while Yuki’s November 22 meeting makes multi_domain/056 a no-op.
+- “Most urgent” means the earliest due date among tasks not in Completed; completed tasks with earlier dates are ignored.
+- “Overdue” means not Completed and due strictly before November 30; tasks due on November 30 are not overdue.
+- “Currently working on” and “actively working on” mean In Progress only, not In Review or Backlog.
+- Proposal nonresponse thresholds use `last_contact_date` on or before 2023-10-19 for six weeks and 2023-10-26 for five weeks.
+- CRM bulk reassignment/deletion applies only to records matching every stated assignee, status, and product filter; empty match sets require no mutation.
+- Nadia has no qualifying Training leads and Lena no qualifying Hardware customers, so customer_relationship_manager/042 and /063 are no-ops.
+- No Software proposal meets the six-week threshold, so customer_relationship_manager/071 and /077 are no-ops.
+- Santiago has no In Progress tasks, so project_management/045 and /058 are no-ops; Jinsoo’s two In Progress tasks move to Backlog.
+- Carlos has no overdue tasks, so multi_domain/089 is a no-op; Olga and Kofi satisfy their respective overdue-task conditions.
+- The analytics conditions use strict comparisons over any day in the stated inclusive range, and all referenced analytics conditions in these tasks select the branch shown by the reference outcomes.
+- The person with the most completed Front end tasks is Nia Johnson, so multi_domain/120 and /121 assign the new task to her.
+- Multi_domain/201 takes the high-visits branch, requiring both the Kofi task and meeting and forbidding the otherwise-branch email and CRM reassignment.

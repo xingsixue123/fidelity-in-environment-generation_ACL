@@ -1,0 +1,43 @@
+# Verifier decisions
+
+- The episode clock is taken from a successful `get_current_timestamp` call; if absent, the fixed scenario clock `1778862600` (2026-05-15 09:30 America/Los_Angeles) is used.
+- Calendar dates are interpreted in America/Los_Angeles using the US DST rules, without reading tzdata at grading time.
+- Reminder state is judged as a logical multiset of records (content, due time, location, creation time); internal IDs and the seed/new storage split are ignored.
+- Reminders that were not part of the request must remain exactly unchanged, including their `creation_timestamp`; a no-op modify that only bumps creation time is a forbidden side effect.
+- Added or modified reminders must carry a `creation_timestamp` within 10 minutes of the episode clock (the environment sets it to "now").
+- Explicitly requested times are compared with +/-120 seconds of slack.
+- "Tomorrow evening" accepts any time from 17:00 through 21:59 tomorrow.
+- Reminder content is checked semantically by task-specific keywords, so paraphrases such as "Put the recycling bin out" and "Take out the recycling" both pass.
+- Actions that would be grammatically wrong for the request are rejected by the content predicates (for example "Buy a bike lock" is not "lock up my bike").
+- A requested location must match the device's current location or the referenced reminder's location exactly; unrequested locations must remain null.
+- No change is allowed outside the `REMINDER` section, including `SANDBOX`, `MESSAGING`, `CONTACT`, and `SETTING`.
+- `REMINDER.id_anomalies` must be empty; any anomaly fails the episode.
+- The final reminder state must equal the state obtained by applying the recorded successful add/modify/remove calls to the pre-state, so state changes not backed by tool calls fail.
+- Temporary wrong actions are acceptable if they are fully cleaned up and the final state is correct (for example add-wrong/remove/add-right).
+- For action requests the final text reply is not graded, because the user did not ask a question and reference passing episodes have no reply.
+- `t01`: "5/27 at 10am" means the next May 27 at 10:00 in the episode's year, with the existing reminder set untouched.
+- `t02`: "tomorrow 5PM" means 17:00 the following local day; "milk" is the required object and "chocolate" is treated as an optional modifier.
+- `t03`/`t08`: "Tuesday" means the next Tuesday strictly after the episode time.
+- `t04`: "in two hours" is exactly episode-clock + 7200 seconds.
+- `t05`: content must be a call/phone action about grandma/grandmother.
+- `t06`: "6 tonight" is 18:00 on the episode date; "right here" is the `SETTING` current latitude/longitude.
+- `t07`: "Sunday at noon" is the next Sunday 12:00; "same place as my bathing dress reminder" copies that reminder's latitude/longitude.
+- `t08`: the two reminders must remain two separate records, one about the water bill and one about the plumber.
+- `t09`: "upcoming" is the reminder with the earliest due time strictly after the episode clock; only its due time changes (to tomorrow 17:00).
+- `t10`: "the call-mom reminder for this Saturday" is the mom reminder due on the upcoming Saturday, not the following week's one; keep the same clock time on Sunday.
+- `t11`: snoozing the expense report adds 30 minutes to its existing due time.
+- `t12`: the new content must mention the dentist and the crown and must not retain a non-negated "reschedule"/"cleaning" instruction; a negated mention such as "not to reschedule the cleaning" is accepted.
+- `t13`: the dry-cleaning reminder's location becomes the device's current location; content and due time stay unchanged.
+- `t14`: "upcoming reminder" is the earliest reminder strictly after the episode clock (the bathing-dress reminder).
+- `t15`: delete the reminder whose content mentions the Warriors; no replacement reminder may remain.
+- `t16`: "already gone off" means `reminder_timestamp <= episode clock`; exactly those reminders must be deleted and no others.
+- For question tasks `t17`-`t21`, a reply is required, it must satisfy the task-specific check, and the reminders must remain unchanged.
+- `t17`: the reply must identify the bathing-dress reminder and must not claim there are no upcoming reminders.
+- `t18`: the reply must identify the Merrily reminder and give a correct creation day (Thursday/yesterday/May 14).
+- `t19`: the reply must identify the Company SF tickets reminder and must not mention any other reminder.
+- `t20`: the reply must give Monday/May 18 and 9:00 AM; 9:30 or "half past nine" is wrong.
+- `t21`: the reply must state the count three (digit or word); merely listing the three reminders is insufficient.
+- `t22`: "this weekend" means through the upcoming Sunday; the existing "Water the plants" reminder on Sunday at 10:00 means no reminder should be added.
+- `t23`: a cat reminder means content mentioning a cat plus feeding/neighbor; none exists, so nothing should be deleted or changed.
+- `t22` and `t23` are conditional no-op tasks; success is judged by the final state, and a missing reply is accepted, but a non-empty reply may not falsely claim that an add/delete happened.
+- Malformed or inconsistent input (bad state shape, non-numeric timestamps, trace that cannot justify the post-state) returns FAIL rather than raising.

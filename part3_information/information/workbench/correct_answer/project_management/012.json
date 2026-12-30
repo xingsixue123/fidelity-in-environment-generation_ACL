@@ -1,0 +1,16 @@
+{
+ "final_answer": null,
+ "task_id": "project_management/012",
+ "tool_calls": [
+  {
+   "args": {
+    "assigned_to_email": "jinsoo.kim@atlas.com",
+    "board": "Front end",
+    "due_date": "2023-12-04",
+    "list_name": "Backlog",
+    "task_name": "Create Wireframe For Dashboard"
+   },
+   "tool": "project_management.create_task"
+  }
+ ]
+}

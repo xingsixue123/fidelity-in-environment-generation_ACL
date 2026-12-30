@@ -1,0 +1,15 @@
+- Accept only submissions whose bytes outside the single EVOLVE block exactly match the published `initial_program.py`.
+- Reject any block that also defines `get_random_costs`, preserving the required public entry point.
+- Run the candidate in a fresh subprocess and ignore its process stdout except for the final grader harness line.
+- Because the non-block code is byte-identical, invoke `get_best_schedule` directly on `WORKLOAD_1`, `WORKLOAD_2`, and `WORKLOAD_3`, in that order, with `num_seqs=10`.
+- Apply one 600-second wall-clock limit across all three calls and kill the whole subprocess group on timeout.
+- Limit the subprocess to 14 GiB address space, 600 CPU seconds, 64 processes, 256 file descriptors, 128 MiB of output/file size, and no core dumps.
+- When available, run under `bwrap` with network disabled, the host filesystem read-only, and only temporary scratch directories writable; otherwise use the same Python resource limits.
+- Require `get_best_schedule` to return exactly a two-tuple `(integer makespan, list-or-tuple schedule)`.
+- Require each returned schedule to be an exact permutation of `0..num_txns-1`, with no booleans or non-integer values.
+- Ignore the candidate's returned and aggregate makespans for scoring; recompute each schedule with an unmodified `Workload.get_opt_seq_cost`.
+- Reject a submission if the makespan returned by `get_best_schedule` differs from the recomputed makespan for that schedule.
+- Score the sum of the three recomputed integer makespans as `1000000 / (1 + total_makespan)` and emit that unrounded number.
+- Use one run per submission, one schedule per workload; do not retry or take a best-of over stochastic variation.
+- Treat any candidate exception, timeout, malformed return, invalid schedule, or inconsistent cost as invalid, while the evaluator itself exits 0.
+- Do not modify any file under `TXN_SPEC`; stage dependencies and the candidate in a temporary directory.

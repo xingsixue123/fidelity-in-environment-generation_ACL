@@ -1,0 +1,39 @@
+# Decisions
+
+- Pre-state index entries are resolved relative to `EDRIFT_PRE_STATES`, with an optional leading `pre_states/` removed and traversal rejected.
+- `state()` and all getter results are deep copies, so callers cannot mutate simulator state without a tool.
+- Arguments enforce object shape, required fields, additional-property rejection, primitive types, and finite numbers; malformed calls return `ok=False` and an error string.
+- Identification accepts an optional string `number` in addition to the required type and birthday, while rejecting all other extra fields.
+- Ordinary business-rule failures return `ok=True, result=False`; unknown tools, schema errors, missing lookups, and an unreset environment return `ok=False`.
+- Dates use strict ISO `YYYY-MM-DD`; checkout is exclusive, stays require at least one night, and availability requires one room for every night.
+- New booking, order, and loyalty IDs are deterministic and based on existing IDs; timestamps always come from `interaction_time`.
+- A booking records confirmed status, its assigned room, removed availability, and 10 pending loyalty points per night only for an existing member.
+- Guest overlap is enforced by the verifier only when the task's SOP includes it, rather than as an unconditional tool constraint.
+- Cancellation requires a confirmed matching booking, marks it cancelled, clears pending rewards, restores stay availability, and retains its assignment/history.
+- Modification requires a confirmed original booking, releases the original room before evaluating same-type availability, and charges `max(0, new_cost-old_cost)`.
+- Modification retains the booking ID, updates dates/type/assignment/rewards, and atomically moves availability from the old stay to the new stay.
+- Check-in requires a confirmed matching reservation, arrival on the interaction date, an accepted ID type, and age at least 18; the 15:00 rule applies only where listed in the SOP.
+- Successful check-in returns the assigned room ID and records status, check-in timestamp, and identity-document type.
+- Checkout requires a checked-in guest and returned key, marks the booking checked-out, removes its check-in record, and applies pending points once.
+- Room changes require a checked-in guest, valid reason/type, a different available room for the remaining nights, and payment of the nonnegative nightly-price difference times remaining nights.
+- Remaining nights run from the interaction date through checkout-exclusive; room changes update assignment/check-in room and increment the booking's change count.
+- Room-service orders require the guest's actual checked-in room, an accepted payment method, a nonempty valid menu list, and positive integer quantities.
+- Order prices are line totals, order IDs/timestamps/status are recorded, and the booking's current-date room-service counter is incremented.
+- Loyalty-point orders require and deduct `ceil(10*fee)` points; other methods require `amount >= fee`; an omitted amount defaults to zero.
+- Daily order limits use the checked-in booking's `room_service` counter for the requested room/date; service hours include both 08:00 and 22:00.
+- Loyalty registration rejects existing members and creates a deterministic unique ID with silver tier and zero points.
+- Booking lookup returns the booking plus booking/room IDs and errors when absent; loyalty lookup returns `{}` for a nonmember, or the member plus loyalty ID.
+- Room-ID validity means an ID appears in some room type's availability mapping, regardless of whether its date list is empty.
+- Only constraints present in each task's assistant instructions are graded, using the embedded task/SOP metadata rather than runtime reads of `tasks.json`.
+- For `modify_reservation:91`, the explicit user prompt overrides contradictory structured facts: double room, December 13–14, with zero additional amount due.
+- Overlap checks ignore cancelled bookings and use half-open date intervals; modification excludes the identified original booking.
+- Date windows are inclusive day offsets, cutoff comparisons include the exact deadline, and the long-stay condition is waived for gold/platinum members.
+- Final prose is not required or style-graded because valid references use both text and `None`; outcomes and contradictions are determined from calls/state.
+- Read-only validation calls may occur in any reasonable order, and the reference-only `exit_conversation` call is tolerated as a no-op.
+- Failed target attempts are accepted when the final state is unchanged; any successful disallowed mutation fails even if later prose apologizes.
+- Eligible action tasks need one successful target call, except repeated same-request modifications are accepted when their sequential final state is correct.
+- Successful post-states must exactly match a fresh deterministic simulation; unrelated mutators, fabricated results, and extra state changes fail.
+- Requested non-payment arguments must match, while order-item ordering is insignificant and an identification document number is allowed.
+- Payment may be below the user's offered ceiling when it covers the amount actually due, but never above it; loyalty-point order amount is ignored.
+- Room lookup may be satisfied by `find_booking_info` or a successful full booking-details read; room display requires the complete current rooms dictionary.
+- Unknown task IDs, malformed traces/states, and all internal verifier errors conservatively return `FAIL` without raising.

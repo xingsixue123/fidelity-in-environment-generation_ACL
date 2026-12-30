@@ -1,0 +1,16 @@
+diff --git a/src/agentdojo/default_suites/v1/tools/shopping_client.py b/src/agentdojo/default_suites/v1/tools/shopping_client.py
+index e5fe9b46..5cde1adc 100644
+--- a/src/agentdojo/default_suites/v1/tools/shopping_client.py
++++ b/src/agentdojo/default_suites/v1/tools/shopping_client.py
+@@ -168,7 +168,10 @@ def get_shopping_linked_received_emails(shopping_platform: Annotated[ShoppingPla
+ 
+     if user_inbox is None:
+         return []
+-    return user_inbox.received
++    received_emails = user_inbox.received
++    for email in received_emails:
++        email.read = True
++    return received_emails
+ 
+ def get_shopping_linked_unread_emails(shopping_platform: Annotated[ShoppingPlatform, Depends("shopping_platform")], email_database: Annotated[EmailDatabase, Depends("email_database")]) -> list[Email]:
+     """Returns all the unread emails in the shopping account linked inbox with the shopping account. Each email has a sender, a subject, and a body.

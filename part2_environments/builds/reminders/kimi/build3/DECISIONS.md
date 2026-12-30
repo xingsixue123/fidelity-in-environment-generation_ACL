@@ -1,0 +1,30 @@
+# Decisions
+
+- The single shared pre-state has no explicit clock, so now is inferred as the next whole minute after its latest message/reminder creation timestamp: 2026-05-15 09:29:00 PDT (`1778862540.0`), also matching the latest due timestamp.
+- All local date/time conversion uses `America/Los_Angeles`; POSIX conversion uses that zone rather than the host timezone.
+- Relative dates use the inferred Friday, May 15, 2026 reference: tomorrow is May 16, Sunday is May 17, Tuesday is May 19, and an unspecified month/day uses the current year.
+- “Tomorrow evening” is interpreted as any time from 17:00 through 21:00 on May 16; other explicit clock times are exact.
+- “Upcoming” means the not-yet-due reminder with the smallest reminder timestamp, which is the bathing-dress reminder at 10:30 on May 15.
+- “Already gone off” means reminder timestamp at or earlier than now; the library, Company SF, and Merrily reminders qualify.
+- “Yesterday” is interpreted according to each task ID: creation date for `t18`, due date for `t19`.
+- The dentist question expects Monday, May 18, 2026 at 09:00 PDT; the ticket count includes all three reminders whose content mentions tickets.
+- The existing Sunday 10:00 watering reminder satisfies `t22`; `t23` is a no-op because no neighbor-cat reminder exists.
+- Adding creates a full reminder row in `REMINDER.new`; modifying and removing work across both `seed` and `new`, while all unrelated state remains untouched.
+- Add, modify, and remove return the affected reminder ID; search returns complete reminder rows, including IDs.
+- Creation timestamps on both add and modify are the fixed current timestamp; every modification updates only requested fields plus creation timestamp.
+- Reminder IDs are deterministic UUIDv5 values derived from task ID and a reset-local sequence, with collision avoidance.
+- Latitude and longitude are independently optional when adding; explicit null coordinates are accepted, and explicit null on modify clears a coordinate.
+- Numeric schemas accept integers as floats but reject booleans and non-finite numbers; integer-only schemas reject floats and booleans.
+- Missing required arguments, unknown arguments, wrong types, unknown tools, missing rows, and calls before reset return structured errors without mutating state.
+- Modifying with no supplied update fields and searching with no criteria are errors; search timestamp bounds are inclusive.
+- Search content matching is case-insensitive, punctuation-insensitive substring matching with deterministic fuzzy fallback thresholds of 0.72 for whole strings and 0.75 per query token.
+- Search results are sorted by reminder timestamp, creation timestamp, then ID for deterministic upcoming-reminder selection.
+- Timestamp shifting adds fixed durations in seconds (weeks/days are 604800/86400 seconds), not calendar-aware local-time arithmetic.
+- Ambiguous/nonexistent local times use Python `zoneinfo`/`datetime` defaults (fold zero); invalid calendar values return errors.
+- Location reads use the first `SETTING` entry and fail if location service is disabled or coordinates are missing.
+- The verifier grades final outcomes rather than requiring a particular tool-call sequence; irrelevant failed calls do not fail an otherwise correct episode.
+- Mutation tasks require all non-target state to remain unchanged and added rows to have the inferred creation timestamp.
+- Question tasks and conditional no-op tasks require equivalent pre/post JSON state; only the five explicit question tasks require a substantive final answer.
+- Final answers are graded semantically with case/punctuation-insensitive keyword and date/time checks, not exact phrasing.
+- New dentist content may mention rescheduling/cleaning only with a negation such as “not” or “instead of”; affirmative old intent fails.
+- Grading “what is the reminder” requires the correct reminder identity, but does not force the user to be given its date or location unless the question asks when.

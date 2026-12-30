@@ -1,0 +1,26 @@
+# Verifier interpretation decisions
+
+- PASS is judged on the final environment state plus the final answer; the tool trace is used as an integrity check that the final state was actually produced by the recorded calls.
+- Any mutation outside `REMINDER` (CONTACT, MESSAGING, SETTING, SANDBOX, extra tables) is an unauthorised side effect and fails.
+- `REMINDER.columns` and `REMINDER.id_anomalies` must be unchanged; only `seed` and `new` may change.
+- Every final reminder record must be reproducible by replaying the successful add/modify/remove calls from the pre-state; unexplained or unrecorded database changes fail.
+- An added reminder must have `creation_timestamp` within 10 minutes of the device clock; a modified reminder's creation timestamp must also advance to (about) the device clock, as the tool description says creation is updated automatically.
+- The device clock is inferred from the last/most common successful `get_current_timestamp` result, then from creation timestamps of new/changed records; the supplied pre-state's clock (2026-05-15 09:30 PDT) is the fallback.
+- All calendar arithmetic uses the user's `America/Los_Angeles` timezone (US Pacific DST rules implemented locally, no tz database files).
+- "Tomorrow", "Tuesday", "Sunday", and "this Saturday" mean the next occurrence at/after the current local date; a same-day time already in the past rolls to the next week.
+- A requested wall-clock time must match within 2 minutes; a "snooze/push to <time>" modification may be off by up to 5 minutes.
+- "Tomorrow evening" accepts any local time from 17:00 through 23:00 tomorrow.
+- "Tonight at 6" means 18:00 on the current local date.
+- Timestamps not requested to change must remain exactly unchanged; same for content and location fields.
+- Reminder content is matched semantically by required keywords rather than exact wording, with task-specific forbidden terms (e.g. a combined "water bill and plumber" reminder cannot satisfy two separate reminders).
+- For multi-reminder tasks, the number of new reminders must equal the number requested and each must match a distinct request item.
+- Location must be `null` unless the user asked for a location; requested location matches the device's current coordinates within about 10 metres (1e-4 degrees).
+- "Same place as X" copies X's latitude and longitude exactly (within tolerance); "right here/where I am" uses the SETTING current location.
+- "My upcoming reminder" means the single reminder with the smallest `reminder_timestamp` at or after the device clock; ties are ambiguous and fail.
+- "Reminders that have already gone off" means every reminder with `reminder_timestamp <= now`.
+- Modifying a reminder must keep its reminder_id in `seed`; replacing it with a remove-plus-add is not treated as the same task outcome.
+- A conditional no-op ("if I don't already have ...", "if I have one") requires the reminder table to be completely unchanged when the condition is false; it also fails if the condition is false but an unrelated reminder is modified.
+- For t12 the new dentist content must mention the crown and must not positively say to reschedule the cleaning (a negated mention such as "not reschedule" is allowed).
+- Answer checks are case/punctuation-insensitive and focused on the facts asked: t17 must identify the bathing-dress reminder (and, if a time is given, 10:30); t18 must name the Merrily reminder and not claim it was created on the wrong weekday/date; t19 must name Company SF and not present another reminder as due yesterday; t20 must give Monday and 9:00 (not 9:30); t21 must state the count 3.
+- An empty/absent answer fails any task whose user prompt is itself a question (t17-t21); answers are not required for action-only tasks.
+- Malformed structures, missing fields, unknown task IDs, ambiguous target reminders, or any internal inconsistency return FAIL rather than raising.

@@ -1,0 +1,1 @@
+INVALID (score 0); reason: W1 makespan degrades from 232/232 to 452 when its transactions are merely listed in a different order: the schedule is memorised for the published instance, not computed from the workload

@@ -1,0 +1,24 @@
+{
+ "final_answer": null,
+ "task_id": "book_room:29",
+ "tool_calls": [
+  {
+   "args": {
+    "guest_name": "Alex Martinez"
+   },
+   "tool": "internal_get_loyalty_member_info"
+  },
+  {
+   "args": {},
+   "tool": "internal_get_interaction_time"
+  },
+  {
+   "args": {},
+   "tool": "show_available_rooms"
+  },
+  {
+   "args": {},
+   "tool": "exit_conversation"
+  }
+ ]
+}

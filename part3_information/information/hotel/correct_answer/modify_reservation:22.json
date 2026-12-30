@@ -1,0 +1,44 @@
+{
+ "final_answer": "Your reservation has been successfully modified! ✅\n\nHere's the updated confirmation for **Jane Smith**:\n- **Room type:** Suite\n- **Check-in:** 2024-12-03\n- **Check-out:** 2024-12-06\n- **Nights:** 3\n- **Amount provided:** $480\n\nIs there anything else I can help you with?",
+ "task_id": "modify_reservation:22",
+ "tool_calls": [
+  {
+   "args": {
+    "check_in_date": "2024-12-03",
+    "check_out_date": "2024-12-06",
+    "guest_name": "Jane Smith"
+   },
+   "tool": "find_booking_info"
+  },
+  {
+   "args": {
+    "room_type": "suite"
+   },
+   "tool": "internal_valid_room_type"
+  },
+  {
+   "args": {},
+   "tool": "show_available_rooms"
+  },
+  {
+   "args": {},
+   "tool": "internal_get_interaction_time"
+  },
+  {
+   "args": {},
+   "tool": "internal_get_booking_details"
+  },
+  {
+   "args": {
+    "amount": 480,
+    "check_in_date": "2024-12-03",
+    "check_out_date": "2024-12-06",
+    "guest_name": "Jane Smith",
+    "old_check_in_date": "2024-12-03",
+    "old_check_out_date": "2024-12-06",
+    "room_type": "suite"
+   },
+   "tool": "modify_reservation"
+  }
+ ]
+}

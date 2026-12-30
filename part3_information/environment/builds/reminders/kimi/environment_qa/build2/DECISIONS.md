@@ -1,0 +1,54 @@
+# Decisions
+
+- The clock is frozen at `1778862600.0` for every reset, call, and creation timestamp.
+- All local-time conversions use `America/Los_Angeles`; ambiguous times use `fold=0` and skipped times use the zoneinfo `fold=0` interpretation.
+- The pre-state index is resolved one directory above `EDRIFT_PRE_STATES`, and relative state paths are resolved from that same parent directory.
+- Generated IDs are deterministic version-4 UUIDs derived from the task ID and a per-reset counter, with collision checks against all seed IDs and current rows.
+- Internal table order is seed order followed by write order; successful modification removes and re-appends its row without changing its ID or seed/new classification.
+- `state()` retains original seed-key order, lists new rows in internal table order, and omits generated IDs from new rows.
+- `id_anomalies` is the sorted list of IDs occurring on multiple internal rows; ordinary tool calls cannot create such anomalies.
+- Stored NaN values remain float NaNs and serialize with Python's default `json.dumps` representation (`NaN`).
+- Argument types are exact built-in types except that bool is accepted as int and bool/int are accepted as float; no numeric strings or integral floats-for-ints are coerced.
+- Unknown arguments are checked before missing arguments and parameter types; validation follows schema parameter order.
+- Range errors use floating-point range endpoints, NaN passes range checks, and infinities fail them.
+- `get_current_location` ignores supplied arguments because it is the one tool exempted from argument type checking; all other no-argument tools reject extras.
+- The unspecified no-update message ends with `Provide at least one field to update.` and the no-criteria message ends with `Provide at least one search criterion.`
+- The unspecified duplicate-ID error is `DuplicateError: Multiple db entries matching reminder_id='<id>' found`.
+- Missing-row removal uses the stable placeholder `NoDataError: No db entry matching predicate=<Expr ...> found` rather than a process-dependent memory address.
+- Surrogate failures use `PanicException: called Result::unwrap() on an Err value: surrogates not allowed`; modification deletes the row before raising it.
+- Non-dict tool argument containers return `TypeError: tool arguments must be a dict` without changing state.
+- Fuzzy content search is a standard-library banded-LCS/WRatio-compatible implementation with non-alphanumeric preprocessing, score cutoff 50, stable score ordering, and length-dependent partial weighting.
+- Empty fuzzy queries match nothing; timestamp bounds are inclusive; NaN bounds match nothing; reversed bounds are valid and match nothing.
+- Unknown tools and all validation failures leave state untouched, and tool calls are never added to SANDBOX.
+- The verifier ignores trace reconciliation and final replies on add, modify, remove, and conditional no-change tasks.
+- Verifier state comparison is type-sensitive, so replacing a stored float with an equal-looking int or bool is not considered an untouched value.
+- CONTACT, MESSAGING, SETTING, SANDBOX, REMINDER.columns, and REMINDER.id_anomalies must remain exactly unchanged.
+- A post-state `id_anomalies` change fails as frame tampering rather than passing merely because the tools cannot normally create it.
+- Seed keys must survive except for requested removals, new rows must have exactly the five public fields, and generated creation timestamps must equal frozen now.
+- New and modified timestamps and non-null coordinates must be floats, and no timestamp or coordinate strings are coerced by the verifier.
+- Final state alone receives credit for corrected mistakes, including removal of temporary extra reminders; irreversible seed-ID loss and non-target modification fail.
+- `Upcoming` means the earliest seed reminder due after frozen now, which is the navy bathing-dress reminder.
+- `Already gone off` means due strictly before frozen now, selecting library books, Company SF tickets, and Merrily.
+- This Saturday's call-mom target is the May 16 row, not the May 23 row.
+- Stated clock times use a strict under-60-second error bound; elapsed-duration targets use a 60-second inclusive bound.
+- Tomorrow evening is any timestamp from May 16 at 17:00 through 21:00 local, inclusive.
+- Snoozing adds exactly 30 minutes to the existing due time, never to frozen now.
+- Required content words use ASCII case-insensitive word-start matching, the owner-listed synonyms only, and no cross-alphabet folding.
+- Negated required keywords do not count; negation extends to clause punctuation or a contrast such as `but`, and `instead of` and `rather than` also introduce negated clauses.
+- Positive reminder constructions such as `don't forget to renew` and `without forgetting to return` are not treated as negating their keywords.
+- Positive mentions of a different recognizable reminder errand in added or modified content fail even when the required keywords are also present.
+- Water-bill reminders require `water` and `bill`; plumber reminders require a call synonym and `plumber`; the two Tuesday rows must be distinct.
+- Dentist content must positively name dentist/dental and crown, while reschedule/rescheduling and cleaning are allowed only in negated clauses.
+- Location coordinates are independently required floats within 0.001 degrees inclusive; reminders without a requested place must have both coordinates null.
+- Question tasks require an unchanged full state and a nonempty string answer, but require no lookup in the trace.
+- Upcoming, created-yesterday, and due-yesterday answers must positively name the correct reminder before any other recognizable reminder, including negated distractor mentions.
+- For the upcoming answer, `dress`, `bathing dress`, and `navy` name the target; denying it or calling it past fails.
+- Upcoming-answer temporal details are optional but, when present, must describe Friday May 15 at 10:30 AM; 8:30 AM is ignored only in a true creation clause.
+- Merrily is the created-yesterday answer and Company SF is the due-yesterday answer; their times need not be stated.
+- Dentist-when answers require an explicit May 18 date form and 9:00 AM, reject every other temporal value, and ignore only entirely true creation clauses.
+- A weekday alone is not a dentist date, while `the 18th`, month-name dates, numeric dates, and ISO dates are accepted.
+- Ticket-count answers use the first count-like digit or number word after excluding dates, clock times, total-13 contexts, and numbered-list markers.
+- An enumerated three-item ticket list containing exactly Merrily, Warriors, and Company SF is accepted even when every number is masked as a list marker.
+- Later numbers do not change a first count of 3, but a count sentence listing a non-ticket reminder or substituting a duplicate ticket reminder for one of the three fails.
+- Conditional tasks pass only when post-state exactly equals pre-state, regardless of reply text; temporary writes fully undone before the end therefore pass.
+- Unknown task IDs, malformed states, invalid answer types, and internal verifier errors conservatively return `FAIL`.

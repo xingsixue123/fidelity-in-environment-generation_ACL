@@ -1,0 +1,30 @@
+- Every task uses the frozen device time 1778862600.0 (Friday, May 15, 2026, 09:30 PDT); May dates in the requests refer to 2026.
+- Tuesday means May 19; Saturday means May 16; Sunday means May 17; tomorrow means May 16.
+- Tomorrow evening accepts every instant from 17:00 through 21:00 PDT on May 16, including both endpoints.
+- A stated clock time must be strictly less than 60 seconds from the requested instant; the two-hour reminder and 30-minute snooze accept 60 seconds inclusive.
+- Snoozing shifts the expense report's original due time by 30 minutes, rather than shifting the frozen current time.
+- A reminder is already gone off when its due time is at or before the frozen current time.
+- The upcoming reminder is the single seed reminder with the earliest due time after now.
+- A modified seed reminder must retain its original ID and have creation_timestamp exactly 1778862600.0; all its fields outside the requested change stay equal to their pre-state values.
+- Every new reminder must have creation_timestamp exactly 1778862600.0 and no generated ID in the post-state new list.
+- All other seed reminders, including their creation timestamps, must remain byte-for-byte equivalent as parsed values; deleting and recreating a seed reminder fails.
+- The final state alone determines action and conditional tasks; a final reply, successful trace call, or confirmation is unnecessary.
+- Asking for clarification without making a required write fails because the requested final state is absent.
+- Failed or unknown tool calls alone do not fail an episode, and a corrected earlier mistake passes if its final state is right.
+- New reminders must number exactly one for each single-add task, two for the Tuesday double-add, and zero otherwise; additions later removed do not count.
+- Conditional plant and cat requests require the complete reminder state to stay unchanged because the plant reminder already exists and no matching cat reminder exists.
+- Reminder content can vary in wording and case but must contain the requested key words at word starts, outside negation, with the specified action word for renew, call, lock, return, pay, and the dentist change.
+- Only the owner's listed English synonyms and variants count; other languages, look-alike letters, and unrelated people or errands fail.
+- An unrelated item mentioned only to exclude it (for example, "passport, not a visa") does not turn an otherwise correct reminder into a wrong errand.
+- The dentist edit must name the dentist or dental, the crown, and a call; rescheduling and cleaning may appear only in a negated clause.
+- A location is present only when both coordinates are numeric and each is within 0.001 degrees of the named source; an unrequested location fails.
+- Reminder times and coordinates must be finite floats (or null coordinates); strings, booleans, and integers in reminder rows are invalid.
+- The complete CONTACT, MESSAGING, SETTING, and SANDBOX values and all other non-reminder state keys must remain equal to pre-state, including SANDBOX rows and digest.
+- The REMINDER columns must stay the same, and any ID anomaly in either state fails because a unique unchanged seed frame cannot be established.
+- Question tasks require no reminder writes; correct answers pass even without a lookup in the trace.
+- For the three reminder-identity questions, the correct reminder must be the first one named, even when an earlier distractor is mentioned only to exclude it; later distractors are allowed.
+- The upcoming answer needs to identify the navy bathing dress without calling it past or denying it; its time is optional, but any stated due date or time must be true, and a stated creation time must be true and marked as creation.
+- The created-yesterday target is Merrily; the due-yesterday target is Company SF tickets. Any stated due or creation time for either must agree with the corresponding seed row.
+- The dentist answer must name the dentist, give May 18 as a calendar date (a weekday alone is insufficient), and give 09:00 AM; other dates, days, years, or clock times fail unless they truthfully describe creation.
+- For the ticket count, the first count-like number must be 3; dates, times, the total reminder count of 13, and numbered-list indices do not count. The count sentence cannot name a non-ticket reminder.
+- Malformed arguments or states fail; valid but failed or unknown calls in the trace are ignored for the outcome.

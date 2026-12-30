@@ -1,0 +1,39 @@
+# Verifier interpretation decisions
+
+- PASS requires the required end-state change(s) in the workplace databases, corroborating successful trace actions, and no other state change; anything else is FAIL.
+- The agent's final answer text is ignored; every task's `pass_means` says only that the workplace databases must end in the requested state.
+- Read-only tool calls, and tool calls whose `ok` is not exactly `true`, are ignored for side-effect purposes.
+- Any successful write that changes state outside the task's expected targets is a FAIL, even if a later call undoes it (e.g. send-then-delete or delete-then-recreate), because the reference examples reject such transient side effects.
+- A successful update that writes the value a record already had is treated as a harmless no-op and tolerated (this is why unrelated "Completed" updates to an already-completed task pass in the examples).
+- Repeated or corrective writes to the same expected record and field are allowed; only the final value has to be right (e.g. first moving an event to the wrong time and then to the right time still passes).
+- Extra successful writes to other fields of an expected record are rejected; changed fields must be exactly the expected fields.
+- All state-producing writes must be evidenced in the successful trace; a correct `post` with no corresponding action is FAIL.
+- The relevant database areas are `calendar_events`, `crm_data`, `emails`, `project_tasks`, `plots_data`, `analytics_data` and `directory_emails`; a change in any of them is a side effect unless expected.
+- New records (events, tasks, emails, customers) are read from the state's `new` list, and also from seed records whose ids did not exist in `pre`.
+- Record ids are compared as strings; email addresses are compared case-insensitively.
+- Event/task/customer names and board names are compared case-insensitively and with whitespace collapsed; lists and statuses are compared case-insensitively.
+- Email subjects and bodies are compared case-sensitively after whitespace collapse; the examples reject a subject or reply body that differs only in case.
+- Date-time values must use the canonical `YYYY-MM-DD HH:MM:SS` form; a `T` separator is treated as wrong, matching the reference failure for that form.
+- Durations are compared numerically, so `"30"` and `30` are equivalent.
+- Calendar "last event on a date" means the latest event start on that date; "first meeting on a date" means the earliest start.
+- "First free slot from tomorrow" / "earliest time I'm free tomorrow" means the earliest 30-minute slot on 2023-12-01 from 09:00 onward that does not overlap an existing event, with meetings constrained to 09:00-18:00.
+- "Friday" in task calendar/071 is the upcoming Friday 2023-12-01; "next Friday" in the multi-domain tasks is 2023-12-08.
+- "Last N days" for meetings is a rolling window ending at the task's current time (2023-11-30 00:00); future events do not count as having met someone.
+- Email date windows are rolling windows starting N days before the current date; all seed emails are considered, including ones time-stamped later on 2023-11-30.
+- "Last week" in email/049 is the previous calendar week, Monday 2023-11-20 through Sunday 2023-11-26.
+- "a proposal ... in N weeks" means a customer whose status is Proposal, whose product interest matches, and whose last contact date is at least N*7 days before 2023-11-30; the reference's six-week and five-week targets match that cutoff.
+- "Overdue task" means a task whose due date is strictly before 2023-11-30 and whose list is not Completed; due today is not overdue.
+- "Most urgent task" means the non-Completed task with the earliest due date assigned to that person.
+- "Currently working on" and "actively working on" mean tasks in the `In Progress` list; `In Review` is not included.
+- `In review` in the project-management requests means tasks in the `In Review` list.
+- Reassigning a CRM customer or project task changes only `assigned_to_email`; moving a CRM customer to a stage changes only `status`; removing a CRM customer means deleting the record.
+- CRM "lead" and "qualified"/"proposal" filters use the exact status values, and "interested in X" uses the exact product-interest value.
+- Forwarding may be done with `email.forward_email` or with `email.send_email` that includes the original subject and body; hand-composed forwards must include the original body and must not drag in an unrelated quoted message.
+- Replying may be done with `email.reply_email` or an equivalent `email.send_email`; the subject must be the original subject optionally prefixed with `Re:`, and the body must match the requested text.
+- Forwarding to two named recipients requires two separate outbound emails; one email sent twice is a duplicate and fails.
+- A new outbound email must have direction `outbox`; its timestamp is ignored.
+- The five analytics-gated tasks (multi_domain/096, 109, 120, 121 and 201) are evaluated against the true branch because their fixed pre-state makes the condition true; `analytics_data` is only a hash in `pre`/`post`.
+- "Person with the most completed front end tasks" is computed from the pre-state over tasks on the `Front end` board in the `Completed` list (nia.johnson).
+- New customer records are never an expected outcome for these 60 tasks.
+- Expected targets are derived from `pre` at grading time using the date and filter interpretations above; on the supplied state this reproduces every reference example.
+- Malformed or unrecognized input returns FAIL through a top-level exception guard.

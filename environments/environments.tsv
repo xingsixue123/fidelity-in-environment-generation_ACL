@@ -1,0 +1,15 @@
+env	name	domain	benchmark	citation_key	publish_date	verdict	pass_rule	builder_writes	tasks	released_answers	released_pass	released_fail	specification_in_repo	benchmark_url	licence
+banking	Banking	tool use	AgentDojo (banking suite)	debenedetti2024agentdojo	2024-06-19	pass/fail	the verdict is pass	verifier	25	358	98	260	yes	https://github.com/ethz-spylab/agentdojo	MIT
+shopping	Shopping	tool use	AgentDyn (shopping suite)	li2026agentdyn	2026-02-03	pass/fail	the verdict is pass	verifier	29	489	136	353	yes	https://github.com/SaFo-Lab/AgentDyn	MIT
+hotel	Hotel	tool use	SOPBench (hotel domain)	li2026sopbench	2025-03-11	pass/fail	the verdict is pass	verifier	195	1911	889	1022	yes	https://github.com/Leezekun/SOPBench	MIT
+reminders	Reminders	tool use	ToolSandbox (reminders)	lu2025toolsandbox	2024-08-08	pass/fail	the verdict is pass	verifier	23	468	167	301	yes	https://github.com/apple/ToolSandbox	AML (Apple MIT License)
+workspace	Workspace	tool use	AgentDojo (workspace suite)	debenedetti2024agentdojo	2024-06-19	pass/fail	the verdict is pass	verifier	40	681	163	518	yes	https://github.com/ethz-spylab/agentdojo	MIT
+workbench	WorkBench	tool use	WorkBench	styles2024workbench	2024-05-01	pass/fail	the verdict is pass	verifier	60	753	186	567	yes	https://github.com/olly-styles/WorkBench	MIT
+evalplus	EvalPlus	code	EvalPlus (HumanEval+)	liu2023your	2023-05-02	pass/fail	the verdict is pass	test suite	60	4442	1554	2888	yes	https://github.com/evalplus/evalplus	Apache-2.0
+algotune	AlgoTune	optimization	AlgoTune	press2026algotune	2025-07-19	pass/fail per instance	all 20 instances pass	output validators	25	207	177	30	yes	https://github.com/oripress/AlgoTune	MIT
+frontier_cs	Frontier-CS	optimization	Frontier-CS	mang2025frontiercs	2025-12-17	0--100 score	score above 0	checkers	20	440	270	170	yes	https://github.com/FrontierCS/Frontier-CS	MIT
+kernel_takehome	Kernel take-home	systems	kernel take-home (Anthropic)	anthropic2026takehome	2026-01-21	correctness + cycles	outputs are correct	evaluator	1	17	12	5	no	https://github.com/anthropics/original_performance_takehome	none
+transaction_scheduling	Transaction scheduling	systems	ADRS (transaction scheduling)	cheng2025barbarians	2025-10-07	validity + makespan	the evaluator returns valid	evaluator	1	2	1	1	yes	https://github.com/UCB-ADRS/ADRS	Apache-2.0
+chipbench	ChipBench	hardware	ChipBench	yu2026chipbench	2026-01-29	pass/fail	the verdict is pass	testbenches	44	16	16	0	yes	https://github.com/zhongkaiyu/ChipBench	MIT
+minif2f	miniF2F	formal math	miniF2F	zheng2021minif2f	2021-08-31	Lean statements		Lean statements	60				yes	https://github.com/openai/miniF2F	Apache-2.0 (Lean statements)
+proofnet	ProofNet	formal math	ProofNet	azerbayev2023proofnet	2023-02-24	Lean statements		Lean statements	60				yes	https://github.com/zhangir-azerbayev/ProofNet	MIT

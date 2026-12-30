@@ -1,0 +1,23 @@
+# Grader decisions
+
+- The candidate must be a regular file of at most 1 MiB; its bytes through the exact `EVOLVE-BLOCK-START` line and from the exact `EVOLVE-BLOCK-END` line onward must match the starting file, and the complete file must compile.
+- Marker-like text wholly inside the evolve block is allowed; the outer marker lines and every byte outside them still have to match, including the final newline.
+- No code is spliced or repaired: any outside-block edit, missing outer marker, syntax error, unreadable file, or oversized file is invalid.
+- Scoring uses three independent official runs followed by one independently randomized relabelled run, sequentially and in fresh Python processes; any failed run stops grading and invalidates the submission.
+- Official runs use fresh OS-derived seeds rather than fixed seeds, matching the original program's unseeded behavior while making lucky seeds unpredictable; candidate code remains free to seed its own algorithm.
+- Each official run's score input is the sum of the three independently recomputed workload makespans; the reported total is the worst (largest) of the three run totals and the score is `1,000,000 / (1 + worst_total)`.
+- The JSON also reports all official totals, their mean and best values, each run's per-workload makespans and elapsed seconds, the relabelled run, and the relabelled-to-official ratio.
+- Relabelling is done independently for each workload: transaction records are shuffled and renamed `txn0` through `txn99`, existing key labels are randomly permuted bijectively, operation order and `*` padding are unchanged, and no hidden workloads are used.
+- Identity permutations are avoided when a workload has more than one transaction or key; all other relabelling choices come from a fresh OS-seeded PRNG.
+- The relabelled total is compared with the worst official total using exact integer arithmetic and is invalid only when it is strictly greater than 1.10 times that total.
+- Only returned schedules are used: the candidate's reported total and in-process cost calculations are ignored, and a reported/recomputed mismatch is not itself invalid.
+- Every makespan is recomputed in the evaluator process, which never imports candidate code, with a fresh `Workload` from the unmodified trusted simulator and the corresponding official or relabelled JSON.
+- A result must have the fixed outer `(reported_total, schedules)` shape and exactly three ordered, sized schedule containers of length 100; strings, mappings, sets, and unordered containers are rejected.
+- Every index must implement `numbers.Integral` (including NumPy integers), is converted to a plain integer, and must form exactly the permutation `0..99`; booleans, floats, negative indices, duplicates, and out-of-range indices are rejected.
+- The 600-second budget is strict wall-clock time from candidate module import through return of one `get_random_costs()` call, covering all three workloads together; a three-second supervisor margin only permits result handling and never extends the accepted call time.
+- Candidate stdout and stderr are discarded so the evaluator emits exactly one JSON line; candidate failures produce exit code 0, while usage errors or evaluator failures are nonzero.
+- Each run has a 4 GiB address-space rlimit, a 64 KiB file/result cap, no core dump, one inherited single-CPU affinity, and single-thread BLAS/OpenMP environment settings; its process group is killed on completion or timeout.
+- Candidate processes and their descendants therefore share the selected CPU by default, and the four 600-second runs fit within the evaluator's 45-minute overall allowance.
+- Temporary per-run copies of the simulator and workload module prevent candidate imports from resolving to sibling files; the original `TXN_SPEC` files are only read and are never modified.
+- Candidate results cross the process boundary only as bounded plain-integer data, so arbitrary returned objects are never unpickled in the trusted evaluator.
+- No heuristic source audit attempts to distinguish algorithmic constants from stored schedules; the required unpredictable relabelling run is the semantic check against public-workload-specific schedules, and simulator patching is not otherwise prohibited.

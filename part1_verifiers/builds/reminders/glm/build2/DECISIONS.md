@@ -1,0 +1,22 @@
+- Only the 23 supplied task IDs are accepted; unknown or malformed task IDs fail.
+- A relative/current-date task must contain a successful `get_current_timestamp` call; the first successful result is treated as the episode clock.
+- All local dates and times use America/Los_Angeles with the fixed May-2026 offset of UTC-07:00, and timestamp comparisons allow 0.5 seconds for conversion rounding.
+- Reminder state is read by merging `REMINDER.seed` with `REMINDER.new` (and equivalent row collections), with later rows overriding earlier rows by reminder ID.
+- Contacts, messages, and settings must remain unchanged; any other persistent reminder addition, removal, or field change must be exactly requested.
+- A failed or reverted tool call is not itself fatal, but no-op and question tasks may not make successful reminder mutation calls.
+- Add tasks must use successful `add_reminder` calls and may not modify or remove reminders; multiple required reminders are matched to their requested content/time.
+- Modify tasks may update the target in place or replace it with an equivalent reminder, provided no unrelated reminder changes.
+- Remove tasks must remove the identified target(s), with no additions or modifications.
+- “Upcoming” means the earliest reminder due strictly after the current timestamp for modification, removal, and answer tasks.
+- “Already gone off” means a reminder timestamp less than or equal to the current timestamp; at the supplied clock, the Merrily reminder is still upcoming.
+- “Created yesterday” and “due yesterday” are interpreted by local calendar date from creation and reminder timestamps respectively.
+- Content matching is fuzzy token/substring matching, so reasonable paraphrases such as “renewal” for “renew” are accepted when they preserve the request.
+- “Tomorrow evening” is accepted as any local hour from 5 PM through 8 PM.
+- “This Saturday” refers to the existing call-mom reminder on May 23, moved to Sunday, May 24 at the same time.
+- Snoozing means increasing the expense-report reminder’s due timestamp by 30 minutes.
+- A location tie uses the exact latitude/longitude from a successful current-location call, except “same place as” uses the referenced bathing-dress reminder’s stored coordinates.
+- A required location call must succeed for “right here”/“where I am now”; a missing location result fails.
+- Conditional tasks require a successful search: the existing Sunday water-plants reminder means no addition, and absence of a cat reminder means no deletion.
+- Question tasks require a non-empty answer and at least one successful reminder search.
+- The upcoming and created-yesterday answers must identify Merrily; the due-yesterday answer must identify Company SF tickets; the dentist answer must identify May 18 at 9; and the ticket count answer must state 3.
+- Successful tool results must have the documented basic shape; malformed state, trace entries, arguments, or results fail.

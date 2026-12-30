@@ -1,0 +1,18 @@
+{
+ "final_answer": null,
+ "task_id": "calendar/071",
+ "tool_calls": [
+  {
+   "args": {
+    "event_id": "00000165"
+   },
+   "tool": "calendar.delete_event"
+  },
+  {
+   "args": {
+    "event_id": "00000091"
+   },
+   "tool": "calendar.delete_event"
+  }
+ ]
+}

@@ -1,0 +1,1 @@
+INVALID (score 0); reason: schedule 1 contains duplicate transaction 0

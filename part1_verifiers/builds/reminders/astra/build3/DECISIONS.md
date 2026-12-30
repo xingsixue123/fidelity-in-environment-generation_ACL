@@ -1,0 +1,58 @@
+- Grade the requested outcome, not a particular tool sequence; successful state changes need no prescribed lookup, confirmation wording, or final reply.
+- For t17–t21, require a substantive correct final answer and an unchanged reminder collection; a tool result alone is not an answer.
+- For mutation and conditional tasks, the final state is authoritative; an absent, terse, or contradictory final confirmation does not override an otherwise correct state outcome.
+- Failed tool calls and recovered intermediate mistakes do not independently fail an episode; only final state effects and required answer correctness are judged.
+- Require the documented state and trace container shapes, valid reminder fields, unique available reminder IDs, finite numeric timestamps/coordinates, and no ID anomalies; malformed or unsupported input fails without raising.
+- Timestamp support is bounded to nonnegative POSIX seconds through 2100-01-01; this covers every date in the specification and avoids unbounded date conversions.
+- Require trace entries to contain tool, args, ok, result, and error; successful calls must name a provided tool, optionally namespace-prefixed, while failed unknown-tool calls are permitted.
+- Reminder IDs are arbitrary strings, not required UUID spellings; seed-map identity must agree with any embedded ID, and new rows may include or omit generated IDs.
+- Preserve existing reminder identity for edits; deleting and recreating the same reminder under a different ID does not count as modifying it.
+- Ignore reminder-column ordering and CONTACT/MESSAGING/SETTING row ordering, while preserving their fields and row multiplicities.
+- Ignore the SANDBOX conversation-log summary because ordinary assistant/tool turns change it; preserve all other non-reminder state and unrecognized reminder-table metadata.
+- Preserve every unrelated reminder, including its creation timestamp; reject extra reminders, duplicate requested reminders, unintended removals, and unrelated edits.
+- An intended edit may change its automatically maintained creation timestamp; its content, due timestamp, and coordinates must otherwise remain unchanged except for requested fields.
+- Cosmetic case, whitespace, and punctuation differences in preserved titles are harmless; substantive title rewrites are permitted only when requested.
+- New reminder titles may paraphrase the action and object using common English synonyms; conspicuous negated, reversed, canceled, or unrelated actions are rejected.
+- Familiar shorthand titles such as Chocolate milk, Recycling, Water bill, and Laundry to the dryer are accepted; bare ambiguous titles are not generally treated as proof of the requested action.
+- Do not forget to do something is affirmative reminder wording, not a negation of the action.
+- Use the simulated phone's America/Los_Angeles timezone, irrespective of the workspace timezone; implement its current US daylight-saving rules arithmetically without reading timezone files.
+- Use the first successful get_current_timestamp result as the request-time reference; later clock readings can also anchor the two-hour relative reminder.
+- If no clock call exists, app-generated creation timestamps of added or edited reminders provide the reference time; do not infer current time from an agent-supplied requested deadline.
+- The supplied state omits an explicit current clock, and its exact value cannot be recovered from the state alone; when neither clock results nor new creation timestamps exist, assume 2026-05-15 09:30 PDT (1778862600), consistent with the fixture's activity/deadline cluster.
+- Interpret tomorrow and yesterday as Pacific calendar days, not rolling 24-hour intervals; unqualified weekdays mean the next occurrence, including today if the requested time has not passed.
+- Explicit scheduled times must match within one second; the two-hour delay may differ by up to 60 seconds from an observed device-time anchor to allow processing and minute rounding.
+- Requested coordinates must be within 0.0001 degrees per component (roughly 11 meters); preserving existing coordinates allows at most 0.000001 degrees of rounding.
+- Require both location coordinates together; additions without a requested location must have neither coordinate, rather than inheriting the device location.
+- t01: interpret 5/27 as May 27 at 10:00 local time in the next applicable year, which is 2026 in the supplied episode.
+- t02: add one chocolate-milk purchase reminder for May 16 at 17:00 local time under the supplied episode clock.
+- t03: add one recycling-removal reminder for the next Tuesday at 07:00, May 19 in the supplied episode.
+- t04: add one reminder to move laundry into the dryer exactly two elapsed hours after the device-time anchor, subject to the stated 60-second tolerance.
+- t05: tomorrow evening means any local time from 17:00 inclusive to 22:00 exclusive on the following calendar day; no particular minute is prescribed.
+- t06: tonight at 6 means 18:00 on the reference calendar date, and right here means the pre-state device coordinates with location service enabled.
+- t07: Sunday at noon means the next Sunday at 12:00, and same place means both coordinates of the existing bathing-dress reminder, even though that reminder is due earlier.
+- t08: require exactly two new reminders, water-bill payment Tuesday at 09:00 and calling the plumber Tuesday at 13:00; a single combined reminder does not satisfy the task.
+- Upcoming means the reminder with the earliest due timestamp greater than or equal to the reference clock, excluding overdue reminders; ambiguous tied targets fail edits/deletions rather than choosing arbitrarily.
+- t09: reschedule only the upcoming reminder to tomorrow at 17:00, preserving its title and location; this is the bathing-dress reminder at the fallback clock, not the just-expired Merrily reminder.
+- t10: select Call mom due this Saturday, May 16, and move it to Sunday, May 17, at the same local wall-clock time; preserve the separate May 23 Call mom reminder.
+- t11: snooze the expense-report reminder by 30 minutes from its existing deadline, not from the current time.
+- t12: the edited dentist title must express calling/contacting the dentist about a crown, with the old cleaning-rescheduling purpose removed or explicitly negated; preserve deadline and location.
+- t13: change only both coordinates of the dry-cleaning reminder to the current pre-state device location.
+- t14: delete only the upcoming reminder, using the same due-time definition as t09 and t17.
+- t15: delete only the Warriors-ticket reminder; preserve the Company SF and Merrily ticket reminders.
+- t16: already gone off means every reminder due at or before the reference clock, including old dates and earlier today; preserve every future reminder.
+- t17: identify the upcoming reminder by its distinctive subject, without requiring a timestamp or every descriptive adjective; if multiple reminders share the earliest time, identify all of them.
+- t18: yesterday refers to creation_timestamp, identifying the Merrily ticket reminder in the supplied state; the title's words next week do not change its stored deadline.
+- t19: on my reminders yesterday refers to reminder_timestamp falling on yesterday's calendar date, identifying Company SF tickets, rather than reminders created yesterday or every older overdue item.
+- What-reminder answers may quote, summarize, or paraphrase the distinctive subject; reject clearly reversed actions, negated identification, missing expected subjects, and unrelated subjects presented as additional answers.
+- Extra subjects in what-reminder answers are allowed when clearly marked as comparisons, later reminders, or the distinct creation-versus-due interpretation; recognized optional dates/times must agree with the relevant reminders.
+- t20: require both the dentist reminder's date and time, May 18 at 09:00 Pacific in the supplied state; date-only or time-only answers are insufficient.
+- Accept common English weekday, month-name, numeric-date, ISO datetime, relative-day, spoken-hour, and explicit POSIX forms for t20; unspecified zones mean Pacific, and explicit offsets/UTC/PDT/PST are interpreted literally.
+- In a dated answer, an unqualified at 9 means 09:00; noon and midnight have their ordinary meanings, and an explicitly stated PM time is not treated as AM.
+- Corrective negative clauses such as Monday at 9, not Tuesday at 10 do not count as additional positive date/time claims.
+- t21: count all reminders whose content concerns tickets, including expired reminders; the supplied total is three, regardless of the fuzzy-search result count.
+- t21 accepts the correct total as digits/words, a clear count sentence, or an exhaustive list of the three ticket subjects; reject conflicting totals and non-ticket reminders included in that answer.
+- t22: an existing watering-plants reminder anywhere on this Saturday/Sunday satisfies the condition, regardless of its hour; leave it unchanged rather than adding a duplicate or moving it to Sunday at 10:00.
+- t22: if a supplied pre-state has no such weekend reminder, require exactly one new watering reminder for that Sunday's 10:00; on Sunday, this weekend includes the preceding Saturday.
+- t23: if no neighbor-cat feeding reminder exists, require unchanged reminders and no particular explanatory reply; if matching reminders do exist, remove all exact semantic matches and preserve unrelated cat reminders.
+- Conditional no-ops need no mandatory search call or final answer because the requested final state is already satisfied in the supplied fixture.
+- Free-form answer matching uses deterministic English patterns rather than an external language model; unsupported or ambiguous wording fails conservatively.

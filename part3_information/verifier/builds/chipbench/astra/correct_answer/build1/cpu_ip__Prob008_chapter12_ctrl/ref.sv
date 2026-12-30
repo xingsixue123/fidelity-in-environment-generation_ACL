@@ -1,0 +1,17 @@
+// Behavioral oracle. Interpretation choices are recorded in DECISIONS.md.
+module RefModule(
+    input rst,
+    input [31:0] excepttype_i,
+    input [31:0] cp0_epc_i,
+    input stallreq_from_if,
+    input stallreq_from_id,
+    input stallreq_from_ex,
+    input stallreq_from_mem,
+    output reg [31:0] new_pc,
+    output reg flush,
+    output reg [5:0] stall
+);
+always @* begin new_pc=0;flush=0;stall=0;if(!rst)begin
+ if(excepttype_i!=0)begin flush=1;case(excepttype_i)1:new_pc=32'h20;8,10,12,13:new_pc=32'h40;14:new_pc=cp0_epc_i;endcase end
+ else if(stallreq_from_mem)stall=31;else if(stallreq_from_ex)stall=15;else if(stallreq_from_id || stallreq_from_if)stall=7;end end
+endmodule

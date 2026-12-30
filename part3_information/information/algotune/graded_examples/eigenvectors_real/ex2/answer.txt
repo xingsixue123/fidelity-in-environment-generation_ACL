@@ -1,0 +1,1 @@
+The submitted output for each instance is None instead of a solution.

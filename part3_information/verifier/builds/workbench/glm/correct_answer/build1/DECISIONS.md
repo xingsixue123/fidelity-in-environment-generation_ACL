@@ -1,0 +1,22 @@
+- The stated current date is the authoritative endpoint for “today”; relative day windows are inclusive.
+- “First/next/latest” uses chronological order in the supplied pre-state; identical timestamps use supplied ID order.
+- Selecting a record by person accepts that person’s canonical Atlas email or their name in the relevant record.
+- A final-state request is accepted without requiring any particular final text reply.
+- Failed or exploratory tool calls are ignored; successful calls may create extra harmless search/communication side effects.
+- Deletion tasks require exactly the requested records to be deleted and reject extra deletions from the affected table.
+- Conditional tasks with a false condition pass with no relevant state change and allow unrelated side effects.
+- For a true conditional task, the requested branch must occur; duplicate unrelated records are allowed.
+- Email sends/replies/forwards are validated from successful calls because full post-state outbox keys are not contractually fixed.
+- Forwarding may use either `email.forward_email` or a successful `email.send_email` that explicitly indicates forwarding.
+- Email wording is compared after case, whitespace, escaped-newline, and punctuation normalization; time and date fields are exact.
+- Canonical status/list/board labels are accepted case-insensitively, while calendar start times and durations must resolve exactly.
+- Bulk operations require all matching pre-state records to have the requested final field value and do not require exact update-call ordering.
+- Added tasks/events are validated by semantic fields rather than generated ID, and may coexist with unrelated additions.
+- Relative weekday requests resolve to the next occurrence on or after the stated current date.
+- Calendar “after/before a time” filters by an event’s start time and “future” means start on or after the current date/time.
+- A calendar slot is free only within 09:00–18:00 and without overlap with any existing event.
+- Email “last week” for the forwarding task is the seven-day period ending on the current date.
+- Project tasks are overdue when they are not Completed and have a due date before the current date.
+- “Most urgent” selects the incomplete task with the earliest due date, using pre-state ID order only for ties.
+- “Most completed front-end tasks” counts completed Front-end-board tasks per assignee.
+- Analytics condition checks daily values, with the “since” date inclusive.

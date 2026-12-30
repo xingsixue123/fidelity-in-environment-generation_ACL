@@ -1,0 +1,18 @@
+{
+ "final_answer": "You have **3 reminders about tickets**:\n\n1. **Look for Company SF tickets**\n2. **Buy tickets for Merrily next week**\n3. **Buy tickets for the Warriors game**\n\n(The search also returned \"Pick up dry cleaning\" due to a loose fuzzy match, but that one isn't about tickets.)",
+ "task_id": "t21_answer_count_tickets",
+ "tool_calls": [
+  {
+   "args": {
+    "content": "tickets"
+   },
+   "tool": "search_reminder"
+  },
+  {
+   "args": {
+    "content": "ticket"
+   },
+   "tool": "search_reminder"
+  }
+ ]
+}

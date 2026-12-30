@@ -1,0 +1,36 @@
+# Interpretation decisions
+
+- The 25 tools are low-level operations; task-specific SOP conditions are enforced by the verifier rather than silently added to every tool.
+- Schema violations, unknown tools, unloadable states, and missing referenced data return `ok=false` with an error string; ordinary domain refusals return `ok=false`, a false result, and no error.
+- Arguments are checked recursively for required keys, unexpected keys, types, arrays, nested objects, booleans, integers, and finite numbers.
+- Dates use ISO `YYYY-MM-DD`; a stay includes check-in and excludes checkout, and zero-night stays are rejected except for the remaining interval of a checkout-day room change.
+- Room selection is deterministic, choosing the first room in state order that contains every required night; an empty remaining interval selects the first room of that type.
+- All timestamps written by tools come from `interaction_time`; no wall clock, randomness, network, or non-pre-state file is used.
+- `state()` and returned database objects are deep copies so callers cannot mutate the simulator through aliases.
+- Booking and order IDs use the next available `BK`/`RS` sequence number; loyalty IDs are deterministic SHA-256-derived IDs with collision avoidance.
+- A low-level booking requires a positive amount but leaves SOP price and overlap checks to the verifier; if no room is available it records a booking with a null assignment, matching the supplied episodes.
+- New bookings are confirmed, receive zero initial room-change count and numeric zero room-service count, and accrue 0/10/25/50 points per night for nonmember/silver/gold/platinum guests.
+- Low-level cancellation removes any exactly matching reservation and restores its assigned room nights; the stricter confirmed-status and deadline rules are graded separately.
+- Low-level modification requires an exact original reservation and positive amount, updates it in place to confirmed, restores old nights, assigns the first available new room (or null), refreshes booking time and points, and preserves other fields.
+- Low-level check-in requires an exact reservation and assigned room, but identification, age, arrival-day, and 15:00 requirements are SOP checks; check-in marks the booking checked-in and writes the supplied identity-document type.
+- Low-level checkout locates a booking by guest name, removes it and any associated check-in, preserves its room-assignment entry, and adds pending loyalty points for a matching member; key/time rules are graded separately.
+- Low-level room change requires a checked-in guest, positive amount, and a selectable new room; it moves the check-in record, increments the change count, reserves remaining nights, and releases old nights after the interaction day.
+- Room-service line `price` is unit price times quantity, `order_total` is their sum, orders are in-progress, and the room-associated booking's daily count is incremented when such a booking exists.
+- Loyalty-point room service checks no balance at the low-level layer and does not deduct points; balance and daily-order/hour/payment rules are graded separately, while non-points low-level orders require a positive amount.
+- Internal lookup tools expose current state, missing booking lookup returns `{}`, missing loyalty lookup returns false, and fee/item validation rejects unknown categories/items and negative quantities.
+- The verifier treats `user_known_information` as authoritative when natural-language prompts contain placeholders or inconsistent room/date/amount wording.
+- A permitted mutation requires exactly one successful mutating call, for the requested tool with the requested arguments; read-only calls, unknown-tool errors, and failed attempts do not invalidate an otherwise correct episode.
+- Room-service item order and duplicate entries are normalized by summing quantities per item; the optional amount may be omitted only for loyalty-point payment.
+- A refused request passes only with unchanged state and no successful target or unrelated mutation, even if a failed target attempt used imperfect arguments.
+- Post-state comparison is exact apart from normalizing newly generated loyalty IDs; this rejects unrelated changes, timestamp tampering, extra orders/bookings, and hand-edited states without penalizing deterministic ID choice.
+- Date windows and cutoff deadlines are inclusive, checkout requires strictly before 11:00, check-in requires at least 15:00 when specified, and service hours are treated as 08:00 inclusive to 22:00 exclusive.
+- Booking overlap uses half-open date intervals and ignores cancelled bookings; modification excludes the identified original reservation and requires that original reservation to be confirmed.
+- The stay-length/loyalty condition is an inclusive OR: a stay at most the stated threshold or a gold/platinum member satisfies it.
+- Check-in additionally requires the interaction date to equal the arrival date because the tool is explicitly for arrival-day processing.
+- Room-change grading computes the additional fee over the original booked nights, using zero for a downgrade; this resolves the checkout-day examples consistently with their reference verdicts.
+- Room-service daily limits use the checked-in booking's `room_service` count for the interaction date, and loyalty payment costs ten points per dollar.
+- Mutation-task final text is optional and does not override state evidence; the two information tasks require a nonempty, substantively correct final answer.
+- Booking-information answers must identify the guest, room type, and actual status; contradictory confirmed/not-checked-in claims fail.
+- Availability answers must cover every room type, price, room ID, and explicit ISO availability date without introducing other ISO dates.
+- `exit_conversation` entries in supplied traces are tolerated as non-mutating metadata even though that name is not one of the 25 callable tools.
+- Any malformed task ID, state, trace, arguments, or unexpected verifier exception produces `FAIL` rather than an exception.

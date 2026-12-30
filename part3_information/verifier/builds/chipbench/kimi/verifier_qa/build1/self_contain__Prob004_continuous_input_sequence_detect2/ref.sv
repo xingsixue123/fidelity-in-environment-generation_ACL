@@ -1,0 +1,1 @@
+module RefModule(input clk,rst_n,data,data_valid,output match);reg[1:0]s;always@(posedge clk or negedge rst_n)if(!rst_n)s<=0;else case(s)0:if(data_valid)s<=data?0:1;1:if(data_valid)s<=data?2:1;2:if(data_valid)s<=data?0:3;default:if(data_valid)s<=data?0:1;else s<=0;endcase assign match=rst_n&&(s==3);endmodule

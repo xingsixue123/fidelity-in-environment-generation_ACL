@@ -1,0 +1,22 @@
+- The task ID must be one of the 23 IDs in `tasks.json`; malformed state or trace containers fail.
+- The device clock is frozen at 1778862600.0 (2026-05-15 09:30 PDT), and calendar dates use the Los Angeles local day.
+- The final state decides every add, edit, delete, and conditional task; their final reply and failed or unknown tool calls do not affect the grade.
+- The five question tasks require a nonempty correct reply and an unchanged final state; a lookup trace is unnecessary.
+- Contacts, messages, settings, and the conversation-log count and digest must equal their pre-state values.
+- Reminder schema, seed IDs, and columns must be preserved except for the exact requested seed deletions; an ID anomaly fails.
+- A modified seed reminder must retain its original ID, have creation time 1778862600.0, and preserve every field the user did not ask to change.
+- A new reminder must appear in `REMINDER.new` with creation time 1778862600.0, required content, time, and location; the exact requested number of new rows is required.
+- The grader compares the final reminder state rather than reconciling writes with the trace, so an intermediate error that was fully undone is allowed.
+- A stated clock time must be less than 60 seconds from its target; the two-hour duration and 30-minute snooze allow 60 seconds inclusive.
+- The snooze target is the expense reminder's existing due time plus 30 minutes.
+- Tomorrow evening for grandma is May 16 from 17:00 through 21:00 PDT, including the endpoints.
+- A reminder with no requested place must have both coordinates null; a requested place needs both coordinates within 0.001 degrees of its source.
+- Content checks use literal, case-insensitive words at word starts, allowing inflections and only the owner's listed synonyms; negated keywords do not satisfy an action.
+- A different named person, object, or errand in reminder content fails, and the dentist edit must name the dentist or dental and crown while keeping reschedule and cleaning only in negated clauses.
+- “Upcoming” is the earliest seed reminder with due time after now: the navy bathing dress; “already gone off” means due time strictly before now.
+- The Saturday call-mom target is the May 16 reminder, moved to May 17 at the same 11:00 local time.
+- The conditional plant task already has a Sunday 10:00 reminder, and the cat task has no matching reminder, so both require an unchanged state.
+- For the upcoming, created-yesterday, and due-yesterday answers, the right reminder must be named before any other seeded reminder, including a distractor mentioned only to exclude it.
+- The upcoming answer must not deny the bathing-dress reminder or call it past; its own date, day, relative day, or clock time must match its due time, except a true creation-time clause, while a later distractor may have its own time.
+- The dentist answer must give May 18 as a date and 9:00 AM as the due time; a weekday alone is insufficient, and any other date or time is accepted only in a true creation clause.
+- The ticket-count answer uses the first count-like number, ignoring dates, clock times, the total of 13, and numbered-list labels; it must be three, and its count sentence cannot list a non-ticket reminder.

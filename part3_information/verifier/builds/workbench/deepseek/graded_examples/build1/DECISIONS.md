@@ -1,0 +1,37 @@
+# Verifier interpretations
+
+- The benchmark clock is fixed: "today" is 2023-11-30 00:00:00, "tomorrow" is Friday 2023-12-01, "next Friday" is 2023-12-08, and the next Tuesday is 2023-12-05.
+- A task PASSes only when the final workplace state is exactly the state obtained by applying the task's required changes to `pre`.
+- Read-only tool calls and failed tool calls (`ok` not true) have no effect and never invalidate an otherwise correct episode.
+- Successful mutations may be retried or temporarily set wrong values on the same required target; only the final state matters there.
+- A successful mutation on an entity that the task does not require is a failure, even if the mutation is later undone or leaves no net state difference.
+- A successful update that sets a field to the value it already has is a harmless no-op and is ignored.
+- Extra persisted changes anywhere (other records, other domains, analytics/directory data, generated plots) fail the episode.
+- Extra newly created records (emails, events, tasks, customers) or duplicate sends/forwards fail, because the expected multiset of new records is exact.
+- Seed record identity is preserved: deleting a seed record and re-creating an equivalent record is not the same as updating it.
+- Outer whitespace in names, subjects and bodies is ignored; internal whitespace and letter case are significant for `event_name`, `task_name`, `subject`, and `body`.
+- Email addresses are compared case-insensitively; `status`, `product_interest`, `list_name`, `board`, and `inbox/outbox` enum values are compared case-insensitively.
+- Calendar `event_start` and date fields must use the canonical stored format (`YYYY-MM-DD HH:MM:SS` and `YYYY-MM-DD`); a semantically equal but differently formatted timestamp is not accepted.
+- Durations are normalized numerically, so `30` and `"30"` are equivalent.
+- New records are compared by their semantic fields; generated ids and the synthetic send timestamp on new emails are ignored.
+- A "reply" may be implemented with `email.reply_email` or `email.send_email` using the original subject/recipient and the requested body (an optional `Re:` subject prefix is tolerated).
+- A "forward" may be implemented with `email.forward_email` or with `email.send_email` that uses a forwarding subject and includes the original body (exactly, after a standard "Forwarded message"/"Original message" divider, or after a short forwarding note).
+- Forwarded bodies must reduce to the original email body; an unrelated quoted email prepended to the body is not an acceptable forward.
+- Matching replies/sends use an exact (trimmed, case-sensitive) subject and body; only email addresses and enum fields are case-insensitive.
+- "Latest"/"most recent" email means greatest `sent_datetime`, including messages dated later on the current day.
+- "All emails from X in the last N days" means inbox messages whose sender is X and whose date is on or after the calendar day N days before today (so "last 4 days" from Nov 30 starts on Nov 26).
+- For `email/049`, "last week" is the previous calendar week, Monday 2023-11-20 through Sunday 2023-11-26.
+- "Have I met with X" means a calendar event with X as participant and a start before the current time; "longer than 10 days" is strict.
+- "Sent me emails in the past 2 days" means inbox mail from that person dated on or after 2023-11-28.
+- "Overdue task" means `due_date` before 2023-11-30 and `list_name` not Completed.
+- "Most urgent task" means the non-Completed task with the earliest `due_date` (ties broken by task id).
+- "Person with the most completed front end tasks" counts tasks with `list_name` Completed and `board` Front end.
+- "First free slot from tomorrow" is the earliest 30-minute slot on 2023-12-01 inside 09:00-18:00 that does not overlap an existing event, at minute resolution.
+- "Next <event name>" means the earliest event with that name starting at or after the current time; "first/last event on a date" order events by start time.
+- "Before 12" and "after 3" for meetings are judged by event start time, not end time.
+- CRM "remove" means delete the customer; "give/move/reassign to X" means set `assigned_to_email` to X; status requests set the canonical status value.
+- For CRM proposal-age tasks, "haven't responded in N weeks" means `last_contact_date` on or before today minus 7*N days.
+- The raw analytics rows are not embedded in the state (only a row count and SHA-256), so the analytics-driven conditions for tasks 096/109/120/121/201 are resolved against the fixed benchmark pre-state, where all five conditions are true.
+- The final text answer is not graded; all reference examples pass or fail on state and tool actions with empty answers.
+- Tasks `calendar/001` and `email/049` have no positive reference example; their expected actions are inferred from the task text and from the negatives (both delete/forward exactly one target, and extra side effects are rejected).
+- Unknown task ids, missing domains, or malformed trace/state structures fail closed with "FAIL".

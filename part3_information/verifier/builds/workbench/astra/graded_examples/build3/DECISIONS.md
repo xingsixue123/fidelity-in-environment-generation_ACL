@@ -1,0 +1,59 @@
+- All 60 supplied tasks are user requests; completion means the requested database outcome, supported by the tool trace, rather than a claim in the final answer.
+- The answer may be absent or empty; its wording does not change a database verdict.
+- All relative dates use the task's stated time, 2023-11-30 00:00:00, rather than the machine clock or evaluation date.
+- Select targets from the entire pre-state, without reproducing search tools' result limits or requiring a particular search strategy.
+- Preserve existing record identities: deleting and rebuilding a record does not satisfy an update request.
+- Require every persistent change to be explained by successful tool calls; a fabricated correct-looking post-state without those calls fails.
+- Read-only calls, redundant same-value updates, and failed calls are allowed, including unrelated reads and failed unknown tools.
+- Successful unknown tools fail because their effects cannot be established from the supplied specification.
+- Allow intermediate wrong values on the particular existing fields that the request authorizes changing, provided the final values are correct.
+- Reject changes to unrelated records or fields even when later restored; an unrelated same-value update is harmless.
+- Reject unauthorized creates, deletes, outgoing messages, and plots even when the final state hides or reverses their effects.
+- A sent message cannot be undone by deleting its outbox copy; duplicate sends fail even if only one remains afterward.
+- New event or project-task fields may be corrected with updates, but creating extra records and later deleting them is not accepted.
+- Require exactly the requested new objects and deliveries, accounting for duplicates; the ordering of independent operations and new-row lists is immaterial.
+- Newly allocated record IDs are unconstrained apart from valid, unique IDs and consistency with subsequent calls; existing IDs remain fixed.
+- The exported pre-state has empty anonymous-new lists; a different starting snapshot with anonymous new records fails conservatively because their identities are absent and cannot safely be replayed.
+- Preserve all table schemas, unrelated database contents, analytics metadata, directory metadata, plots, and additional state sections.
+- Accept the documented Timestamp wrapper or a space-separated timestamp string for email timestamps; new outgoing mail must reflect the episode's fixed current time.
+- Require the documented YYYY-MM-DD HH:MM:SS calendar format; the supplied examples explicitly reject a T separator even for the same instant.
+- Require YYYY-MM-DD date fields; compare durations numerically, so equivalent numeric representations are accepted.
+- Compare email addresses and enum values without case sensitivity; explicitly requested titles, subjects, and message bodies retain case and punctuation.
+- Ignore outer whitespace and normalize actual versus escaped newlines in textual fields; do not generally collapse internal whitespace in explicitly quoted text.
+- Resolve people by their email identities in the initial records, with successful directory results as a fallback; do not identify senders from body mentions.
+- Match named customers by their complete names, ignoring case; if multiple records have the same full name, apply the requested change to all of them.
+- First and last calendar events are ordered by start time; when tied, changing or deleting any one tied event satisfies a singular request.
+- Next named meetings are the earliest matching events starting at or after the stated current time; title matching ignores case but requires the full title.
+- Canceling all future Health & Wellness Expo meetings excludes past events; an already-empty target set needs no writes.
+- Pushing a meeting back by 1.5 hours means adding 90 minutes to its start and preserving its duration, title, participant, and identity.
+- Friday before noon means December 1, with starts strictly before 12:00; Tuesday after 3 means December 5, with starts at or after 15:00.
+- Recent-meeting conditions use starts within the inclusive lookback boundary and strictly before now; future meetings do not count as having met.
+- When a recent-meeting or recent-email condition is satisfied, creating the conditional follow-up is an unwanted side effect.
+- First free slot begins no earlier than 09:00 tomorrow, lasts a continuous 30 minutes, and ends by 18:00; all existing calendar events block time.
+- Occupied intervals are half-open, allowing a new meeting to start exactly when another ends; overlapping occupied intervals are merged by the slot search.
+- From tomorrow may continue onto later days, including weekends because no weekday-only restriction was supplied; tomorrow specifically requires December 1.
+- For an unconstrained catch-up title, accept any nonempty title; explicitly requested catch-up titles must match the supplied text.
+- New and shifted meetings must meet the 09:00–18:00 rule; existing unchanged meetings are not retroactively rejected.
+- For an explicitly requested time or shift, honor that time even if it overlaps another event; only requests for free time require conflict avoidance.
+- CRM leads means status Lead, rather than every customer assigned to that person; combined product, owner, and status filters must all hold.
+- Stale proposals mean Proposal status with the requested product and last_contact_date at or before now minus the specified number of weeks; missing contact dates are insufficient evidence.
+- Email deletion windows include the instant now minus four days and exclude now; only received inbox messages from the named sender qualify.
+- Last week means the preceding Monday-through-Sunday calendar week, November 20–26, rather than a rolling seven-day window.
+- Latest email means the greatest received inbox sent_datetime among exact sender and/or subject matches; subject selection ignores case, and any source tied for latest is acceptable.
+- Replying with send_email is acceptable if the recipient, source subject, and requested body match; optional Re: prefixes are accepted.
+- Forwarding with send_email is acceptable if it preserves the selected message's full body and subject; optional FW: or Fwd: prefixes are accepted.
+- Forwarded bodies may normalize whitespace and quote markers and include ordinary forwarding metadata and a short introduction/signature, but may not omit source text, duplicate it, or incorporate another existing email's body.
+- Forwarded prose additions are bounded to 300 characters after ordinary metadata is removed, with a 1200-character overall wrapper limit, to distinguish a forwarding wrapper from unrelated content.
+- A reply_email or forward_email call must reference a selected source message, even if another message could produce identical-looking output.
+- Multiple requested recipients may receive separate forwards or a single comma/semicolon-addressed message; reject extra recipients and repeated deliveries to the same recipient.
+- Project review completion affects all In Review tasks for that person, across boards; actively/currently working means In Progress only.
+- Most urgent task means the earliest due date among tasks not Completed, including overdue, Backlog, and In Review tasks; any one tied earliest task is acceptable.
+- Overdue means due before November 30 and not Completed; tasks due today are not overdue.
+- Most completed front-end tasks counts only Completed records on the Front end board; any person tied for the largest count may receive the new task.
+- Next Friday in the analytics/project tasks means December 8, as demonstrated by the supplied reference episodes; explicitly dated tasks retain their requested December 4 or December 6 deadlines.
+- Analytics conditions mean any daily observation crossing the threshold strictly, within the inclusive start date and before the current day.
+- Analytics rows are omitted from the supplied snapshots; the reference episodes establish all five specified predicates as true for the exact supplied 1000-row digest, and this fact is used only for that digest.
+- With a different analytics digest, require successful tool results: one in-range threshold-crossing daily value proves true, while proving false requires complete daily coverage; otherwise fail conservatively.
+- In multi_domain/201, require both task and meeting when the condition is true; otherwise require the exact email followed by reassigning all Sofia-owned Lead records to Kofi.
+- Honor the explicit email-before-reassignment ordering in the alternative branch of multi_domain/201; independent task and meeting creation can occur in either order.
+- Unknown task IDs, malformed schemas, invalid values, inconsistent traces, and validation errors return FAIL without escaping exceptions; inputs are not mutated and verification performs no file/network access.

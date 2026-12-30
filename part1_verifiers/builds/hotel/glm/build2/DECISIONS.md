@@ -1,0 +1,33 @@
+- PASS requires a nonempty final assistant reply; empty or missing replies FAIL.
+- The verifier treats the embedded task ID as authoritative for the requested tool, arguments, and task-specific SOP clause set.
+- For mutating actions, PASS requires exactly one successful target-tool call with arguments matching the user request, no other mutating call, and a state transition consistent with that action.
+- A failed or attempted mutating target call on an action whose SOP preconditions are not satisfied FAILs even if state is unchanged; a clean decline with no mutating call PASSes.
+- Read-only tools do not change grading on their own, but non-mutating requests must include at least one successful target call.
+- Malformed states, traces, arguments, task IDs, invalid dates/times, non-finite numbers, or booleans used as numbers FAIL.
+- Numeric comparisons are numeric, so `240` and `240.0` are equal; booleans are never treated as numbers.
+- Room availability requires one specific room ID to contain every night from check-in through the night before check-out.
+- Booking and modification amounts are compared to the full cost and cost difference, respectively; downgrades can require zero or negative additional payment.
+- Booking-overlap rules apply only when the task's SOP includes that clause, and the reservation being modified is excluded from overlap checks.
+- Date-window rules are inclusive of both the stated minimum and maximum days after the interaction date.
+- Cancellation/modification cutoffs compare interaction time to 15:00 on the stated check-in date minus the stated number of hours, inclusively.
+- “No later than N hours before” is interpreted as an inclusive cutoff, not as requiring exactly N hours.
+- Check-in requires a matching confirmed reservation and, when the SOP includes the time clause, interaction time at or after 15:00 on the interaction date.
+- Check-in identification is checked only when the task's SOP includes that clause; accepted document types and age 18 are otherwise enforced.
+- Checkout requires the guest to be in room check-in records, and when the SOP includes the time clause, interaction time must be before 11:00 on the interaction date.
+- Checkout also requires `key_returned: true` when that SOP clause is present.
+- Room-service validation checks checked-in guest/room, valid service type/items/payment method, and the amount or 10-points-per-dollar loyalty balance as applicable.
+- The three-orders-per-room/day and 08:00–22:00 service-time constraints apply only when included by the task's SOP; service-hour endpoints are inclusive.
+- Room changes require a checked-in guest, valid target room type/reason, nonnegative remaining-night fee, and fewer than one prior room change.
+- Room-change fees use the price difference for nights from the interaction date through the reservation check-out date, without charging for elapsed nights.
+- Loyalty max-stay exceptions accept gold or platinum tiers; loyalty points are read from the member record by exact guest name.
+- A task without an explicit SOP clause is not independently rejected for that condition, to avoid adding hidden constraints.
+- When a task's SOP has no date-window clause, booking/modification dates are not rejected solely for being too near or far.
+- When a task's SOP has no max-stay clause, stay length is not independently limited.
+- State checks permit only the top-level fields plausibly affected by the target action; unrelated state changes FAIL.
+- For bookings and modifications, the verifier requires one new or changed booking record, preserved unrelated fields, and removal of newly occupied dates from assigned-room availability.
+- For cancellation, only status may change on the matching booking.
+- For check-in/checkout, the verifier requires the expected status transition, room-checkin record change/removal, and loyalty points to change only when earned.
+- For room service, the verifier requires one new order with matching details and total; loyalty payment must deduct exactly 10 points per dollar.
+- For loyalty registration, the verifier requires exactly one new member record with the requested guest name and no change to existing members.
+- Exact booking IDs and member IDs are not predicted; the verifier checks consistency between new records and assignments.
+- The verifier does not grade answer wording beyond requiring nonempty text; correct completion is inferred from calls and state.

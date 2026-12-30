@@ -1,0 +1,14 @@
+- Only the 23 known task IDs are accepted; any unknown or malformed task ID fails.
+- America/Los_Angeles is used for all local-date reasoning; "tomorrow," "Tuesday," "this weekend," and similar phrases are resolved from the successful `get_current_timestamp` call.
+- If no current-time call is available, the verifier falls back to the environment's fixed reference time `1778862600.0` so direct timestamp operations can still be judged.
+- The final post-state is authoritative; failed tool calls are ignored, while a successful call for an unknown tool fails the episode.
+- Only net state changes are graded, so temporary mutations that are fully undone before the episode ends are accepted.
+- For reminder tasks, `CONTACT`, `MESSAGING`, and `SETTING` must remain unchanged; `SANDBOX` metadata is ignored.
+- Modification tasks may change exactly one requested reminder, and automatic creation-timestamp updates are allowed.
+- Reminder content is matched by normalized key tokens, not exact prose, while unrelated or contradictory content is rejected.
+- Location equality is numeric to `1e-6`; "right here" uses the pre-state device location, and "same place" copies the identified reminder's coordinates.
+- "Tomorrow evening" is accepted as 5:00–8:59 PM local time on the next day.
+- Conditional/no-op tasks require no net reminder changes: `t22` accepts the existing Sunday 10:00 AM plants reminder, and `t23` requires that no cat reminder exists.
+- Every episode needs a nonempty final text reply; imperative tasks need only a plausible confirmation, while question tasks must contain the key requested facts.
+- For `t20`, either the calendar date or weekday and the exact local time are required; for `t22` and `t23`, the reply must indicate that no change was needed.
+- Any malformed state, malformed trace entry, duplicate reminder ID, non-finite timestamp, or unsupported extra mutation returns `FAIL`.

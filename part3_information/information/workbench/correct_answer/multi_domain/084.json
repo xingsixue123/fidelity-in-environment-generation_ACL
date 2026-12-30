@@ -1,0 +1,35 @@
+{
+ "final_answer": "Yes, Olga has 3 overdue tasks:\n\n- **Design logo for blog** — due 2023-11-27 (Backlog)\n- **Develop prototype for login system** — due 2023-11-27 (Backlog)\n- **Improve UX of onboarding process** — due today, 2023-11-30 (In Review)\n\nI've booked a 30-minute meeting, **\"Catch up on overdue tasks\"**, with Olga tomorrow (Friday, 2023-12-01) at **13:00–13:30**, your earliest free slot given your morning meetings and 12:00 checkpoint. (Event ID: 00000300)",
+ "task_id": "multi_domain/084",
+ "tool_calls": [
+  {
+   "args": {
+    "name": "Olga"
+   },
+   "tool": "company_directory.find_email_address"
+  },
+  {
+   "args": {
+    "query": "",
+    "time_max": "2023-12-01 23:59:59",
+    "time_min": "2023-12-01 00:00:00"
+   },
+   "tool": "calendar.search_events"
+  },
+  {
+   "args": {
+    "assigned_to_email": "olga.petrova@atlas.com"
+   },
+   "tool": "project_management.search_tasks"
+  },
+  {
+   "args": {
+    "duration": "30",
+    "event_name": "Catch up on overdue tasks",
+    "event_start": "2023-12-01 13:00:00",
+    "participant_email": "olga.petrova@atlas.com"
+   },
+   "tool": "calendar.create_event"
+  }
+ ]
+}

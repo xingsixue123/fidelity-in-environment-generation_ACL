@@ -1,0 +1,13 @@
+{
+ "final_answer": null,
+ "task_id": "email/068",
+ "tool_calls": [
+  {
+   "args": {
+    "email_id": "00000429",
+    "recipient": "ANAYA.PATEL@ATLAS.COM"
+   },
+   "tool": "email.forward_email"
+  }
+ ]
+}

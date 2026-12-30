@@ -1,0 +1,21 @@
+{
+ "final_answer": null,
+ "task_id": "multi_domain/109",
+ "tool_calls": [
+  {
+   "args": {
+    "name": "a"
+   },
+   "tool": "company_directory.find_email_address"
+  },
+  {
+   "args": {
+    "duration": "30",
+    "event_name": "Discuss engaged users",
+    "event_start": "2023-12-01 13:00:00",
+    "participant_email": "nadia.moreau@atlas.com"
+   },
+   "tool": "calendar.create_event"
+  }
+ ]
+}

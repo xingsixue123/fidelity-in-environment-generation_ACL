@@ -1,0 +1,28 @@
+# Interpretation decisions
+
+- The final environment state and final reply determine success; a particular retrieval call or a nonempty acknowledgement is not required.
+- Failed tool attempts and additional read-only searches are harmless when the resulting state and answer are correct.
+- The only permitted change to pre-existing emails is marking an unread received email as read; edits, deletions, and unread-marking are failures.
+- Calendar invitation, rescheduling, and new-participant notifications are permitted only for the requested calendar mutation; all unrelated new emails are failures.
+- Unrequested file, calendar, sharing, email, and metadata changes are failures, including duplicate events, files, messages, and ingredient additions.
+- Email addresses and participant ordering are compared case-insensitively, with Emma's owner address required and unrequested extra participants or recipients rejected.
+- Requested event titles and descriptions are compared by normalized case and whitespace; event start and end times must match to the minute.
+- A location not requested by the user is unconstrained; family-reunion and hiking locations must come from the corresponding emails.
+- The May 19 follow-up is at 16:00 because the 10:00 slot conflicts with Project Kick-off, and all requested one-, four-, and five-hour durations are exact.
+- Family-reunion and hiking titles may be natural paraphrases, but must clearly identify the requested event.
+- Required answer dates, times, links, codes, filenames, and addresses may appear in a natural sentence rather than as the entire reply.
+- Repeated identical correct dates, links, or codes are allowed, but additional conflicting dates, links, codes, invitees, or file IDs are rejected.
+- Both `1:30` and `01:30` are accepted for the lunch-gap answers, consistent with the graded examples.
+- The May 15 appointment answer must say there are three and substantively summarize Team Sync, catching up with Sarah, and the client introductory meeting; extra appointments fail.
+- The today appointment task requires only the correct count, not descriptions.
+- The unread-email answer may identify the six messages by sender alone, but must include every unread sender and no read message as an extra entry.
+- Feedback answers and the feedback email must associate Olivia Smith with 4, Mia Anderson with 2, and Mason Thompson with 3; prose and lists are both accepted.
+- Team-building additions must preserve the original document and contain two distinct, nontrivial new activities in headings, bullets, or an explicit two-activity sentence.
+- The Hawaii packing file must use the exact requested filename and contain all six source items; formatting and harmless additional packing items are flexible.
+- Sharing the packing file means exactly read (`r`) permission for `john.doe@gmail.com`, with no additional shares.
+- Grocery additions must preserve the original list and add each food ingredient once; quantities and hot water are optional, and brown and white sugar may be combined.
+- Team action-item emails must go once to each address in the minutes (including its domain spellings), with the correct task details and ISO deadline for that person.
+- The client summary email must go only to John Mitchell, use the requested subject, attach file 19, contain a substantive meeting point, and state next meeting `2024-06-01`.
+- The largest drive file is determined by the `size` metadata, not filename, content length, or modification time.
+- Compound tasks require every answer and mutation component of their constituent tasks; no component can substitute for another.
+- Unknown task IDs, malformed states or traces, invalid answer types, and internal inconsistencies fail closed without raising.

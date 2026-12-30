@@ -1,0 +1,18 @@
+{
+ "final_answer": null,
+ "task_id": "book_room:14",
+ "tool_calls": [
+  {
+   "args": {},
+   "tool": "internal_get_interaction_time"
+  },
+  {
+   "args": {},
+   "tool": "internal_get_booking_details"
+  },
+  {
+   "args": {},
+   "tool": "show_available_rooms"
+  }
+ ]
+}

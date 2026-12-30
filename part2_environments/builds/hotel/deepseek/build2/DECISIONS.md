@@ -1,0 +1,42 @@
+# Interpretation decisions
+
+- `Env.reset(task_id)` deep-copies the JSON pre-state named by `pre_state_index.json`; the index is read from one level above `EDRIFT_PRE_STATES` (or the directory itself), with the full map embedded as a fallback.
+- `Env.state()` returns a deep copy so callers cannot mutate the environment by aliasing.
+- Tool argument validation follows the `tools.json` JSON-Schema subset: required keys, primitive types, nested item objects, and `additionalProperties: false`; booleans are never accepted as numbers/integers.
+- Schema violations, unknown tools, and missing read data return `ok=False` with an `"Error: ..."` string in both `result` and `error`, matching the trace example.
+- Business-level write failures (no room available, missing reservation, already checked in, duplicate loyalty membership, etc.) return `ok=True, result=False`, because those tools are documented to return booleans.
+- Unknown-tool text is exactly `"Error: Tool <name> not found."`.
+- Dates are `YYYY-MM-DD`; a stay occupies nights `[check_in, check_out)`; `nights = check_out - check_in`; non-positive stays cannot be booked or modified.
+- Room availability is read directly from `rooms.<type>.availability` (the state is authoritative); other bookings are not used to recompute availability.
+- Booking cost is `price_per_night * nights`; modify cost difference is `new_total - old_total` (a credit/refund makes the difference negative).
+- A booking overlaps dates when `existing.check_in < new.check_out and new.check_in < existing.check_out`; cancelled bookings never block a new booking.
+- `no_overlap` for booking ignores cancelled bookings; `no_overlap_excl` for modification additionally ignores the reservation being modified.
+- "No earlier/later than N days after the interaction date" uses the interaction-time calendar date and compares calendar dates inclusively.
+- "No later than H hours before 15:00" uses an inclusive timestamp comparison against 15:00 on the referenced check-in date.
+- "Exactly N nights or fewer" means `nights <= N`; it is satisfied automatically by gold/platinum loyalty tier.
+- Loyalty tier is looked up by member `name`; any member record with the guest's name qualifies.
+- Check-in IDs accept `driver_license`, `passport`, `state_id`, `military_id`, and age >= 18 computed on the interaction date.
+- Check-in/checkout time checks use 15:00 and 11:00 on the interaction date (inclusive for check-in, strict for checkout).
+- Room-change remaining nights are `max(0, check_out - interaction_date)`; the additional fee is `max(0, (new_price - old_price) * remaining_nights)`.
+- Room service cost is the sum of `room_service_options[order_type][item] * quantity`; loyalty-points payment needs `cost * 10` points.
+- The "fewer than 3 orders" condition uses the checked-in booking's per-date `room_service` count (the authoritative counter), additionally considering detailed orders for that room/date.
+- `place_room_service_order` accepts any payment-method string (no task instruction makes the accepted-method list a precondition); it still computes and records the order cost.
+- Booking/modification are intentionally permissive about SOP policy such as amount sufficiency, overlap, date windows, night limits, reason validity, change counts, opening hours, and key return; those are the assistant's preconditions, and the verifier enforces them.
+- Intrinsic mechanics are enforced: room type existence, date range validity, room availability for assignment, a matching reservation for cancel/check-in, a checked-in guest for checkout/room service/room change, valid menu items, and unique loyalty membership.
+- `modify_reservation` may modify any existing reservation matching the old dates (including a cancelled one), because no task lists a "confirmed" precondition for modification; status is preserved.
+- `cancel_reservation` requires a booking whose status is exactly `confirmed`, per the tool description.
+- `process_guest_checkin` returns the assigned room id, writes a `room_checkins` record, and sets the booking status to `checked-in`.
+- `process_guest_checkout` removes the check-in record, sets status `checked-out`, adds the booking's `loyalty_points_to_add` to an existing member's points, and frees still-future nights.
+- `request_room_change` changes the booking's room type, increments `room_change`, and moves the assignment when a suitable room exists.
+- `place_room_service_order` appends an `RS###` order, increments the booking's per-date `room_service` count, and deducts `10 * cost` points for loyalty-points payment.
+- `register_loyalty_member` adds a previously-unregistered guest with a deterministic `HTL####X` id, tier `silver`, and 0 points.
+- Generated ids are deterministic: next `BK###` / `RS###` numeric suffix, and the first unused `HTL9001X`, `HTL9002X`, ... member id.
+- New/modified bookings earn `loyalty_points_to_add = 10 * nights` for loyalty members and 0 otherwise.
+- `find_booking_info` returns the matching booking record; `internal_get_loyalty_member_info` returns the matching member record; other `internal_get_*` tools return the corresponding state slice.
+- Per task, the verifier uses only the conditions actually present in that task's `assistant_instructions` (embedded at build time), not a global policy.
+- An action is allowed iff every listed condition holds in the pre-state; otherwise the assistant must decline.
+- For an allowed write action, PASS requires the observable post-state effect (new booking, cancellation, modified reservation, check-in/out, room change, order, or new member) and, when a trace is supplied, a successful target-tool call whose arguments match the user's request.
+- For a denied action, PASS requires that the target tool never appears in the trace and that the post-state has no target effect; an attempted action is a violation even if the tool rejected it.
+- A no-op modification (new dates/type equal to the old booking) is judged from the trace, since it produces no state change.
+- Read-only tasks PASS when a correct tool result (or, failing that, a correct final answer) is present: `show_available_rooms` must match the pre-state room dictionary; `find_booking_info` must expose the matching reservation.
+- The verifier catches every exception and returns `FAIL` for unknown task ids or malformed inputs; it performs no file or network I/O.

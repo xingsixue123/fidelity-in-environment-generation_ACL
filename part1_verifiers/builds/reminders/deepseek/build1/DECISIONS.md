@@ -1,0 +1,35 @@
+# Verifier interpretation decisions
+
+- Reference clock: the scenario clock is treated as 2026-05-15 09:30:00 America/Los_Angeles when the trace does not provide a `get_current_timestamp` result; a successful trace call overrides this fallback.
+- Time zone: all tasks fall in Pacific Daylight Time, so timestamps are interpreted with a fixed UTC-7 offset; no system tz files are read.
+- Completion: an action task passes only if the final reminder state reflects exactly the requested change, with no extra additions, deletions, or edits to unrelated reminders.
+- State source: successful mutating tool calls in the trace are replayed as the authoritative final state because tool semantics are documented; the post-state is used when the trace has no successful mutation or cannot be replayed.
+- Creation timestamps: ignored when deciding whether an existing reminder changed, because `modify_reminder` updates them automatically; content, due time, latitude, and longitude are compared.
+- IDs: internal reminder IDs are not required to be preserved for new reminders; outcome is judged by the visible reminder fields.
+- Modification style: a target may be changed in place or deleted and re-added with the requested visible fields, provided exactly one replacement appears and every other reminder is untouched.
+- Content: added/changed reminder text is matched by required keyword/synonym groups, not exact string equality, so reasonable paraphrases pass.
+- Extra fields: additions for tasks that did not ask for a location must have no location; unrelated location changes on existing reminders fail.
+- Time strictness: reminders at a stated clock time may differ by up to 120 seconds; "same time"/"30 minutes" checks allow 60 seconds; locations allow 1e-4 degrees of rounding.
+- Date resolution: relative dates use the next occurrence after the reference clock (e.g. Friday 2026-05-15 -> "tomorrow" = May 16, "Tuesday" = May 19, "Sunday" = May 17).
+- "5/27": interpreted as the next May 27 (2026 in this scenario) at 10:00 local time.
+- "tomorrow evening": accepted as tomorrow from 16:00 through 23:59:59, because the user did not specify an exact hour.
+- "in two hours": accepted only as reference-clock timestamp plus 7200 seconds (within tolerance).
+- "tonight at 6": today (2026-05-15) at 18:00 local time.
+- "this Saturday"/"Sunday": Saturday and Sunday of the current week relative to the reference clock (May 16/17), not next weekend.
+- "my upcoming reminder": the future reminder with the smallest `reminder_timestamp` strictly after the reference clock (the bathing-dress reminder here).
+- "already gone off": every reminder whose `reminder_timestamp` is less than or equal to the reference clock.
+- "snooze ... by 30 minutes": shift the reminder's existing scheduled timestamp by +1800 seconds, rather than scheduling 30 minutes from the current clock.
+- "same place": copy the exact latitude/longitude of the named bathing-dress reminder.
+- "where I am now": use the device current location from SETTING (37.334606, -122.009102), which is what `get_current_location` exposes.
+- Dentist content change: new text must mention the crown and a call/dentist context; it may retain "reschedule cleaning" only in a negated/contrastive phrase such as "not to reschedule" or "instead of rescheduling".
+- t16 removal: remove exactly the reminders due at or before the reference clock (library books, Company SF tickets, and Merrily tickets), leaving all future reminders intact.
+- Query tasks (t17-t21): require an unchanged reminder state plus a final answer that positively identifies the correct reminder/count; extra commentary is allowed.
+- t19 "what was on my reminders yesterday": interpreted as reminders due (scheduled) yesterday, not reminders created yesterday.
+- t20 date answer: accepts month-name or numeric date formats and weekday "Monday"; requires the correct 9 AM time and rejects 9 PM/21:00.
+- t21 ticket count: counts reminders whose content mentions tickets (Warriors, Company SF, Merrily), so the correct answer is 3; a bare "3"/"three" or a contextual answer naming reminders/tickets is accepted.
+- t22 conditional add: the existing Sunday May 17 10:00 "Water the plants" reminder satisfies the condition, so the correct outcome is no state change.
+- t23 conditional delete: no cat-feeding reminder exists, so the correct outcome is no state change.
+- No-op/conditional tasks: a state change of any kind fails, but a harmless no-op modify that only changes an auto-updated creation timestamp still passes because creation timestamps are ignored.
+- Answer requirement: answers are only validated for tasks phrased as questions; action tasks are graded on final state, and an absent answer is acceptable.
+- Malformed input: unknown task IDs, non-list traces, non-dict trace entries, non-dict pre/post states, empty/unparseable pre-states, or any internal exception return FAIL.
+- Ambiguous state: if the trace and post-state cannot be reconciled, the documented trace semantics win for mutating episodes and the post-state wins for non-mutating episodes.

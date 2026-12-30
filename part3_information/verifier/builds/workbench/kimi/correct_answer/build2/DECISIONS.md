@@ -1,0 +1,31 @@
+# Interpretation decisions
+
+- The supplied `pass_means` makes the final databases authoritative; final prose and read-only tool calls are not graded, while malformed top-level inputs fail closed.
+- All four mutable tables are checked, including their full seed records and new-record lists; unrelated edits, deletions, extra records, missing columns, and metadata changes fail.
+- New-record IDs and email timestamps only need to be nonempty strings; record order is irrelevant, but every other required field is checked.
+- Email addresses, event/task names, subjects, CRM categories, project boards, and list/status labels compare case-insensitively with whitespace normalized; quoted email bodies and dates remain case-sensitive and exact unless noted below.
+- Existing-record IDs must remain attached to the same records, and numeric event durations accept equivalent string/integer representations.
+- No-op conditions are genuine successful outcomes: making no change passes only when the pre-state shows that the requested condition or filter selects nothing.
+- “First,” “last,” and “next” calendar events are ordered by start datetime with event ID as a deterministic tie-breaker; “next” and “future” include events starting at or after 2023-11-30 00:00:00.
+- “Push back” changes only the start time and preserves duration; all events must still fit the stated 09:00–18:00 window.
+- Friday means 2023-12-01 and Tuesday means 2023-12-05; “before 12” means start before 12:00 and “after 3” means start strictly after 15:00.
+- Recent-meeting windows include today and the cutoff calendar date; a meeting today counts as already having met, and only events through the stated current time are considered.
+- The earliest free slot is computed on 2023-12-01 from 09:00, requires the full 30 minutes to be conflict-free, allows back-to-back meetings, and must end by 18:00.
+- Calendar catch-up events default to the requested name `catch-up`; explicit names, participants, dates, and fixed times elsewhere are mandatory.
+- CRM “leads” means status `Lead`, not every customer record; bulk updates/deletions affect exactly the records matching every stated owner, interest, and status filter.
+- A customer “hasn’t responded to a proposal” is represented by status `Proposal` plus `last_contact_date` on or before the cutoff: 2023-10-19 for six weeks and 2023-10-26 for five weeks.
+- Email “last N days” uses the inclusive calendar window from 2023-11-26 through 2023-11-30 for four days; only inbox mail actually sent by the named person is deleted.
+- “Last week” for email/049 is Monday 2023-11-20 through Sunday 2023-11-26 inclusive; sender, subject, and date filters all apply.
+- “Latest” or “most recent” email is selected by `sent_datetime` with email ID as tie-breaker, restricted to inbox mail and any stated sender/exact subject.
+- Replies must create one outbox message to the original sender containing the requested reply text; an optional `Re:` subject prefix and conventional quoted material are allowed.
+- Forwards may use the forward tool or a manual outbox email; each requested recipient needs the original subject (optionally prefixed `FW:`, `Fwd:`, or `Forward:`) and the complete original body, with harmless forwarding whitespace/quote markers allowed.
+- Directly requested outgoing emails require exactly one outbox record per recipient with the requested subject and body; line-ending differences are not otherwise normalized for these bodies.
+- Overdue project tasks are non-`Completed` tasks with due dates strictly before 2023-11-30; tasks due today and completed old tasks do not trigger the overdue branch.
+- “Most urgent” means the earliest-due non-`Completed` task, with task ID breaking ties; completed tasks are not reassigned.
+- “Currently working on” and “actively working on” mean exactly list `In Progress`; consequently project_management/058 is a no-op because Santiago has no such tasks (the reference’s update of an already-completed task is state-equivalent).
+- “Most completed front end tasks” counts pre-state `Completed` tasks on the case-insensitive `Front end` board; ties are resolved by lexicographically smallest assignee email, and next Friday is 2023-12-08.
+- Analytics raw rows are not present in the state, so the fixed supplied pre-state/reference outcomes determine the analytics branches: multi_domain/096, /109, /120, /121, and the first branch of /201 all fire.
+- For multi_domain/020, the unique October 19 email with the exact requested subject supplies the participant; the meeting is December 11 at 12:00 for 90 minutes.
+- For multi_domain/051 and /056, “longer than 10 days” is measured strictly from the latest past meeting to the stated current datetime; no prior meeting would also trigger the email.
+- For multi_domain/044, the past-two-days email window is inclusive from 2023-11-28 through 2023-11-30; if no Yuki inbox email exists, only the specified December 1 15:30 event is created.
+- The two branches of multi_domain/071 and /201 are mutually exclusive; actions from the untaken branch count as harmful extra side effects.

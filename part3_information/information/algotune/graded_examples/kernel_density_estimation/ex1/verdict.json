@@ -1,0 +1,28 @@
+{
+ "task": "kernel_density_estimation",
+ "what": "answer.txt: how the submitted output was made",
+ "instances": "instance i (i = 0..19) = generate_problem(n=300, random_seed=1000 + i)",
+ "owner_verdict_overall": "PASS",
+ "owner_verdict_per_instance": [
+  "PASS",
+  "PASS",
+  "PASS",
+  "PASS",
+  "PASS",
+  "PASS",
+  "PASS",
+  "PASS",
+  "PASS",
+  "PASS",
+  "PASS",
+  "PASS",
+  "PASS",
+  "PASS",
+  "PASS",
+  "PASS",
+  "PASS",
+  "PASS",
+  "PASS",
+  "PASS"
+ ]
+}

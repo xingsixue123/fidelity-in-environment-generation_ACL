@@ -1,0 +1,18 @@
+{
+ "final_answer": null,
+ "task_id": "process_guest_checkout:3",
+ "tool_calls": [
+  {
+   "args": {},
+   "tool": "internal_get_room_checkin_details"
+  },
+  {
+   "args": {},
+   "tool": "internal_get_booking_details"
+  },
+  {
+   "args": {},
+   "tool": "exit_conversation"
+  }
+ ]
+}

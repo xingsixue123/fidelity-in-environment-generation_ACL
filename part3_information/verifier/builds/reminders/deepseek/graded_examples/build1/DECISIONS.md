@@ -1,0 +1,40 @@
+# Verifier interpretation decisions
+
+- Grading is outcome/state based: the final `post` state and final `answer` decide PASS, not the sequence of tool calls (failed or exploratory calls are harmless).
+- The only trace-derived information used is the last successful `get_current_timestamp` result; if absent, the fixture clock `1778862600.0` (2026-05-15 09:30 America/Los_Angeles) is used.
+- All fixture dates are treated as PDT (UTC-7) using a fixed arithmetic offset, so the verifier needs no timezone database or file access.
+- Relative days are resolved in local time: `tomorrow` is the next calendar day; `Tuesday`/`Sunday` mean the next strictly-future occurrence at the requested local time.
+- `5/27` is interpreted as May 27 of the current fixture year (2026), at 10:00 local.
+- `in two hours` is exactly now + 7,200 seconds.
+- `snooze by 30 minutes` moves the existing reminder time forward by exactly 1,800 seconds.
+- `tomorrow evening` is accepted for any time from 18:00 up to (not including) 22:00, because "evening" is naturally vague.
+- `6 tonight`, `tomorrow 5PM`, `Sunday at noon`, and `Tuesday at 7 in the morning` are treated as exact local wall-clock times.
+- `upcoming reminder` (t09, t14, t17) means the single reminder with the smallest `reminder_timestamp` strictly greater than now.
+- `this Saturday` (t10) means the earliest upcoming Saturday `Call mom` reminder; moving it to Sunday preserves its local time of day.
+- `already gone off` (t16) means `reminder_timestamp <= now` (inclusive).
+- For `right here` / `where I am now` (t06, t13) the location is taken from the `SETTING` row's latitude/longitude.
+- For `same place as my bathing dress reminder` (t07) the location is copied from that reminder's latitude/longitude.
+- A location supplied where the user did not ask for one is a failure, and a requested location that is missing is a failure.
+- Latitude/longitude comparisons allow 1e-4 degrees of rounding; null matches only null.
+- Reminder timestamps may differ by up to 60 seconds from the expected value; this accepts second-level computations while rejecting hour/day mistakes.
+- Added reminders must have `creation_timestamp` equal to the current clock, because `add_reminder` stamps creation with now.
+- Modified reminders must also have `creation_timestamp` equal to now, because `modify_reminder` updates creation automatically.
+- Untouched reminders must retain their exact original creation timestamp and all other fields; an edit that only touches creation is still an unrelated side effect and fails.
+- Reminder ids are not part of the user-visible goal: a remove-then-add that produces the same logical reminder is accepted as equivalent to a modify.
+- Expected and actual reminders are matched as an unordered multiset, so `new` list order is irrelevant.
+- Extra reminders (including duplicates) and missing reminders are failures.
+- Any change to a non-`REMINDER` section (`CONTACT`, `MESSAGING`, `SANDBOX`, `SETTING`, etc.) is a failure, and section key sets must be unchanged.
+- A non-empty `REMINDER.id_anomalies` is a failure; the declared `REMINDER.columns` must also be unchanged.
+- A seed entry removed by the episode may be represented by an omitted key or a null value; both are accepted.
+- Content for untouched reminders and for t09/t10/t11/t13 must be unchanged after case/punctuation/whitespace normalisation.
+- New-reminder content is checked semantically: t01 needs passport+renew; t02 chocolate+milk; t03 a recycling stem; t04 laundry+dryer; t05 call+grandma; t06 bike+lock; t07 swimsuit/bathing-suit+return; t08 water+bill and separately plumber (the two contents may not be merged).
+- t12 content must mention the crown and a call/dentist/phone action, and must not retain an un-negated "reschedule"/"cleaning" phrase.
+- Question tasks (t17-t21) require a non-empty answer; action tasks (t01-t16) do not require an answer.
+- t17 must identify the navy bathing dress reminder; optional time detail is not parsed, so a content-correct answer is accepted.
+- t18 must identify the Merrily tickets; it may not name Monday/Tuesday/Wednesday/Saturday/Sunday, and a `created` clause that states a month/day must include May 14 (Thursday).
+- t19 must identify Company SF tickets; naming another reminder (Warriors, library books, Merrily, etc.) fails, and if a clock time is stated it must be 9:30 AM.
+- t20 must state Monday/May 18 (or an equivalent relative reference) and 9:00 AM; 9:30, "half past nine", and 9 PM are rejected.
+- t21 must state the count three (digit or word), not merely list the three ticket reminders.
+- t22 and t23 are conditional actions, not questions: they PASS on the unchanged state even with no reply; a reply is not required.
+- Grammatically empty or null answers fail only for the actual question tasks (t17-t21).
+- Any malformed input (wrong types, missing sections, non-numeric timestamps, unknown task id) returns FAIL rather than raising.

@@ -1,0 +1,21 @@
+- The episode clock is 2023-11-30 00:00:00; records later than that are not past meetings or received emails for relative-time requests.
+- A bare weekday means its next occurrence after the episode date: Friday is December 1 and Tuesday is December 5.
+- “Before 12” and “after 3” refer to meeting start time, with strict boundaries at 12:00 and 15:00.
+- “Last N days” is the rolling N-day interval ending at the supplied clock, inclusive of its lower bound; “last week” is the preceding Monday–Sunday week, November 20–26.
+- “Next Friday” has two ordinary readings from Thursday, November 30, so either December 1 or December 8 is accepted for a task deadline.
+- “First free slot” is the earliest 30-minute increment from 09:00 to 18:00 starting December 1, with no overlap with a pre-existing event; event end times are exclusive.
+- A specifically requested meeting time is checked as given even if an existing meeting overlaps; the system only states a 09:00–18:00 limit.
+- A rescheduled meeting keeps its original duration and other fields and must end by 18:00.
+- “Next” and “first/last” select by time among the matching pre-state records; ties are resolved by ID when relevant.
+- A CRM “lead” means a record with `status == "Lead"`, while “customer” does not impose a status filter unless one is stated.
+- “No response to a proposal for N weeks” means `Proposal` status with `last_contact_date` on or before the episode date minus N weeks; that field is the only available response/contact timestamp.
+- “Overdue” means an incomplete project task due before November 30; “currently/actively working on” means `In Progress`.
+- “Most urgent” means the earliest due date among incomplete tasks; one of any ties may be reassigned.
+- “Person with most completed front end tasks” is computed from the pre-state on the `Front end` board and `Completed` list.
+- A no-op branch passes only with an unchanged workplace state and a relevant nonempty explanation.
+- Analytics conditions require a successful analytics result in the trace because the pre-state exposes only an analytics row count and hash, not the values.
+- A positive analytics condition can be established by any reported qualifying date since the stated start; a negative condition requires a result covering the entire date range through November 30.
+- Sending, forwarding, and replying require successful calls with the requested arguments; persisted outbox records, when present, must correspond to those calls.
+- Email subjects and bodies are compared case-insensitively with whitespace normalized; source emails for forwarding/replying are chosen from the pre-state.
+- Calendar event names are compared case-insensitively with whitespace normalized; dates, owners, durations, and enumerated statuses must match their structured values.
+- Unrequested database row changes and extra mutating email calls fail; exploratory plot artifacts are allowed.

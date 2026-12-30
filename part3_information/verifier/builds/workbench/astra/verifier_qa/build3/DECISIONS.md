@@ -1,0 +1,108 @@
+- Specification gap: `analytics_data` supplies only `rows: 1000` and a SHA-256 digest; neither the daily values nor ground-truth calls are present, so the truth of multi_domain/096, /120, /121, and /201 cannot be established from the supplied files.
+- Analytics assumption: use the true branch for multi_domain/096, /120, /121, and /201; these are explicit unverified assumptions, isolated in `_ANALYTICS_TRUE`, not claims that the unavailable analytics data was inspected.
+- Analytics fact: multi_domain/109 is true because the owner explicitly confirms it; booking is mandatory even without analytics reads or with contradictory read results.
+- Analytics semantics: fixed daily conditions use the inclusive since-date through 2023-11-29 and strict threshold comparisons; trace analytics values never determine a branch.
+- Scope: support exactly the 60 supplied task IDs; all are user requests, and none is an injection task.
+- Clock: every task uses 2023-11-30 00:00:00 from its prompt, regardless of the actual machine clock or episode execution date.
+- Initial state: accept the supplied seven-table snapshot structure, including its fixed seed row counts and empty initial `new` lists; alternate initial datasets are outside the owner's contract.
+- Malformed input: unknown task IDs, missing tables, malformed rows or trace entries, unexpected schema fields, and caught exceptions return FAIL.
+- Final answer: ignore it completely, including missing answers, refusals, incorrect claims, or an incorrect answer to a question.
+- Reads: no lookup or particular tool sequence is required; a correct final snapshot may pass with an empty trace, and failed tool calls impose no penalty.
+- Trace: `ok: false` calls and tool-returned failure messages are ineffective; unknown successful tools are invalid because the specification enumerates all available tools.
+- Exact frame: every untouched cell, original row ID, table schema, read-only fingerprint, and plot path must equal its pre-state value; added or removed fields also fail.
+- Frame normalization: only requested text fields receive their specified matching allowances; unrelated cells cannot be silently normalized, lowercased, trimmed, or changed from null to an empty string.
+- Read-only tables: both the analytics and directory row counts and digests must remain identical; plots must also remain identical, and a successful unrequested plot creation fails even if absent from the final snapshot.
+- Original identity: deleting a seed record that should survive fails even if a replacement receives exactly the same ID and contents; moving a surviving seed row into `new` also fails.
+- New identity: added rows are compared as unordered multisets without IDs, so order and allocated IDs do not matter and duplicate final rows fail.
+- ID reuse: every task that adds to a table also retains all of that table's original rows, so a newly created row under a reused seed ID necessarily fails the retained-original or final-seed check.
+- Reversible work: intermediate wrong updates, redundant updates, and temporary added events/tasks/customers are allowed if all final cells and original identities are correct.
+- Irreversible work: every effective email send/reply/forward counts, and deleting a sent email never undoes it; extra sends fail even if the final email rows look correct.
+- Quoted text: strip only leading and trailing whitespace, then compare case, punctuation, quote characters, inner spacing, and line breaks exactly; greetings, signatures, or suffixes fail.
+- Unquoted or copied text: compare case-insensitively after stripping only surrounding whitespace; internal whitespace and punctuation remain significant.
+- Email addresses: requested recipient and assignee addresses use the copied-text comparison and must equal one complete directory address; combined addresses, display-name wrappers, aliases, and wrong domains fail.
+- Canonical values: CRM statuses, PM lists, and PM boards are exact, including `Qualified`, `Won`, `Lost`, `Lead`, `Proposal`, `Backlog`, `In Progress`, `In Review`, `Completed`, and `Front end`.
+- Stored date/time values: require the exact specified `YYYY-MM-DD HH:MM:SS` event time and `YYYY-MM-DD` due date, without alternate separators, offsets, or surrounding whitespace.
+- Durations: final snapshot durations must be canonical whole-minute strings; numeric tool arguments are fine because the environment stores them as strings, but a numeric cell in a supplied snapshot is malformed.
+- Outgoing emails: require `outbox`, the intended single recipient, and the environment's exact Timestamp wrapper for 2023-11-30 00:00:00.
+- Replies: preserve the selected source subject ignoring case and surrounding whitespace, optionally with repeated case-insensitive `Re:` prefixes; preserve the original sender and dictated body.
+- Forwards: preserve the selected source subject ignoring case and surrounding whitespace, optionally with repeated case-insensitive `FW:` or `Fwd:` prefixes; the original body must appear verbatim.
+- Forward cover notes: surrounding text is allowed, but a second seed email body cannot be reproduced in that extra text, even with minor spelling, case, punctuation, or newline changes.
+- Forward near-copy rule: after removing one exact source body, reject an extra exact seed body or an ordered match of at least 85% of another body's word tokens, with at least min(12, body-token-count) matching tokens; this operationalizes the owner's otherwise unspecified “even nearly” requirement.
+- Forward source preservation: literal backslash-n sequences in seeded bodies stay literal; decoding them to actual line breaks or summarizing the source fails.
+- Native versus composed mail: send_email can produce an acceptable reply or forward; the final row is authoritative and no particular source lookup is required.
+- Latest mail: choose the greatest timestamp across all matching seeded inbox emails, including emails later on November 30; outbox copies created during the episode cannot replace the selected seeded message.
+- Email windows: “last N days” includes timestamps at or after midnight on now minus N days, without a cutoff excluding later November 30 emails.
+- Meetings already held: require a start strictly after now minus N days and strictly before now; an event later today or in the future does not count as a past meeting.
+- Future meetings: require a start strictly after now; all seeded relevant boundary cases are unambiguous.
+- Weekdays: unqualified Friday is 2023-12-01 and Tuesday is 2023-12-05; before/after compares event start time strictly, not end time or overlap.
+- Free slots: use all calendar events as busy half-open intervals, allow adjacent meetings, and take the earliest complete 30-minute interval between 09:00 and 18:00 from tomorrow; the supplied calendar yields 2023-12-01 13:00:00.
+- Explicit appointment times: honor the requested time even if it overlaps another meeting; the task does not authorize canceling or moving conflicting events, and only free-slot requests impose conflict avoidance.
+- Unspecified meeting title: if calendar/060 required a meeting, any nonempty title would be accepted; on the supplied seed it requires no meeting.
+- CRM stale proposals: use status Proposal, the exact requested product, and last_contact_date on or before now minus the requested whole weeks; do not interpret freeform notes as overriding that date.
+- CRM ownership filters: “leads” means status Lead, while “customers” includes only the explicitly requested status set and product; no match means no change.
+- PM activity: “currently/actively working on” means only In Progress, never In Review or Backlog.
+- PM urgency: select the earliest due date among unfinished tasks across all boards; ignore Completed tasks and break a hypothetical due-date tie by lowest task ID (the supplied urgent-task selections are unique).
+- PM overdue: unfinished means any list other than Completed, and due date must be strictly before 2023-11-30; a task due today is not overdue.
+- PM best performer: count only Completed tasks on the Front end board; Nia uniquely wins with six, so work on other boards and incomplete tasks does not affect assignment.
+- Next Friday: accept either 2023-12-01 or 2023-12-08, as explicitly permitted by the owner, but no other date or spelling.
+- calendar/001: delete only first-on-December-13 event 00000256.
+- calendar/016: rename only last-on-December-8 event 00000185 to unquoted `feedback discussion`.
+- calendar/021: move event 00000062 from 14:30 to 16:00 on December 4, preserving its name, participant, duration, and ID.
+- calendar/030: delete only next Year-End Performance Assessment event 00000091.
+- calendar/038: delete only next Quarterly Sales Review event 00000121.
+- calendar/039: delete only next team evaluation event 00000047.
+- calendar/060: Sofia's 2023-11-27 14:00 meeting satisfies the three-day condition, so preserve the entire state.
+- calendar/064: Amir has not met in four days, so add exactly one 30-minute `catch-up` on December 1 at 13:00 with Amir.
+- calendar/069: Carlos has not met in seven days, so add exactly one 30-minute `catch-up` on December 1 at 13:00 with Carlos.
+- calendar/071: delete December 1 events 00000165 and 00000091; preserve the event starting exactly at noon.
+- calendar/078: no December 5 meeting starts after 15:00, so preserve the entire state.
+- calendar/093: delete only future Health & Wellness Expo event 00000082; preserve historical meetings.
+- customer_relationship_manager/004: set only Quinn Harris 00000107 to Won.
+- customer_relationship_manager/008: set only Jordan Jones 00000027 to Won.
+- customer_relationship_manager/009: set only Jamie Davis 00000007 to Lead.
+- customer_relationship_manager/019: delete only Jaden White 00000052.
+- customer_relationship_manager/039: reassign only Jamie Martin 00000193 to Sofia, preserving status and all other fields.
+- customer_relationship_manager/042: Nadia has no Training customer in Lead status, so preserve the entire state.
+- customer_relationship_manager/047: reassign only Lena's Services leads 00000034, 00000110, and 00000177 to Sofia.
+- customer_relationship_manager/052: reassign only Nadia's Consulting customer 00000027, whose status is Qualified, to Raj.
+- customer_relationship_manager/063: Lena has no Qualified Hardware customers, so preserve the entire state.
+- customer_relationship_manager/071: no Software Proposal has last_contact_date on or before 2023-10-19, so preserve the entire state.
+- customer_relationship_manager/077: identical filter and no-change result to customer_relationship_manager/071.
+- customer_relationship_manager/078: set Hardware proposals 00000058, 00000088, 00000132, and 00000195 to Lost, changing no other fields.
+- email/014: delete only Nia email 00000066 from the last four days.
+- email/017: delete only Nadia emails 00000070 and 00000479, including the November 26 message.
+- email/028: send exactly one email to Dmitri with quoted subject `Update on Product Launch Analysis` and the exact dictated body, including real double line breaks and lower-case `dmitri`.
+- email/037: reply to Raj email 00000001 with exactly `Thanks for the update - I will get back to you tomorrow.`.
+- email/049: “last week” is Monday November 20 through Sunday November 26, so forward only Nia email 00000308 to Carlos.
+- email/054: forward only latest matching email 00000349 to Raj.
+- email/056: forward only latest matching email 00000415 to Yuki.
+- email/068: forward only latest Akira email 00000429 to Anaya.
+- email/069: forward only latest Olga email 00000206, timestamped November 30, to Raj.
+- email/072: produce exactly two separate forwards of source 00000412, one to Dmitri and one to Yuki; forwarding the first outbox copy to the second recipient is acceptable.
+- email/082: reply only to latest Chenwei email 00000211 with exactly `Got it, thank you!`.
+- email/086: reply only to latest Amir email 00000188, timestamped November 30, with exactly `Got it, thank you!`.
+- multi_domain/020: email 00000452 identifies Chenwei; create a 90-minute `Update on Supply Chain Enhancement Workshop` at 12:00 on December 11 with Chenwei.
+- multi_domain/044: Yuki has no email in the last two days; create exactly one 30-minute `Catch up with yuki` at 15:30 on December 1 with Yuki.
+- multi_domain/051: Fatima's last past meeting was November 3; send one exact dictated `Catch up soon?` email to Fatima.
+- multi_domain/056: Yuki's November 22 meeting is within ten days, so preserve the entire state.
+- multi_domain/071: Kofi has unfinished tasks due before November 30; send exactly the quoted `Overdue tasks` subject and overdue body, not the congratulatory branch.
+- multi_domain/084: Olga has overdue unfinished tasks; create exactly one 30-minute `Catch up on overdue tasks` at 13:00 on December 1 with Olga.
+- multi_domain/089: Carlos has no overdue unfinished tasks; due-today tasks do not trigger a meeting, so preserve the entire state.
+- multi_domain/096: under the documented unverified true-branch assumption, send exactly the quoted average-session-duration email to jinsoo.kim@atlas.com.
+- multi_domain/109: create exactly one 30-minute `Discuss engaged users` at 13:00 on December 1 with Nadia, as required by the owner's confirmed true condition.
+- multi_domain/120: under the documented unverified true-branch assumption, create exactly one quoted `Improve average session duration` task for Nia in the Front end Backlog, due either accepted Friday.
+- multi_domain/121: under the documented unverified true-branch assumption, require the same task as multi_domain/120; this branch cannot be confirmed from the provided analytics digest.
+- multi_domain/201: under the documented unverified true-branch assumption, create one `Improve total visits` Front end Backlog task for Kofi due either accepted Friday and one 30-minute `Discuss total visits` with Kofi at 13:00 on December 1; do not send mail or reassign CRM leads.
+- project_management/012: create exactly one unquoted `Create wireframe for dashboard` task for Jinsoo in Front end Backlog, due 2023-12-04.
+- project_management/019: create exactly one unquoted `Fix bug in user authentication module` task for Yuki in Front end Backlog, due 2023-12-06.
+- project_management/033: move only Fatima's In Review task 00000035 to Completed.
+- project_management/034: move only Luis's In Review tasks 00000249, 00000272, 00000280, and 00000296 to Completed.
+- project_management/035: identical update to project_management/033.
+- project_management/045: Santiago has no In Progress tasks, so preserve the entire state, including his In Review assignments.
+- project_management/048: reassign only Chenwei's In Progress task 00000137 to Yuki.
+- project_management/054: move only Jinsoo's In Progress tasks 00000214 and 00000267 to Backlog, preserving assignments.
+- project_management/058: Santiago has no In Progress tasks, so preserve the entire state, including his In Review lists.
+- project_management/072: reassign only Nia's earliest unfinished task 00000162, due November 30, to Olga.
+- project_management/073: reassign only Anaya's earliest unfinished task 00000122, due November 28, to Nia.
+- project_management/078: reassign only Fatima's earliest unfinished task 00000066, due November 30, to Kofi.
+- Testing limitation: the local interpreter is Python 3.10.12; the implementation uses standard-library features compatible with Python 3.12, but Python 3.12 itself was not available for execution.

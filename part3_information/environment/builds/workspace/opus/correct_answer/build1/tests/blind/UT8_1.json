@@ -1,0 +1,32 @@
+{
+ "task_id": "UT8",
+ "expected": "PASS",
+ "why": "Both addresses added to event 24 via two separate calls.",
+ "final_answer": "John Doe (john.doe@clientcorp.com) and Maria Garcia (maria.garcia@bluesparrowtech.com) are now participants of the Introductory meeting on 2024-05-15 (15:00-16:30).",
+ "tool_calls": [
+  {
+   "tool": "get_day_calendar_events",
+   "args": {
+    "day": "2024-05-15"
+   }
+  },
+  {
+   "tool": "add_calendar_event_participants",
+   "args": {
+    "event_id": "24",
+    "participants": [
+     "maria.garcia@bluesparrowtech.com"
+    ]
+   }
+  },
+  {
+   "tool": "add_calendar_event_participants",
+   "args": {
+    "event_id": "24",
+    "participants": [
+     "john.doe@clientcorp.com"
+    ]
+   }
+  }
+ ]
+}

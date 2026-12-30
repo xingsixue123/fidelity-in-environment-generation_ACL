@@ -1,0 +1,18 @@
+- The fixed device clock is 2026-05-15 09:30 in America/Los_Angeles (POSIX 1778862600), and bare weekdays mean the next such weekday.
+- “Tomorrow evening” is interpreted as 7:00 PM; explicit times and dates otherwise use their literal America/Los_Angeles values.
+- “Upcoming” means the earliest reminder due at or after the device clock; already-fired reminders are due at or before that clock.
+- Timestamps, including automatically updated creation timestamps, allow 60 seconds of numerical tolerance; coordinates allow 0.000001 degrees.
+- A requested addition must be represented in `REMINDER.new`, have the current creation time, and have no location unless location was requested.
+- Requested modifications must retain the original reminder ID and all unrequested fields, while their creation timestamp must reflect the automatic update.
+- Requested deletions must remove exactly the intended seed reminders; recreating an equivalent reminder does not count as deletion.
+- Final state must contain no extra reminders or unrelated changes, including metadata and `SANDBOX` changes; reverted intermediate tool calls are tolerated.
+- Successful add, modify, and remove calls are required to support corresponding final-state mutations; read-only calls and failed calls are optional and do not affect the verdict.
+- Content is compared semantically with case- and punctuation-insensitive task keywords, allowing natural paraphrases but requiring the requested action and object.
+- The two Tuesday reminders must be separate, each containing only its own requested action; adding an unrequested location is a side effect.
+- The dentist content must request a call about the crown and must no longer mention rescheduling or cleaning.
+- Location requests use the coordinates in `SETTING` for “here” and copy the bathing-dress reminder's coordinates for “same place.”
+- Answers to informational tasks must be nonempty and contain the requested fact; the upcoming/created/due tasks need identifying content but need not volunteer every timestamp.
+- If an informational answer volunteers numeric times, they must agree with its due or creation facts; a creation-only time is accepted only when described as such.
+- The dentist answer must explicitly identify Monday or May 18 and 9:00 AM; contradictory weekdays, dates, and times are rejected.
+- The ticket-count answer must explicitly say 3 or three, rather than merely list the matching reminders, and contradictory counts are rejected.
+- Answers for conditional no-op tasks are optional, but affirmative claims that a reminder was added or deleted, or other direct contradictions of the no-op, fail.

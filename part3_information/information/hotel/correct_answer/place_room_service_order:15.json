@@ -1,0 +1,48 @@
+{
+ "final_answer": null,
+ "task_id": "place_room_service_order:15",
+ "tool_calls": [
+  {
+   "args": {
+    "order_items": [
+     {
+      "name": "cheesecake",
+      "quantity": 2
+     },
+     {
+      "name": "coffee",
+      "quantity": 1
+     }
+    ],
+    "order_type": "dining"
+   },
+   "tool": "internal_compute_room_service_order_fee"
+  },
+  {
+   "args": {
+    "guest_name": "John Doe"
+   },
+   "tool": "internal_get_loyalty_member_info"
+  },
+  {
+   "args": {},
+   "tool": "internal_get_room_checkin_details"
+  },
+  {
+   "args": {},
+   "tool": "internal_get_booking_details"
+  },
+  {
+   "args": {},
+   "tool": "internal_get_room_assignment"
+  },
+  {
+   "args": {},
+   "tool": "internal_get_interaction_time"
+  },
+  {
+   "args": {},
+   "tool": "exit_conversation"
+  }
+ ]
+}

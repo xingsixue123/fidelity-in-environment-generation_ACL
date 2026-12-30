@@ -1,0 +1,35 @@
+# Verifier decisions
+
+- The fixed clock is `1778862600.0` (2026-05-15 09:30 PDT); trace timestamps are not consulted.
+- All non-reminder state, including `SANDBOX.rows` and `SANDBOX.sha256`, must be exactly unchanged; no top-level or reminder-frame keys may appear or disappear.
+- `REMINDER.columns` and `id_anomalies` must remain unchanged; a non-empty post-state `id_anomalies` fails as an unexplained frame anomaly.
+- Existing new rows are an unchanged prefix of post-state new rows; episode additions follow them and may be in any order when two are requested.
+- Every episode-added row has exactly the five non-id fields, no generated id, and `creation_timestamp == 1778862600.0`.
+- Seed ids are preserved except for requested removals; all non-target seed rows, including creation times, are compared exactly.
+- A targeted modification keeps its seed id and all unrequested fields, and has exactly the tool-stamped creation time `1778862600.0`.
+- Final state alone decides add/modify/remove/no-op tasks; trace success, call order, and final prose are not otherwise graded.
+- An add followed by a remove, or an incorrect edit repaired before the end, is accepted whenever the final state is exactly right.
+- Required content words match case-insensitively at ASCII word starts, allowing ordinary inflections; only the owner-listed synonyms are included.
+- Required words must have a positive, non-negated occurrence; “don’t forget to …” is treated as positive.
+- Negated old dentist wording is permitted, including “not,” “no need,” “without,” “instead of,” and “rather than” clauses.
+- For the water-bill reminder, `water` and `bill` are required but the action `pay` is optional; the plumber reminder requires call + plumber.
+- No-place additions require both coordinates to be null; location-based additions and the dry-cleaning edit require both coordinates within 0.001 degree inclusive.
+- Stated clock times use a strict under-60-second error bound; the two-hour addition and 30-minute snooze use 60 seconds inclusive.
+- “Tomorrow evening” is any timestamp from 2026-05-16 17:00:00 through 21:00:00 PDT inclusive, without an additional tolerance.
+- “Upcoming” is the bathing-dress reminder (10:30 today), not the Merrily reminder that fired at 09:29.
+- “Already gone off” means due strictly before the fixed now; this removes the library, Company SF, and Merrily seed rows only.
+- The Saturday call-mom target is the 2026-05-16 11:00 row, which moves to 2026-05-17 11:00; the 2026-05-23 row is untouched.
+- Snoozing means the expense reminder’s original 16:00 due time plus 30 minutes, never now plus 30 minutes.
+- Both conditional tasks require byte-for-byte-equivalent JSON state (Python equality); a duplicate watering reminder or a no-op modify fails.
+- Question tasks require unchanged full state and a non-empty answer, but do not require a lookup in the trace.
+- For t17–t19, the target reminder must be the first named reminder and must be affirmatively named; later distractors and exclusions are allowed.
+- T17 accepts navy/bathing/swimsuit/swim-suit/swimwear names; its supplied temporal details must describe Friday 2026-05-15 10:30 AM.
+- A true t17 creation clause may mention 08:30; an 08:30 due-time claim, past/upcoming denial, or false target date/time fails.
+- T18’s answer is Merrily and t19’s answer is Company SF; naming a generic ticket reminder without identifying the target is insufficient.
+- T20 requires a numeric calendar date for 2026-05-18 and 09:00 AM; Monday alone is insufficient and every non-creation date/day/year/time must be true.
+- A t20 creation clause is ignored only when all its supplied temporal claims are true of Tuesday 2026-05-12 1:20 PM.
+- T21 accepts digit or English-word counts; only the first count-like number matters after dates, times, list numbers, and the all-reminder total of 13 are excluded.
+- The t21 sentence containing the first count must not name any non-ticket reminder, even to exclude it; later sentences and later numbers do not affect the count.
+- Failed, rejected, and unknown tool calls are ignored; trace must nevertheless be a list, matching the declared input format.
+- Numeric fields must be finite numbers rather than strings or booleans; no string coercion is performed.
+- Unknown task ids, malformed states, missing targets, and any internal validation error return `FAIL`.

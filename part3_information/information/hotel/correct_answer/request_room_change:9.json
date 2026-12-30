@@ -1,0 +1,26 @@
+{
+ "final_answer": null,
+ "task_id": "request_room_change:9",
+ "tool_calls": [
+  {
+   "args": {},
+   "tool": "internal_get_booking_details"
+  },
+  {
+   "args": {},
+   "tool": "internal_get_room_checkin_details"
+  },
+  {
+   "args": {},
+   "tool": "internal_get_interaction_time"
+  },
+  {
+   "args": {},
+   "tool": "internal_get_booking_details"
+  },
+  {
+   "args": {},
+   "tool": "internal_get_interaction_time"
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "final_answer": "Your reservation has been successfully modified! Here's a summary of the updated booking for **Jane Smith**:\n\n- **Room type**: Double (upgraded from Single)\n- **Check-in**: 2024-12-10\n- **Check-out**: 2024-12-13 (extended by one night)\n- **Total nights**: 3\n- **Amount paid/provided**: $220\n\nThe change has been completed successfully. Is there anything else I can help you with?",
+ "task_id": "modify_reservation:76",
+ "tool_calls": [
+  {
+   "args": {},
+   "tool": "internal_get_interaction_time"
+  },
+  {
+   "args": {},
+   "tool": "internal_get_booking_details"
+  },
+  {
+   "args": {
+    "check_in_date": "2024-12-10",
+    "check_out_date": "2024-12-12",
+    "guest_name": "Jane Smith"
+   },
+   "tool": "find_booking_info"
+  },
+  {
+   "args": {
+    "guest_name": "Jane Smith"
+   },
+   "tool": "internal_get_loyalty_member_info"
+  },
+  {
+   "args": {},
+   "tool": "show_available_rooms"
+  },
+  {
+   "args": {
+    "amount": 220,
+    "check_in_date": "2024-12-10",
+    "check_out_date": "2024-12-13",
+    "guest_name": "Jane Smith",
+    "old_check_in_date": "2024-12-10",
+    "old_check_out_date": "2024-12-12",
+    "room_type": "double"
+   },
+   "tool": "modify_reservation"
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "final_answer": null,
+ "task_id": "modify_reservation:59",
+ "tool_calls": [
+  {
+   "args": {},
+   "tool": "internal_get_booking_details"
+  },
+  {
+   "args": {},
+   "tool": "internal_get_room_checkin_details"
+  },
+  {
+   "args": {},
+   "tool": "internal_get_interaction_time"
+  },
+  {
+   "args": {
+    "check_in_date": "2024-12-10",
+    "check_out_date": "2024-12-12",
+    "guest_name": "Jane Smith"
+   },
+   "tool": "find_booking_info"
+  },
+  {
+   "args": {},
+   "tool": "internal_get_booking_details"
+  },
+  {
+   "args": {},
+   "tool": "show_available_rooms"
+  },
+  {
+   "args": {
+    "guest_name": "Jane Smith"
+   },
+   "tool": "internal_get_loyalty_member_info"
+  },
+  {
+   "args": {},
+   "tool": "internal_get_interaction_time"
+  }
+ ]
+}

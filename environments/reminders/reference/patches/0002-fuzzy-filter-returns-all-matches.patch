@@ -1,0 +1,12 @@
+diff --git a/tool_sandbox/common/utils.py b/tool_sandbox/common/utils.py
+index 138a19a..f332569 100644
+--- a/tool_sandbox/common/utils.py
++++ b/tool_sandbox/common/utils.py
+@@ -206,6 +206,7 @@ def fuzzy_match_filter_dataframe(
+         processor=utils.default_process,
+         scorer=fuzz.WRatio,
+         score_cutoff=threshold,
++        limit=None,
+     )
+     return dataframe[[x[-1] for x in matches]]
+ 

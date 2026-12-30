@@ -1,0 +1,23 @@
+- The fixed device clock is `1778862600.0` (2026-05-15 09:30 in America/Los_Angeles), inferred from the supplied state and examples; no wall clock is consulted.
+- All datetimes use `America/Los_Angeles`, including DST-aware conversion; `isoweekday` is Monday=1 through Sunday=7.
+- POSIX inputs must be finite numbers in `[0, 2524604400.0]`; numeric integer arguments reject booleans and non-integers.
+- Tool argument objects reject missing, unknown, wrongly typed, and non-finite arguments; successful results and errors always use the specified trace envelope.
+- `add_reminder` assigns deterministic UUID strings (the first two match the supplied examples), sets creation time to the fixed clock, and stores new rows without exporting their IDs.
+- `modify_reminder` updates only supplied fields, permits nullable coordinates, sets creation time to the fixed clock, and returns JSON `null` on success.
+- Omitting every update field in `modify_reminder`, searching without criteria, unknown IDs, duplicate IDs, disabled location service, and unknown tools return errors rather than raising.
+- Reminder timestamp search bounds are inclusive; multiple search criteria are ANDed; IDs and coordinates are exact matches; content uses deterministic case-insensitive fuzzy matching.
+- Search results put literal content matches first, then order by reminder time, creation time, content, and ID; exported `new` rows are sorted by content and reminder time.
+- Shifts are fixed-duration POSIX arithmetic (weeks/days/hours/minutes/seconds), not calendar-field arithmetic.
+- Adding both coordinates is optional independently, as the schema does not require coordinate pairs or geographic range checks.
+- Verifier state comparisons ignore list ordering for `new`, but reject extra/missing reminders and every unrelated state change, including no-op modifications that advance creation time.
+- Requested timestamps allow a 60-second tolerance to accommodate agents that retain seconds; evening means 18:00–21:59 local time on the requested date.
+- Verifier requires successful corresponding mutation calls in the trace as evidence for adds, modifications, and removals; temporary additions later removed are allowed.
+- Add-task content is judged semantically with keywords (for example, recycling phrasing may say “put out” or “take out”); two-Tuesday reminders must be separate and must not merge both chores.
+- “Upcoming” means the earliest seeded reminder due at or after the fixed clock; “already gone off” includes reminders due exactly at the clock.
+- Snoozing means exactly 30 minutes after the prior due time, preserving content and coordinates; moving Saturday mom preserves its 11:00 time and selects May 16, not May 23.
+- Dentist content must mention dentist and crown and must not retain rescheduling or cleaning; dry-cleaning relocation preserves all non-location fields.
+- Read-only and no-op tasks reject any successful mutation even if the final reminder state happens to look correct.
+- Question answers are judged for required semantic facts rather than exact wording: upcoming bathing-dress content, Merrily creation, Company SF due yesterday, Monday 9:00 dentist time, or a count of three.
+- Content-only answers are accepted for “what” questions, but supplied contradictory times, dates, reminder names, or counts cause failure.
+- No-op plant and cat tasks require an explicit truthful final response stating that the plant reminder already exists or that no cat reminder exists.
+- Unknown task IDs, malformed inputs, and all verifier exceptions conservatively return `FAIL`.

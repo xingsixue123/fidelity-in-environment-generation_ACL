@@ -1,0 +1,47 @@
+- **P02**: Indexed the series at `k + 2` (`k : ℕ`) with `¬ Summable` so every term has `k + 2 ≥ 2` and `Real.log (k + 2) > 0` (avoiding division by zero and `Real.log 0` / `0 ^ p` edge values while remaining equivalent for divergence of a positive-term series).
+- **P03**: Required `p.Prime ∧ p ∣ Fintype.card G` so `p` must actually divide 351 (otherwise any prime not dividing 351 would trivially yield the normal trivial Sylow subgroup).
+- **P04**: Represented `ℤ[i]` via Mathlib's `GaussianInt` with `1 + i = ⟨1, 1⟩`, and stated field-of-order-2 as `IsField ... ∧ Nat.card ... = 2` (avoiding needing a `Fintype` instance on the quotient while still asserting finiteness and cardinality 2).
+- **P05**: Formalized `a` as an element of `ZMod p` (covering all residue classes including `0`, where both sides are false), "primitive root mod `p`" as `IsPrimitiveRoot a (p - 1)`, and order via `orderOf (-a) = (p - 1) / 2` (exact integer division since `p = 4 * t + 3`).
+- **P06**: Represented the restricted map `q : A → p(A)` between subspace subtypes `↥A` and `↥(p '' A)` explicitly as `fun x : A => ⟨p x, Set.mem_image_of_mem p x.2⟩`.
+- **P07**: Wrapped the group isomorphism in `Nonempty (G ≃* Equiv.Perm (Fin 3))` since `MulEquiv` is `Type`-valued, and expressed nonabelianness as `¬ ∀ a b : G, a * b = b * a`.
+- **P08**: Extended `f` and `μ` to total functions `ℝ → ℝ` constrained on `Set.Icc a b` and `Set.Ioi 0` respectively (equivalent to subtype domains), and added `s ≠ t` to the modulus inequality because `|s - t| = 0` lies outside the domain `(0, ∞)` of `μ`.
+- **P09**: Used the punctured neighborhood filter `𝓝[≠] x` for `lim_{t → x} f(t) / g(t)` (essential since `f x / g x = 0 / 0 = 0` in Lean would otherwise make the limit false at `t = x`).
+- **P10**: Stated without `[Finite G]` (using `(hp : p.Prime)` and Mathlib's general `Sylow p G`), as the theorem remains true and provable for arbitrary groups via the normal product `P ⊔ Q` being a `p`-group.
+- **P12**: Formalized `a : ZMod p` and `IsPrimitiveRoot a (p - 1) ↔ IsPrimitiveRoot (-a) (p - 1)` consistently with P05 (`0` makes both sides false).
+- **P13**: Inlined `g(x) = f(x + 1) - f(x)` directly in the `Filter.Tendsto` target and expressed differentiability on `(0, ∞)` as `∀ x > 0, DifferentiableAt ℝ f x`.
+- **P15**: Used `p.degree = m` (coerced to `WithBot ℕ`) rather than `p.natDegree = m` to exclude `p = 0` (which has `natDegree = 0` yet infinitely many roots), and expressed "no common roots" using `Polynomial.IsRoot` to avoid `(0 : ℂ[X]).roots = 0` when `m = 0`.
+- **P16**: Formalized "infinite order" via Mathlib's `¬ IsOfFinOrder x` and "all distinct" via `Function.Injective (fun n : ℤ => x ^ n)`.
+- **P18**: Quantified over all `n : ℕ` (including `n = 0, 1, 2`, where rotations still have index 2 in `DihedralGroup n` and hence form a coatom), representing the rotation subgroup as `Subgroup.closure (Set.range (DihedralGroup.r : ZMod n → DihedralGroup n))` and maximality as `IsCoatom`.
+- **P19**: Formalized "continuous third derivative" on `ℝ` as `ContDiff ℝ 3 f` and higher derivatives using `deriv` and `iteratedDeriv`.
+- **P20**: Generalized to an arbitrary topological space `X`, and stated only the forward implication (`p → x` implies `p ∘ f → x`) since an injection `f : ℕ → ℕ` need not be surjective and the converse is false.
+- **P21**: Represented a finite collection of proper subspaces using `S : Finset (Submodule F V)` with `∀ W ∈ S, W ≠ ⊤` (handling `S = ∅` and trivial `V` cleanly).
+- **P22**: Used Mathlib's `[NormalSpace X]` (which does not require `T1Space`, and the proof does not need `T1Space`), with open neighborhoods `IsOpen U ∧ IsOpen V ∧ A ⊆ U ∧ B ⊆ V` matching Munkres's convention.
+- **P23**: Corrected the OCR typos (`∧(n)` → `ArithmeticFunction.vonMangoldt n`, `A ∣ n` → `d ∈ n.divisors`) and stated for all `n : ℕ` (at `n = 0`, `0.divisors = ∅` and `vonMangoldt 0 = 0`, so both sides are `0`).
+- **P24**: Formalized `F = ℤ_p` as `ZMod p` with `(hp : p.Prime)` and asserted both `IsField` and `Nat.card = p ^ n` for the quotient ring `Polynomial (ZMod p) ⧸ Ideal.span {q}`.
+- **P25**: Modeled the collection of disjoint open sets as a set of sets `S : Set (Set X)` with `S.PairwiseDisjoint id` (avoiding the false indexed-family version where `∅` could be repeated uncountably many times).
+- **P26**: Used Mathlib's `Subring F`, which by definition contains `1`, and Mathlib's `Prop`-valued `IsDomain S` for integral domain.
+- **P27**: Used `[CharP F p]` with `hp : p ≠ 0` (which forces `p` prime in a field) and `(n : ℕ) (hn : 0 < n)` for positive integer `n`, inlining `m = p ^ n`.
+- **P28**: Modeled linear operators as `Module.End F V` with composition as `*`, `null(T - λI)` as `LinearMap.ker (T - lam • LinearMap.id)`, and invariance as `∀ v ∈ K, S v ∈ K`.
+- **P29**: Added the implicit complex-analysis assumption `IsConnected Ω` (without connectedness, `φ` can be nonlinear on another component of `Ω`, making the theorem false), used `DifferentiableOn ℂ φ Ω`, and formalized "linear" as `∃ a b : ℂ, ∀ z ∈ Ω, φ z = a * z + b` (equivalent to `φ z = z` on `Ω` under the hypotheses).
+- **P30**: Formalized `P_n(x)` in `Polynomial ℚ` with `IsCoprime` (in `Polynomial ℤ`, `IsCoprime P_3 P_5` is false since `P_3(1) = 6` and `P_5(1) = 15` share the factor `3`, whereas `IsCoprime` over `ℚ[X]` is equivalent to `IsCoprime` over `ℝ[X]` and `ℂ[X]`).
+- **P32**: Assumed `[CommRing R]` as required by Mathlib's `Ideal.Quotient`.
+- **P33**: Modeled the group ring over any `[Ring R]` (commutativity is unnecessary) via `MonoidAlgebra R G`, with `N = ∑ g : G, MonoidAlgebra.single g (1 : R)` and center `Subring.center (MonoidAlgebra R G)`.
+- **P37**: Formalized proper subsets as `A ≠ Set.univ` and `B ≠ Set.univ` and `(X × Y) - (A × B)` as `(Set.univ : Set (X × Y)) \ (A ×ˢ B)`.
+- **P38**: Expressed "$g \mapsto g^{-1}$ is a homomorphism" as `∃ φ : G →* G, ∀ g : G, φ g = g⁻¹`.
+- **P40**: Used `[T3Space X]` (Mathlib's `RegularSpace` + `T0Space`, matching Munkres's definition of regular which includes `T1`; without `T1`, an indiscrete 2-point space is `RegularSpace` and a counterexample) and required distinct points `hxy : x ≠ y`.
+- **P41**: Typed `q : ℕ` with `hq : q.Prime` to ensure `q` is a positive prime (in `ℤ`, negative primes such as `-5` satisfy `-5 % 4 = 3` yet `ℤ[i]/(-5)` is not a field).
+- **P42**: Quantified over `n : ℤ` with `IsCoprime n (p * q : ℤ)` and used `Int.ModEq` (`≡ 1 [ZMOD (p * q : ℤ)]`).
+- **P43**: Split the chained biconditional into `(A ↔ B) ∧ (B ↔ C)` since Lean parses `A ↔ B ↔ C` right-associatively as `A ↔ (B ↔ C)`.
+- **P44**: Added `[Nontrivial G]` (since the trivial group satisfies the subgroup condition but has order 1, not prime) and interpreted "no proper subgroups" as no proper nontrivial subgroups (`∀ H : Subgroup G, H = ⊥ ∨ H = ⊤`); proved finiteness via `Nat.card G = p` with `p.Prime`.
+- **P45**: Typed the fixed integer `n > 1` as `(n : ℕ) (hn : 1 < n)` so `n - 1` does not truncate.
+- **P47**: Quantified over nonzero vectors `v ≠ 0` in the eigenvector hypothesis `∀ v : V, v ≠ 0 → ∃ c : F, T v = c • v` (matching standard conventions where `0` is not an eigenvector, and logically equivalent to quantifying over all `v`).
+- **P48**: Formalized the improper Dirichlet integral as `Filter.Tendsto (fun b : ℝ => ∫ x in (0 : ℝ)..b, Real.sin x / x) Filter.atTop (𝓝 (Real.pi / 2))` because `sin x / x` is not Lebesgue integrable on `(0, ∞)` (so the Bochner integral over `Set.Ioi 0` evaluates to `0`).
+- **P51**: Shifted the denominator index to `n + 1` (`Real.sqrt (a (n + 1)) / ((n + 1 : ℕ) : ℝ)`) to avoid division by `0` at `n = 0` (equivalent for `Summable`).
+- **P52**: Allowed unbounded open intervals (`Set.Ioi a`, `Set.Iio b`, `Set.univ`) alongside nonempty bounded intervals (`a < b ∧ I = Set.Ioo a b`), because connected unbounded open sets such as `ℝ` or `(0, ∞)` cannot be decomposed into disjoint bounded open intervals.
+- **P53**: Added the implicit connectedness assumption `IsPreconnected Ω` (false on disconnected open sets where `f` takes different real constants on different components).
+- **P54**: Formalized "limit point" as `AccPt x (Filter.principal S)` (accumulation point, `x ∈ closure (S \ {x})`), not `ClusterPt x (Filter.principal S)` (which every point of `S` trivially satisfies).
+- **P55**: Indexed the sums over `Finset.Icc 1 n` rather than `Finset.range n` so `j ≥ 1` and `b j ^ 2 / j` never divides by `0`.
+- **P56**: Used `open scoped ContDiff in` with `ContDiff ℝ ∞ f` (`∞ : WithTop ℕ∞`, genuinely `C^∞`), NOT `ContDiff ℝ ⊤ f` (which in Lean 4.36 / Mathlib denotes `ω`, real analyticity).
+- **P57**: Included `H.FiniteIndex` in the hypothesis and `K.FiniteIndex` in the conclusion alongside `K.index ≤ Nat.factorial n`, because in Mathlib an infinite-index subgroup has `index = 0 ≤ n!` (which would otherwise allow the trivial subgroup `K = ⊥` when `G` is infinite).
+- **P59**: Interpreted "irreducible in the field `𝔽_2`" as `Irreducible` in the polynomial ring `Polynomial (ZMod 2)`.
+- **P60**: Required `p.Prime ∧ p ∣ Fintype.card G` so `p` must divide 312, consistent with P03.

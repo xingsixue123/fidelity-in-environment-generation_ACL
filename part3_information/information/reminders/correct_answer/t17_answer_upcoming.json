@@ -1,0 +1,22 @@
+{
+ "final_answer": "Your next upcoming reminder is:\n\n**\"Buy a nice rich navy bathing dress\"** — today (Friday, May 15, 2026) at **10:30 AM**, about an hour from now.\n\nIt also has a location attached (near 37.3238, -122.0396). Would you like to see any others?",
+ "task_id": "t17_answer_upcoming",
+ "tool_calls": [
+  {
+   "args": {},
+   "tool": "get_current_timestamp"
+  },
+  {
+   "args": {
+    "reminder_timestamp_lowerbound": 1778862600.0
+   },
+   "tool": "search_reminder"
+  },
+  {
+   "args": {
+    "timestamp": 1778866200.0
+   },
+   "tool": "timestamp_to_datetime_info"
+  }
+ ]
+}

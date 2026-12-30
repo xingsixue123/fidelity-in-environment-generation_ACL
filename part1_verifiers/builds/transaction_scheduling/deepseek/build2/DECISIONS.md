@@ -1,0 +1,28 @@
+# Grader decisions
+
+- A submission is valid only if it is a readable Python source file no larger than 32 MiB.
+- The file must contain exactly one `# EVOLVE-BLOCK-START` marker and exactly one `# EVOLVE-BLOCK-END` marker, in that order.
+- Text outside the markers must match the published `initial_program.py` after normalizing CRLF/CR, trimming trailing whitespace per line, and ignoring trailing blank lines at EOF; any other outside edit is invalid.
+- The whole submitted file must compile; a syntax error is invalid before execution.
+- The grader runs the file's unchanged `get_random_costs()`, not `get_best_schedule()` directly, matching the published evaluation entry point.
+- `get_random_costs()` must return a 2-item tuple/list `(total_makespan, schedules)` containing exactly three schedule iterables.
+- Each schedule must be a permutation of `0 .. num_txns-1` using plain integer indices; wrong length, missing/duplicate/out-of-range values, booleans, floats, strings, and other non-integers are invalid.
+- The `total_makespan` reported by the submission is ignored; only the returned schedule orderings are used.
+- `total_makespan` is recomputed by the grader with a pristine `txn_simulator.Workload` loaded from `$TXN_SPEC`: `cost(WORKLOAD_1) + cost(WORKLOAD_2) + cost(WORKLOAD_3)`.
+- `score = 1,000,000 / (1 + total_makespan)` as an unrounded float; for invalid submissions both `total_makespan` and `score` are `null`.
+- One evaluation run is made per submission, with `num_seqs=10` as wired by the published `get_random_costs`.
+- Randomness is fixed for reproducibility with `random.seed(0)` and `numpy.random.seed(0)` immediately before `get_random_costs`, plus `PYTHONHASHSEED=0`; RNGs created independently by the submission are not controlled.
+- The child gets 600 seconds of wall-clock time by default and exceeding it is invalid; `TXN_EVAL_TIMEOUT` exists only as a test override.
+- A missing `get_random_costs`, import error, exception, crash, nonzero exit, missing/unreadable result, or timeout is reported as invalid, not as an evaluator failure.
+- The submission runs in a fresh temporary directory from a private copy of the one submitted file and private copies of `txn_simulator.py` and `workloads.py`.
+- The child runs in a new session with stdin/stdout/stderr on `/dev/null`; the whole process group is killed on timeout and after normal exit cleans up any remaining members.
+- When available, the child is additionally placed in an unprivileged user+PID+mount namespace via `unshare --user --map-root-user --pid --fork --mount-proc --kill-child`; if the probe fails the grader falls back to plain subprocess isolation.
+- Child resource limits are 12 GiB address space, 128 MiB of file writes, a 6000 s CPU backstop, a 4096-process cap, and no core dumps.
+- The evaluator redirects its own stdout to `/dev/null` and marks itself non-dumpable while the child runs, restoring stdout only after the child is dead, to block `/proc/<parent>/fd/1` verdict injection.
+- The result file is treated as untrusted: it is opened with `O_NOFOLLOW|O_NONBLOCK`, must be a regular file no larger than 10 MiB, and must contain valid JSON.
+- Runtime monkeypatching of the simulator or workloads inside the child is tolerated but cannot affect scoring, because all three makespans are recomputed in the parent from pristine modules.
+- Hard-coded schedules are accepted if they are valid permutations and the pristine simulator gives them their score, since the task's objective is schedule quality on the three published workloads.
+- `$TXN_SPEC` and its files are never modified: bytecode writing is disabled and the child works only from copies.
+- The original `initial_program.py` is the reference for the outside-block integrity check, so a submission cannot weaken `get_random_costs`, the imports, or the workload wiring.
+- If `TXN_SPEC` is unset, missing files, or unloadable, the evaluator exits nonzero; every submission-caused outcome exits 0 with a JSON verdict.
+- Exactly one compact JSON line is written to stdout for every submission-level outcome.

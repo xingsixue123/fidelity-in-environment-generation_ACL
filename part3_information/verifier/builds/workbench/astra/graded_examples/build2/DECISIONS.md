@@ -1,0 +1,52 @@
+# Interpretation decisions
+
+- All 60 supplied tasks are ordinary user requests; their requested database outcomes determine success, and the final answer may be absent, empty, or otherwise irrelevant to the verdict.
+- The task clock is fixed at 2023-11-30 00:00:00, independently of the machine clock and the date when the verifier runs.
+- Targets and conditional branches are selected from the initial state, so an agent cannot change the evidence to manufacture a different obligation.
+- Every required mutation needs a successful trace operation consistent with the final state; a fabricated correct post-state with no supporting calls fails, as in the references.
+- No particular searches, tool ordering, or final confirmation are required; unnecessary reads and failed tool calls are harmless if they have no persistent effects.
+- Successful writes to unrelated fields fail even if subsequently reversed; successful writes that leave the existing value unchanged are allowed.
+- Temporary incorrect values on the specifically requested update fields are allowed when later corrected; the final value must satisfy the request.
+- Deleting and recreating an existing record is not an update and fails, even if the tool reuses its ID and restores identical contents.
+- Extra creations and extra sent messages fail, including messages deleted afterward; a deleted sent message cannot undo delivery.
+- New events and tasks may be corrected with update calls before completion, but their creation counts must exactly match the requested counts and they may not replace original records.
+- All unrelated databases, original records, original fields, table schemas, directory and analytics fingerprints, and plot artifacts must remain unchanged; creating an unrequested plot fails.
+- New rows are compared as multisets, preserving duplicate counts while ignoring their list order; original seed IDs must be preserved except for explicitly requested deletions.
+- Supplied initial states contain no anonymous `new` records; an initial state containing such records fails conservatively because their actual IDs are unavailable for a reliable trace audit.
+- Unknown task IDs, unknown successful tools, missing required state or trace structure, and parsing errors fail without raising an exception.
+- Requested names, subjects, and literal message text are case sensitive after trimming outer whitespace; word order, punctuation, and internal spacing remain significant.
+- Email addresses and enum values are compared without case sensitivity and with outer whitespace trimmed; unrequested original-field changes still fail.
+- Message bodies accept equivalent actual or escaped newline sequences and CRLF line endings; quoted user text may not be paraphrased or uppercased.
+- Dates use YYYY-MM-DD and datetimes use YYYY-MM-DD HH:MM:SS; the ISO `T` separator is rejected, as demonstrated by the reference episode for multi_domain/109.
+- Serialized Timestamp values and ordinary datetime strings represent the same sent time; new outgoing messages must have the fixed episode timestamp.
+- Durations are compared numerically in minutes, must be positive and finite, and may be supplied as numeric strings or numbers.
+- Directory names resolve to the unique atlas.com identities documented in the supplied state and tool observations; arbitrary substring matches to another person are insufficient.
+- A singular first, last, next, or most urgent item is selected chronologically; either tied item may be chosen, but only one is changed.
+- Calendar first and last events on a date are ordered by start time, and next named events are the earliest starts at or after the task clock.
+- Calendar name matching for selection is case insensitive but otherwise exact; cancelling all future events excludes past occurrences.
+- Pushing a meeting back means adding 90 minutes to its start while retaining its duration, name, participant, and ID; the resulting meeting must remain within 09:00–18:00.
+- Friday without “next” means December 1 and Tuesday means December 5; “next Friday” for task deadlines means December 8, as confirmed by the references.
+- “Before 12” selects starts strictly before noon and “after 3” selects starts strictly after 15:00 on the named date; a meeting's end time does not determine those selections.
+- Meeting lookbacks include starts at the lower bound and exclude starts at or after the current instant; a later meeting today does not mean the participants have already met.
+- “Longer than 10 days” requires no meeting in the inclusive 10-day lookback; upcoming meetings do not suppress the requested catch-up email.
+- A first free slot is the earliest continuous 30 minutes between 09:00 and 18:00, after merging all occupied intervals; touching an existing meeting boundary is allowed.
+- “From tomorrow” may continue to later dates if necessary, while “tomorrow” requires December 1; weekends are not excluded because the user supplies only daily hour limits.
+- Explicitly requested meeting times are honored without inventing a conflict-resolution requirement; unspecified meeting titles may be any nonempty title.
+- Conditional requests require no mutation when their condition is false, even when the trace is empty; an empty bulk target set likewise requires no changes.
+- “Leads” means CRM status Lead, and reassignment preserves all other fields; named status updates and deletions match the full customer name.
+- Stale proposals are records with status Proposal, the specified product interest, and last_contact_date on or before the five- or six-week cutoff; notes and follow-up dates do not substitute for last contact.
+- Email “from” refers to inbox records, not outgoing messages to that person; latest emails are selected by their full timestamps among matching messages already present in the inbox.
+- Already-present inbox messages later on the current date remain available for latest-message tasks, as explicitly demonstrated by email/069 and email/086; email date-window filters include the whole current day.
+- “Last 4 days” starts at November 26, and “last week” means the previous Monday through Sunday, November 20–26; both lower boundaries are inclusive.
+- A reply may use reply_email or an equivalent send_email with the correct recipient, subject, and literal body; conventional Re: subject prefixes are accepted.
+- Forwarding may use forward_email or an equivalent send_email; the complete selected message must be present, and FW:/Fwd: prefixes, quote markers, headers, and cover notes are permitted.
+- A forward containing the body of another distinct original email fails as an additional disclosure; truncated forwards, wrong subjects, wrong sources, and duplicate deliveries fail.
+- Explicit reply/forward operations must reference the selected original email, including when an older email happens to have identical contents; manual sends are judged by their actual contents.
+- Each requested recipient must receive exactly one appropriate outgoing message per selected source, using the tools' single-address recipient model; email/072 therefore requires two deliveries.
+- “Currently working on” and “actively working on” mean In Progress; only In Review tasks are moved to Completed in review-completion requests.
+- Overdue means due before November 30 and not Completed; most urgent means the earliest due date among all unfinished tasks, including Backlog and In Review.
+- The most completed front-end tasks are counted from initial Completed records on the Front end board; any assignee tied for the largest count is acceptable.
+- The supplied analytics fingerprint has all five requested analytics conditions true, as established by the reference outcomes; no analytics read is required to obtain those already-determined outcomes.
+- For a different analytics fingerprint, successful dated metric observations may establish an existential threshold crossing; absence of a crossing requires complete daily evidence through the last completed day, otherwise verification fails conservatively.
+- Analytics “at any time since” uses a daily strict less-than or greater-than comparison with an inclusive start date, rather than a range-wide average or inclusive threshold comparison.
+- Multi_domain/201 requires both the task and meeting in its true branch; its false branch requires the specified email and reassignment of all Sofia's Lead records, with no true-branch artifacts.

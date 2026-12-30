@@ -1,0 +1,15 @@
+// Behavioral oracle; only externally specified behavior is modeled.
+module RefModule(
+    input wire clk,
+    input wire rst_n,
+    input wire valid_in,
+    input wire [7:0] data_in,
+    output logic valid_out,
+    output logic [15:0] data_out);
+reg [7:0] previous;reg have;
+always @(posedge clk or negedge rst_n) begin
+  if(!rst_n) begin previous<=0;have<=0;data_out<=0;valid_out<=0; end
+  else begin valid_out<=0;if(valid_in)begin
+have<=!have;previous<=data_in;if(have)begin data_out<={previous,data_in};valid_out<=1;end end end
+end
+endmodule

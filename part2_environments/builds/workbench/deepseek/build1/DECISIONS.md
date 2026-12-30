@@ -1,0 +1,44 @@
+# Interpretation Decisions
+
+- The pre-state stores analytics and directory tables only as row counts plus SHA-256, so analytics is backed by a deterministic synthetic 1000-row table (seed 20231130, 2023-08-01..2023-11-30, one visitor per row); `state()` keeps the original summary shape.
+- Analytics tool results are per-day dictionaries with contiguous date keys; missing days are zero for counts and 0.0 for averages.
+- Analytics `create_plot` only returns the documented path and appends it to `plots_data.file_paths`; no file is written.
+- Analytics plot defaults are `total_visits` and `line`; omitted time bounds default to the full dataset range.
+- The verifier decides analytics-conditional branches from successful analytics results in `trace`, falling back to the same deterministic dataset when the trace lacks them.
+- The clock is the task-prompt instant `2023-11-30 00:00:00`; new outbox emails use that instant plus a one-second monotonic counter.
+- Date-window reasoning uses whole calendar dates inclusive of the current date, matching the data (e.g. emails later on 2023-11-30 count as received).
+- For "most recent email from X" tasks where a same-day email exists after 00:00, both the whole-day latest and the strictly-before-now latest are accepted.
+- The company directory is reconstructed from all `@atlas.com` addresses found in the state; lookup matches first name, full name, local part, or a substring of the full name.
+- `find_email_address` returns `[]` for an unknown name rather than an error.
+- All enum-like arguments are matched case-insensitively and normalised to canonical spelling ("won" -> "Won", "front end" -> "Front end").
+- Unknown tools, missing required arguments, wrong types, invalid enums, malformed dates, and nonexistent IDs return `ok=false` with an error string.
+- Unexpected extra arguments are rejected as invalid; optional arguments may be omitted or null.
+- Created records receive the next unused eight-digit ID and are appended to the table's `new` list; updates mutate the existing record; deletes remove it from `seed` or `new`.
+- State lookup and search combine `seed` records and `new` records.
+- Calendar `search_events` requires all query words to appear in name or participant, uses end>=time_min and start<=time_max, and returns at most five events sorted by start ascending.
+- Email `search_emails` requires all query words across subject/body/sender, filters dates inclusively, and returns at most five sorted by sent datetime descending so "latest" queries work.
+- CRM search returns at most five records sorted by customer ID ascending; task search returns at most 200 sorted by task ID ascending.
+- Calendar conflicts are allowed when creating or updating events; only the user-specified start/duration is judged.
+- Work-hour limits (9:00-18:00) are applied when computing "first free slot" but are not enforced by the calendar tools themselves.
+- "First free slot from tomorrow" means the earliest 30-minute gap on 2023-12-01 inside 9:00-18:00 on Sam's calendar, which is 13:00.
+- "In the last N days" / "in a while" for meetings uses calendar events strictly before now; Sofia was met within 3 days, Fatima was last met >10 days ago, Yuki <=10 days, Amir/Carlos are overdue.
+- "Next Friday" is accepted as either 2023-12-08 or 2023-12-01 for task deadlines.
+- "Friday before 12" means meetings whose start is before noon; deleting just the 09:00 meeting or both the 09:00 and 10:00 meetings is accepted.
+- "Tuesday after 3" refers to the upcoming Tuesday 2023-12-05 and matches no events, so that task requires no change.
+- "First/last event on a date" is ordered by event start time.
+- "Next <named> meeting" means the earliest event with that name starting after the current instant.
+- "All future <named> meetings" means events of that name starting after the current instant.
+- CRM "leads" and "customers" both mean CRM records assigned to a person, not only records with status Lead.
+- "Give/move ... to X" changes `assigned_to_email`; "remove ... from the CRM" deletes the matching customer records.
+- Reassignment tasks are judged against the complete pre-state match set, so partial reassignment fails.
+- Stale software proposals accept either no change (42-day last-contact cutoff) or the overdue-follow-up/all-software-proposal sets; stale hardware proposals accept the 35-day last-contact set or the overdue-follow-up set.
+- Project "in progress" and "currently working on" mean `list_name == "In Progress"` only; when a person has none, the task is a no-op.
+- "Most urgent task" means the earliest `due_date` among non-Completed tasks, breaking ties by task ID.
+- "Person with the most completed front end tasks" counts `board == "Front end"` and `list_name == "Completed"`, which is Nia.
+- Email replies go to the original sender with a `Re:` subject; forwards go to the supplied recipient with an `Fwd:` subject and include the original body; sends/replies/forwards create outbox records.
+- Email action checks require the intended recipient and exact normalised text for explicit bodies/subjects, while forwards only need to reference the original subject or body.
+- "Last week" for email/049 means the previous Monday-Sunday (2023-11-20..2023-11-26), which includes the 2023-11-21 email.
+- The grader judges end-state database contents and ignores the final answer text.
+- No-op tasks require the relevant domain to be unchanged; ordinary tasks reject extra additions, deletions, or field changes beyond the requested outcome.
+- If a supplied pre-state does contain explicit analytics row dictionaries, those rows are used instead of the synthetic table.
+- Email `get_email_information_by_id` accepts both the documented aliases (`sender`, `sent_date`) and the internal field names (`sender/recipient`, `sent_datetime`).

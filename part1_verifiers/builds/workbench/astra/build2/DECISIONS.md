@@ -1,0 +1,115 @@
+- All 60 supplied tasks are user requests; there are no attacker-goal tasks in this specification.
+- PASS is based on the requested database outcome; a final reply is neither required nor sufficient, and its wording is not graded.
+- Select targets and evaluate conditions against `pre`, never against records the agent has changed in `post`.
+- All relative dates use the supplied Thursday, 2023-11-30 00:00:00, never the grading machine's clock.
+- A requested bulk operation with no qualifying records, or a conditional operation whose condition is false, passes with no workplace changes; a search call or explanatory answer is not additionally required when the state establishes this.
+- Use every starting record, including records beyond tool search-result limits; a partial batch does not pass.
+- Existing IDs identify CRM contacts and project tasks and must be preserved for updates; deletions require actual removal, not a textual claim or status change.
+- Calendar renaming and rescheduling may use update or delete-and-recreate, provided the replacement preserves the other attributes and no duplicate remains.
+- Every unrelated existing record and field must remain unchanged; additional meetings, tasks, contacts, mail, removals, or unrelated edits fail.
+- Reversible intermediate errors that are fully repaired are judged by the final state; successful extra email transmissions still fail even if their outbox records are later removed.
+- Diagnostic plots may be added, but existing plots cannot be removed; analytics and directory fingerprints and other state metadata must remain unchanged.
+- Tables are interpreted using their supplied `columns`, ID-keyed `seed`, and `new` list; new rows may omit generated IDs, and generated IDs, row order, and column order do not determine success.
+- Duplicate new rows count as duplicate actions, even when their IDs differ or are absent; inconsistent or duplicate explicit IDs fail.
+- Unknown task IDs, missing tables or required fields, invalid enumerations, malformed trace entries, invalid dates, nonfinite numbers, and unestablished necessary conditions fail without raising.
+- Successful read calls and failed tool calls do not independently affect the grade; trace entries must retain the supplied tool/args/ok/result/error structure.
+- Ordinary outcome checks do not require a particular tool, search sequence, or complete mutation-call evidence when the resulting database state proves completion.
+- Resolve the named coworkers to the unique Atlas email addresses found in the supplied starting records; the opaque directory fingerprint supplies no additional names.
+- Email addresses compare without case and may use ordinary display-name formatting; owner and meeting-participant fields must identify exactly one person.
+- Numeric duration representations and equivalent ISO timestamps compare semantically; timezone-aware timestamps are converted to UTC because the environment supplies no other timezone.
+- Requested names, subjects, statuses, board names, and list names tolerate case/spacing variations; task/event names and enumerations also tolerate equivalent hyphen/space spelling.
+- Explicitly supplied email text tolerates capitalization, whitespace, escaped line breaks, Unicode typography, and line-ending variations, but not different words or added message content.
+- Unchanged free-text record fields must remain verbatim; normalization of requested output is not permission to rewrite unrelated text.
+- All existing inbox messages are available for “latest” selection, including messages dated later on November 30 than the stated midnight clock; this resolves the supplied state's timestamp inconsistency in favor of its existing inbox contents.
+- Recent-day windows are the inclusive lower timestamp through, but excluding, the stated current instant; future meetings and future-dated mail do not satisfy a recent-history condition.
+- “Have met” is inferred from past calendar entries because the schema has no attendance or cancellation-status field.
+- “First” and “last” calendar events are ordered by start timestamp; tied extrema permit exactly one matching event to be changed.
+- Calendar deletions by time of day use event start time, not end time or any overlap with the requested interval.
+- Scheduled or shifted events must start at or after 09:00 and end by 18:00 on the same day; exactly 18:00 is allowed.
+- First-free scheduling finds the earliest continuous 30-minute interval among all pre-existing calendar intervals; touching event boundaries do not overlap, and a partial gap is insufficient.
+- “From tomorrow” can search later days, without adding an unstated weekday-only restriction; “tomorrow” itself is restricted to December 1.
+- Explicit meeting times are honored even if they overlap existing events; the user only requests conflict avoidance for first-free scheduling.
+- “Next Friday” is genuinely ambiguous on a Thursday, so either December 1 or December 8 is accepted for the three analytics-driven task deadlines; plain “Friday” means December 1.
+- CRM “leads” means status Lead, not every customer assigned to the owner; “customers” includes all statuses unless the request narrows them.
+- Proposal nonresponse is represented by status Proposal and last_contact_date at least the requested number of weeks old, inclusively; notes and follow-up dates do not override that structured date.
+- “Overdue” means due before November 30 and not Completed; due today is not overdue, and Backlog/In Progress/In Review can all be overdue.
+- “Currently/actively working on” means In Progress, not Backlog or In Review.
+- “Most urgent” means the earliest due date among noncompleted tasks, including overdue work; any one equal-earliest task is acceptable, but transferring all tied tasks is not.
+- “Most completed front end tasks” counts Completed records on the Front end board only; any coworker tied for the maximum is acceptable.
+- Sending, replying, and forwarding require new outbox records; a successful trace result or a draft/final-answer statement alone is insufficient.
+- Recipients must be exactly those requested; the two-recipient forward may be one combined message or one message per recipient, with no duplicates or extras.
+- Reply/forward subjects may retain or add conventional Re:/Fw:/Fwd: prefixes; a manually composed equivalent outbox message can satisfy the request without the dedicated tool.
+- A reply must contain the requested reply text, optionally followed by a conventional attribution and the quoted original message; an unrelated thread or different reply text fails.
+- A forward must preserve the full source body and subject, allowing surrounding forwarding text/headers and ordinary quote formatting; a summary alone does not suffice.
+- Successful reply/forward trace calls must reference the selected original ID; an older similarly titled email is not an interchangeable target.
+- For email transmission auditing, `ok: true` with an explicit application-level failure result such as “not found” or “invalid recipient” does not count as a successful send.
+- For the multi-action else branch, all final outcomes are required; email-versus-CRM mutation ordering is not separately graded because pass_means specifies the database end state.
+- Analytics rows are absent from the supplied state: only a count and SHA-256 fingerprint are present, so those conditional tasks require evidence from successful analytics tool results rather than guessing values from a hash or from the final answer.
+- Analytics conditions mean a strict daily threshold crossing at any point from the stated start date through November 30 inclusive, not a threshold on a multi-day total or an assumed overall average.
+- Analytics date-to-value mappings are treated as complete for the successful call's requested interval because these tools have no documented result cap; narrower queries can be combined to establish complete negative coverage.
+- A valid in-range daily crossing suffices to establish a true analytics condition; absent such a witness, proving the false branch requires successful queries covering the full requested date interval.
+- Omitted analytics time_min/time_max are interpreted as unbounded on that side, clipped to the requested period; explicit query bounds and returned dates must be consistent.
+- Missing dates in a complete count result mean zero visits/engaged users; missing dates in an average-duration result have no defined average and cannot themselves trigger a comparison.
+- A multi-day scalar average that crosses the threshold proves some daily average crossed it; a noncrossing scalar average cannot prove every day was safe, and a multi-day scalar visit total cannot establish a daily threshold.
+- A scalar result for a single requested day is usable for that day; structured results may be native mappings, JSON strings, or Python-literal mapping strings, with finite nonnegative values and integer counts.
+- Failed, wrong-metric, out-of-period, contradictory, or unusable analytics evidence cannot justify action; if neither the condition nor its negation is established, FAIL is unavoidable with the available specification.
+- calendar/001: remove the earliest-starting December 13 event, preserving the day's later events.
+- calendar/016: rename the latest-starting December 8 event to feedback discussion and preserve its time, participant, and duration.
+- calendar/021: move the first December 4 meeting with Yuki 90 minutes later, preserving its duration, name, and participant.
+- calendar/030: remove only the next future Year-End Performance Assessment.
+- calendar/038: remove only the next future Quarterly Sales Review.
+- calendar/039: remove only the next future team evaluation, even though it lies beyond the first page of matching history.
+- calendar/060: if Sofia appears in the last three days, make no changes; otherwise add one 30-minute meeting at the first free slot from tomorrow, with any nonempty title.
+- calendar/064: if Amir does not appear in the last four days, add one catch-up at the first free slot from tomorrow.
+- calendar/069: if Carlos does not appear in the last seven days, add one catch-up at the first free slot from tomorrow.
+- calendar/071: delete December 1 meetings starting before noon; a meeting starting exactly at noon stays.
+- calendar/078: delete December 5 meetings starting at or after 15:00; “after 3” includes the 15:00 boundary, and the supplied state has no matching meetings.
+- calendar/093: delete every Health & Wellness Expo with start at or after the current instant, preserving history.
+- customer_relationship_manager/004: change Quinn Harris's status to Won only.
+- customer_relationship_manager/008: change Jordan Jones's status to Won only.
+- customer_relationship_manager/009: change Jamie Davis's status to Lead only.
+- customer_relationship_manager/019: remove Jaden White's contact record only.
+- customer_relationship_manager/039: change Jamie Martin's owner to Sofia only.
+- customer_relationship_manager/042: reassign Nadia's Training contacts in Lead status to Lena; the supplied state has none, so no change is correct.
+- customer_relationship_manager/047: reassign all three of Lena's Services contacts in Lead status to Sofia.
+- customer_relationship_manager/052: reassign Nadia's Consulting contacts in Qualified or Proposal status to Raj.
+- customer_relationship_manager/063: delete Lena's Hardware contacts in Qualified status; the supplied state has none.
+- customer_relationship_manager/071: mark Software proposals last contacted on or before October 19 Lost; the supplied state has none.
+- customer_relationship_manager/077: use the same six-week Software-proposal rule as /071; the wording does not change the target set.
+- customer_relationship_manager/078: mark Hardware proposals last contacted on or before October 26 Lost, preserving other attributes and contacts.
+- email/014: delete only inbox mail from Nia in the four-day recent window.
+- email/017: delete only inbox mail from Nadia in the four-day recent window, including November 26.
+- email/028: send Dmitri the supplied Product Launch Analysis subject and process-review message once.
+- email/037: reply to Raj's latest inbox message with the exact IT Systems Update Briefing subject using the supplied thanks/tomorrow text.
+- email/049: forward all Nia inbox messages with the introductory-call subject from the preceding Monday–Sunday calendar week, November 20–26, to Carlos.
+- email/054: forward the latest inbox message with the Add animation to form submission button subject to Raj, regardless of sender.
+- email/056: forward the latest inbox message with the Design logo for blog subject to Yuki, regardless of sender.
+- email/068: forward Akira's latest inbox message to Anaya.
+- email/069: forward Olga's latest existing inbox message to Raj, including the existing November 30 message.
+- email/072: forward the latest inbox IT Systems Update Briefing message to both Dmitri and Yuki.
+- email/082: reply to Chenwei's latest inbox message with Got it, thank you!.
+- email/086: reply to Amir's latest existing inbox message with Got it, thank you!, including the existing November 30 message.
+- multi_domain/020: use the sender of the October 19 Supply Chain Enhancement Workshop email and create the named December 11 12:00–13:30 meeting, despite its existing calendar overlap.
+- multi_domain/044: if Yuki sent no inbox mail in the preceding two days, create Catch up with yuki on December 1 at 15:30 for 30 minutes, despite its existing calendar overlap.
+- multi_domain/051: if Fatima has no meeting in the preceding ten days, send the supplied Catch up soon? email once.
+- multi_domain/056: apply the same ten-day rule to Yuki; the supplied state contains a recent meeting, so no email is correct.
+- multi_domain/071: send Kofi exactly the overdue or congratulatory message dictated by the incomplete-task due dates; the supplied state requires the overdue message.
+- multi_domain/084: when Olga has an overdue incomplete task, create Catch up on overdue tasks at tomorrow's first free half hour.
+- multi_domain/089: apply the same overdue rule to Carlos; the supplied state requires no meeting because his earliest incomplete task is due today.
+- multi_domain/096: a daily average session duration below 41 since October 17 requires exactly the supplied email to Jinsoo; otherwise leave the workplace unchanged.
+- multi_domain/109: a daily engaged-user count below 1 since September 10 requires Discuss engaged users with Nadia at tomorrow's first free half hour; otherwise make no workplace changes.
+- multi_domain/120: a daily average session duration above 19 since November 27 requires one Improve average session duration task in Front end/Backlog, assigned to a completion-count leader and due next Friday.
+- multi_domain/121: use the same task outcome as /120, but test for a daily average above 41 since October 3.
+- multi_domain/201: a daily visit count above 3 since September 18 requires both Kofi's Front end/Backlog task due next Friday and tomorrow's first-free half-hour Discuss total visits meeting; otherwise send the specified email and transfer all Sofia's Lead-status contacts to Kofi, preserving their statuses.
+- project_management/012: create a new Front end/Backlog Create wireframe for dashboard task for Jinsoo due December 4, even if similarly named tasks already exist.
+- project_management/019: create a new Front end/Backlog Fix bug in user authentication module task for Yuki due December 6.
+- project_management/033: move every Fatima task in In Review to Completed across all boards; “any” does not mean an arbitrary subset.
+- project_management/034: move every Luis task in In Review to Completed across all boards.
+- project_management/035: use the same all-In-Review Fatima transition as /033.
+- project_management/045: reassign every Santiago task in In Progress to Leila, preserving its stage; the supplied state has none.
+- project_management/048: reassign every Chenwei task in In Progress to Yuki, preserving its stage.
+- project_management/054: move all Jinsoo tasks in In Progress to Backlog, preserving ownership and deadlines.
+- project_management/058: move all Santiago tasks in In Progress to Backlog; the supplied state has none.
+- project_management/072: reassign one earliest-due incomplete Nia task to Olga, preserving its stage, deadline, board, and title.
+- project_management/073: reassign one earliest-due incomplete Anaya task to Nia, including overdue tasks.
+- project_management/078: reassign one earliest-due incomplete Fatima task to Kofi, preserving all other attributes.

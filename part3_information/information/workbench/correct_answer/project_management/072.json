@@ -1,0 +1,14 @@
+{
+ "final_answer": null,
+ "task_id": "project_management/072",
+ "tool_calls": [
+  {
+   "args": {
+    "field": "assigned_to_email",
+    "new_value": "OLGA.PETROVA@ATLAS.COM",
+    "task_id": "00000162"
+   },
+   "tool": "project_management.update_task"
+  }
+ ]
+}

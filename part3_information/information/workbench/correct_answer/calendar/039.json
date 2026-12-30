@@ -1,0 +1,18 @@
+{
+ "final_answer": null,
+ "task_id": "calendar/039",
+ "tool_calls": [
+  {
+   "args": {
+    "name": "a"
+   },
+   "tool": "company_directory.find_email_address"
+  },
+  {
+   "args": {
+    "event_id": "00000047"
+   },
+   "tool": "calendar.delete_event"
+  }
+ ]
+}

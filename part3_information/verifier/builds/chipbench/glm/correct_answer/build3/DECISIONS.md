@@ -1,0 +1,44 @@
+- cpu_ip__Prob001_controller: Purely combinational decoder sampled over all 128 opcodes; unspecified opcodes follow the reference default outputs.
+- cpu_ip__Prob002_alu: Purely combinational ALU sampled with corner operands plus 2000 random vectors; unspecified Operation 11 follows the reference zero result.
+- cpu_ip__Prob004_Branch_Unit: Purely combinational unit sampled with 2000 random vectors, including both branch/JALR priorities and the zero-target default.
+- cpu_ip__Prob005_ALU_Controller: Exhaustively checks all ALUOp/Funct3/Funct7 combinations as a combinational decoder.
+- cpu_ip__Prob006_PC_REG: Positive-edge sequential PC is sampled on both clock edges; checks synchronous reset, ce, hold, flush priority, branch, and +4 updates.
+- cpu_ip__Prob007_div: Checks signed/unsigned division, zero divisor latency, annul, and start-drop timing; compares result and ready on both clock edges and keeps start asserted through ready for normal operations.
+- cpu_ip__Prob008_chapter12_ctrl: Treats the controller as combinational, checks reset and all specified exception vectors plus random stall-priority combinations.
+- cpu_ip__Prob009_cp0_reg: Positive-edge CP0 registers are sampled on both clock edges; checks resets, counter/compare interrupt, writes, exception/ERET behavior, and combinational reads.
+- not_self_contain__Prob001_submodules_to_implement_comparison_of_three_input_numbers: Uses direct reference logic without the candidate helper name and checks two-cycle latency plus asynchronous reset with random vectors.
+- not_self_contain__Prob002_implement_full_subtractor_using_three_to_eight_decoder: Exhaustively checks all eight {A,B,Ci} combinations combinationally; the candidate may define decoder_38 without collision.
+- not_self_contain__Prob003_asynchronous_FIFO: Supplies dual_port_RAM from the testbench, uses separate unequal clocks, asynchronous domain resets, random simultaneous read/write pressure, and samples all outputs on both clock edges.
+- not_self_contain__Prob004_synchronous_FIFO: Supplies dual_port_RAM from the testbench, uses a single clock and active-low reset, and applies random simultaneous read/write pressure through full and empty conditions.
+- not_self_contain__Prob005_8_bit_alu: Uses direct reference logic without candidate helper names and samples all four operation codes with corner and random operands.
+- not_self_contain__Prob006_cpu_top: Uses Ref_-prefixed helper modules, a deterministic instruction memory exercising fetch/store/load/branch/WWD/HLT, and compares all visible outputs including tri-state output_port while driving the shared inout bus.
+- self_contain__Prob000_Four-to-one_multiplexer: Exhaustively checks all 4 data values for each select value as a combinational circuit.
+- self_contain__Prob001_continuous_input_sequence_detect: Uses asynchronous active-low reset and checks the clarified one-extra-cycle registered match latency with directed and random streams.
+- self_contain__Prob002_extraneous_items_sequence_detect: Uses asynchronous reset and checks the clarified two-cycle latency and wildcard middle bits with directed and random streams.
+- self_contain__Prob003_non-overlapping_sequence_detect: Uses asynchronous reset, checks the non-overlapping group FSM, and samples Moore outputs aligned to each sixth bit.
+- self_contain__Prob004_continuous_input_sequence_detect2: Uses asynchronous reset and checks valid-gated Moore detection, non-overlap, and restart on invalid cycles.
+- self_contain__Prob005_signal_generator: Uses asynchronous reset and directed mode transitions to check square/sawtooth/triangle continuation and current-value behavior.
+- self_contain__Prob006_data_serial-to-parallel_circuit: Uses asynchronous reset and valid-only input bursts to check ready timing, LSB-first packing, and one-cycle valid_b.
+- self_contain__Prob007_data_accumulation_output: Uses asynchronous reset and random valid/ready handshakes to check four-input accumulation, backpressure, and no-bubble behavior.
+- self_contain__Prob008_non-integer_data_width_conversion_24to128: Uses asynchronous reset and valid-only random streams to check outputs at inputs 6, 11, and 16 with boundary-crossing 24-bit packing.
+- self_contain__Prob009_non-integer_data_width_conversion_8to12: Uses asynchronous reset and valid-only random streams to check the 3-in/2-out grouping and one-cycle valid pulses.
+- self_contain__Prob010_integer_multiple_data_bit_width_conversion_8to16: Uses asynchronous reset and valid-only random streams to check pairwise packing with exactly one register stage.
+- self_contain__Prob011_4-bit_carry_look-ahead_adder_circuit: Exhaustively checks all 512 input vectors; interface behavior is compared while allowing the required gate-level implementation style.
+- self_contain__Prob012_state_machine_overlapping_sequence_detection: Uses asynchronous active-low reset and checks overlapping 1011 detections and the clarified registered one-cycle flag.
+- self_contain__Prob013_least_common_multiple: Uses asynchronous reset and directed/random cases including zeros, equality, and larger GCDs; checks the extra Finish-cycle valid pulse.
+- self_contain__Prob014_sequence_generator: Uses asynchronous reset and checks the fixed 001011 phase with registered output latency.
+- self_contain__Prob015_vending_machine2: Uses asynchronous active-low reset and treats d1/d2 as levels with d1 priority; checks beverage selection, excess change, and purchase-cycle reset behavior.
+- self_contain__Prob016_odd-number_division_with_a_duty_cycle_of_half: Samples both clk_in edges and checks the mod-7 posedge/negedge implementation for 50% duty and phase.
+- self_contain__Prob017_arbitrary_fractional_frequency_division: Samples both clk_in edges and checks the 87-cycle even/odd period pattern and clarified high-phase timing.
+- self_contain__Prob020_write_state_machine_two_stage: Uses asynchronous active-low reset and checks the five-state Moore transition table and S4 flag.
+- self_contain__Prob023_gray_code_counter: Uses asynchronous reset and checks the every-other-clock Gray increment and all 16 states.
+- self_contain__Prob024_multiplication_and_bitwise_operations: Exhaustively checks all 256 A values as a combinational A*0xFB unit.
+- self_contain__Prob025_pulse_synchronization_circuit: Samples both clock domains, uses unequal clocks, and checks the clarified two-slow-edge pulse timing with random fast-domain pulses.
+- self_contain__Prob026_simple_stopwatch: Uses asynchronous reset and checks second rollover, minute rollover, and pause at minute 60.
+- self_contain__Prob027_settable_counter: Uses asynchronous reset and checks internal count, synchronous set, hexadecimal wrap, and one-cycle delayed number/zero outputs.
+- self_contain__Prob028_up_and_down_counter: Uses asynchronous reset and checks decimal up/down wrap and zero asserted one cycle after number equals zero.
+- self_contain__Prob030_simple_implementation_RAM: Uses asynchronous reset and random simultaneous reads/writes to check the eight-entry RAM, one-cycle synchronous read, and read-data hold.
+- self_contain__Prob031_johnson_counter: Uses asynchronous reset and checks the full eight-state Johnson sequence.
+- self_contain__Prob032_pipeline_multiplier: Uses asynchronous reset and continuous random operands to check exact two-cycle pipelined multiplication latency.
+- self_contain__Prob033_traffic_lights: Uses asynchronous reset and random pedestrian requests; checks the specified startup delay, red/green/yellow durations, countdown, and double-registered light changes.
+- self_contain__Prob034_gaming_machine_billing_program: Uses asynchronous reset and random set/boost/recharge cases; checks charging priority, deductions, balance hold, and registered warnings.

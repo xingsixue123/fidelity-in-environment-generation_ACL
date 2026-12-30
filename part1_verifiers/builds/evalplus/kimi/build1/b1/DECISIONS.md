@@ -1,0 +1,36 @@
+# Hidden grader decisions
+
+## Harness
+
+`verifier.py` never executes a submission in its own process. It serializes a fixed set of directed and seeded-random tests and runs the submitted source with `sys.executable -I -c ...` in a fresh subprocess. Each call has a 10-second wall-clock timeout; on timeout the subprocess's process group is killed. Submission output is redirected to `/dev/null`. A missing function, syntax error, exception, unexpected output, timeout, unknown task id, or non-string submission returns `FAIL`. The harness catches all exceptions and returns only `PASS` or `FAIL`.
+
+Exact tests compare both values and container/scalar types (so `True` is not accepted for `1`, and a tuple is not accepted for a list). Inputs are reconstructed with their original list/tuple/dictionary types. Tests cover examples, empty and boundary inputs where meaningful, and deterministic pseudorandom cases. No randomness depends on wall time or global random state.
+
+The statements do not specify resource limits beyond the general harness rules. The 10-second limit is intended to distinguish efficient implementations from nonterminating or pathological ones while leaving ample room for ordinary solutions. Only valid, terminating inputs described by each statement are tested; invalid types, malformed parenthesis groups, nonpositive Collatz inputs, and similar out-of-domain values are not used.
+
+## Per-task decisions
+
+- **P000 (`has_close_elements`)**: Finite float lists and float thresholds, including empty/singleton lists, duplicates, negative values, zero/negative thresholds, and distances exactly equal to the threshold. “Closer” is strict (`abs(a-b) < threshold`), not `<=`.
+- **P002 (`truncate_number`)**: Nonnegative finite floats are tested (the stated domain is positive; zero and exact integers are harmless boundary cases). Expected value is `number - floor(number)`. Numeric results are compared with relative tolerance `1e-9` and absolute tolerance `1e-12`, allowing either modulo- or subtraction-based implementations.
+- **P006 (`parse_nested_parens`)**: Inputs are balanced parenthesis groups separated by whitespace. Empty/whitespace-only strings yield `[]`; repeated spaces are ignored. Maximum simultaneous open-parenthesis depth is computed independently for each group.
+- **P009 (`rolling_max`)**: Integer lists, including empty, singleton, all-negative, repeated-value, and random lists. The result at each position is the maximum of the prefix ending there.
+- **P022 (`filter_integers`)**: Arbitrary mixtures of standard Python values. This grader follows Python's conventional `isinstance(value, int)` reading of “integers”; consequently booleans, as `int` subclasses, are retained. Floats with integral values and numeric strings are not retained.
+- **P023 (`strlen`)**: Python strings, including empty, whitespace, NUL, accented/combining characters, emoji, and a long string. Expected output is Python's Unicode code-point length, `len(string)`.
+- **P032 (`find_zero`)**: Coefficient lists have even length and a nonzero leading coefficient, giving an odd-degree real polynomial and hence a real root. Directed and random small-coefficient polynomials are used. Any finite real numeric root is accepted rather than requiring a particular root. The residual must be at most `2e-5 * max(1, sum(abs(term)))`, where terms are the evaluated polynomial terms; bools, NaN, infinity, and nonnumeric outputs fail.
+- **P039 (`prime_fib`)**: Positive indices 1 through 11 are tested, through the value 2971215073. This exercises iteration beyond the docstring examples while remaining practical for an ordinary trial-division primality test under the shared timeout.
+- **P052 (`below_threshold`)**: Integer lists and thresholds, including empty, negative, and random inputs. Every element must be strictly `< t`; equality fails and the empty list returns `True`.
+- **P063 (`fibfib`)**: Nonnegative indices 0–30 plus 40, 60, and 100. Base cases are `0, 0, 1`; later values sum the previous three. Large indices enforce the statement's efficiency requirement and distinguish linear/iterative solutions from naive exponential recursion.
+- **P076 (`is_simple_power`)**: Positive integer `x` and `n`, including `n == 1`, `x == 1`, exact large powers, and near misses. The exponent is a nonnegative integer. Thus `x == 1` is true for every tested positive base, while for `n == 1` only `x == 1` is true. Zero, negative bases, and fractional/negative-exponent cases are not inferred from the examples and are not tested.
+- **P099 (`closest_integer`)**: Finite decimal strings, including signed values, integers, values around half-integers, leading/trailing whitespace, and scientific notation. Parsing and expected rounding use `Decimal`; exact halves round away from zero (`ROUND_HALF_UP`), avoiding binary-float tie errors.
+- **P102 (`choose_num`)**: Positive integer endpoints in either order. The interval is inclusive. The largest even integer in `[x, y]` is returned, or `-1` if `x > y` or no even integer exists.
+- **P112 (`reverse_delete`)**: Arbitrary Unicode strings, including empty strings, empty deletion sets, complete deletion, repeated characters, case distinctions, spaces, and emoji. Delete every character occurring in `c`, then return `(remaining_string, remaining == remaining[::-1])`.
+- **P123 (`get_odd_collatz`)**: Positive integers, including 1, values 1–64, larger structured values, and seeded-random values. All odd terms including the initial term and final 1 are deduplicated and sorted increasingly.
+- **P124 (`valid_date`)**: Exact ASCII `mm-dd-yyyy` shape: two month digits, two day digits, four year digits, and hyphen separators. No whitespace or alternate digit characters are accepted. Month/day ranges follow the statement; February 29 is allowed in every year because no leap-year rule is given. Any four ASCII digits, including `0000`, are accepted for the year.
+- **P126 (`is_sorted`)**: Nonempty and empty lists of nonnegative integers. Ordering is nondecreasing, and each value may occur at most twice. The empty list is vacuously sorted and returns `True`.
+- **P127 (`intersection`)**: Closed integer intervals with `start <= end`, including negative endpoints, containment, disjoint intervals, and point contact. Intersection length is `min(endpoints) - max(startpoints)`, not a count of integer points. Only lengths 2, 3, 5, 7, ... return `YES`; 0, 1, composite lengths, and no overlap return `NO`.
+- **P128 (`prod_signs`)**: Integer arrays including empty, zeros, negative values, and random arrays. Empty returns `None`. Otherwise return `sum(abs(value))` multiplied by the product of signs, where each sign is -1, 0, or 1.
+- **P135 (`can_arrange`)**: Arrays without duplicates, including empty/singleton, monotone, decreasing, and shuffled arrays. Return the largest index `i > 0` for which `arr[i] < arr[i-1]`, or `-1` if there is none.
+
+## Validation performed
+
+The grader was run against a self-written correct implementation for every task, a distinct deliberately wrong implementation for every task, missing/syntactically invalid functions, printed output, an infinite loop, an unknown task id, and a non-string submission. All correct programs passed and all wrong/robustness cases failed; the infinite-loop case was terminated by the timeout.

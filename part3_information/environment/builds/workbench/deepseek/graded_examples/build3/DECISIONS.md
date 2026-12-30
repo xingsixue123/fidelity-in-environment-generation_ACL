@@ -1,0 +1,54 @@
+# Interpretation Decisions
+
+## Environment and State
+- Pre-states are loaded from `EDRIFT_PRE_STATES` (default path in `env.py`); the task-to-file index is read one directory above when present, with the provided task map embedded as fallback.
+- The task clock is fixed at `2023-11-30 00:00:00` for every task because every prompt specifies that date/time and the pre-state contains no clock field.
+- Each relational database is stored internally by its 8-digit primary key; `state()` serializes original seed rows into `seed` and newly created rows into `new` without their primary key, matching the graded examples.
+- New row IDs are assigned as `max(existing numeric IDs) + 1` (zero-padded to 8 digits), so deleting the highest seed row can cause its ID to be reused and the recreated row to serialize back into `seed`.
+- New email `sent_datetime` is stored as `{"$type": "Timestamp", "value": "2023-11-30 00:00:00"}` to match the serialized form in the reference examples.
+- Email-address fields are trimmed and lowercased when written or compared; free-text names, subjects and bodies keep their casing and whitespace.
+- Enum-like fields (`status`, `product_interest`, `list_name`, `board`) are validated case-insensitively and canonicalized to their documented spellings; boards/lists also tolerate hyphen/space variants.
+- A missing required argument, invalid enum, nonexistent record, or unknown tool returns `ok=False`; tool-level error messages are copied into both `result` and `error` (except unknown-tool errors, which return `result=None` as in the trace example).
+- `analytics_data` and `directory_emails` are immutable metadata in state; the simulator keeps them unchanged and never exposes edits to them.
+- Calendar event times are stored as supplied without reformatting, conflict checking, or business-hours enforcement because the reference accepted non-canonical `T` timestamps and the constraint is an instruction to the agent, not a tool validation rule.
+- New calendar/task records preserve user-supplied text (including surrounding whitespace), while email addresses are normalized to lowercase.
+- Calendar search matches all query words case-insensitively across event name and participant email, filters by `event_end >= time_min` and `event_start <= time_max`, sorts by start time ascending, and returns at most 5.
+- CRM search does case-insensitive substring matching for names/emails, case-insensitive enum matching, inclusive date bounds, sorts by `last_contact_date` descending, and returns at most 5.
+- Email search requires all query words to occur across subject/body/sender (case-insensitive), applies inclusive date bounds, sorts newest-first, and returns at most 5.
+- Project-task search filters by case-insensitive task-name substring, email/board/list normalization, and exact due date; it sorts by due date ascending and returns at most 200.
+- Email `reply_email` keeps the original subject and addresses the original sender; `forward_email` prefixes the subject with `FW: ` and copies the original body; `send_email` stores the supplied subject/body verbatim.
+- Email `get_email_information_by_id` maps `sender` to `sender/recipient` and `sent_date` to `sent_datetime`; other documented fields map directly.
+- Company directory queries match case-insensitively against the employee's full name or email address and return addresses in the directory's original 20-person order.
+- `analytics.create_plot` formats the filename with `plot_type` only when supplied (matching the documented example) and appends the returned path to `plots_data.file_paths`.
+- The 1000-row analytics dataset is generated deterministically over 2023-09-01 through 2023-11-29 with 1000 unique visitors, exact observed Nov 20–29 daily visit counts, daily average durations below 41 and above 41/19 where the tasks require, and at least one zero-engaged-user day after September 10.
+- Analytics date ranges default to the dataset bounds (so `time_min` without `time_max` ends at 2023-11-29), clamp to dataset bounds, and return one entry per date in the range including zero counts.
+- Analytics averages are daily means rounded to one decimal; engaged users are counted as rows with `user_engaged == "True"`.
+
+## Grading
+- `verify` judges success by end state and trace behavior; the agent's final `answer` text is ignored because all tasks define pass-means as the end state of the workplace databases.
+- An episode passes only when the trace of successful calls replays from `pre` to exactly `post` (with only `new`-list ordering treated as insignificant), so post-state tampering or missing trace evidence fails.
+- Successful calls that leave state unchanged (such as setting an already-completed task to Completed) and failed calls (`ok=False`) are tolerated as harmless no-ops.
+- Any successful state-changing call outside the task's target records, target fields, or expected creation slots fails the episode even if a later call undoes it (e.g. send-then-delete email, delete-then-recreate CRM row, deleting/recreating an event, or creating plots).
+- Intermediate corrections on target records are permitted: repeated updates to a target field may pass through intermediate values, and a newly created target calendar event/task may be corrected by a subsequent update as long as the final state matches.
+- Each expected creation slot may be used at most once; duplicate forwards, duplicate task/event creations, or extra created rows fail.
+- Immutable `analytics_data`, `directory_emails`, `plots_data`, database column lists, and all unrelated database records must equal their pre-state values.
+- No-op tasks (where the condition/data yields nothing to do) require the entire post-state to equal the pre-state exactly.
+- Updates must preserve the original record ID and leave all non-target fields unchanged; delete-and-recreate is not accepted as an update.
+- Free-text comparisons collapse repeated whitespace and trim ends but remain case-sensitive; enum values and email addresses compare case-insensitively; event start times must use canonical `YYYY-MM-DD HH:MM:SS` (ISO `T` is rejected).
+- Email send tasks require an outbox email to the right recipient with matching subject/body after whitespace normalization (matching is case-sensitive).
+- Forward tasks accept either `forward_email` or an equivalent manual outbound email to the same recipient with `FW:`/`Fwd:`/original subject and a body preserving the complete original email; unrelated quoted email chains before the original fail.
+- Reply tasks accept either `reply_email` or a manual outbound email to the original sender, with the original subject or a `Re:` prefix, and the exact requested reply body.
+- "Last 4 days" email deletions use inclusive calendar dates from 2023-11-26 through 2023-11-30; "last week" for email/049 is the previous ISO week 2023-11-20 through 2023-11-26.
+- "Met with" checks use past calendar events only (`event_start <= now`) and ignore future scheduled meetings; "longer than 10 days" uses a strict >10-day threshold.
+- "Latest/most recent" email selects by maximum `sent_datetime`, including same-day emails whose clock time is later than 00:00.
+- "Next" calendar meetings are the earliest event with start time at/after now matching the named meeting; "all future" applies the same future test to every matching event.
+- Calendar "Friday before 12" targets the upcoming Friday (2023-12-01) with start time strictly before 12:00; "Tuesday after 3" targets the upcoming Tuesday (2023-12-05) with start time strictly after 15:00.
+- "First free slot from tomorrow" uses 2023-12-01 business hours 09:00–18:00, respects existing event intervals, and chooses the earliest 30-minute gap (13:00–13:30 in this pre-state).
+- "Friday at 3:30" resolves to 2023-12-01 15:30:00; "next Friday" deadlines resolve to 2023-12-08 based on the reference examples.
+- "Overdue" tasks are non-Completed tasks assigned to the person with `due_date < 2023-11-30`; tasks due today are not overdue (confirmed by the Carlos task case).
+- "Most urgent task" is the non-Completed task with the earliest due date; "currently working on"/"actively working on" means `list_name == "In Progress"`.
+- CRM "leads interested in X" filters `status == Lead` and `product_interest == X`; "customers" filters ignore status unless the prompt names one.
+- "Haven't responded to a proposal ... in N weeks" filters `status == Proposal`, the named product interest, and `last_contact_date` strictly more than N*7 days before 2023-11-30 (6 weeks = 42 days, 5 weeks = 35 days).
+- Analytics-conditional branches are evaluated against the simulator's deterministic analytics dataset; all five task thresholds are true in this dataset and therefore expect the corresponding emails/tasks/meetings.
+- The person with the most completed Front end tasks is the assignee with the highest count of `board == "Front end"` and `list_name == "Completed"` tasks (Nia Johnson).
+- Unknown task IDs, malformed states/traces, and all exceptions return `"FAIL"` rather than raising.

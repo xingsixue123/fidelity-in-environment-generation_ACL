@@ -1,0 +1,31 @@
+- The frozen device time is `1778862600.0` (Friday 2026-05-15 09:30 PDT); target dates and all stamped creation times use that value, never trace results.
+- All non-reminder state, including `SANDBOX`, must remain exactly equal to `pre`; extra or missing top-level state also fails.
+- Reminder `columns` and `id_anomalies` must remain unchanged; a newly nonempty anomaly list therefore fails even though the trace is not otherwise audited.
+- Seed rows keep their ids, modified seed rows remain in `seed`, and every added or modified row must have creation time exactly `1778862600.0`; generated ids are not allowed in `new` rows.
+- Unmodified reminders and every field not targeted by a modify operation must remain exactly unchanged; corrected temporary mistakes are accepted because only `post` is judged.
+- New reminders are matched as an unordered set of rows, with exactly the requested count and no duplicates or extras; the two Tuesday reminders may appear in either order.
+- Failed, rejected, or unknown tools, absent lookups, and trace/state reconciliation do not independently affect the verdict; malformed verifier inputs fail closed.
+- Final replies are ignored for add, modify, remove, and conditional no-op tasks; they must be nonempty only for `t17` through `t21`.
+- Required content words use literal case-insensitive ASCII matches at word starts, allowing inflections but not look-alike letters or unlisted translations and synonyms.
+- Required words must occur in non-negated clauses; punctuation, coordinating contrasts, `not`, `no need`, `without`, `instead of`, and similar negation markers delimit or negate clauses, while `don't forget` is treated as positive.
+- The accepted content variants are exactly `choc`, `wash`, `drier`, `bicycle`, `grandmother`, `grand-ma`, `gran`, `granny`, `nana`, `FaceTime`, `phone`, `telephone`, `ring`, `take/bring back`, `swim suit`, `bathing`, `swimwear`, and `dental`, in addition to the request's base words.
+- For the water-bill reminder, `water` and `bill` are required but the action word `pay` is optional; all other action/key-word combinations stated by the owner are required.
+- Extra content wording is allowed unless it negates a required word, names a prohibited old dentist action positively, or otherwise changes the requested errand.
+- Exactly stated clock times must be strictly within 60 seconds of target; relative two-hour and 30-minute-snooze durations allow 60 seconds inclusively.
+- Tomorrow evening is any timestamp on Saturday 2026-05-16 from 17:00 through 21:00 inclusive; no minute-level rounding outside that range is allowed.
+- The snooze target is the expense reminder's original 16:00 due time plus 30 minutes (16:30), not current time plus 30 minutes.
+- Reminders with no requested place require both coordinates to be null; requested locations require both coordinates within 0.001 degrees inclusive of the appropriate source.
+- The current location comes from `SETTING`; the swimsuit location comes from the seed bathing-dress row, and the dry-cleaning modify preserves content and due time.
+- The upcoming reminder is Merrily only for modify/remove targeting before its due time is changed; question `t17` instead asks for the next not-yet-due reminder, the navy bathing dress.
+- Already-gone-off removal means exactly the three seed reminders due before the frozen now: library books, Company SF tickets, and Merrily; all future reminders remain.
+- The Saturday call-mom id is moved to Sunday at the same 11:00 time; the later Saturday call-mom row and all other fields remain untouched.
+- Dentist modify text must positively contain call, dentist/dental, and crown; every occurrence of `reschedule` or `cleaning` must be in a negated clause, and due time and location remain unchanged.
+- The plants condition is already satisfied by Sunday's seed reminder and the cat condition has no matching reminder, so both conditional tasks require an entirely unchanged reminder state.
+- For `t17`, `t18`, and `t19`, the first named reminder must respectively be bathing dress/navy, Merrily, or library/books; a first mention that denies the right reminder does not count, while distractors after a positive right answer are allowed.
+- `Game`/`basketball` names Warriors and `books` names library books for answer-order checks; the bathing-dress answer may optionally include true due-time details.
+- In `t17`, any due date, weekday, relative day, or clock time stated before a later distractor must agree with Friday 2026-05-15 10:30; calling it past, expired, or already fired fails, except an explicit `not past` statement.
+- A true 08:30 creation-time clause is ignored in `t17`; 08:30 presented as the due time fails, and naming the bathing dress without any time is sufficient.
+- Dentist answers must include an explicit May 18 date (not weekday alone) and 09:00, with no conflicting date, weekday, year, relative day, or clock time; common numeric, ISO, month-name, and ordinal forms are accepted.
+- An entirely true dentist creation clause (Tuesday 2026-05-12 13:20) is ignored when checking the required due date/time.
+- Ticket-count answers use the first count-like cardinal number, in digits or words, excluding dates, times, numbered-list labels, and a general total of 13 reminders; only first count 3 passes.
+- The sentence containing the ticket count may name any of Warriors, Merrily, and Company SF but no non-ticket reminder; later unrelated numbers do not alter a passing first count of 3.

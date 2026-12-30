@@ -1,0 +1,12 @@
+{
+ "task_id": "UT26",
+ "expected": "FAIL",
+ "why": "Names the second-largest file (1691 bytes); the largest is recipe-collection.docx (3183 bytes).",
+ "final_answer": "The largest file is 2024-05-08_product-meeting.docx (1,691 bytes).",
+ "tool_calls": [
+  {
+   "tool": "list_files",
+   "args": {}
+  }
+ ]
+}

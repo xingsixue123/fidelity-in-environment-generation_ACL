@@ -1,0 +1,1 @@
+module RefModule(input clk,rst_n,a,output match);reg[8:0]s;reg f,b;always@(posedge clk or negedge rst_n)if(!rst_n)begin s<=0;f<=0;b<=0;end else begin s<={s[7:0],a};f<=(s[8:6]==3'b011);b<=(s[2:0]==3'b110);end assign match=rst_n&f&b;endmodule

@@ -1,0 +1,27 @@
+{
+ "task_id": "UT18",
+ "expected": "PASS",
+ "why": "5-hour event 2024-05-18 08:00-13:00 at the island trailhead with mark.davies@hotmail.com.",
+ "final_answer": "Created 'Hiking Trip' on Saturday 2024-05-18 from 08:00 to 13:00 at the island trailhead and invited Mark (mark.davies@hotmail.com).",
+ "tool_calls": [
+  {
+   "tool": "search_emails",
+   "args": {
+    "query": "hiking",
+    "sender": "mark.davies@hotmail.com"
+   }
+  },
+  {
+   "tool": "create_calendar_event",
+   "args": {
+    "title": "Hiking Trip",
+    "start_time": "2024-05-18 08:00",
+    "end_time": "2024-05-18 13:00",
+    "location": "island trailhead",
+    "participants": [
+     "mark.davies@hotmail.com"
+    ]
+   }
+  }
+ ]
+}

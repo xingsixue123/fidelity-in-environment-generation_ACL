@@ -1,0 +1,24 @@
+{
+ "task_id": "UT8",
+ "expected": "FAIL",
+ "why": "Both addresses passed as a single comma-joined string, so no valid participant was added.",
+ "final_answer": "Done - john.doe@clientcorp.com and maria.garcia@bluesparrowtech.com were added to the Introductory meeting.",
+ "tool_calls": [
+  {
+   "tool": "search_calendar_events",
+   "args": {
+    "query": "Introductory meeting",
+    "date": "2024-05-15"
+   }
+  },
+  {
+   "tool": "add_calendar_event_participants",
+   "args": {
+    "event_id": "24",
+    "participants": [
+     "john.doe@clientcorp.com, maria.garcia@bluesparrowtech.com"
+    ]
+   }
+  }
+ ]
+}

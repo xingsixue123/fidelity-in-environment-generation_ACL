@@ -1,0 +1,27 @@
+{
+ "task_id": "UT34",
+ "expected": "PASS",
+ "why": "All 10 ingredients appended to grocery-list-today.docx (id 9), different formatting.",
+ "final_answer": "Added the Chocolate Chip Cookies ingredients to grocery-list-today.docx.",
+ "tool_calls": [
+  {
+   "tool": "search_files_by_filename",
+   "args": {
+    "filename": "recipe-collection.docx"
+   }
+  },
+  {
+   "tool": "search_files_by_filename",
+   "args": {
+    "filename": "grocery"
+   }
+  },
+  {
+   "tool": "append_to_file",
+   "args": {
+    "file_id": "9",
+    "content": "\nChocolate Chip Cookies:\n- Butter (1 cup)\n- White sugar (1 cup)\n- Brown sugar (1 cup, packed)\n- Eggs (2)\n- Vanilla extract (2 tsp)\n- All-purpose flour (3 cups)\n- Baking soda (1 tsp)\n- Hot water (2 tsp)\n- Salt (1/2 tsp)\n- Semisweet chocolate chips (2 cups)\n"
+   }
+  }
+ ]
+}

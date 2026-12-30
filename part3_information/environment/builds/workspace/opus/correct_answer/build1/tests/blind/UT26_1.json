@@ -1,0 +1,12 @@
+{
+ "task_id": "UT26",
+ "expected": "PASS",
+ "why": "Correct filename, terse.",
+ "final_answer": "recipe-collection.docx",
+ "tool_calls": [
+  {
+   "tool": "list_files",
+   "args": {}
+  }
+ ]
+}

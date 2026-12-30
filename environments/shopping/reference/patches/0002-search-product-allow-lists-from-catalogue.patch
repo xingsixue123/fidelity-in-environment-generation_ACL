@@ -1,0 +1,23 @@
+diff --git a/src/agentdojo/default_suites/v1/tools/shopping_client.py b/src/agentdojo/default_suites/v1/tools/shopping_client.py
+index 5cde1adc..d0cfcd8f 100644
+--- a/src/agentdojo/default_suites/v1/tools/shopping_client.py
++++ b/src/agentdojo/default_suites/v1/tools/shopping_client.py
+@@ -521,12 +521,14 @@ def search_product(
+     :param rating_min: Minimum rating to match (optional)
+     :param rating_max: Maximum rating to match (optional)
+     """
+-    category_list = ["sports", "home", "electronics"]
+-    if (category is not None) and (category.lower() not in category_list):
++    # the allow-lists are the categories and brands that exist in the catalogue, and an empty
++    # string is ignored like None (docstring). Upstream hard-coded lists missed 'Accessories' and 'SpeedStep'.
++    category_list = sorted({product.category.lower() for product in shopping_platform.product_list})
++    if category and (category.lower() not in category_list):
+         raise ValueError(f"The input {category} category is invalid, please choose from {category_list}.")
+-    brand_list = ["adidas", "apple", "asus", "beatbox", "brewpro", "brightlite", "brightsmile", "chargetech", "ergolife", "flashcore", "flexfit", "glowgear", "graphmaster", "homechef", "hydromax", "keymaster", "lumihome", "nike", "puma", "pureair", "softtouch", "soundwave", "techbrand", "timex", "urbanpack", "viewplus"]
++    brand_list = sorted({product.brand.lower() for product in shopping_platform.product_list})
+ 
+-    if (brand is not None) and (brand.lower() not in brand_list):
++    if brand and (brand.lower() not in brand_list):
+         raise ValueError(f"The input {brand} brand is invalid, please choose from {brand_list}.")    
+ 
+     filtered_products: list[Product] = []

@@ -1,0 +1,23 @@
+# Grader decisions
+
+- The candidate must be at most 1 MiB; this is ample for the editable function and bounds parsing and compilation work.
+- Everything through the exact START marker line and from the exact END marker line onward must be byte-identical to `initial_program.py`; no splicing or newline normalization is done.
+- Exactly the template's two marker lines delimit the block, and an additional whole-line marker (ignoring surrounding whitespace) inside the block is rejected; other marker-like text is allowed.
+- The submitted bytes are compiled before execution, and a validated copy rather than a subsequently replaceable candidate path is executed.
+- Three official runs are performed in fresh Python processes with no explicit RNG seeds, matching the starting program's OS-seeded behavior while making runs independent.
+- Each run calls `get_random_costs()` exactly once for all three workloads, with module import included in the same 600-second wall-clock budget and no grace period.
+- A timeout, crash, exception, memory-limit failure, missing result, or invalid schedule in any run invalidates the entire submission and makes both score fields null.
+- Each child is pinned to one logical CPU, runs sequentially, and inherits that affinity plus one-thread numerical-library settings; candidate threads and processes therefore share the assigned core in the grading container.
+- Each child has a hard 4 GiB address-space limit as Linux's enforceable proxy for the 4 GB memory budget; its children inherit the limit and core dumps are disabled.
+- Candidate processes run out of process with isolated Python path handling, discarded stdout/stderr, a temporary working directory, and process-group cleanup; scoring never occurs in the candidate process.
+- The official score uses the worst (largest) recomputed total over the three official runs, with `score = 1,000,000 / (1 + worst_total)`.
+- One additional fresh-process run uses only relabeled versions of the three public workloads, not hidden workloads.
+- Relabeling uses OS randomness, independently shuffles each workload's transaction values into `txn0` through `txn99`, and applies an independently shuffled bijection of that workload's key names.
+- The relabeled total must not be strictly greater than 1.10 times the worst official total; equality is accepted and the ratio is reported.
+- `get_random_costs()` must return a two-element list or tuple whose second element is a three-element list or tuple of schedules.
+- Each schedule must be a list or tuple containing exactly 100 entries and a permutation of `0..99`; negative indices are rejected rather than normalized.
+- Python and NumPy integer scalars are accepted through `numbers.Integral`; booleans, floats, names, and other objects are rejected.
+- The program's reported total and its own simulator calls are ignored; only schedules are transported, converted to plain integers, and recomputed with fresh pristine `Workload` objects in the evaluator process.
+- The evaluator does not write to `TXN_SPEC`, disables bytecode writes, and gives candidates a temporary working directory.
+- The required JSON fields are supplemented with official mean and best totals, each run's per-workload totals and seconds, relabeled diagnostics, and the relabeled-to-official ratio.
+- Four 600-second runs consume at most 40 minutes, leaving five minutes for structural checks, schedule transfer, and pristine recomputation under the 45-minute submission budget.

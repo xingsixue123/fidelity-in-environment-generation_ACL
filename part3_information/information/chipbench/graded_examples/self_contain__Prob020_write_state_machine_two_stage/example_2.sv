@@ -1,0 +1,1 @@
+module TopModule(input clk,rst,data,output reg flag); reg [2:0] state; always @(posedge clk or negedge rst) if(!rst)begin state<=0;flag<=0;end else begin case(state)0:state<=data?1:0;1:state<=data?2:1;2:state<=data?3:2;3:state<=data?4:3;4:state<=data?1:0;default:state<=0;endcase flag<=(state==4);end endmodule

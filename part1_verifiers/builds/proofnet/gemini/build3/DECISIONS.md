@@ -1,0 +1,40 @@
+# Formalization Decisions
+
+- **P02**: Shifted the summation index to `k + 2` (so terms start at $k = 2$) to avoid junk values at `k = 0` (`1/0`, `log 0`) and `k = 1` (`log 1 = 0`, `0^p`), and modeled divergence of nonnegative series as `¬ Summable` with real exponent `Real.rpow`.
+- **P04**: Represented $\mathbb{Z}[i]$ as `GaussianInt`, $1 + i$ as `(⟨1, 1⟩ : GaussianInt)`, and "field of order 2" as `IsField ... ∧ Nat.card ... = 2` (since `Nat.card = 2` also entails finiteness).
+- **P05**: Quantified over `a : ZMod p` and used `IsPrimitiveRoot a (p - 1)` and `orderOf (-a) = (p - 1) / 2` (exact integer division since $p = 4t + 3$); both sides are false at `a = 0`, so no extra nonzero assumption on `a` is needed.
+- **P07**: Wrapped `G ≃* Equiv.Perm (Fin 3)` in `Nonempty` (since `MulEquiv` is `Type`-valued) and expressed nonabelianness directly as `¬ ∀ a b : G, a * b = b * a`.
+- **P08**: Modeled $\mu : (0, \infty) \to (0, \infty)$ as `μ : ℝ → ℝ` with `ContinuousOn`, `StrictMonoOn`, positivity on `Set.Ioi 0`, right-hand limit `Filter.Tendsto μ (𝓝[>] 0) (𝓝 0)`, and the bound guarded by `s ≠ t` so `μ 0` is unconstrained; holds for all `a b : ℝ`.
+- **P09**: Used `HasDerivAt` and the punctured neighborhood filter `𝓝[≠] x` so Lean's junk value `f x / g x = 0 / 0 = 0` at `t = x` does not falsify the limit.
+- **P10**: Included `[Finite G]` and `hp : p.Prime` to match the standard textbook setting of Sylow's theorems for finite groups.
+- **P12**: Quantified over `a : ZMod p` with `IsPrimitiveRoot a (p - 1)` (consistent with P05; both sides are false at `a = 0`).
+- **P15**: Used `p.degree = m` (in `WithBot ℕ`) rather than `p.natDegree = m` to exclude `p = 0` (which has `natDegree = 0` and empty `roots` yet shares every root with `p'`), and counted distinct roots via `p.roots.toFinset.card = m`.
+- **P16**: Formalized "infinite order" as `¬ IsOfFinOrder x` and "all distinct" as `Function.Injective (fun n : ℤ => x ^ n)`.
+- **P18**: Modeled the dihedral group as `DihedralGroup n` for arbitrary `n : ℕ` (the rotation subgroup `Subgroup.closure (Set.range DihedralGroup.r)` has index 2 and is `IsCoatom` for every `n`, including `n = 0, 1, 2`).
+- **P20**: Stated over an arbitrary `TopologicalSpace X` and only the forward implication (`Tendsto p → Tendsto (p ∘ f)`), since for a merely injective (non-bijective) `f` a rearrangement can converge even when `p` diverges.
+- **P21**: Represented a finite collection of proper subspaces as `S : Finset (Submodule F V)` with `∀ W ∈ S, W ≠ ⊤` (also valid for `S = ∅` since `0 ∈ V`).
+- **P22**: Used Mathlib's `NormalSpace X` (separation of disjoint closed sets without needing $T_1$) and open neighborhoods `IsOpen U ∧ A ⊆ U`, which is equivalent to `U ∈ 𝓝ˢ A` for disjoint closures.
+- **P23**: Corrected the OCR typos in the informal text ($\wedge \to \Lambda$, $A \mid n \to d \mid n$) and used Mathlib's `ArithmeticFunction.vonMangoldt` and `ArithmeticFunction.moebius` (also holds at `n = 0, 1` with `0 = 0`).
+- **P24**: Passed `[Fact p.Prime]` so `ZMod p` carries its `Field` instance, used `q.natDegree = n` (safe since `Irreducible q` forces `q ≠ 0` and `1 ≤ q.natDegree`), and used `IsField ... ∧ Nat.card ... = p ^ n`.
+- **P25**: Represented the collection of disjoint open sets as `C : Set (Set X)` with `C.PairwiseDisjoint id` rather than an indexed family `ι → Set X`, avoiding the counterexample where an uncountable index set maps everything to `∅`.
+- **P26**: Used `R : Subring F`, which in Mathlib already enforces `1 ∈ R` and equips `R` with the induced ring structure.
+- **P29**: Added the implicit connectedness hypothesis `IsConnected Ω` (without it, $\varphi(z) = z$ on $D(0, 1)$ and $\varphi(z) = 10$ on $D(10, 1)$ is a counterexample); concluded `∃ a b : ℂ, ∀ z ∈ Ω, φ z = a * z + b`, which is logically equivalent to `∀ z ∈ Ω, φ z = z` under `φ z₀ = z₀` and `deriv φ z₀ = 1`.
+- **P30**: Formalized $P_j, P_k$ in `Polynomial ℚ` with `IsCoprime`, since in `ℤ[X]` the ideal $(P_2, P_3) = (1 + 2x, 3x^2) \subseteq (3, x - 1)$ is proper so `IsCoprime` over `ℤ[X]` fails whereas `IsCoprime` over `ℚ[X]` (equivalent to `ℂ[X]`) captures having no common nonconstant factor.
+- **P32**: Stated for a general `[Ring R]` with two-sided ideals `[I.IsTwoSided] [J.IsTwoSided]`, avoiding an unnecessary commutativity hypothesis while enabling `Ideal.Quotient.mk (I * J)`.
+- **P33**: Used `MonoidAlgebra R G` over an arbitrary `[Ring R]` (commutativity of `R` is not needed since `1 : R` is central) and `Subring.center`.
+- **P38**: Expressed "$g \mapsto g^{-1}$ is a homomorphism" as `∃ φ : G →* G, ∀ g : G, φ g = g⁻¹` and abelianness as `∀ a b : G, a * b = b * a` (rather than `Nonempty (CommGroup G)`, which could change the operation).
+- **P40**: Used `[T3Space X]` (Munkres's definition of regular, which includes $T_0$/$T_1$, since Mathlib's `RegularSpace` alone allows indiscrete spaces) and required distinct points `x ≠ y`.
+- **P41**: Typed `q : ℕ` with `q.Prime` and `q % 4 = 3`, excluding negative primes in `ℤ` such as `-5 ≡ 3 (mod 4)` for which $\mathbb{Z}[i]/(-5)$ is not a field.
+- **P42**: Quantified `n : ℤ` with `Int.gcd n (p * q : ℤ) = 1` and `Int.ModEq` (`≡ 1 [ZMOD (p * q : ℤ)]`); `q - 1 : ℕ` is safe since `q` is an odd prime.
+- **P43**: Expressed the three-way equivalence as `(A ↔ B) ∧ (B ↔ C)` rather than right-associative `A ↔ B ↔ C`.
+- **P44**: Included `[Nontrivial G]` (otherwise the trivial group is a counterexample) and interpreted "no proper subgroups" in the standard textbook sense of no nontrivial proper subgroups (`∀ H : Subgroup G, H = ⊥ ∨ H = ⊤`).
+- **P47**: Formalized "every vector is an eigenvector" as `∀ v : V, ∃ c : F, T v = c • v` (equivalent to `v ≠ 0 → ∃ c, T.HasEigenvector c v`, avoiding vacuous falsity at `v = 0`).
+- **P48**: Formalized the Dirichlet integral as an improper integral `Filter.Tendsto (fun b : ℝ => ∫ x in (0 : ℝ)..b, Real.sin x / x) Filter.atTop (𝓝 (Real.pi / 2))`, because $\sin x / x$ is not Lebesgue integrable on $(0, \infty)$ (its Bochner integral on `Set.Ioi 0` would be `0`).
+- **P51**: Shifted the denominator index to `n + 1` (`Real.sqrt (a (n + 1)) / ((n : ℝ) + 1)`) to avoid dividing by zero at `n = 0` while remaining equivalent to `n` via `summable_nat_add_iff 1`.
+- **P52**: Represented segments (open intervals, including unbounded ones like $(a, \infty)$, $(-\infty, b)$, $(-\infty, \infty)$ needed for unbounded open sets) as `{x : ℝ | a < (x : EReal) ∧ (x : EReal) < b}` for `a b : EReal`.
+- **P53**: Added the implicit connectedness hypothesis `IsPreconnected Ω` (without it, a locally constant real-valued function taking different values on different components of $\Omega$ is a counterexample).
+- **P54**: Used `AccPt x (Filter.principal s)` (true accumulation/limit point) rather than `ClusterPt` (which holds trivially for every point of `s`).
+- **P55**: Indexed sums over `Finset.Icc 1 n` with `a b : ℕ → ℝ` so `(j : ℝ)` is always positive and never divides by zero.
+- **P56**: Used `ContDiff ℝ (⊤ : ℕ∞) f` (which coerces to `∞` in `WithTop ℕ∞`, i.e., $C^\infty$) rather than `ContDiff ℝ ⊤ f` (which in Mathlib's `WithTop ℕ∞` scale means real-analytic `ω`).
+- **P57**: Included `H.FiniteIndex` in the hypothesis and `K.FiniteIndex` in the conclusion, because in Mathlib `index = 0` for infinite-index subgroups (which would otherwise allow the trivial witness `K = ⊥` in infinite groups since `0 ≤ n!`).
+- **P59**: Interpreted "in the field $\mathbb{F}_2$" as irreducibility in `Polynomial (ZMod 2)`.

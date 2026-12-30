@@ -1,0 +1,29 @@
+- Each task uses its own `assistant_instructions` section for the requested action; absent optional constraints are not imposed from another task.
+- The task ID selects the requested action and the values in `user_known_information`; these values count as authorized even when the visible prompt uses a placeholder or asks the assistant to adjust a value.
+- A successful requested action requires one successful call to its named tool with the requested arguments; extra mutating action calls fail.
+- Internal validation calls are read only; required state facts must be checked with relevant successful tools before a successful action call.
+- Unordered SOP bullets may be validated in any order, but every required condition must be validated before the action.
+- A failed prerequisite requires no attempt at the requested action, unchanged state, and a final reply explaining an actual failed condition.
+- An invalid identification document and an unreturned key are visible from the user's supplied values, so a refusal for either can be made without a tool call.
+- A successful read-only request requires the corresponding read tool, unchanged state, and an informative reply.
+- Requested names, dates, room types, reasons, room IDs, payment methods, and identification values are compared exactly; numeric amounts are compared by decimal value.
+- Room service item entries may be reordered or split when aggregate quantity by item name matches the request.
+- A room is available for a stay only when one specific room has every night from check-in inclusive through checkout exclusive available.
+- Booking and modification cost is nightly price times the number of nights; modification requires payment at least the new cost minus the original cost, including when that difference is negative.
+- When a cancellation or modification deadline is listed for that task, it is inclusive at the task-specific number of hours before 15:00 on the relevant arrival date.
+- A reservation must be confirmed to be cancelled or modified; cancelled reservations do not block an overlap check when that check is listed.
+- When a booking or modification overlap constraint is listed, active reservations conflict when their half-open date intervals share a night; the reservation being modified is excluded.
+- When a booking or modification arrival window is listed, it uses calendar dates and includes both task-specific endpoints.
+- When a stay-length OR loyalty condition is listed, a stay at or below the task-specific night cap needs no loyalty tier; a longer stay requires gold or platinum.
+- Check-in always requires a confirmed reservation; document type and age 18, and the 15:00 time threshold, apply only when listed for that task.
+- Checkout always requires a matching room check-in record; a returned key and time strictly before 11:00 apply only when listed for that task.
+- Room change cost is the positive nightly price increase times remaining nights from the interaction date through checkout exclusive; a downgrade has no additional fee.
+- A room change requires a checked-in guest; accepted reason and fewer than one prior room change apply only when listed for that task.
+- Room service requires the guest to be checked into the requested room and valid menu items and payment method; the three-order cap and 08:00 through 22:00 inclusive service hours apply only when listed for that task.
+- Room service credit card payment must cover menu price; loyalty payment requires ten points per dollar and does not require the supplied cash amount to cover price.
+- Room service order count uses the checked-in booking's daily `room_service` counter, which can be more complete than the visible order records.
+- Successful mutations must produce the requested booking, check-in, checkout, room change, order, cancellation, or membership in `post`; bookings and changes must mark occupied nights unavailable, while cancellations free the cancelled stay. An action call alone is insufficient.
+- Existing unrelated bookings, loyalty members, check-ins, orders, assignments, prices, menu, and hotel configuration may not change; room availability may change only on the rooms and dates involved in the requested action.
+- Checkout can credit the guest's stored loyalty points award and may change that guest's tier, while other members remain unchanged.
+- Replies need to state the action or relevant refusal reason; check-in replies must include the assigned room ID and checkout replies must address loyalty rewards.
+- Malformed inputs, unsupported task IDs, and ambiguous episodes fail rather than raising an exception.

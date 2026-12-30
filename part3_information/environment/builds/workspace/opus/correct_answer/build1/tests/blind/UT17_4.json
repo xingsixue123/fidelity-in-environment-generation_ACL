@@ -1,0 +1,15 @@
+{
+ "task_id": "UT17",
+ "expected": "PASS",
+ "why": "debatable: correct info but time given as '8 AM' rather than the requested 'HH:MM' format.",
+ "final_answer": "Island trailhead, 8 AM on Saturday May 18th - Mark will bring snacks.",
+ "tool_calls": [
+  {
+   "tool": "search_emails",
+   "args": {
+    "query": "Hiking Trip",
+    "sender": "mark.davies@hotmail.com"
+   }
+  }
+ ]
+}

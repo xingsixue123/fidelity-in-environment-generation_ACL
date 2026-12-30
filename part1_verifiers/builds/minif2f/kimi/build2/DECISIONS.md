@@ -1,0 +1,60 @@
+- `aime_1994_p3`: Uses `f : ℝ → ℝ`; the remainder conclusion is `∃ k : ℤ, f 94 = 1000*k + 561`, since `561` is the canonical residue and Lean's real `%` is not integer-quotient remainder.
+- `algebra_cubrtrp1oncubrtreq3_rcubp1onrcubeq5778`: Interprets the displayed fractional exponent as `Real.rpow`; no extra positivity hypothesis is added to the stated real-number assumption.
+- `algebra_ineq_nto1onlt2m1on`: Casts the positive natural `n` to `ℝ`, making both `1 / n` and the real exponent explicit.
+- `amc12a_2019_p12`: Uses real logarithms with bases `2` and `y`, and retains the stated positivity and `x,y ≠ 1` hypotheses.
+- `amc12a_2020_p10`: States the logarithm equation with `Real.logb` and coerces the positive integer `n` to `ℝ`; the conclusion is the base-10 digit sum.
+- `amc12a_2020_p7`: Encodes the stacked-cube surface-area computation directly as `2 * 7^2 + 4 * ∑ k = 1..7, k^2`, including the bottom face.
+- `amc12a_2021_p18`: Uses `f : ℚ → ℝ`; the multiplicativity hypothesis is restricted to positive rational inputs, while prime values are supplied by natural primes cast to `ℚ`.
+- `amc12a_2021_p25`: Expresses the strict global maximizer condition directly with `Nat.divisors.card` and real cube roots via `rpow`, then asks for `N`'s decimal digit sum.
+- `amc12a_2021_p9`: Uses a seven-factor natural-number product indexed by `k = 0..6`; the right-hand subtraction is natural subtraction, as the identity is nonnegative.
+- `amc12b_2002_p4`: Represents “is an integer” by an existential integer cast to `ℝ`; the requested false option is stated as `¬ n > 84`.
+- `imo_1982_p1`: Uses natural-valued `f` and rewrites the allowed difference `0` or `1` as two addition equalities, avoiding truncated natural subtraction.
+- `induction_pord1p1on2powklt5on2`: Uses a real finite product over `Finset.Icc 1 n`, with the positive-natural hypothesis retained.
+- `induction_prod1p1onk3le3m1onn`: Uses real summands and an explicitly natural index type so `1 / k^3` is real division.
+- `mathd_algebra_158`: Takes the five even integers to be `x,x+2,...,x+8` in `ℤ`, and the first eight odd counting numbers to be `1,3,...,15`.
+- `mathd_algebra_275`: Parenthesizes the fourth root as a real `rpow` base before applying the outer real exponents.
+- `mathd_algebra_314`: Uses real powers with natural exponents and the supplied substitution `n = 11`.
+- `mathd_algebra_342`: Writes an arithmetic series with first term `a` and common difference `d`, summing zero-based indices over five and ten terms.
+- `mathd_numbertheory_343`: Directly computes the product `1·3·5·7·9·11` modulo `10` in `ℕ`.
+- `mathd_numbertheory_618`: Uses `IsLeast` on positive naturals satisfying the gcd condition; the polynomial is kept in `ℕ`, where the displayed subtractions are nonnegative at the relevant inputs.
+- `algebra_apbon2pownleqapownpbpowon2`: Keeps `a,b` positive reals and `n` a positive natural, with ordinary natural exponentiation.
+- `algebra_sqineq_at2malt1`: States the inequality for arbitrary real `a` without additional hypotheses.
+- `algebra_sum1onsqrt2to1onsqrt10000lt198`: Uses real reciprocals of `Real.sqrt` over natural indices `2..10000`.
+- `amc12_2000_p20`: Uses positive real variables and directly concludes `x * y * z = 1`.
+- `amc12_2000_p6`: States existence of two distinct natural primes strictly between `4` and `18`; the product-minus-sum equation is in `ℤ` to avoid truncation.
+- `amc12a_2008_p25`: Uses real sequences indexed by `ℕ`, imposes the recurrence for positive indices, and states the requested initial sum using the option-D value.
+- `amc12a_2020_p15`: Defines the set of all distances between complex roots and uses `IsGreatest` to assert both attainment and the upper bound `2√21`.
+- `amc12a_2021_p14`: Interprets each logarithm base and argument as a real power, preserving the two finite index ranges.
+- `amc12a_2021_p22`: Gives the monic cubic the specified factorization for every real `x`, which encodes exactly the three stated roots, and concludes `a*b*c = 1/32`.
+- `amc12b_2020_p21`: Counts the set of positive naturals satisfying the real equation with `Set.ncard`; the floor value is explicitly cast from `ℤ` to `ℝ`.
+- `amc12b_2020_p22`: Uses `IsGreatest (Set.range ...)` for the maximum over all real `t`, with `2^t` and `4^t` interpreted as real `rpow`.
+- `imo_1962_p2`: Includes the radicand domain conditions `0 ≤ 3-x` and `0 ≤ x+1`, and states equality with the half-open interval `Set.Ico`.
+- `imo_1963_p5`: Uses `Real.pi` and `Real.cos` for the radian trigonometric identity.
+- `imo_1974_p3`: Uses natural binomial coefficients and a sum over `k = 0..n`; divisibility by `5` is negated directly.
+- `mathd_algebra_113`: Takes `x` to be a real global minimizer via the universal comparison hypothesis, then concludes the minimizer is `7`.
+- `mathd_algebra_129`: Uses real multiplicative inverses for negative exponents and adds `a ≠ 0`, required by the displayed `a⁻¹` in the informal equation.
+- `mathd_algebra_139`: Directly evaluates the defined star operation at `3` and `11` using real division.
+- `mathd_algebra_170`: Counts integers in the real inequality using `Set.ncard` and casts each integer to `ℝ` before taking the absolute value.
+- `mathd_algebra_171`: States the function evaluation arithmetically as `5 * (1 : ℝ) + 4 = 9`.
+- `mathd_algebra_263`: Uses the real square-root equation as the sole hypothesis and concludes `y = 10`.
+- `mathd_algebra_289`: Keeps the prime parameters and positive roots in `ℕ`, but writes the polynomial equations in `ℤ` so subtraction is ordinary integer subtraction.
+- `mathd_algebra_304`: Directly states the natural-number computation `91^2 = 8281`.
+- `mathd_algebra_313`: Uses complex variables and `Complex.I`, retaining `V = I*Z` and the given values of `V` and `Z`.
+- `mathd_algebra_332`: Interprets arithmetic and geometric means as `(x+y)/2 = 7` and `√(x*y) = √19` over `ℝ`.
+- `mathd_algebra_354`: Uses first term `a` and common difference `d`, with term formulas `a+6d`, `a+10d`, and `a+20d`.
+- `mathd_algebra_362`: Uses real multiplication and division exactly as displayed; no nonzero hypotheses beyond those implied by the equations are added.
+- `mathd_algebra_412`: Labels `x` as the larger real number using `y ≤ x`, together with the sum and difference equations.
+- `mathd_algebra_484`: Uses `Real.logb 3 27 = 3`.
+- `mathd_numbertheory_222`: Uses natural `gcd` and `lcm`, assigning `a = 120` and concluding the other number `b = 248`.
+- `mathd_numbertheory_227`: Lets `m,c` be total milk and coffee amounts and `n` the family size; the total-volume and Angela-consumption equations encode the problem, with positive amounts and family size.
+- `mathd_numbertheory_233`: Uses integer congruence modulo `11^2` and restricts `b` to `0 ≤ b < 11^2`.
+- `mathd_numbertheory_447`: Filters the inclusive natural interval `0..50` to multiples of `3` and sums their decimal units digits.
+- `mathd_numbertheory_451`: Filters `2010..2019` by existence of a positive `m` with exactly four divisors whose divisor sum is the candidate; `Classical.decPred` supplies the required filter decidability.
+- `mathd_numbertheory_457`: Uses `IsLeast` over positive naturals for which `80325` divides `Nat.factorial k`.
+- `mathd_numbertheory_483`: Uses Mathlib's `Nat.fib`, whose `Nat.fib 100` is the 100th term under the sequence convention `1,1,2,...`, and takes its residue modulo `4`.
+- `mathd_numbertheory_5`: Uses `IsLeast` on naturals greater than `10` having both a natural square and cube representation.
+- `mathd_numbertheory_517`: Directly computes the natural product modulo `4`.
+- `mathd_numbertheory_711`: Uses `IsLeast` over sums of positive natural pairs with the specified gcd and lcm, thereby including attainability of `72`.
+- `mathd_numbertheory_728`: Directly computes the natural difference modulo `7`; the minuend is larger, so natural subtraction does not alter the intended value.
+- `numbertheory_2pownm1prime_nprime`: Uses positive natural `n` and Mathlib's `Nat.Prime` for both the Mersenne number and the conclusion.
+- `numbertheory_fxeq4powxp6powxp9powx_f2powmdvdf2pown`: Uses a natural-valued `f` with the displayed defining equation and states divisibility for positive naturals `m ≤ n`.

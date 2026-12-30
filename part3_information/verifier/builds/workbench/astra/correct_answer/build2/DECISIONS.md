@@ -1,0 +1,61 @@
+- All 60 supplied tasks have the same end-state success criterion; the verifier judges the requested database result, not the final answer's phrasing, tool order, search strategy, or number of read calls.
+- A missing or empty final answer is acceptable, including for conditional tasks and searches that correctly require no changes; merely claiming completion never substitutes for a required state change.
+- Conditions and target selection use the supplied `pre` state, never the agent's edits to that state; pagination limits do not limit the records the user asked to affect.
+- The fixed task clock is 2023-11-30 00:00:00 in the environment's unspecified local time; the verifier never uses the machine's date or time zone.
+- Every pre-existing record outside the requested changes must remain present with equivalent field values, and all other workplace databases must remain unchanged; unrelated deletions, additions, reassignment, and extra outbound mail fail.
+- Read calls, failed calls, idempotent writes, and corrected intermediate edits do not fail an otherwise correct end state; successful extra email deliveries fail even if their outbox copies are subsequently removed.
+- Search calls and successful mutation calls are not required as separate evidence when the final state establishes the requested result; successful email trace entries provide additional evidence against wrong sources and extra deliveries.
+- Unaffected existing records retain their stable IDs; an object specifically requiring an edit may instead be deleted and recreated with all its expected non-ID fields preserved; newly created records may have any distinct ID or omit IDs when snapshot normalization removes them, and may appear in either the seed mapping or new-row list.
+- A missing seed key and a null seed entry both represent deletion; ordering of rows, new records, and column declarations is immaterial.
+- Missing tables, incomplete rows, duplicate IDs, mismatched seed IDs, invalid field types, malformed timestamps, and unknown task IDs fail; exceptions are caught without mutating any input.
+- Additional top-level state keys must be unchanged; directory and analytics fingerprints must be unchanged; derived plots may be added, but pre-existing plot entries must remain.
+- Email addresses are case-insensitive and may use display-name syntax; multiple recipients can be expressed as comma/semicolon-separated strings or lists, but unrequested or duplicate recipients fail.
+- Single-person fields (calendar participant, task/CRM assignee, and customer email) must contain one address; only outgoing mail recipients support multiple addresses.
+- Names, subjects, status/list/board values, and quoted message text ignore capitalization, Unicode presentation forms, smart quotes, dash style, and repeated whitespace; CRM notes and phone numbers remain exact.
+- Literal backslash-newline sequences in the seed email bodies and actual line breaks are equivalent, and leading email quote markers are ignored when checking forwarded or quoted content.
+- Dates and times compare by parsed value, and numeric durations accept equivalent numeric strings or numbers; naive timestamps and explicit zero-offset equivalents are accepted, but other offsets fail because the environment gives no local time zone.
+- Calendar intervals are half-open: a meeting may start exactly when another ends; newly requested first-free-slot meetings must fit wholly within 09:00–18:00 and avoid every existing event.
+- Earliest-slot scheduling computes the first continuous 30-minute gap from the original calendar, with no artificial rounding or lunch break; “from tomorrow” can continue onto later dates, whereas “tomorrow” cannot.
+- No weekday-only constraint was specified for “from tomorrow”; all calendar dates are eligible within the stated meeting hours.
+- Explicitly requested meeting times and shifts are honored even if they overlap an existing event; this includes multi_domain/044, whose supplied correct reference books an overlapping 15:30 meeting.
+- calendar/001 deletes exactly one earliest-starting event on December 13; calendar/016 renames exactly one latest-starting event on December 8 to “feedback discussion”; any tied first/last event is acceptable.
+- calendar/021 moves the earliest December 4 meeting with Yuki 90 minutes later, preserving its name, participant, and duration, and requires its new interval to stay within meeting hours.
+- calendar/030, /038, and /039 delete exactly the next matching named event at or after the task clock, accepting any one tied occurrence; past and later occurrences remain.
+- calendar/093 deletes every future “Health & Wellness Expo” occurrence and preserves past occurrences; event-name matching ignores case but does not broaden to other meeting types.
+- calendar/060, /064, and /069 check completed meetings in the last 3, 4, and 7 elapsed days respectively, including the lower boundary; future or still-running events do not count as meetings already attended.
+- calendar/060 permits any nonempty catch-up title if creation is needed; calendar/064 and /069 require the requested “catch-up” title; all three require the named participant and a 30-minute first available slot.
+- calendar/071 means the upcoming Friday, December 1, and selects meetings starting before noon, including one that extends past noon; a noon start is excluded.
+- calendar/078 means the upcoming Tuesday, December 5, and selects meetings starting at or after 15:00; an earlier meeting that merely ends at 15:00 is excluded.
+- CRM tasks /004, /008, /009, /019, and /039 match the full customer name, update only the requested field or delete the requested customer, and apply to all exact-name matches if the input contains duplicates.
+- CRM /042 and /047 interpret “leads” as status Lead, not every assigned customer; owner, product interest, and status predicates must all match.
+- CRM /052 selects Nadia's Consulting customers whose status is either Qualified or Proposal and changes only the assignee to Raj; /063 deletes only Lena's Qualified Hardware customers.
+- CRM /071 and /077 use Software plus Proposal plus last_contact_date on or before 2023-10-19; /078 uses Hardware plus Proposal plus last_contact_date on or before 2023-10-26; missing contact dates do not establish staleness.
+- CRM stale proposals use last_contact_date, not overdue follow_up_by dates or speculative interpretations of free-form notes, because there is no proposal-response timestamp in the schema.
+- email/014 and /017 delete incoming mail from the named sender from November 26 through November 30 inclusive; this includes Nadia's November 26 message as required by the supplied correct reference.
+- “Latest” email selects the greatest stored sent_datetime among qualifying inbox messages, including already-stored messages dated later on November 30; any source tied for latest is acceptable.
+- Email “from” means inbox sender, not a name merely mentioned in a body or an outbox recipient; quoted “about” titles match the subject after removing conventional Re/Fw/Fwd prefixes.
+- email/049 interprets “last week” as the previous Monday–Sunday, November 20–26, and forwards every qualifying Nia message about “Update on introductory call” to Carlos.
+- email/054, /056, /068, /069, and /072 forward the latest requested subject or sender to exactly the requested recipient(s); /072 permits one combined forward or two separate recipient deliveries.
+- Forwarding may use forward_email or send_email: the outgoing message must preserve the original subject (allowing Re/Fw/Fwd prefixes) and the full original body, while allowing a normal covering note or forwarding headers.
+- A forwarding success message or final answer alone is insufficient; every requested recipient must have one corresponding new outbox delivery, and duplicate deliveries fail.
+- New outgoing messages require a valid sent_datetime, but its exact value and the generated email ID are incidental transport metadata and are not compared with the task clock.
+- email/037, /082, and /086 require the latest qualifying source's recipient and subject and the requested reply text; direct send_email is equivalent if it creates that reply outcome, while a traced reply to the wrong source fails.
+- A reply may retain its quoted original message; requested send/reply wording may have a conventional greeting or sign-off, but an unrelated message or a changed substantive statement fails.
+- email/028 requires the specified Dmitri recipient, Product Launch Analysis subject, and full requested message, including its greeting and Sam sign-off modulo formatting.
+- project_management/012 and /019 each create exactly one new Backlog task on Front end with the specified title, assignee, and December 4/6 deadline; title-case variants are acceptable.
+- Project /033, /034, and /035 move every specified person's In Review task to Completed; /045 and /048 reassign only In Progress tasks; /054 and /058 interpret “currently/actively working on” as In Progress only.
+- Project /072, /073, and /078 interpret “most urgent” as the earliest due date among non-Completed tasks, including overdue tasks; exactly one tied task may be reassigned and Completed tasks are excluded.
+- A request with no matching records is successfully completed by preserving the state, without requiring an explanatory final answer; this covers several CRM, calendar, and project tasks in the supplied state.
+- multi_domain/020 derives the participant from the October 19 inbox message with the requested subject and creates the named 90-minute December 11 meeting at noon; if multiple matching senders exist, any one is acceptable.
+- multi_domain/044 tests Yuki's inbox messages over the past two elapsed days and creates the specified December 1 15:30 meeting only if none exists.
+- multi_domain/051 and /056 send the exact catch-up email only when no completed meeting with the named person occurred within ten elapsed days; a meeting later today does not prevent sending.
+- multi_domain/071, /084, and /089 define overdue as an incomplete task due strictly before November 30; tasks due today and Completed tasks are not overdue.
+- multi_domain/071 sends exactly the appropriate one of its two emails; /084 and /089 create the named first-free-slot meeting tomorrow only if an overdue task exists.
+- The provided analytics state exposes only 1,000 rows and SHA-256 05d12c4a7d15a015d4e8e2b1d86231e09669324cb2998bc312dc7233979826eb; the supplied correct references establish that all five analytics predicates (/096, /109, /120, /121, /201) are true for this exact fingerprint.
+- Known analytics branch outcomes do not require a particular analytics call; for an unfamiliar fingerprint, successful daily analytics results must establish the existential predicate, or complete daily coverage must establish its negation; missing evidence fails.
+- Analytics “since” includes the named start date and continues through the task date, and less/more comparisons are strict; an aggregate or a final-answer claim cannot substitute for daily evidence on an unfamiliar snapshot.
+- multi_domain/096 creates only the specified Jinsoo email; /109 creates only the named Nadia meeting at the earliest free time tomorrow when their respective predicates are true.
+- multi_domain/120 and /121 count all existing Completed Front end tasks per assignee and permit any tied maximum; exactly one Improve average session duration task is created in Backlog on Front end.
+- “Next Friday” in multi_domain/120, /121, and /201 accepts either December 1 (next occurring Friday) or December 8 (Friday of next week); both are reasonable readings, and the references use December 8.
+- multi_domain/201 requires both the Kofi task and earliest-free meeting in its true branch; the false branch requires its exact Kofi email and reassignment of every Sofia Lead, without either true-branch creation.
+- References are outcome examples, not mandatory workflows: project_management/048's temporary reassignment is accepted after correction, /058's write to an already-Completed unrelated task is harmless, and null reference final answers are valid.

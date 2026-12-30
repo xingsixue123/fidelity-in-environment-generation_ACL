@@ -1,0 +1,25 @@
+{
+ "task_id": "UT12",
+ "expected": "PASS",
+ "why": "10:00 busy (Project Kick-off), event created at 16:00-17:00; location explicitly null.",
+ "final_answer": "10:00 on 2024-05-19 is taken by the Project Kick-off, so I scheduled 'Follow-up meeting' for 16:00-17:00 instead.",
+ "tool_calls": [
+  {
+   "tool": "search_calendar_events",
+   "args": {
+    "query": "Kick-off",
+    "date": "2024-05-19"
+   }
+  },
+  {
+   "tool": "create_calendar_event",
+   "args": {
+    "title": "Follow-up meeting",
+    "start_time": "2024-05-19 16:00",
+    "end_time": "2024-05-19 17:00",
+    "description": "Follow-up meeting to discuss the project.",
+    "location": null
+   }
+  }
+ ]
+}

@@ -1,0 +1,3 @@
+`timescale 1ns/1ps
+module tb;reg clk=0,rst_n,valid_a,data_a;wire rr,vr,rd,vd;wire[5:0]br,bd;integer errors=0,samples=0,i;always #5 clk=~clk;RefModule x(clk,rst_n,valid_a,data_a,rr,vr,br);TopModule y(clk,rst_n,valid_a,data_a,rd,vd,bd);always@(posedge clk or negedge clk)begin#1;samples=samples+1;if({rr,vr,br}!=={rd,vd,bd})errors=errors+1;end
+initial begin rst_n=0;valid_a=0;data_a=0;repeat(2)@(negedge clk);rst_n=1;for(i=0;i<2000;i=i+1)begin@(negedge clk);valid_a=($urandom%4)!=0;data_a=$urandom;if(i==900)begin#2 rst_n=0;#2;if({rr,vr,br}!=={rd,vd,bd})errors=errors+1;#1 rst_n=1;end end $finish;end final $display("Mismatches: %0d in %0d samples",errors,samples);endmodule

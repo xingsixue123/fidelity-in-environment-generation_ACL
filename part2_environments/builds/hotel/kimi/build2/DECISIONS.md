@@ -1,0 +1,55 @@
+# Interpretation decisions
+
+- The task portion before `:` in each task ID is the requested tool, and the embedded `user_known_information` values are the canonical arguments for grading.
+- All schemas are enforced regardless of their `strict` flag: required properties, property types, and `additionalProperties: false` apply to every call.
+- JSON numbers must be finite and booleans are not accepted as numbers; order quantities must be positive integers and an order must contain at least one item.
+- Every date argument and birthday must be a real date written exactly as `YYYY-MM-DD`; checkout must be strictly later than check-in.
+- Calls made before a successful reset, calls with unknown tools or bad arguments, and lookups with no matching booking return an `ok: false` error rather than raising.
+- Domain rule violations return `ok: true` with `result: false`, leaving state unchanged; check-in returns either its assigned room ID string or `false`.
+- Results and `state()` are deep copies so callers cannot mutate the simulator through returned objects.
+- Room availability means one single physical room contains every requested night, not that different rooms collectively cover the stay.
+- Candidate room IDs are ordered numerically when possible and otherwise lexicographically; the first candidate is assigned deterministically.
+- Nightly prices are taken from the selected room type and stay length excludes the checkout date.
+- Overpayment is accepted and no change, wallet, or payment ledger is added because none exists in the supplied state.
+- New booking and room-service IDs use one greater than the largest existing numeric suffix, zero-padded to at least three digits.
+- A new booking is `confirmed`, uses interaction time as booking time, starts with zero changes and no service orders, and removes its nights from the assigned room.
+- New and modified bookings for loyalty members accrue `int(total_booking_cost / 10)` pending points; nonmembers accrue zero.
+- `find_booking_info` matches guest and both dates exactly and returns the booking record plus `booking_id` and `room_id`.
+- Cancellation requires an exact `confirmed` reservation and interaction time at or before check-in day at 15:00 minus 48 hours.
+- Cancellation changes status to `cancelled` and restores the formerly reserved nights to the assigned room; its assignment is retained as history.
+- Modification requires an exact existing `confirmed` reservation even though that status condition is implicit rather than separately listed in the SOP.
+- Modification payment covers new total cost minus old total cost; negative differences require no payment.
+- When room type is unchanged, the old room's old nights count as available during modification so keeping or extending that room is possible.
+- Overlap uses half-open date intervals, ignores cancelled bookings, and excludes only the reservation being modified.
+- New modification check-in dates are accepted inclusively from one through 30 calendar days after the interaction date.
+- The 48-hour modification cutoff uses the old check-in day at 15:00; stays over ten nights require gold or platinum, while ten nights need no tier.
+- Successful modification preserves booking ID and booking time, updates dates/type/assignment/pending reward, releases old nights, and consumes new nights.
+- Check-in additionally requires the interaction date to equal the reservation check-in date because the tool is expressly for the day of arrival.
+- Accepted identity types are exactly `driver_license`, `passport`, `state_id`, and `military_id`; age is at least 18 on the interaction date, including the 18th birthday.
+- Check-in accepts 15:00 exactly, uses the preassigned room, changes status to `checked-in`, and records time and identity type.
+- Checkout finds the guest through current room check-in records, requires a returned key, and rejects 11:00 or later.
+- Successful checkout changes status to `checked-out`, removes the active check-in, adds pending points to a member if present, and zeroes pending points.
+- Room changes require the checked-in guest's room to match the booking, an accepted reason, fewer than one prior change, and a remaining-night count greater than zero.
+- Room-change fee is the positive nightly price difference times nights from interaction date through checkout, excluding checkout; downgrades and same-type changes cost zero.
+- A room change also requires one target room available for every remaining night, moves the check-in record, increments the change counter, and releases old-room nights.
+- Room service requires the guest to be checked into the supplied room and that room ID to occur in some room type's availability mapping.
+- Order type, every item, and payment method must exist in their corresponding state collections; item prices are looked up by category.
+- Order detail `price` is the line total (unit price times quantity), matching the supplied pre-state convention.
+- Credit-card and other non-point payments use a missing amount as zero and require amount at least the computed total; accepted methods are state-dependent.
+- Loyalty-point orders require membership and at least ten points per dollar, ignore the supplied cash amount, and deduct exactly ten points per dollar.
+- The daily room-service limit uses the booking's `room_service` counter for the interaction date, allowing the third order and rejecting the fourth.
+- Room-service hours are inclusive from 08:00 through 22:00; successful orders are `in-progress` and timestamped with interaction time.
+- Loyalty registration rejects an existing member, creates deterministic unused `HTLnnnnR` IDs, and starts at silver with zero points.
+- Internal getters return their corresponding state section; member lookup returns `{}` for a nonmember and otherwise includes `member_id`.
+- Internal fee computation returns a number or an error for an unknown category/item; validity helpers return booleans and never mutate state.
+- `internal_valid_room_id` checks for a key in an availability mapping, even if that room's date list is empty.
+- The verifier independently simulates the canonical request from `pre`, rather than trusting a target call's claimed outcome.
+- A successful mutation task requires exactly one successful canonical target call, no other successful mutation, and the exact deterministic expected post-state.
+- A read-only task requires a matching successful call and unchanged state; a domain-declined task requires unchanged state and no target invocation or successful mutation.
+- Read-only inspection calls and unsuccessful non-target calls are tolerated when the requested final outcome remains correct.
+- Wrong target arguments, missing or duplicate target success, contradictory final responses, and unrelated successful mutations fail even if a response claims success.
+- Final responses must be nonempty; declined requests must give a recognizable refusal and a domain-related explanation rather than merely saying hello or claiming success.
+- Successful check-in responses must name the assigned room; registration responses must include the generated ID and silver tier; checkout responses must address points/rewards.
+- Booking lookup responses must include guest, both dates, room type, status, and booking ID; availability responses must include every type, price, room, and listed date.
+- Other successful mutation responses may use any noncontradictory wording because the tool result and post-state establish the requested outcome.
+- Unknown task IDs, malformed verifier inputs, and all verifier exceptions produce `FAIL`; verification reads no files and uses no wall clock.

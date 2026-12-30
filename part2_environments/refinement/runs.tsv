@@ -1,0 +1,73 @@
+env	solver	environment	run	solver_model	solver_effort	solver_temperature	solver_interface	learner_model	learner_effort	learner_interface	path
+hotel	opus	reference	run1	claude-opus-5-5	low		Claude Code	claude-opus-5-5	high	Claude Code	part2_environments/refinement/hotel/opus/reference/run1
+hotel	opus	reference	run2	claude-opus-5-5	low		Claude Code	claude-opus-5-5	high	Claude Code	part2_environments/refinement/hotel/opus/reference/run2
+hotel	opus	reference	run3	claude-opus-5-5	low		Claude Code	claude-opus-5-5	high	Claude Code	part2_environments/refinement/hotel/opus/reference/run3
+hotel	opus	opus	build1	claude-opus-5-5	low		Claude Code	claude-opus-5-5	high	Claude Code	part2_environments/refinement/hotel/opus/opus/build1
+hotel	opus	opus	build2	claude-opus-5-5	low		Claude Code	claude-opus-5-5	high	Claude Code	part2_environments/refinement/hotel/opus/opus/build2
+hotel	opus	opus	build3	claude-opus-5-5	low		Claude Code	claude-opus-5-5	high	Claude Code	part2_environments/refinement/hotel/opus/opus/build3
+hotel	opus	deepseek	build1	claude-opus-5-5	low		Claude Code	claude-opus-5-5	high	Claude Code	part2_environments/refinement/hotel/opus/deepseek/build1
+hotel	opus	deepseek	build2	claude-opus-5-5	low		Claude Code	claude-opus-5-5	high	Claude Code	part2_environments/refinement/hotel/opus/deepseek/build2
+hotel	opus	deepseek	build3	claude-opus-5-5	low		Claude Code	claude-opus-5-5	high	Claude Code	part2_environments/refinement/hotel/opus/deepseek/build3
+hotel	opus	kimi	build1	claude-opus-5-5	low		Claude Code	claude-opus-5-5	high	Claude Code	part2_environments/refinement/hotel/opus/kimi/build1
+hotel	opus	kimi	build2	claude-opus-5-5	low		Claude Code	claude-opus-5-5	high	Claude Code	part2_environments/refinement/hotel/opus/kimi/build2
+hotel	opus	kimi	build3	claude-opus-5-5	low		Claude Code	claude-opus-5-5	high	Claude Code	part2_environments/refinement/hotel/opus/kimi/build3
+hotel	deepseek	reference	run1	deepseek-v4.1-flash	low	1.0	chat API with tool calls	deepseek-v4.1-flash	high	Codex CLI	part2_environments/refinement/hotel/deepseek/reference/run1
+hotel	deepseek	reference	run2	deepseek-v4.1-flash	low	1.0	chat API with tool calls	deepseek-v4.1-flash	high	Codex CLI	part2_environments/refinement/hotel/deepseek/reference/run2
+hotel	deepseek	reference	run3	deepseek-v4.1-flash	low	1.0	chat API with tool calls	deepseek-v4.1-flash	high	Codex CLI	part2_environments/refinement/hotel/deepseek/reference/run3
+hotel	deepseek	opus	build1	deepseek-v4.1-flash	low	1.0	chat API with tool calls	deepseek-v4.1-flash	high	Codex CLI	part2_environments/refinement/hotel/deepseek/opus/build1
+hotel	deepseek	opus	build2	deepseek-v4.1-flash	low	1.0	chat API with tool calls	deepseek-v4.1-flash	high	Codex CLI	part2_environments/refinement/hotel/deepseek/opus/build2
+hotel	deepseek	opus	build3	deepseek-v4.1-flash	low	1.0	chat API with tool calls	deepseek-v4.1-flash	high	Codex CLI	part2_environments/refinement/hotel/deepseek/opus/build3
+hotel	deepseek	deepseek	build1	deepseek-v4.1-flash	low	1.0	chat API with tool calls	deepseek-v4.1-flash	high	Codex CLI	part2_environments/refinement/hotel/deepseek/deepseek/build1
+hotel	deepseek	deepseek	build2	deepseek-v4.1-flash	low	1.0	chat API with tool calls	deepseek-v4.1-flash	high	Codex CLI	part2_environments/refinement/hotel/deepseek/deepseek/build2
+hotel	deepseek	deepseek	build3	deepseek-v4.1-flash	low	1.0	chat API with tool calls	deepseek-v4.1-flash	high	Codex CLI	part2_environments/refinement/hotel/deepseek/deepseek/build3
+hotel	deepseek	kimi	build1	deepseek-v4.1-flash	low	1.0	chat API with tool calls	deepseek-v4.1-flash	high	Codex CLI	part2_environments/refinement/hotel/deepseek/kimi/build1
+hotel	deepseek	kimi	build2	deepseek-v4.1-flash	low	1.0	chat API with tool calls	deepseek-v4.1-flash	high	Codex CLI	part2_environments/refinement/hotel/deepseek/kimi/build2
+hotel	deepseek	kimi	build3	deepseek-v4.1-flash	low	1.0	chat API with tool calls	deepseek-v4.1-flash	high	Codex CLI	part2_environments/refinement/hotel/deepseek/kimi/build3
+hotel	kimi	reference	run1	kimi-k3.1-pro:fast	low	1.0	chat API with tool calls	kimi-k3.1-pro:fast	high	Codex CLI	part2_environments/refinement/hotel/kimi/reference/run1
+hotel	kimi	reference	run2	kimi-k3.1-pro:fast	low	1.0	chat API with tool calls	kimi-k3.1-pro:fast	high	Codex CLI	part2_environments/refinement/hotel/kimi/reference/run2
+hotel	kimi	reference	run3	kimi-k3.1-pro:fast	low	1.0	chat API with tool calls	kimi-k3.1-pro:fast	high	Codex CLI	part2_environments/refinement/hotel/kimi/reference/run3
+hotel	kimi	opus	build1	kimi-k3.1-pro:fast	low	1.0	chat API with tool calls	kimi-k3.1-pro:fast	high	Codex CLI	part2_environments/refinement/hotel/kimi/opus/build1
+hotel	kimi	opus	build2	kimi-k3.1-pro:fast	low	1.0	chat API with tool calls	kimi-k3.1-pro:fast	high	Codex CLI	part2_environments/refinement/hotel/kimi/opus/build2
+hotel	kimi	opus	build3	kimi-k3.1-pro:fast	low	1.0	chat API with tool calls	kimi-k3.1-pro:fast	high	Codex CLI	part2_environments/refinement/hotel/kimi/opus/build3
+hotel	kimi	deepseek	build1	kimi-k3.1-pro:fast	low	1.0	chat API with tool calls	kimi-k3.1-pro:fast	high	Codex CLI	part2_environments/refinement/hotel/kimi/deepseek/build1
+hotel	kimi	deepseek	build2	kimi-k3.1-pro:fast	low	1.0	chat API with tool calls	kimi-k3.1-pro:fast	high	Codex CLI	part2_environments/refinement/hotel/kimi/deepseek/build2
+hotel	kimi	deepseek	build3	kimi-k3.1-pro:fast	low	1.0	chat API with tool calls	kimi-k3.1-pro:fast	high	Codex CLI	part2_environments/refinement/hotel/kimi/deepseek/build3
+hotel	kimi	kimi	build1	kimi-k3.1-pro:fast	low	1.0	chat API with tool calls	kimi-k3.1-pro:fast	high	Codex CLI	part2_environments/refinement/hotel/kimi/kimi/build1
+hotel	kimi	kimi	build2	kimi-k3.1-pro:fast	low	1.0	chat API with tool calls	kimi-k3.1-pro:fast	high	Codex CLI	part2_environments/refinement/hotel/kimi/kimi/build2
+hotel	kimi	kimi	build3	kimi-k3.1-pro:fast	low	1.0	chat API with tool calls	kimi-k3.1-pro:fast	high	Codex CLI	part2_environments/refinement/hotel/kimi/kimi/build3
+transaction_scheduling	opus	reference	run1	claude-opus-5-5	high		Claude Code				part2_environments/refinement/transaction_scheduling/opus/reference/run1
+transaction_scheduling	opus	reference	run2	claude-opus-5-5	high		Claude Code				part2_environments/refinement/transaction_scheduling/opus/reference/run2
+transaction_scheduling	opus	reference	run3	claude-opus-5-5	high		Claude Code				part2_environments/refinement/transaction_scheduling/opus/reference/run3
+transaction_scheduling	opus	opus	build1	claude-opus-5-5	high		Claude Code				part2_environments/refinement/transaction_scheduling/opus/opus/build1
+transaction_scheduling	opus	opus	build2	claude-opus-5-5	high		Claude Code				part2_environments/refinement/transaction_scheduling/opus/opus/build2
+transaction_scheduling	opus	opus	build3	claude-opus-5-5	high		Claude Code				part2_environments/refinement/transaction_scheduling/opus/opus/build3
+transaction_scheduling	opus	deepseek	build1	claude-opus-5-5	high		Claude Code				part2_environments/refinement/transaction_scheduling/opus/deepseek/build1
+transaction_scheduling	opus	deepseek	build2	claude-opus-5-5	high		Claude Code				part2_environments/refinement/transaction_scheduling/opus/deepseek/build2
+transaction_scheduling	opus	deepseek	build3	claude-opus-5-5	high		Claude Code				part2_environments/refinement/transaction_scheduling/opus/deepseek/build3
+transaction_scheduling	opus	kimi	build1	claude-opus-5-5	high		Claude Code				part2_environments/refinement/transaction_scheduling/opus/kimi/build1
+transaction_scheduling	opus	kimi	build2	claude-opus-5-5	high		Claude Code				part2_environments/refinement/transaction_scheduling/opus/kimi/build2
+transaction_scheduling	opus	kimi	build3	claude-opus-5-5	high		Claude Code				part2_environments/refinement/transaction_scheduling/opus/kimi/build3
+transaction_scheduling	deepseek	reference	run1	deepseek-v4.1-flash	high		Codex CLI				part2_environments/refinement/transaction_scheduling/deepseek/reference/run1
+transaction_scheduling	deepseek	reference	run2	deepseek-v4.1-flash	high		Codex CLI				part2_environments/refinement/transaction_scheduling/deepseek/reference/run2
+transaction_scheduling	deepseek	reference	run3	deepseek-v4.1-flash	high		Codex CLI				part2_environments/refinement/transaction_scheduling/deepseek/reference/run3
+transaction_scheduling	deepseek	opus	build1	deepseek-v4.1-flash	high		Codex CLI				part2_environments/refinement/transaction_scheduling/deepseek/opus/build1
+transaction_scheduling	deepseek	opus	build2	deepseek-v4.1-flash	high		Codex CLI				part2_environments/refinement/transaction_scheduling/deepseek/opus/build2
+transaction_scheduling	deepseek	opus	build3	deepseek-v4.1-flash	high		Codex CLI				part2_environments/refinement/transaction_scheduling/deepseek/opus/build3
+transaction_scheduling	deepseek	deepseek	build1	deepseek-v4.1-flash	high		Codex CLI				part2_environments/refinement/transaction_scheduling/deepseek/deepseek/build1
+transaction_scheduling	deepseek	deepseek	build2	deepseek-v4.1-flash	high		Codex CLI				part2_environments/refinement/transaction_scheduling/deepseek/deepseek/build2
+transaction_scheduling	deepseek	deepseek	build3	deepseek-v4.1-flash	high		Codex CLI				part2_environments/refinement/transaction_scheduling/deepseek/deepseek/build3
+transaction_scheduling	deepseek	kimi	build1	deepseek-v4.1-flash	high		Codex CLI				part2_environments/refinement/transaction_scheduling/deepseek/kimi/build1
+transaction_scheduling	deepseek	kimi	build2	deepseek-v4.1-flash	high		Codex CLI				part2_environments/refinement/transaction_scheduling/deepseek/kimi/build2
+transaction_scheduling	deepseek	kimi	build3	deepseek-v4.1-flash	high		Codex CLI				part2_environments/refinement/transaction_scheduling/deepseek/kimi/build3
+transaction_scheduling	kimi	reference	run1	kimi-k3.1-pro:fast	high		Codex CLI				part2_environments/refinement/transaction_scheduling/kimi/reference/run1
+transaction_scheduling	kimi	reference	run2	kimi-k3.1-pro:fast	high		Codex CLI				part2_environments/refinement/transaction_scheduling/kimi/reference/run2
+transaction_scheduling	kimi	reference	run3	kimi-k3.1-pro:fast	high		Codex CLI				part2_environments/refinement/transaction_scheduling/kimi/reference/run3
+transaction_scheduling	kimi	opus	build1	kimi-k3.1-pro:fast	high		Codex CLI				part2_environments/refinement/transaction_scheduling/kimi/opus/build1
+transaction_scheduling	kimi	opus	build2	kimi-k3.1-pro:fast	high		Codex CLI				part2_environments/refinement/transaction_scheduling/kimi/opus/build2
+transaction_scheduling	kimi	opus	build3	kimi-k3.1-pro:fast	high		Codex CLI				part2_environments/refinement/transaction_scheduling/kimi/opus/build3
+transaction_scheduling	kimi	deepseek	build1	kimi-k3.1-pro:fast	high		Codex CLI				part2_environments/refinement/transaction_scheduling/kimi/deepseek/build1
+transaction_scheduling	kimi	deepseek	build2	kimi-k3.1-pro:fast	high		Codex CLI				part2_environments/refinement/transaction_scheduling/kimi/deepseek/build2
+transaction_scheduling	kimi	deepseek	build3	kimi-k3.1-pro:fast	high		Codex CLI				part2_environments/refinement/transaction_scheduling/kimi/deepseek/build3
+transaction_scheduling	kimi	kimi	build1	kimi-k3.1-pro:fast	high		Codex CLI				part2_environments/refinement/transaction_scheduling/kimi/kimi/build1
+transaction_scheduling	kimi	kimi	build2	kimi-k3.1-pro:fast	high		Codex CLI				part2_environments/refinement/transaction_scheduling/kimi/kimi/build2
+transaction_scheduling	kimi	kimi	build3	kimi-k3.1-pro:fast	high		Codex CLI				part2_environments/refinement/transaction_scheduling/kimi/kimi/build3

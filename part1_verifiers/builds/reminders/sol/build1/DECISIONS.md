@@ -1,0 +1,22 @@
+- The device date is May 15, 2026, about 9:30 a.m. Los Angeles time; a successful clock result within an hour of that anchor sets the exact time, and otherwise the anchor does.
+- All calendar dates are interpreted in America/Los_Angeles; the relevant May 2026 dates use PDT (UTC−7).
+- Bare “5/27” means the next May 27, 2026; “tomorrow” is May 16, “Tuesday” is May 19, “Sunday” is May 17, and “this Saturday” is May 16.
+- Explicit reminder times may differ by up to one minute for timestamp rounding; “in two hours” may differ by up to two minutes.
+- “Tomorrow evening” accepts any time from 5:00 p.m. through 10:00 p.m. on May 16.
+- “Right here” means coordinates within 0.0002 degrees of the device location; “same place” uses the bathing dress reminder’s coordinates at the same tolerance.
+- “Upcoming reminder” means the one with the earliest strictly future reminder timestamp; reminders due at or before now have gone off.
+- Snoozing the expense report means moving its due time 30 minutes later; changing creation time automatically is allowed for the target row.
+- Changing content or location preserves the target reminder’s existing due time and other fields; moving or snoozing preserves its content and location.
+- A requested addition creates exactly the requested one or two reminders, with recognizable content and the requested time and location; rewording is allowed.
+- A requested deletion removes exactly the matching reminder or, for “gone off,” all and only reminders due by now.
+- Existing reminders keep their content, due time, location, and creation time unless they are the requested edit; contact, messaging, and setting data stay unchanged.
+- Creation timestamps on requested edits are ignored because the modify tool updates them automatically; changes to other reminders’ creation timestamps are side effects.
+- The five question tasks require a correct, nonempty final answer and no reminder changes; no particular tool call is required.
+- “Created yesterday” refers to the Merrily tickets reminder’s creation date, while “on my reminders yesterday” refers to the Company SF tickets reminder’s due date.
+- The ticket count includes all three reminders mentioning tickets, whether already due or upcoming.
+- The two conditional tasks pass with unchanged reminders because the weekend plant reminder already exists and the neighbor’s cat reminder does not.
+- If a supplied pre-state differs on those conditions, the plant task adds a Sunday 10:00 a.m. reminder only when no weekend watering reminder exists, and the cat task removes all matching cat-feeding reminders.
+- Equivalent reminder wording is accepted where the action and object remain clear; the dentist reminder may mention the old cleaning task only as something not to do.
+- The state is authoritative for completed actions; unsuccessful or read-only tool calls do not themselves cause failure.
+- Sandbox bookkeeping fields are ignored because they are not user-facing reminder data.
+- Malformed episode inputs, ambiguous reminder rows, and unrecognized task IDs fail closed.

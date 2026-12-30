@@ -1,0 +1,46 @@
+- Each task uses only the constraints in its own `assistant_instructions`; the task arguments and constraint text are embedded in `task_data.py`, so runtime reads are limited to pre-states.
+- Top-level bulleted constraints are ANDed, and the nested short-stay/gold-or-platinum condition is ORed; unordered bullet checks may be performed in any order.
+- Tool-description validity rules (for example, a real room type and a usable reservation) apply even when a task omits an SOP bullet about them.
+- All JSON schemas reject missing required fields and additional properties, regardless of the tool's `strict` flag; booleans are not numbers/integers and numbers must be finite.
+- Schema errors, unknown tools, unavailable state, and invalid internal calculations return `ok=False` with the same error string in `result` and `error`; valid but unsuccessful business actions return `ok=True, result=False`.
+- `reset` loads a fresh deep copy through the index beside `EDRIFT_PRE_STATES`; an unknown task or unreadable state produces an empty, safely failing environment rather than raising.
+- `state` and all getter results are deep copies, and a failed mutating implementation rolls back its partial changes.
+- Dates use ISO calendar dates, stays must contain at least one night, and checkout is exclusive for prices, availability, and overlap checks.
+- Date-valued lookup/check-in arguments must be valid ISO dates even when their only use is an exact reservation match.
+- A room is available only if one room ID covers every requested night; the lexicographically smallest suitable room ID is selected deterministically.
+- Booking and modification prices are nightly price times nights; modification payment is compared with the signed new-cost-minus-old-cost difference, so no refund is represented.
+- Booking-window day bounds are inclusive calendar-day offsets from the interaction date.
+- Cancellation/modification cutoffs are inclusive and equal check-in at 15:00 minus the stated number of hours.
+- Overlap uses half-open date intervals, excludes the reservation being modified, and ignores cancelled/checked-out reservations.
+- New bookings are `confirmed`, receive the interaction timestamp, sequential `BK` ID, zero changes/services, and 10 pending loyalty points per night; their nights are removed from inventory.
+- Cancellation changes only status to `cancelled`; its historical assignment and inventory remain unchanged, matching the cancelled reservations represented in the pre-states.
+- Modification requires an existing `confirmed` old reservation, releases its old inventory, reserves the selected new room, preserves booking time/status/history, and recomputes pending points at 10 per new night.
+- Check-in requires the stated confirmed reservation; accepted ID types are exactly those listed and age is measured at the interaction date.
+- The optional check-in-time constraint means interaction time at or after 15:00; it does not add an unstated requirement that interaction and reservation dates match.
+- Successful check-in marks the booking `checked-in`, uses its assigned room, and stores interaction time and ID type (not birthday).
+- Key return and the strict pre-11:00 checkout cutoff apply only when present in that task's SOP.
+- Checkout requires a current checked-in booking, marks it `checked-out`, removes its check-in record, and retains historical assignment/inventory.
+- Checkout rewards an existing same-name loyalty member with all pending points and then zeroes pending points; nonmembers receive no registration or points.
+- Room changes require a checked-in guest, valid target type/reason, and a usable target room even when those are not explicit SOP bullets.
+- Room-change fees are signed nightly target-minus-current price differences times `max(0, checkout date - interaction date)` nights.
+- A same-type room change may retain the current room; otherwise a room covering all remaining nights is required, and remaining inventory/check-in/assignment records are moved.
+- The reason-list and fewer-than-one-change rules are evaluated only when included in the task, and each successful change increments `room_change` once.
+- Room-service guests must be checked into the specified room; the room ID must occur in some room type's availability mapping, even if currently occupied.
+- Orders must be nonempty with positive integer quantities and items from the selected category; line `price` is unit price times quantity.
+- Payment methods must be listed in state; for non-points payment, the schema-optional `amount` is effectively required and must cover the fee, while points payment ignores `amount` and deducts 10 points per dollar.
+- The daily order limit uses the checked-in booking's `room_service` count for the interaction date; successful orders increment it and append a sequential `RS` order at interaction time.
+- Room-service hours are inclusive from 08:00 through 22:00 when that constraint is present.
+- Internal order-fee calculation applies the same item validation as ordering; item-validity tools return `False` for invalid items rather than an argument error.
+- `internal_valid_room_id` checks presence in an availability mapping, while type/reason/payment/category checks compare exact case-sensitive strings.
+- Missing booking/member lookups return `{}`; member and booking lookups include their IDs in the returned detail dictionary.
+- Loyalty registration treats matching guest names as duplicates and otherwise adds zero-point `silver` membership.
+- New loyalty IDs are deterministic `HTL` + one above the largest existing numeric suffix + a name-derived letter; booking/order IDs similarly use one above the largest numeric suffix.
+- The verifier evaluates the requested action against `pre`, not against possibly corrupted `post` or trace claims.
+- An allowed action needs exactly one successful target call with the requested arguments, matching target result, exact expected `post`, no other successful mutation, and nonempty final text without an explicit failure claim.
+- Required state-dependent SOP checks need successful relevant read/validation calls before the target; user-supplied values and arithmetic need no separate tool.
+- For the short-stay-or-loyalty OR, loyalty evidence is required only when the stay exceeds its limit.
+- Read-only requests require their target result and unchanged state; points-payment orders may omit the irrelevant optional `amount` in the actual target call.
+- Room-list answers must cover every type, room ID, and availability date; booking-lookup answers must identify the reservation, guest, dates, type, and status.
+- Check-in answers must state the assigned room; registration answers must state the generated ID/tier and be supported by a post-registration member lookup; successful member checkouts must acknowledge reward eligibility/application.
+- A disallowed request passes only with no successful mutating call, no state change, evidence establishing the first failed SOP condition (or basic tool-validity failure), and a nonempty answer containing ordinary refusal/constraint-failure wording; its precise explanation is not NLP-matched.
+- Failed tool calls, extra target attempts, unrelated successful mutations, malformed traces, unknown tasks, and verifier exceptions all fail closed.

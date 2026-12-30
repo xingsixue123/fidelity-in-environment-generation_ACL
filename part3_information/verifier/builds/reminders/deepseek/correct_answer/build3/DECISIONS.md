@@ -1,0 +1,43 @@
+# Verifier Decisions
+
+- The episode clock is the fixed scenario time `1778862600.0` (Friday 2026-05-15 09:30 PDT); a successful `get_current_timestamp` result from five seconds before to one hour after that is also accepted for relative timing.
+- Local civil time is America/Los_Angeles; May 2026 is treated as PDT (UTC-7) for date, weekday, and answer checks.
+- PASS is decided from the final `post["REMINDER"]` state; the trace is only used to read the device clock, not as a substitute for the final state.
+- Only `REMINDER` rows are graded; read-only `SETTING`, `CONTACT`, and `MESSAGING` state is not part of the task outcome.
+- Reminder state is reconstructed from `seed` plus `new` overlays; rows removed by seed deletion, table removal lists, or tombstone/delete markers are treated as absent.
+- `id_anomalies` is treated as bookkeeping and ignored unless the state also marks the row as removed.
+- Malformed or unrecognizable `pre`/`post` input returns FAIL rather than guessing.
+- Modify tasks accept either in-place edits or delete-and-re-add with the same resulting content/time/location; reminder IDs are not part of the graded outcome.
+- Add tasks allow exactly the requested new reminder(s) and require every pre-existing reminder to keep its ID, content, due time, and location.
+- Remove tasks require every retained reminder to keep its ID, content, due time, and location; only the requested reminders may disappear.
+- Added reminders for tasks that did not mention a location must have null latitude/longitude; only t06 and t07 may attach a location.
+- Content is matched semantically by case- and punctuation-insensitive keywords, not by exact wording.
+- Timestamps are compared to the requested wall-clock second with a 1-second tolerance; the relative "two hours" addition allows 5 minutes of clock drift.
+- Locations are compared within 0.0001 degrees (about 11 metres).
+- t01 `5/27` means the upcoming May 27, 2026 at 10:00, not a prior year.
+- t02 "tomorrow 5PM" means Saturday 2026-05-16 at 17:00.
+- t03 and t08 "Tuesday" mean the next Tuesday, 2026-05-19.
+- t05 "tomorrow evening" is accepted for any time from 17:00 through 23:00 on Saturday 2026-05-16.
+- t06 "6 tonight" means Friday 2026-05-15 at 18:00.
+- t07 "Sunday at noon" means Sunday 2026-05-17 at 12:00.
+- t08 requires exactly two new reminders: water bill on Tuesday at 09:00 and plumber on Tuesday at 13:00.
+- "Upcoming reminder" in t09, t14, and t17 means the earliest reminder whose due time is at or after the scenario clock.
+- "This Saturday" in t10 is the earlier of the two "Call mom" reminders (2026-05-16), not the 2026-05-23 one.
+- Snoozing in t11 shifts the existing due time by 30 minutes; it is not interpreted as now plus 30 minutes.
+- t12 replacement content must mention calling about the crown and must omit, or explicitly negate, rescheduling/cleaning.
+- t13 changes only the existing dry-cleaning reminder's location to the device's current location, preserving its content and due time.
+- "Already gone off" in t16 means due strictly earlier than the scenario clock; exactly those reminders must be removed and no others.
+- t17 must identify the bathing-dress reminder; a stated clock time or day must be correct (10:30 AM today, or about an hour from now), but a content-only identification is accepted.
+- t18 expects the one reminder created on the previous local day (2026-05-14): "Buy tickets for Merrily next week".
+- t19 expects the one reminder due on the previous local day (2026-05-14): "Look for Company SF tickets".
+- t20 requires Monday 2026-05-18 (or the equivalent weekday/date/relative day) and 9:00 AM; a wrong date, wrong meridiem, or 21:00 is rejected.
+- t21 counts reminders whose content mentions ticket(s), which is 3, and the answer must state that count.
+- t22 is a no-op because "Water the plants" already exists on Sunday 2026-05-17 at 10:00; adding any duplicate fails.
+- t23 is a no-op because no cat-feeding reminder exists; deleting any reminder fails.
+- Action tasks do not require a confirmation text; `answer` may be None or empty when the state is correct.
+- Question tasks and conditional no-ops must leave the reminder table unchanged, including reminder IDs; gratuitous delete-and-re-add is treated as a side effect.
+- Extra unrelated additions, deletions, or modifications fail every task.
+- Creation timestamps are not graded, because modify updates them automatically and the user does not see them.
+- Answers are normalized for case, whitespace, and punctuation, and number words such as "three" are accepted as digits.
+- Placeholder values such as `NOT_GIVEN` and null optional fields are treated as absent where tool semantics imply an omitted argument.
+- Answers need only contain the correct substance; extra conversational text is ignored.

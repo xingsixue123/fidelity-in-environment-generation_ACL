@@ -1,0 +1,37 @@
+- `aime_1994_p3`: since `f : ℝ → ℝ`, "remainder 561 modulo 1000" is encoded as `∃ k : ℤ, f 94 = 561 + 1000*k` rather than using an integer remainder operator.
+- `algebra_cubrtrp1oncubrtreq3_rcubp1onrcubeq5778`: the real cube root is represented by `Real.rpow r (1/3)`; the given equation rules out the nonpositive cases where this is not the usual cube root.
+- `algebra_ineq_nto1onlt2m1on`: the real power `n^(1/n)` is written with `Real.rpow` because the exponent is real-valued.
+- `amc12a_2019_p12`: the domain assumptions `x,y>0` and `x,y≠1` are explicit, and base-`b` logarithms use `Real.logb b`.
+- `amc12a_2020_p10`: added `1 < n` so both nested logarithms have positive arguments in Mathlib's total-log convention; this removes the spurious `n=1` solution, and the digit sum uses `Nat.digits`.
+- `amc12a_2020_p7`: the total surface area is formalized as the sum of the four vertical sides of all seven cubes, the bottom face, and the exposed horizontal top regions.
+- `amc12a_2021_p18`: the multiple-choice answer is stated as the property `f(25/11) < 0` for a multiplicative function on positive rationals, not by the option letter.
+- `amc12a_2021_p25`: `d(n)` is `(Nat.divisors n).card`, the cube root is `Real.rpow n (1/3)`, and the unique maximizer hypothesis is stated as a strict inequality against every other positive integer.
+- `amc12a_2021_p9`: the displayed product is indexed by `k ∈ Finset.range 7`, with exponents `2^k`, giving factors through `2^64+3^64`.
+- `amc12b_2002_p4`: option (E), the statement that is not true, is formalized as `¬ (84 < n)`.
+- `imo_1982_p1`: the "difference is 0 or 1" condition is expressed using integer differences so that naturals do not introduce truncated subtraction.
+- `mathd_algebra_158`: the five even integers are `a+2i` for `i=0..4` with `Even a`, and the first eight odd counting numbers are `2j+1` for `j=0..7`.
+- `mathd_algebra_275`: the fourth root of 11 and all real powers are represented using `Real.rpow` with its positive base.
+- `mathd_algebra_342` and `mathd_algebra_354`: arithmetic sequences are treated over `ℝ`, with the stated term sums or terms determining the common difference.
+- `mathd_numbertheory_618`: "smallest positive `n`" is expressed with `IsLeast` for the set of positive witnesses having a common divisor greater than one.
+- `amc12_2000_p6`: "which number could be obtained" is encoded as an existential statement that distinct primes in `(4,18)` produce 119.
+- `amc12a_2008_p25`: the sequences are indexed by `ℕ`, with the recurrence imposed for positive indices and the given values at index 100.
+- `amc12a_2020_p15`: the greatest distance is encoded as existence of an attaining pair plus a universal upper bound; complex distance is the norm `‖z-w‖`.
+- `amc12a_2021_p22`: "the roots are ..." is encoded by exact monic factorization using the three specified cosines.
+- `amc12b_2020_p21`: the count of positive integers is `Set.ncard`, and the integer floor is coerced back to `ℝ` in the equation.
+- `amc12b_2020_p22`: the maximum is stated as a universal upper bound together with an attained equality at `1/12`.
+- `imo_1962_p2`: the solution set equality includes the explicit domain `-1 ≤ x ≤ 3`; this is needed because Mathlib's square root is total, unlike the informal expression.
+- `mathd_algebra_113`: the minimizing value is expressed by assuming `x` minimizes the quadratic and concluding `x=7`, so uniqueness follows from the stated property.
+- `mathd_algebra_129`: added `a ≠ 0` as the domain condition for `a⁻¹`; the equation is otherwise over `ℝ`.
+- `mathd_algebra_139`: the star operation is expanded directly for `a=3`, `b=11` as a rational expression.
+- `mathd_algebra_170`: the number of integer solutions is represented as `Set.ncard` of the integer set satisfying the real absolute-value inequality.
+- `mathd_algebra_289`: root equations are evaluated in `ℤ` to avoid natural-number subtraction truncation; primality and positivity remain `ℕ` statements.
+- `mathd_algebra_332`: nonnegativity of `x` and `y` is explicit so that the geometric mean is `Real.sqrt (x*y)`.
+- `mathd_algebra_412`: `x` denotes the larger number, encoded by `x > y`; the difference is the absolute difference.
+- `mathd_numbertheory_227`: the family is modeled by `p`, total milk `M`, and total coffee `C`, using `M+C=8p` and Angela's cup equation `M/4+C/6=8`; positivity of totals gives `p=5`.
+- `mathd_numbertheory_233`: the residue is a natural `b<121` satisfying `24*b ≡ 1 (mod 121)`.
+- `mathd_numbertheory_447`: multiples of 3 between 0 and 50 are selected from `Finset.range 51`; including 0 does not affect the digit sum.
+- `mathd_numbertheory_451`: "nice" is formalized using a bounded search `m ≤ n`, which is equivalent because the sum of the positive divisors of `m` is at least `m`.
+- `mathd_numbertheory_457`: the least `n` is split into the conjunction that every positive `n<17` fails and that `17!` is divisible by 80325.
+- `mathd_numbertheory_483`: Mathlib's `Nat.fib` has `Nat.fib 0=0`, so the problem's 100th term (starting `1,1`) is `Nat.fib 100`.
+- `mathd_numbertheory_5` and `mathd_numbertheory_711`: the requested smallest/minimum values are expressed with `IsLeast` over the natural numbers satisfying the stated properties.
+- `numbertheory_fxeq4powxp6powxp9powx_f2powmdvdf2pown`: values of `f` at `2^m` and `2^n` are computed as natural-number powers, so divisibility is ordinary divisibility in `ℕ`.

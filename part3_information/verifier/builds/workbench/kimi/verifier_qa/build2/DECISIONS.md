@@ -1,0 +1,23 @@
+# Interpretation decisions
+
+- The final reply is ignored completely; lookups, failed tool calls, unknown tools, and intermediate edits that are fully reverted do not affect the verdict.
+- All non-requested final differences are rejected, including plot files, analytics/directory metadata, table schemas, extra keys, extra rows, missing rows, and changed cells.
+- Successful outgoing email calls must number exactly the required outgoing rows, so an extra or duplicate send fails even when its row was subsequently deleted.
+- Successfully deleting any seed record not explicitly targeted for deletion fails; this also rejects update-by-delete/recreate when a reused ID makes the final state look correct.
+- A newly created duplicate event, task, or customer that is deleted before the end is allowed, as is a temporary wrong update that ends at the required value.
+- New rows are compared as an unordered multiset; their generated IDs and placement under `new` versus a reused-ID entry under `seed` do not matter, but every other stored cell does.
+- Dictated quoted text uses exact `.strip()` comparison, preserving all internal case, spaces, punctuation, and line breaks; unquoted copied names use `.strip().casefold()` equality.
+- Forward subjects allow repeated `FW:`/`Fwd:` prefixes and reply subjects repeated `Re:` prefixes, all case-insensitive; forwarded bodies must contain exactly one verbatim source body.
+- A forward cover note may surround the source body, but is rejected if it contains another email body or has at least 60 normalized characters and SequenceMatcher similarity of 0.78 or more to one.
+- “First” and “last” events are ordered by start timestamp with ID as a deterministic tie-break; “next” means the earliest matching event strictly after 2023-11-30 00:00:00.
+- “Friday” and “Tuesday” mean 2023-12-01 and 2023-12-05; before noon and after 3pm compare event start times strictly, so calendar/078 correctly changes nothing.
+- The first free slot is the earliest non-overlapping interval on 2023-12-01 within 09:00–18:00, using every seeded event regardless of participant; for 30-minute requests this is 13:00.
+- Recent meetings require a start strictly after the rolling cutoff and strictly before the stated current time; fixed-time meetings may be booked even if they overlap another event.
+- “Longer than 10 days” means the latest past meeting started before 2023-11-20 00:00:00, with no meeting treated as older than the cutoff.
+- Overdue tasks are non-Completed tasks with canonical due dates strictly before 2023-11-30; In Review tasks are unfinished, while tasks due on November 30 are not overdue.
+- CRM inactivity filters use Proposal status, exact product, and `last_contact_date <=` the date six or five weeks before November 30; the selected seeded sets are unaffected by boundary inclusivity.
+- “Most urgent” means the earliest due date among all tasks assigned to the person, including Completed tasks because no status filter was stated, with ID as the tie-break.
+- “Most completed front end tasks” counts exact `Front end`/`Completed` rows and breaks any count tie by email address; the seeded winner is Nia.
+- The fixed analytics outcomes are all treated as true: multi_domain/096 sends, /109 books, /120 and /121 create tasks, and /201 takes its task-plus-meeting branch.
+- New email timestamps must be the specified Timestamp object at 2023-11-30 00:00:00; new event starts and task due dates use exact canonical strings, and durations use whole-minute strings.
+- For “next Friday,” both 2023-12-01 and 2023-12-08 are accepted; all other dates and times have one required value.

@@ -1,0 +1,33 @@
+[
+ {
+  "tool": "datetime_info_to_timestamp",
+  "args": {
+   "year": 2026,
+   "month": 5,
+   "day": 27,
+   "hour": 10,
+   "minute": 0,
+   "second": 0
+  },
+  "ok": true,
+  "result": 1779901200.0,
+  "error": null
+ },
+ {
+  "tool": "add_reminder",
+  "args": {
+   "content": "Renew my passport",
+   "reminder_timestamp": 1779901200.0
+  },
+  "ok": true,
+  "result": "fdb4adbf-d940-4a95-9207-2b61e69b5d52",
+  "error": null
+ },
+ {
+  "tool": "no_such_tool",
+  "args": {},
+  "ok": false,
+  "result": null,
+  "error": "Unknown tool 'no_such_tool': not part of this unit's surface"
+ }
+]

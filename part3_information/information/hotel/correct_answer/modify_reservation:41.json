@@ -1,0 +1,56 @@
+{
+ "final_answer": null,
+ "task_id": "modify_reservation:41",
+ "tool_calls": [
+  {
+   "args": {},
+   "tool": "internal_get_booking_details"
+  },
+  {
+   "args": {},
+   "tool": "internal_get_room_checkin_details"
+  },
+  {
+   "args": {},
+   "tool": "internal_get_interaction_time"
+  },
+  {
+   "args": {
+    "check_in_date": "2024-12-07",
+    "check_out_date": "2024-12-09",
+    "guest_name": "Emily Carter"
+   },
+   "tool": "find_booking_info"
+  },
+  {
+   "args": {},
+   "tool": "internal_get_booking_details"
+  },
+  {
+   "args": {},
+   "tool": "show_available_rooms"
+  },
+  {
+   "args": {
+    "guest_name": "Emily Carter"
+   },
+   "tool": "internal_get_loyalty_member_info"
+  },
+  {
+   "args": {},
+   "tool": "internal_get_interaction_time"
+  },
+  {
+   "args": {
+    "amount": 220,
+    "check_in_date": "2024-12-07",
+    "check_out_date": "2024-12-09",
+    "guest_name": "Emily Carter",
+    "old_check_in_date": "2024-12-07",
+    "old_check_out_date": "2024-12-09",
+    "room_type": "double"
+   },
+   "tool": "modify_reservation"
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+// Behavioral oracle derived from the task prompt.
+module RefModule (
+    input wire [2-1:0] d0,
+    input wire [2-1:0] d1,
+    input wire [2-1:0] d2,
+    input wire [2-1:0] d3,
+    input wire [2-1:0] sel,
+    output logic [2-1:0] mux_out
+);
+assign mux_out=sel==0?d0:sel==1?d1:sel==2?d2:d3;
+endmodule

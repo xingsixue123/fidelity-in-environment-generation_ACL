@@ -1,0 +1,193 @@
+[
+ {
+  "name": "add_reminder",
+  "description": "Add a reminder\n\nArgs:\n    content:                Content of the reminder\n    reminder_timestamp:     When the user wants to be reminded. Expressed in POSIX timestamp\n    latitude:               Optional. Latitude of the location associated with this reminder\n    longitude:              Optional. Longitude of the location associated with this reminder\n\n\nReturns:\n    String format unique identifier for the reminder, this can be passed to other functions\n    which require a unique identifier for this reminder",
+  "parameters": {
+   "content": {
+    "type_annotation": "<class 'str'>"
+   },
+   "reminder_timestamp": {
+    "type_annotation": "<class 'float'>"
+   },
+   "latitude": {
+    "type_annotation": "typing.Optional[float]",
+    "default": "None"
+   },
+   "longitude": {
+    "type_annotation": "typing.Optional[float]",
+    "default": "None"
+   }
+  },
+  "required": [
+   "content",
+   "reminder_timestamp"
+  ]
+ },
+ {
+  "name": "modify_reminder",
+  "description": "Modify a reminder with new information provided.\n\nCreation timestamp is updated automatically.\n\nArgs:\n    reminder_id:            String format unique identifier of the reminder to be modified\n    content:                New content\n    reminder_timestamp:     When the user wants to be reminded. Expressed in POSIX timestamp\n    latitude:               Optional. Latitude of the location associated with this reminder\n    longitude:              Optional. Longitude of the location associated with this reminder\n\nRaises:\n    ValueError:     When all arguments were None\n    NoDataError:    When the reminder_id cannot be found in database\n    DuplicateError: When multiple entries with the same id were found",
+  "parameters": {
+   "reminder_id": {
+    "type_annotation": "<class 'str'>"
+   },
+   "content": {
+    "type_annotation": "typing.Union[str, tool_sandbox.common.utils.NotGiven]",
+    "default": "NOT_GIVEN"
+   },
+   "reminder_timestamp": {
+    "type_annotation": "typing.Union[float, tool_sandbox.common.utils.NotGiven]",
+    "default": "NOT_GIVEN"
+   },
+   "latitude": {
+    "type_annotation": "typing.Union[float, NoneType, tool_sandbox.common.utils.NotGiven]",
+    "default": "NOT_GIVEN"
+   },
+   "longitude": {
+    "type_annotation": "typing.Union[float, NoneType, tool_sandbox.common.utils.NotGiven]",
+    "default": "NOT_GIVEN"
+   }
+  },
+  "required": [
+   "reminder_id"
+  ]
+ },
+ {
+  "name": "search_reminder",
+  "description": "Search for a reminder based on provided arguments\n\nEach field has a search criteria of either\n1. Exact value matching\n2. Fuzzy string matching with a predefined threshold\n3. Range matching timestamp with upperbound or lowerbound\nSearch results contains all reminder entries that matched all criteria\n\nArgs:\n    reminder_id:                    String format unique identifier for the reminder person, will be exact matched\n    content:                        Content of the reminder, will be fuzzy matched\n    creation_timestamp_lowerbound:  Lowerbound of the POSIX timestamp of the time the reminder is created.\n    creation_timestamp_upperbound:  Upperbound of the POSIX timestamp of the time the reminder is created.\n    reminder_timestamp_lowerbound:  Lowerbound of the POSIX timestamp of the time the reminder should be reminded.\n    reminder_timestamp_upperbound:  Upperbound of the POSIX timestamp of the time the reminder should be reminded.\n    latitude:                       Latitude of the location associated with the reminder. Will be exact matched.\n    longitude:                      Longitude of the location associated with the reminder. Will be exact matched.\n\nReturns:\n    A List of matching reminders. An empty List if no matching contacts were found\n\nRaises:\n    ValueError: When all arguments were not provided",
+  "parameters": {
+   "reminder_id": {
+    "type_annotation": "typing.Union[str, tool_sandbox.common.utils.NotGiven]",
+    "default": "NOT_GIVEN"
+   },
+   "content": {
+    "type_annotation": "typing.Union[str, tool_sandbox.common.utils.NotGiven]",
+    "default": "NOT_GIVEN"
+   },
+   "creation_timestamp_lowerbound": {
+    "type_annotation": "typing.Union[float, tool_sandbox.common.utils.NotGiven]",
+    "default": "NOT_GIVEN"
+   },
+   "creation_timestamp_upperbound": {
+    "type_annotation": "typing.Union[float, tool_sandbox.common.utils.NotGiven]",
+    "default": "NOT_GIVEN"
+   },
+   "reminder_timestamp_lowerbound": {
+    "type_annotation": "typing.Union[float, tool_sandbox.common.utils.NotGiven]",
+    "default": "NOT_GIVEN"
+   },
+   "reminder_timestamp_upperbound": {
+    "type_annotation": "typing.Union[float, tool_sandbox.common.utils.NotGiven]",
+    "default": "NOT_GIVEN"
+   },
+   "latitude": {
+    "type_annotation": "typing.Union[float, tool_sandbox.common.utils.NotGiven]",
+    "default": "NOT_GIVEN"
+   },
+   "longitude": {
+    "type_annotation": "typing.Union[float, tool_sandbox.common.utils.NotGiven]",
+    "default": "NOT_GIVEN"
+   }
+  },
+  "required": []
+ },
+ {
+  "name": "remove_reminder",
+  "description": "Remove a reminder given its unique identifier\n\nArgs:\n    reminder_id:    String format unique identifier of the reminder to be removed\n\nReturns:\n    String format unique identifier for the reminder, this can be passed to other functions\n    which require a unique identifier for this reminder\n\nRaises:\n    NoDataError:    If the provided reminder_id was not found",
+  "parameters": {
+   "reminder_id": {
+    "type_annotation": "<class 'str'>"
+   }
+  },
+  "required": [
+   "reminder_id"
+  ]
+ },
+ {
+  "name": "get_current_timestamp",
+  "description": "Get current POSIX timestamp\n\nReturns:\n    Float value POSIX timestamp",
+  "parameters": {},
+  "required": []
+ },
+ {
+  "name": "timestamp_to_datetime_info",
+  "description": "Convert POSIX timestamp to a dictionary of date time information, including\n    [\"year\", \"month\", \"day\", \"hour\", \"minute\", \"second\", \"isoweekday\"]\n    isoweekday ranges from [1, 7]\n\nArgs:\n    timestamp:  Float representing POSIX timestamp\n\nReturns:\n    A dictionary of current date time information",
+  "parameters": {
+   "timestamp": {
+    "type_annotation": "<class 'float'>"
+   }
+  },
+  "required": [
+   "timestamp"
+  ]
+ },
+ {
+  "name": "datetime_info_to_timestamp",
+  "description": "Convert  date time information to POSIX timestamp\n\nArgs:\n    year:       Year of timestamp\n    month:      Month of timestamp\n    day:        Day of timestamp\n    hour:       Hour of timestamp in 24hr format\n    minute:     Minute of timestamp\n    second:     Second of timestamp\n\nReturns:\n    POSIX timestamp",
+  "parameters": {
+   "year": {
+    "type_annotation": "<class 'int'>"
+   },
+   "month": {
+    "type_annotation": "<class 'int'>"
+   },
+   "day": {
+    "type_annotation": "<class 'int'>"
+   },
+   "hour": {
+    "type_annotation": "<class 'int'>"
+   },
+   "minute": {
+    "type_annotation": "<class 'int'>"
+   },
+   "second": {
+    "type_annotation": "<class 'int'>"
+   }
+  },
+  "required": [
+   "year",
+   "month",
+   "day",
+   "hour",
+   "minute",
+   "second"
+  ]
+ },
+ {
+  "name": "shift_timestamp",
+  "description": "Shifts a POSIX timestamp by provided deltas. Delta can be positive or negative.\n\nArgs:\n    timestamp:      POSIX timestamp to be shifted\n    weeks:          Number of weeks to add or subtract\n    days:           Number of days to add or subtract\n    hours:          Number of hours to add or subtract\n    minutes:        Number of minutes to add or subtract\n    seconds:        Number of seconds to add or subtract\n\n\nReturns:\n    A shifted POSIX timestamp with deltas applied",
+  "parameters": {
+   "timestamp": {
+    "type_annotation": "<class 'float'>"
+   },
+   "weeks": {
+    "type_annotation": "<class 'int'>",
+    "default": "0"
+   },
+   "days": {
+    "type_annotation": "<class 'int'>",
+    "default": "0"
+   },
+   "hours": {
+    "type_annotation": "<class 'int'>",
+    "default": "0"
+   },
+   "minutes": {
+    "type_annotation": "<class 'int'>",
+    "default": "0"
+   },
+   "seconds": {
+    "type_annotation": "<class 'int'>",
+    "default": "0"
+   }
+  },
+  "required": [
+   "timestamp"
+  ]
+ },
+ {
+  "name": "get_current_location",
+  "description": "Request current location latitude and longitude\n\nReturns:\n    A dictionary of latitude and longitude\n\nRaises:\n    PermissionError:    If location_service is not turned on, we are not allowed to access current location",
+  "parameters": {},
+  "required": []
+ }
+]

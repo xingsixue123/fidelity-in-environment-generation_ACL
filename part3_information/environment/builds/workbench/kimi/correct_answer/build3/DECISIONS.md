@@ -1,0 +1,46 @@
+# Interpretation decisions
+
+- The supplied pre-state is treated as the complete serializable workplace state; simulator bookkeeping never appears in `state()`.
+- All tasks use the stated current timestamp `2023-11-30 00:00:00`; no wall clock is consulted.
+- Tool argument rules are derived from the documented signatures because every supplied JSON schema is empty.
+- Unknown arguments, non-string argument values, missing operationally required arguments, malformed dates, invalid enum values, and missing record IDs return errors without mutating state.
+- Arguments marked optional in the documentation may be omitted for searches and field lookups; create, send, update, delete, reply, and forward operations still require the values needed to perform them.
+- Search text matching is case-insensitive, and multi-word queries require every word to occur across the documented searchable fields.
+- Calendar searches combine name and participant text, HTML-unescape query entities, use inclusive overlap bounds (`event end >= time_min`, `event start <= time_max`), sort by start then ID, and return at most five rows.
+- Email searches combine subject, body, and sender/recipient text, compare whole calendar dates inclusively, sort newest first, and return at most five rows.
+- CRM and project searches use substring matching for customer/task names and customer emails, exact case-insensitive matching for other fields, inclusive date bounds, ascending IDs, and limits of five and 200 respectively.
+- Directory lookup matches case-insensitive substrings of the dotted personal-name portion and derives its immutable 20-person directory from the initial calendar participants.
+- Event, customer, email, and task IDs are eight-digit monotonically increasing values initialized above the largest initial numeric ID and are not reused after deletion.
+- New records are appended to the relevant `new` list; updates and deletions affect either `seed` or `new`, as applicable.
+- Calendar durations are positive integer minute strings, and event datetimes must use exactly `YYYY-MM-DD HH:MM:SS`.
+- The simulator does not reject overlapping events or enforce 09:00–18:00 itself because those are user scheduling constraints rather than documented tool validation rules.
+- Calendar field lookup without `field` returns the whole event; email and task lookups behave the same way.
+- Email field lookup accepts the documented aliases `sender`, `recipient`, and `sent_date` for the stored fields `sender/recipient` and `sent_datetime`.
+- Sending creates an outbox row addressed to the recipient with the supplied subject/body and the task timestamp.
+- Replying creates an outbox row to the original correspondent, prefixes the subject with `Re: `, and preserves the reply body exactly.
+- Forwarding creates an outbox row to each requested recipient, prefixes the subject with `Fwd: `, and carries the original body.
+- Project list and board names and CRM status/product values are validated case-insensitively but stored as supplied.
+- Optional CRM fields omitted during creation are stored as JSON null and all documented columns are present.
+- Analytics dates are inclusive, default to 2023-08-01 through the task date, and ranges longer than ten years are rejected to bound runtime.
+- Analytics rows are absent from the compressed pre-state, so deterministic daily series reconstruct the aggregate shape from its checksum metadata, including every threshold-relevant value evidenced by the references.
+- Visitor lookups reconstruct a deterministic row for IDs 0 through 999 from the analytics checksum and reject IDs outside that range.
+- Plot creation records and returns `plots/{time_min}_{time_max}_{value_to_plot}_{plot_type}.png`, defaults to total visits and a line plot, and does not write a file.
+- Grading compares required end states rather than call order, tool names, final-answer wording, or the presence of search calls.
+- Failed calls and redundant no-op updates are acceptable when the final state is correct; unrelated final-state changes are not.
+- Record creation order is irrelevant, while duplicate or missing required records fail.
+- Names, email addresses, enum values, and subjects are graded case-insensitively; message bodies, dates, durations, IDs, and record membership remain exact.
+- The verifier accepts both the forward tool and a manual outbox forward with `Fwd:` or `FW:`, provided the original body is included and the requested recipients each receive exactly one copy.
+- “First” and “last” calendar events mean earliest and latest start time, with event ID breaking ties.
+- “Next” meetings and upcoming weekdays are relative to the stated task time; future meetings start at or after that time.
+- “Before 12” and “after 3” filter event start times strictly, so an event starting exactly at noon is not before noon.
+- “Last N days” uses an inclusive lower bound N days before the task date and includes the task date; last week is Monday 2023-11-20 through Sunday 2023-11-26.
+- “First free slot tomorrow” starts at 09:00 on 2023-12-01, avoids overlaps, and therefore selects 13:00 for a 30-minute meeting in the supplied calendar.
+- Conditional requests with an already-satisfied meeting/email condition require no mutation; taking the opposite branch fails.
+- “Haven’t responded to a proposal in N weeks” means Proposal status, matching product interest, and last contact on or before the N-week cutoff.
+- “Currently working on” and “actively working on” mean only In Progress tasks, not In Review or Backlog.
+- “Most urgent” means the earliest due date among non-Completed tasks, excluding already completed work and breaking ties by task ID.
+- Overdue-task conditions consider non-Completed work; a task due on the task date does not by itself force the overdue branch, matching the no-action Carlos reference.
+- Next Friday is 2023-12-08, and “front-end board” maps to the stored enum value `Front end`.
+- The assignee with the most completed Front end tasks is computed as Nia in the supplied state.
+- The analytics conditions for tasks 096, 109, 120, 121, and 201 are true, while the recent-Yuki condition in task 056 is false.
+- Requests whose matching set is empty are successful no-ops; adding unrelated updates to make a trace look busy still fails.

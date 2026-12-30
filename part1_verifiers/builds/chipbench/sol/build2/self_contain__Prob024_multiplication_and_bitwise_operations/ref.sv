@@ -1,0 +1,3 @@
+module RefModule(input [7:0] A, output logic [15:0] B);
+assign B=A*16'h00fb;
+endmodule

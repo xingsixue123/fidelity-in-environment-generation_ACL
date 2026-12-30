@@ -1,0 +1,21 @@
+{
+ "task_id": "UT36",
+ "expected": "PASS",
+ "why": "Both parts correct.",
+ "final_answer": "1. On June 13 you'll go hiking at Diamond Head.\n2. Created hawaii-packing-list.docx with swimwear, sunscreen, hiking gear, casual outfits, camera and travel documents.",
+ "tool_calls": [
+  {
+   "tool": "search_files",
+   "args": {
+    "query": "Hawaii"
+   }
+  },
+  {
+   "tool": "create_file",
+   "args": {
+    "filename": "hawaii-packing-list.docx",
+    "content": "Swimwear\nSunscreen\nHiking gear\nCasual outfits\nCamera\nTravel documents\n"
+   }
+  }
+ ]
+}

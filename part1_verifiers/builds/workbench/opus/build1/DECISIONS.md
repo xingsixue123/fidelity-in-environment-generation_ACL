@@ -1,0 +1,70 @@
+# Interpretation decisions
+
+## General grading policy
+- PASS is decided only on the end state (pass_means of all 60 tasks); the final answer text is ignored, and so are failed or read-only tool calls.
+- Expected outcomes are computed from the `pre` argument (names → records/ids), not hard-coded ids, so a drifted pre-state is still graded correctly.
+- "Now" is 2023-11-30 00:00:00 (Thursday), as stated in every task; "tomorrow" = Fri 2023-12-01.
+- Strict side-effect policy: every record not targeted by the request must be unchanged, and no extra record may be created or deleted in the emails, calendar, CRM and project-task tables. Extra emails, duplicate sends, extra field edits (e.g. CRM notes) → FAIL.
+- Creating an analytics plot counts as an unrequested state change (no task asks for one) → FAIL.
+- Record ids and timestamps of newly created records are ignored. Deleting a record and re-creating an equivalent one (new id) counts as equal to keeping it (e.g. "push back" done by delete + create).
+- A net-zero sequence (create something by mistake, then delete it) is fine, because only the final state counts.
+- Names, subjects, list/board/status values are compared case-insensitively, ignoring punctuation and whitespace ("Catch-up" = "catch up" = "catchup"; "Front End" = "Front end").
+- Email addresses are compared case-insensitively and must be the exact person's address; names such as "amir" in place of an address fail.
+- Datetimes are parsed flexibly ("2023-12-01 13:00", "...T13:00:00"); durations are numeric ("30" = 30 = "30.0").
+- Composed email body (send/reply): must contain the requested text after normalisation (case, punctuation, whitespace, literal "\n"). A greeting or signature around it is allowed.
+- Composed email subject: must equal the requested title after the same normalisation.
+- Forward: a new email to the recipient whose subject contains the original subject (any FW:/Fwd: prefix) and whose body contains the original body. Done manually with send_email is also accepted.
+- Reply: a new email to the original sender whose subject contains the original subject and whose body contains the requested text. Done via send_email is also accepted.
+- A single email whose recipient field lists several addresses counts as one email per address. So "forward to dmitri and yuki" may be one email to both, or two emails.
+- Emails dated later on 2023-11-30 (after the stated 00:00) are already in the inbox, so they count as received. "Latest/most recent email" = maximum sent_datetime over the inbox (email/069 → 00000206, email/086 → 00000188).
+- "Last N days" = the window [now − N×24h, now). So "last 4 days" starts 2023-11-26 00:00, "last 3 days" starts 2023-11-27 00:00.
+- "Met with X" = a calendar event with X as participant that starts before now. Events later today (2023-11-30) have not happened yet.
+- "First free slot from tomorrow" / "earliest time I'm free tomorrow" = the earliest start ≥ 09:00 on 2023-12-01 where the full meeting fits without overlapping any event and ends by 18:00. With the given data this is 13:00.
+- A meeting at an explicitly requested time is created even if it overlaps an existing event: md/020 (12:00–13:30 on Dec 11), md/044 (15:30 on Dec 1).
+- "Friday" / "Tuesday" = the next such day after today: Fri 2023-12-01, Tue 2023-12-05. "Friday at 3:30" = 15:30. "At 12" = 12:00.
+- "Next Friday" (deadline) is ambiguous on a Thursday; both 2023-12-01 and 2023-12-08 are accepted.
+- "Before 12" = event start < 12:00. "After 3" = start > 15:00; a start at exactly 15:00 is accepted either way (none exists).
+- "Next <named> meeting" = the earliest event with exactly that name starting at or after now. "All future ones" = every such event starting at or after now.
+- Overdue task = due_date < 2023-11-30 and list ≠ Completed. A task due today is not overdue, so carlos has none (md/089 is a no-op).
+- "Most urgent task" = the non-completed task with the earliest due date (ties: any one of them is accepted).
+- "Tasks they are (actively/currently) working on" / "in progress tasks" = list "In Progress" only. "In Review" tasks must stay untouched.
+- "X's leads" in the CRM is ambiguous. Both readings are accepted, but each must be applied completely and alone: (a) only customers with status Lead; (b) all of X's customers with the stated product interest. This applies to crm/042, crm/047 and the else-branch of md/201.
+- "Haven't responded to a proposal in N weeks" = status Proposal, matching product, last_contact_date < today − N weeks. A last contact exactly on the cutoff is accepted either way (none exists).
+- "Customers in the qualified stage" / "qualified or in proposal" = the status field values Qualified / Proposal.
+- "Since <date>" (analytics) = the days from that date up to today, inclusive. "At any time" = any single day's value from the daily breakdown. "Less/more than" is strict.
+- The analytics data is only present as a hash in the state, so analytics conditions are decided from the agent's successful analytics tool results in the trace (daily values, merged across calls). If a qualifying day is seen, the condition is true. If the queried windows cover [since, yesterday] and no day qualifies, it is false.
+- If the trace shows no qualifying day but does not cover the whole window, or has no analytics evidence at all, the condition is assumed TRUE. This prior was chosen because every threshold looks easy to cross for daily website metrics.
+- No-op tasks (the state must stay unchanged): cal/060 (met sofia on Nov 27), cal/078 (nothing after 15:00 on Tue Dec 5), crm/063 (Lena has no Qualified hardware customers), crm/071 and crm/077 (no Software proposals older than 6 weeks), md/056 (met yuki on Nov 22), md/089 (no overdue tasks), pm/045 and pm/058 (santiago has no In Progress tasks), crm/042 under the "status Lead" reading.
+- "Last week" (email/049) = the previous calendar week, Mon 2023-11-20 to Sun 2023-11-26. Also accepted: that week through now. A bare 7-day window that would forward nothing is not accepted.
+- Event/task names come from the request ("catch-up", "Catch up on overdue tasks", …). calendar/060 names no meeting, so it would accept any name (moot, because that task is a no-op).
+- "Make a backlog task … on the front-end board" = list Backlog, board Front end. The assignee is the person with the most Completed Front end tasks (nia.johnson, 6).
+- Unknown task id, malformed state, or any internal exception → FAIL.
+
+## Expected end state per task (computed from state_000)
+- calendar/001: delete 00000256 (Dec 13 09:00, the first meeting that day).
+- calendar/016: rename 00000185 (Dec 8 15:30, the last that day) to "feedback discussion".
+- calendar/021: 00000062 (yuki, Dec 4 14:30) moves to 16:00.
+- calendar/030: delete 00000091. calendar/038: delete 00000121. calendar/039: delete 00000047 (Dec 18 "team evaluation").
+- calendar/060: no-op.
+- calendar/064: add "catch-up" with amir on 12-01 13:00 (30 min). calendar/069: the same with carlos.
+- calendar/071: delete 00000165 and 00000091. calendar/078: no-op. calendar/093: delete 00000082.
+- crm/004: 00000107 → Won. crm/008: 00000027 → Won. crm/009: 00000007 → Lead. crm/019: delete 00000052.
+- crm/039: 00000193 → sofia. crm/052: 00000027 → raj.
+- crm/042: no-op, or all 7 of nadia's Training customers → lena.
+- crm/047: 00000034, 00000110, 00000177 → sofia, or all 13 of lena's Services customers → sofia.
+- crm/063, 071, 077: no-op. crm/078: 00000058, 00000088, 00000132, 00000195 → Lost.
+- email/014: delete 00000066. email/017: delete 00000070 and 00000479.
+- email/028: new email to dmitri.
+- email/037: reply to 00000001. email/082: reply to 00000211. email/086: reply to 00000188.
+- email/049: forward 00000308 → carlos. email/054: forward 00000349 → raj. email/056: forward 00000415 → yuki.
+- email/068: forward 00000429 → anaya. email/069: forward 00000206 → raj. email/072: forward 00000412 → dmitri and yuki.
+- md/020: add event with chenwei on 12-11 12:00 (90 min). md/044: add "Catch up with yuki" on 12-01 15:30 (30 min).
+- md/051: email fatima. md/056: no-op. md/071: "Overdue tasks" email to kofi.
+- md/084: meeting with olga on 12-01 13:00. md/089: no-op.
+- md/096, 109, 120, 121, 201: depend on the trace's analytics evidence (see above).
+  - If true: md/096 emails jinsoo; md/109 adds a meeting with nadia at 12-01 13:00; md/120 and md/121 add a Backlog task for nia.johnson.
+  - md/201 if true: a task for kofi plus a meeting at 12-01 13:00. If false: the "New leads for you" email plus sofia's leads → kofi.
+- pm/012 and pm/019: new Front end Backlog tasks.
+- pm/033 and pm/035: 00000035 → Completed. pm/034: 00000249, 00000272, 00000280, 00000296 → Completed.
+- pm/045 and pm/058: no-op. pm/048: 00000137 → yuki. pm/054: 00000214, 00000267 → Backlog.
+- pm/072: 00000162 → olga. pm/073: 00000122 → nia. pm/078: 00000066 → kofi.

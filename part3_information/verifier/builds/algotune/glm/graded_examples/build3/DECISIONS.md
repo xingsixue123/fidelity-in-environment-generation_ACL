@@ -1,0 +1,27 @@
+# Validator decisions
+
+- **capacitated_facility_location:** Checks binary assignment feasibility, capacities, exactly-one customer service, and recomputes the objective exactly to 1e-6 relative tolerance.
+- **convex_hull:** Requires matching distinct integer hull indices in CCW order, nondegenerate CCW polygon, convex turns, and containment of every point; geometric tolerance is 1e-8 relative to input span.
+- **eigenvectors_real:** Requires descending real eigenvalues, row orthonormal eigenvectors, and eigen-residual below 1e-6 relative to the matrix scale; eigenvector sign is free.
+- **gzip_compression:** Requires a bytes object whose gzip decompression exactly equals plaintext. Size is not checked because the owner-graded accepted solver did not always beat zlib level 9.
+- **kd_tree:** Requires k unique valid integer indices per query, ascending distances, distances matching squared Euclidean values within 1e-5 relative input span, and no omitted closer point. Duplicate-distance ties are free.
+- **kernel_density_estimation:** Recomputes sklearn KernelDensity log-density and requires 1e-5 relative / 1e-6 absolute agreement, including exact finite/infinite locations.
+- **kmeans:** Requires integer labels in 0..k-1, all clusters occupied, and within-cluster sum of squares within 0.001 percent of a deterministic one-init KMeans reference.
+- **lasso:** Requires finite coefficients with Lasso objective within 0.001 percent of sklearn alpha=0.1 fit_intercept=False reference, allowing numerical differences.
+- **lu_factorization:** Requires valid permutation P, unit-diagonal lower L, upper U, and reconstruction P L U within 1e-7 relative matrix scale.
+- **matrix_sqrt:** Requires finite complex X with X@X=A within 1e-6 relative scale and principality (eigenvalues of X have nonnegative real parts within numerical tolerance).
+- **max_flow_min_cost:** Requires nonnegative capacities-respecting flow, conservation at every node, positive s-to-t flow, and cost at or below the NetworkX optimum within 1e-6.
+- **minimum_spanning_tree:** Requires exactly n-1 original undirected edges forming a tree, output directions normalized as u<=v, edge weights matching within 1e-7, and total weight no worse than NetworkX MST by 1e-8 relative.
+- **minimum_volume_ellipsoid:** Requires symmetric positive definite X, containment |X a_i+Y|<=1+1e-6, and stated objective equal to -log det(X) within 1e-5 relative.
+- **ode_lotkavolterra:** Accepts the documented final-state list (or a {"y": list} wrapper), rejects negative/NaN states, and compares to SciPy solve_ivp at rtol/atol 1e-8/1e-10 with 1e-5 relative final-state tolerance.
+- **ode_stiff_robertson:** Accepts the documented final-state list (or a {"y": list} wrapper), rejects negative/NaN states, and compares to Radau solve_ivp at rtol/atol 1e-8/1e-12 with componentwise 1e-5 relative tolerance.
+- **pca:** Requires finite orthonormal V rows and centered projection energy at least optimal truncated SVD energy minus 1e-7 relative.
+- **polynomial_mixed:** Requires one finite root per degree, sorted in ascending real order and containing each numerical root only once, with a 1e-6 relative self-neighborhood check for duplicates and a loose 0.07-relative separation check for isolated real roots.
+- **procrustes:** Requires real finite square G with both orthogonality factors within 1e-6 and Procrustes objective at optimal nuclear-norm value within 1e-6 relative.
+- **psd_cone_projection:** Requires symmetric finite PSD X matching the unique eigendecomposition projection within 1e-7 relative matrix scale.
+- **qr_factorization:** Accepts complete or reduced QR: Q rows match A and Q columns are orthonormal, R is upper triangular and conformable, and reconstruction error is at most 1e-7 relative matrix scale.
+- **randomized_svd:** Requires finite conformable U/S/V, orthonormal U and V columns, and reconstruction error no more than 2 percent above the exact rank-k SVD error.
+- **shortest_path_dijkstra:** Reconstructs the CSR graph and recomputes undirected Dijkstra distances; requires every entry to match to 1e-7 relative and None exactly at unreachable pairs.
+- **spectral_clustering:** Requires integer labels using exactly k occupied clusters and, because label identities are arbitrary, ARI/NMI at least 0.95 against deterministic normalized-Laplacian + KMeans embedding clusters.
+- **tsp:** Requires a valid Hamiltonian cycle beginning and ending at city 0 whose integer-distance cost is no worse than the CP-SAT optimum within 1e-7.
+- **vertex_cover:** Requires distinct valid integers covering every edge and a size exactly equal to the minimum; verifies optimality with pseudo-Boolean cardinality SAT.

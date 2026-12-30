@@ -1,0 +1,27 @@
+# Validator Decisions
+
+- **capacitated_facility_location**: Verifies binary assignment feasibility, capacity constraints, closed-facility zero assignments, and objective consistency; checks optimality via SciPy MILP. Accepts small numerical tolerance (1e-8) for rounding.
+- **convex_hull**: Uses SciPy `ConvexHull` to compute reference vertices, then accepts any cyclic counter-clockwise ordering with matching coordinate points and equal vertex count. Tolerance 1e-7.
+- **eigenvectors_real**: Checks eigenvalues are sorted descending, eigenvectors are orthonormal, eigenvalues match `np.linalg.eigvalsh`, and `Av = λv` holds. Tolerance 1e-7.
+- **gzip_compression**: Verifies round-trip decompression matches plaintext and compressed size is at most the reference zlib level-9 output.
+- **kd_tree**: Verifies returned indices are in bounds, distances are non-decreasing, and reported distances match Euclidean distances of returned indices (tolerance 1e-5). Accepts any valid tie-breaking among equidistant nearest neighbors.
+- **kernel_density_estimation**: Computes reference `KernelDensity` log-density with sklearn and requires all values to match within relative/absolute tolerance 1e-6.
+- **kmeans**: Verifies all k clusters are used and that the induced clustering cost is no worse than a multi-start sklearn `KMeans` reference, allowing any equivalent or better optimum.
+- **lasso**: Computes the Lasso objective for the submitted coefficients and requires it to be at most the reference `Lasso` objective plus 1e-5 relative tolerance.
+- **lu_factorization**: Checks P is a permutation matrix, L is unit lower triangular, U is upper triangular, and `P @ L @ U = A`. Tolerance 1e-7.
+- **matrix_sqrt**: Checks `X @ X = A` with relative tolerance 1e-7 scaled by matrix infinity-norm and requires X’s eigenvalues to have non-negative real parts.
+- **max_flow_min_cost**: Verifies flow respects capacities, conservation at all nodes, and has maximum value. Minimum-cost optimality is not independently checked because the benchmark reference solver is demonstrably not always minimum-cost.
+- **minimum_spanning_tree**: Verifies the returned edges form a spanning tree (n-1 edges, no cycles) and the total weight equals the sum of the n-1 smallest Kruskal-selected edges.
+- **minimum_volume_ellipsoid**: Checks X is SPD, all points satisfy `|Xa_i + Y| <= 1`, objective matches `-log det X`, and objective is at most the CVXPY reference optimum plus 1e-4 relative tolerance.
+- **ode_lotkavolterra**: Re-integrates with SciPy DOP853 at rtol=1e-10 and checks final-state match within 1e-7; rejects negative populations.
+- **ode_stiff_robertson**: Re-integrates with SciPy Radau at rtol=1e-11/atol=1e-9 and checks final-state match within 1e-7; rejects negative populations.
+- **pca**: Checks components are orthonormal, have correct shape, and the projected variance is at least the reference SVD top-k subspace value (tolerance 1e-6 relative).
+- **polynomial_mixed**: Computes reference roots via `np.roots`, then greedily matches submitted roots to reference roots within relative tolerance 1e-6.
+- **procrustes**: Checks G is orthogonal and `||GA - B||_F^2` matches the SVD-derived optimum within 1e-6 relative tolerance.
+- **psd_cone_projection**: Checks the result is symmetric PSD and matches the eigenvalue-clipping reference within tolerance 1e-7.
+- **qr_factorization**: Checks Q has orthonormal columns, R is upper triangular, and `QR = A`. Tolerance 1e-7.
+- **randomized_svd**: Checks shapes, finiteness, non-negative singular values, orthonormal U/V, singular values near the exact top-k values, and reconstruction error near the optimal rank-k residual.
+- **shortest_path_dijkstra**: Reconstructs the CSR graph and compares all-pairs distances to `scipy.sparse.csgraph.shortest_path` with method "D" (directed), treating None as infinity. Tolerance 1e-8.
+- **spectral_clustering**: Verifies label count matches n_clusters, all clusters are used, and Adjusted Rand Index against a reference SpectralClustering run is at least 0.80.
+- **tsp**: Verifies the tour is a valid permutation starting/ending at node 0 and uses CP-SAT to prove that no strictly lower-cost tour exists.
+- **vertex_cover**: Accepts the described list format, verifies every edge is covered, and uses CP-SAT to prove that no strictly smaller cover exists.

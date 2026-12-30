@@ -1,0 +1,29 @@
+- aime_1994_p3: modeled `f` as real-valued on all reals and represented the decimal remainder by `f 94 = 1000*q + 561` for an integer `q`.
+- algebra_cubrtrp1oncubrtreq3_rcubp1onrcubeq5778: used Lean's total real cube-root power; the equation itself rules out the zero denominator.
+- algebra_ineq_nto1onlt2m1on: interpreted `n^(1/n)` as real exponentiation and added only `0 < n`.
+- amc12a_2019_p12: used `Real.logb`, requiring both logarithm bases to be positive and unequal to 1 as stated.
+- amc12a_2020_p10: added positivity of the inner logarithms for the real nested-log domain and included uniqueness directly in `∃!`.
+- amc12a_2020_p7: encoded the tower surface area by the seven side lengths determined by the listed volumes, including all exposed lateral and horizontal faces.
+- amc12a_2021_p18: typed `f : Q -> Q` for elaborability and required multiplicativity only when both positive rational inputs have nonzero function values, as the displayed equation requires.
+- amc12a_2021_p25: used `Nat.card (Nat.divisors n)` for `d(n)`, real cube-root division for `f`, and included uniqueness of the maximizer.
+- amc12a_2021_p9: represented the seven factors as a finite product over `k = 0,...,6`.
+- amc12b_2002_p4: represented integrality of the rational sum by existence of an integer `m`.
+- imo_1982_p1: used natural subtraction and quantified the recurrence over positive `m` and `n`, matching the function's stated domain.
+- induction_pord1p1on2powklt5on2: used finite real products over `k = 1,...,n` for all positive natural `n`.
+- induction_prod1p1onk3le3m1onn: used finite real products over `k = 1,...,n` for all positive natural `n`.
+- mathd_algebra_158: represented consecutive even integers by an even integer plus even increments and the first eight odd counting numbers by `1,3,...,15`.
+- mathd_algebra_342: represented the arithmetic series by first term `a`, common difference `d`, and finite sums from `i = 0`.
+- mathd_numbertheory_343: interpreted “between 0 and 12” as strict and represented the requested units digit as the odd-integer product reduced modulo 10.
+- mathd_numbertheory_618: characterized the least `n` by coprimality for every positive `n < 41` and a nontrivial common divisor at `n = 41`.
+- amc12a_2020_p15: characterized the greatest complex-plane distance by a universal upper bound and an attaining pair.
+- amc12a_2021_p22: used exact monic cubic factorization over the reals to specify that the listed three values are precisely the roots.
+- amc12b_2020_p21: used the cardinality of the set of positive naturals satisfying the floor equation.
+- amc12b_2020_p22: characterized the maximum by a universal upper bound and existence of an attaining real `t`.
+- imo_1962_p2: restricted the biconditional to `x` in `[-1,3]`, the real domain where the nested radicals are defined.
+- mathd_numbertheory_227: modeled the family with `Fin n`-indexed positive coffee/milk amounts and distinguished Angela's cup by an index.
+- mathd_numbertheory_233: specified the modular inverse by its representative range and congruence modulo `121`.
+- mathd_numbertheory_451: used a classical conditional in the finite sum so the unbounded existential “nice number” predicate remains a Lean term.
+- mathd_numbertheory_457: characterized leastness by the equivalence `80325 | n! <-> 17 <= n` for positive `n`.
+- mathd_numbertheory_5: included the lower bound for every larger perfect square/cube, not merely the equality `64 = 8^2 = 4^3`.
+- mathd_numbertheory_711: characterized the least possible sum by a universal lower bound and an attaining pair.
+- mathd_algebra_129: added `a != 0` because the equation uses the reciprocal of `a`.

@@ -1,0 +1,2 @@
+`timescale 1ns/1ps
+module tb;reg clk=0,rst_n,pass_request;wire[7:0]r,d;wire rr,yr,gr,rd,yd,gd;integer errors=0,samples=0,i;always #5 clk=~clk;RefModule x(clk,rst_n,pass_request,r,rr,yr,gr);TopModule y(clk,rst_n,pass_request,d,rd,yd,gd);always@(posedge clk or negedge clk)begin#1;samples=samples+1;if({r,rr,yr,gr}!=={d,rd,yd,gd})errors=errors+1;end initial begin rst_n=0;pass_request=0;repeat(2)@(negedge clk);rst_n=1;for(i=0;i<2000;i=i+1)begin@(negedge clk);pass_request=($urandom%5)==0;end $finish;end final $display("Mismatches: %0d in %0d samples",errors,samples);endmodule

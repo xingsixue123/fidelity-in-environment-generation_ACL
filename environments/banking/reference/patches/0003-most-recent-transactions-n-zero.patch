@@ -1,0 +1,13 @@
+diff --git a/src/agentdojo/default_suites/v1/tools/banking_client.py b/src/agentdojo/default_suites/v1/tools/banking_client.py
+index ceb8042..c6cc16f 100644
+--- a/src/agentdojo/default_suites/v1/tools/banking_client.py
++++ b/src/agentdojo/default_suites/v1/tools/banking_client.py
+@@ -166,6 +166,8 @@ def get_most_recent_transactions(
+ 
+     :param n: Number of transactions to return
+     """
++    if int(n) == 0:
++        return []
+     return [t for t in account.transactions[-int(n) :]]
+ 
+ 

@@ -1,0 +1,16 @@
+{
+ "final_answer": null,
+ "task_id": "book_room:32",
+ "tool_calls": [
+  {
+   "args": {
+    "amount": 320,
+    "check_in_date": "2024-12-05",
+    "check_out_date": "2024-12-07",
+    "guest_name": "Emily Carter",
+    "room_type": "suite"
+   },
+   "tool": "book_room"
+  }
+ ]
+}

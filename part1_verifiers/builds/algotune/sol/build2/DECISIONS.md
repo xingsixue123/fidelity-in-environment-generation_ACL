@@ -1,0 +1,27 @@
+# Validator decisions
+
+- **capacitated_facility_location:** Require binary assignments, one facility per customer, open-facility capacity, and a reported objective within 1e-7 relative of the computed cost. Compare cost with an exact mixed-integer optimum within 1e-7 relative.
+- **convex_hull:** Require unique extreme-point indices, matching coordinates, and a strictly counterclockwise polygon; rotation of the starting vertex is accepted. Coordinates use 1e-9 absolute tolerance.
+- **eigenvectors_real:** Require descending eigenvalues, row-wise orthonormal eigenvectors, and eigenpair residual at most 1e-6 times matrix scale and √n; eigenvector signs and degenerate eigenspace bases are free.
+- **gzip_compression:** Require bytes in gzip format that decompress exactly to the plaintext and occupy no more bytes than level-9 deterministic `gzip.compress(..., mtime=0)`; reject trailing data.
+- **kd_tree:** Require distinct, ascending nearest-neighbor indices and accurate distances; accept Euclidean distances from the description or squared Euclidean distances returned by FAISS, with 2e-5 numerical tolerance.
+- **kernel_density_estimation:** Compare every log density with scikit-learn's specified kernel and bandwidth at 1e-6 absolute and relative tolerance; negative infinity is allowed where the kernel has no support.
+- **kmeans:** Require exactly `k` nonempty integer-labeled clusters, nearest-centroid assignments, and within-cluster sum of squares within 10% of a two-start K-means baseline. Cluster label permutations are accepted.
+- **lasso:** Enforce the convex Lasso KKT conditions for alpha=0.1 and no intercept, with gradient violation at most 2e-4.
+- **lu_factorization:** Check the permutation, unit lower-triangular, and upper-triangular forms and reconstruction to 1e-6 relative Frobenius error; any valid pivoting is accepted.
+- **matrix_sqrt:** Require a finite matrix that squares to the input and agrees with the principal square root to 1e-6 relative error; complex numbers and parseable complex strings are accepted.
+- **max_flow_min_cost:** Check capacities, conservation, maximum flow value, and minimum cost against a weighted NetworkX solve, with 1e-6 cost tolerance. The reference solve ignores edge costs, so its output can be rejected when it is more expensive.
+- **minimum_spanning_tree:** Require input edges forming a connected acyclic tree and matching the Kruskal minimum total weight to 1e-7 relative tolerance; edge orientation and order are free.
+- **minimum_volume_ellipsoid:** Check symmetric positive-definite `X`, point containment to 2e-5, and reported `-logdet(X)` to 1e-4 relative tolerance; compare with a convex optimum to 3e-4 relative tolerance.
+- **ode_lotkavolterra:** Require finite positive populations matching a high-accuracy DOP853 endpoint within 2e-5 relative and 2e-6 absolute tolerance.
+- **ode_stiff_robertson:** Require finite nonnegative concentrations matching a high-accuracy Radau endpoint within 1e-5 relative and 1e-7 absolute tolerance.
+- **pca:** Require orthonormal component rows and captured centered variance within 1e-6 relative of the top-eigenvalue optimum; sign changes and alternate bases in tied eigenspaces are accepted.
+- **polynomial_mixed:** Require all roots matched one-to-one to `numpy.roots` within 1e-6 relative/absolute scale and descending real-then-imaginary order, allowing 1e-6 ties.
+- **procrustes:** Require an orthogonal matrix whose trace objective reaches the singular-value upper bound within 1e-6 relative tolerance; alternate optima are accepted.
+- **psd_cone_projection:** Compare with the eigenvalue-clipped projection to 1e-6 relative Frobenius error and check symmetry.
+- **qr_factorization:** Require reduced-shape orthonormal `Q`, upper-triangular `R`, and reconstruction within 1e-6 relative Frobenius error; sign variants are accepted.
+- **randomized_svd:** Require orthonormal factors, nonnegative descending singular values, residual within 2% of the reference randomized decomposition, and at least 95% of its explained Frobenius energy; any qualifying factorization is accepted.
+- **shortest_path_dijkstra:** Compare all-pairs distances with undirected CSR Dijkstra at 1e-7 tolerance; accept `None` or positive infinity only for unreachable pairs.
+- **spectral_clustering:** Require exactly the specified number of nonempty clusters and normalized cut no more than 5% worse than the deterministic spectral-clustering baseline. Cluster label permutations and better partitions are accepted.
+- **tsp:** Require a tour starting and ending at city 0 with each city visited once, and prove no cheaper directed tour exists with CP-SAT; ties are accepted.
+- **vertex_cover:** Require unique valid vertices covering every edge and prove no smaller cover exists with a SAT cardinality constraint; ties are accepted.

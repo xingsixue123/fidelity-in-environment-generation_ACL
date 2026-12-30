@@ -1,0 +1,16 @@
+- The submitted file is read as a snapshot, must be a regular file no larger than 1 MiB, and must compile.
+- Bytes through the START marker and from the END marker onward must exactly match `initial_program.py` in `TXN_SPEC`; any additional marker text inside the block is rejected.
+- The grader runs the submitted module's unchanged `get_random_costs()` once per run; sandbox startup, interpreter startup, module import, the call, and result serialization share a 600-second wall-clock budget with no grace.
+- Three fresh independent official runs produce the score; any crash, timeout, malformed result, or invalid schedule invalidates the whole submission.
+- Official total is the sum of three recomputed workload makespans; `total_makespan` is the largest official total and `score` is `1000000 / (1 + total_makespan)`.
+- The output also reports all three official totals, their mean and best, per-workload costs, and elapsed seconds for each run.
+- A fourth fresh run uses independently shuffled transactions renamed `txn0` through `txn99` and a random bijection of the distinct key labels within each workload.
+- The relabeled run is invalid if its recomputed total is strictly greater than 1.10 times the worst official total; its workload costs, total, seconds, and ratio are reported.
+- Each schedule must be an iterable of exactly 100 integer indices forming a permutation of `0..99`; Python and numpy integer scalars are accepted, while booleans, negative indices, floats, and transaction names are rejected.
+- The candidate's returned makespan and all in-process simulator costs are ignored; the grader recomputes costs with the original simulator and fresh workload objects outside the candidate process.
+- Python's and numpy's random generators receive fresh operating-system entropy in each candidate run; no fixed seed is used.
+- Each run is sequential, pinned to one allowed logical CPU, limited to 4 GiB virtual address space per process, and receives no extra CPU allocation for its threads or child processes; the grading container enforces aggregate memory.
+- On x86-64 and AArch64, a seccomp rule prevents submitted code and its descendants from widening CPU affinity; the grading container keeps the sibling hyperthread idle.
+- When `bwrap` is available, the candidate runs in a fresh read-only filesystem and offline PID/network namespace with a private temporary directory; the grading environment supplies the offline container and memory enforcement otherwise.
+- Run output is capped at 1 MiB, core dumps are disabled, and file descriptors and process count are bounded to keep untrusted submissions from disrupting grading.
+- Invalid submissions print one JSON line with null `total_makespan` and `score` and exit zero; evaluator failures exit nonzero and write diagnostics only to stderr.

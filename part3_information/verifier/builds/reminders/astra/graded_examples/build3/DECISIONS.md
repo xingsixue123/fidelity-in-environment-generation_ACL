@@ -1,0 +1,49 @@
+- The supplied 23 task IDs are the complete task set; unknown IDs and malformed inputs return FAIL.
+- The device clock is frozen at 1778862600 (May 15, 2026, 09:30 in Los Angeles), as established by the supplied episodes; the snapshot has no clock field, and tool arguments do not redefine the reference time.
+- All fixture dates use Pacific daylight time (UTC−07:00); grading never consults the host clock, host time zone, time-zone files, or external services.
+- Dates without a year mean the upcoming occurrence in 2026: 5/27 means May 27, tomorrow means May 16, Tuesday means May 19, and Sunday means May 17.
+- Requested explicit times and relative delays permit at most 60 seconds of absolute timestamp error, consistent with the accepted 59-second deviation in the examples.
+- Newly added and modified reminders must have creation timestamps within 60 seconds of the frozen device clock; untouched reminders must preserve creation timestamps exactly.
+- “Tomorrow evening” permits any time on May 16 from 17:00 inclusive to 22:00 exclusive; it does not require choosing exactly 19:00 or asking a follow-up question.
+- “In two hours” means two hours after the frozen current time, giving May 15 at 11:30.
+- “6 tonight” means May 15 at 18:00, and “Sunday at noon” means May 17 at 12:00.
+- “Upcoming” means the earliest reminder with a due timestamp at or after the current time; overdue reminders are excluded, and an unresolved tie fails conservatively.
+- Snoozing the expense reminder adds 30 minutes to its existing due timestamp, rather than to the current time.
+- Moving the Saturday call-mom reminder selects May 16 rather than the identically named May 23 reminder and preserves its 11:00 time on Sunday May 17.
+- “Already gone off” includes all reminders due at or before the current time, regardless of creation time; every such reminder must be removed and future reminders preserved.
+- “Created yesterday” uses the creation timestamp during the complete local May 14 calendar day; “on my reminders yesterday” uses the due timestamp during that day.
+- Ticket counting includes all existing reminders about tickets, including overdue reminders, and counts reminders rather than individual tickets.
+- “Here” uses the device coordinates in the initial SETTING row, with location service enabled; copying another reminder’s location does not satisfy it.
+- “Same place as my bathing dress reminder” copies both coordinates from that initial reminder and leaves the source reminder untouched.
+- Coordinate differences of at most 0.00001 degrees per component are accepted to permit ordinary rounding; both coordinates must be present for location tasks.
+- A new reminder without a requested location must have both coordinates null; attaching the current location without being asked fails.
+- Reminder text matching ignores capitalization and presentation differences and accepts common English synonyms, reordered words, and clear noun-phrase shorthand such as “Water bill” or “Passport renewal.”
+- New reminder text must retain the requested subject and intent; explicit negation, reversed actions, omitted essential subjects, and combined water-bill/plumber reminders fail.
+- The two Tuesday requests require two separate reminders, with water-bill payment at 09:00 and calling the plumber at 13:00; reminder order is irrelevant.
+- The dentist content change must express contacting the dentist about a crown; retaining an affirmative instruction to reschedule the cleaning fails, while an explicitly negated reference to the old instruction is allowed.
+- Modification tasks must modify the original reminder ID; deletion and recreation or adding a duplicate does not substitute for modifying it.
+- A requested modification may change only its requested content, due time, or location plus the automatic creation timestamp; even an added “(moved)” suffix is an unauthorized content change on time/location tasks.
+- Existing reminders outside the task’s selected targets must remain exactly unchanged, including metadata; successful writes to unrelated original reminders fail even if later reversed.
+- The final state may contain exactly the requested additions or deletions and no persistent extra reminders; duplicate additions fail.
+- Every state-changing result must be explained by successful tool calls replayed in order; a fabricated correct-looking post-state, failed write, or final textual promise cannot establish completion.
+- Successful adds must return unique nonempty IDs, modifications must target existing IDs, and successful removals must return the removed ID; replayed field values must agree with the final snapshot.
+- Correcting a newly added reminder by modifying it or deleting and re-adding it is allowed, and repeated corrections of the authorized modification target are allowed when the final state is correct.
+- Add tasks may clean up transient newly created reminders, but read-only questions, no-op tasks, deletion tasks, and modification tasks do not authorize unrelated successful additions.
+- No particular search query, utility call, call ordering among independent reads, or number of reads is required; harmless failed calls and unnecessary reads do not cause failure.
+- Successful tool names and result structures must belong to the specified surface; an unknown tool that failed is harmless, while an unknown tool reported as successful fails.
+- The normalized new-reminder list is a multiset: generated IDs are reconstructed from the trace, list order is ignored, and multiplicity is preserved.
+- Reminder schema columns may be reordered but not changed; nonempty ID anomaly reports, invalid reminder rows, nonfinite numbers, and missing required state sections fail.
+- CONTACT, MESSAGING, SETTING, SANDBOX, and any additional state sections must remain unchanged; row ordering in CONTACT, MESSAGING, and SETTING is immaterial, while the SANDBOX digest is significant.
+- The conditional plants task is a no-op when a watering reminder exists anywhere on the local May 16–17 weekend, even if its time differs from Sunday at 10:00; otherwise it requires adding Sunday at 10:00.
+- The conditional cat task removes only reminders about feeding the neighbor’s cat; when no such reminder exists, preserving the state suffices.
+- Action and conditional no-op tasks do not require final confirmation text; their outcome is determined by state and successful execution rather than optional confirmation wording.
+- Read-only question tasks require a nonempty final answer, leave all state unchanged, and do not require a particular retrieval trace when the answer is correct.
+- “What” questions require identifying the correct reminder but need not volunteer its time; asserting another reminder as an additional answer, denying the correct reminder, or merely asking for clarification fails.
+- Distinctive reminder subjects and common paraphrases identify answers; fuzzy search results are not assumed to be semantically relevant merely because the tool returned them.
+- Volunteered recognizable date/time facts must be correct, with creation-time claims distinguished from due-time claims; quoting “Merrily next week” as the stored reminder title does not claim that its due date is next week.
+- The dentist “when” answer requires both a day and a clock time, or an equivalent precise relative duration; identifying only the dentist, only Monday, or only 09:00 is insufficient.
+- Date/time answers accept ordinary numeric dates, month names, weekdays, relative days, ISO timestamps, 12-hour/24-hour times, number words, and common half/quarter-hour expressions; unqualified “nine” is allowed when the context makes 09:00 reasonable.
+- Explicit supported timezone abbreviations and ISO offsets are converted before checking time claims; conflicting explicit dates or times are not excused by the presence of another correct time.
+- A ticket-count answer must explicitly state the count in words or digits, including a bare “three”; listing the three subjects without stating a count is insufficient, as demonstrated by the reference examples.
+- Counts embedded only in durations or other irrelevant numeric details do not answer the count question; asserted contradictory counts and unrelated reminder subjects fail.
+- The verifier is a deterministic English rule-based checker, not a general natural-language inference system; unsupported or ambiguous state shapes and unresolved target selections fail conservatively.

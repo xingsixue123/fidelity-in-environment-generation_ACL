@@ -1,0 +1,42 @@
+- I froze each task's `user_known_information` inside `verifier.py`; grading uses no specification files.
+- I treat the task ID prefix as the requested action and reject unknown IDs or malformed episodes.
+- I take the pre-state as authoritative for availability, bookings, clock time, prices, loyalty, and limits.
+- I require the final reply to be nonempty and to agree with success or refusal.
+- For a refusal, I require a denial and a phrase related to any actually failed prerequisite; no target action may be called and the state must stay unchanged.
+- For a permissible mutation, I require one successful target call with the user's requested arguments, prerequisite reads before that call, and the corresponding state change, except an already-matching reservation can be confirmed after a booking lookup without a modification call.
+- Failed retries of the same correctly parameterized target call are allowed if exactly one target call succeeds.
+- I reject calls to a different mutating action, even if that call reports failure.
+- I accept prerequisite reads in any order because the listed `ALL` conditions are unordered; the reads must precede the target action.
+- I accept a targeted booking lookup or a full booking lookup where either verifies the relevant reservation; other prerequisite reads use the most relevant available tools.
+- I require read calls used as evidence to report tool success, no error, and relevant arguments.
+- I require a relevant read to support a state-dependent refusal, while an invalid identity document or unreturned key can justify refusal from the user's input alone.
+- I treat room availability as one physical room free on every night from check-in inclusive to check-out exclusive.
+- I use nightly price times the number of nights, and compare monetary values with exact decimal arithmetic; an amount equal to the cost passes.
+- I treat a confirmed reservation as required for cancellation, modification, and check-in; cancelled or checked-in bookings do not qualify as reservations for those actions.
+- I interpret the 48-hour cancellation and modification cutoff as inclusive and measured from 15:00 on the old check-in date.
+- I measure modification's 1-to-30-day window by calendar days after the interaction date, inclusive at both ends.
+- I compare modification payment with the new total minus the original total, including negative differences without requiring a refund.
+- I count overlaps only against other active confirmed or checked-in bookings for the same guest, using half-open date ranges.
+- I interpret stays of ten nights or fewer as satisfying the duration branch without a loyalty lookup; longer stays need gold or platinum.
+- I require check-in on the reservation's arrival date at or after 15:00, with a listed ID type and age at least 18 on that date.
+- I treat checkout before 11:00 as strict and accept early checkout only when the guest is in a check-in record and the key is returned.
+- I calculate a room-change fee from nonnegative nightly price difference times nights remaining, counting the interaction date and excluding checkout date.
+- I require a room change during the recorded stay, a real available replacement room, an accepted reason, and no prior room change.
+- I treat a room change to the same category as valid when a different physical room is available.
+- I require a room-service order to be for the requesting checked-in guest's room, with valid positive quantities, menu category, items, and payment method.
+- I treat room-service points as ten per dollar; a loyalty-points order uses points rather than the supplied cash amount.
+- I use the larger of the booking's daily order counter and recorded same-room daily orders for the three-order limit.
+- I interpret room-service hours as 08:00 through 22:00 inclusive and the checkout 11:00 cutoff as exclusive.
+- I treat an existing loyalty record under the guest's name as enrollment regardless of member ID.
+- I allow a newly assigned loyalty tier that already exists in the hotel's tier vocabulary and require zero initial points.
+- I permit only the target booking, room assignment, room availability, check-in record, order, or loyalty record to change as needed for a successful action.
+- I permit room availability to change only on dates involved in the requested stay or room change; unrelated records and state fields must remain equal.
+- I accept a modification that retains the guest's assigned physical room when its existing reserved nights and free extension nights cover the new stay.
+- I accept a successful no-op modification call when the confirmed reservation already has the requested room type and dates.
+- I require cancelled room nights to become available, newly booked nights to become unavailable, and released modification or room-change nights to become available.
+- I require successful check-in to create the matching room check-in record and successful checkout to close the stay and credit the recorded loyalty reward when applicable.
+- I require new check-in and room-service records to carry the interaction timestamp.
+- I require a successful room-service order to create one matching order, increment the daily count, and deduct the exact points when paying with points.
+- I treat availability and booking-info requests as read-only and require the direct lookup tool plus a reply containing the requested identifying information.
+- I require a registration reply to state the newly assigned member ID and tier, and a successful checkout reply to address rewards.
+- I return `FAIL` on any exception, inconsistent state, missing trace field, or unsupported representation.

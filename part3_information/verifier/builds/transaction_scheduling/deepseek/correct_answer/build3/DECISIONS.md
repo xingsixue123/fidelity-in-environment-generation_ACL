@@ -1,0 +1,42 @@
+# Grader interpretation decisions
+
+- Scored inputs: exactly the three published workloads `WORKLOAD_1`, `WORKLOAD_2`, `WORKLOAD_3`, in that order.
+- A submission must exist and resolve to a regular UTF-8 file of at most 20 MiB.
+- The file must contain exactly one `# EVOLVE-BLOCK-START` marker line and exactly one `# EVOLVE-BLOCK-END` marker line, with START before END; missing or duplicate markers are invalid.
+- Only the text between those markers is used: it is spliced into the pristine `initial_program.py` prefix and suffix from `TXN_SPEC`.
+- Everything a candidate writes outside the block is ignored, not executed, so `get_random_costs`, outer imports and other outer code cannot influence the score.
+- The spliced program must compile; otherwise the submission is invalid.
+- CRLF line endings and a leading UTF-8 BOM in the submission are accepted.
+- Only a `get_best_schedule` (and any helpers) inside the block takes effect; any `get_random_costs` or other outer definition from the submission is ignored in favour of the pristine scaffold.
+- The grader calls the pristine `get_random_costs()` exactly once per submission, in a separate child process; it passes `num_seqs=10`, which the candidate may ignore.
+- The child has a 600-second wall-clock limit; exceeding it invalidates the submission even if a result was already written.
+- Child resource limits: 6 GiB address space, 20000 s CPU hard limit, 256 MiB file size, 256 open files, 256 processes, no core dumps, and `oom_score_adj=1000`.
+- Candidate stdout and stderr are discarded; the result is passed back through a private JSON file in an isolated temporary directory.
+- If the grader runs as root, it preflights a `nobody`-owned child and drops to that uid/gid only when the preflight succeeds; otherwise it keeps the root uid but drops all capabilities.
+- When the grader is not root, the child has the grader user's normal filesystem/signal permissions; the grader does not rely on an external OS sandbox beyond process isolation and resource limits.
+- Network access is whatever the grading environment provides; the grader does not add network access and does not install an explicit socket filter.
+- The grader process is made non-dumpable and a child subreaper, so the child cannot reach the grader's stdout via `/proc` and orphaned descendants are killed.
+- The harness writes the result through a freshly created `mkstemp` inode and the parent reads it with `O_NOFOLLOW`, so a submitted symlink/hardlink cannot redirect the grader's write/read to an unrelated file.
+- The child runs with Python's `-s` flag and `PYTHONSAFEPATH=1`, a private cwd removed from `sys.path`, a minimal environment, and normally pristine copies of `txn_simulator.py`/`workloads.py`; the real spec directory is only a copy-failure fallback.
+- The spec directory is never modified: bytecode writing is disabled and the files are only read.
+- `get_random_costs()` must return a 2-item tuple/list `(total_makespan, schedules)`.
+- `total_makespan` must be a finite, non-negative number (strings and booleans excluded); its value is not trusted for scoring.
+- `schedules` must contain exactly three schedules, one per published workload, in the published workload order.
+- Each schedule must be a list of exactly `n` transaction indices, a permutation of `0..n-1`, where `n = Workload.num_txns` for the corresponding workload.
+- Indices must be Python ints or integer-like objects such as numpy integers; floats, strings, booleans, duplicates, missing indices and out-of-range indices are invalid.
+- `total_makespan` is recomputed by the grader as the sum of `Workload.get_opt_seq_cost(schedule_i)` over the three returned schedules.
+- The score is exactly `1_000_000 / (1 + total_makespan)` using that recomputed total.
+- A candidate's reported total is never used as the score, so a fake low total cannot improve the result.
+- The makespan returned by `get_best_schedule` itself is not trusted either; only the schedule is used and the pristine cost model recomputes it.
+- Parent-side validation and scoring use separately loaded pristine `txn_simulator`/`workloads` modules, so child-side monkeypatching cannot change the cost model.
+- If the cost model raises or returns a non-finite or negative makespan for a returned schedule, the submission is invalid.
+- Any exception during import or in `get_random_costs()` invalidates the submission; the reason records the exception type and message.
+- A missing/unparseable result, a process killed by a signal, or a timeout is invalid with `total_makespan` and `score` set to null.
+- The result JSON is capped at 2 MiB and printed reasons are capped at about 400 characters.
+- Valid and invalid submissions both exit 0 and print exactly one compact JSON object with `valid`, `total_makespan`, `score`, `reason`; evaluator setup failures exit non-zero.
+- `total_makespan` is printed as an integer when the recomputed sum is integral, otherwise as a float.
+- Randomness is not seeded and the program is not rerun; one run is scored, matching the published "runs get_random_costs() under a 600-second limit".
+- The 600-second and 6-GiB defaults can be overridden only by the environment variables `TXN_GRADER_TIMEOUT` and `TXN_GRADER_MEM_MB` for local testing; grading should leave them unset.
+- No hidden workloads are added; overfitting or hardcoding schedules for the three public workloads is not separately detected and is accepted as a schedule source.
+- The grader does not verify the candidate's internal optimizer or self-reported makespans; only the final schedules are validated and scored.
+- A candidate can write the result file itself instead of returning through `get_random_costs`; every such result is still fully validated and scored by the parent, so this cannot inflate a score.

@@ -1,0 +1,9 @@
+- Only byte-for-byte unchanged code outside the two evolve-block markers is accepted, with exactly one start and end marker.
+- The evaluator calls the candidate's `get_random_costs()` once, as published, with a 600-second wall-clock limit.
+- Schedules are copied from the candidate process, required to be three length-100 integer permutations, then scored by the original `txn_simulator.Workload.get_opt_seq_cost`; the candidate's returned total is ignored.
+- Score is recomputed exactly as `1000000 / (1 + summed makespan)` and is a float.
+- Untrusted execution runs in Bubblewrap with new user/PID/IPC/network/UTS namespaces, a read-only filesystem view, no network, and 4 GiB address-space, 595-second CPU, 1 MiB file-size, and modest descriptor/process limits.
+- The published non-evolve code is re-executed in the sandbox, so outside-block tampering cannot substitute for `get_random_costs()`.
+- A Python audit hook additionally blocks file writes, subprocess/fork/exec/spawn operations, and dangerous imports.
+- Invalid loading, sandbox violations, timeouts, malformed returns, non-permutation schedules, or outside-block edits return `valid: false` and null makespan/score; evaluator-usage/spec errors also print JSON and exit 0.
+- Only standard-library integer or NumPy integer schedule values are accepted; bools and arbitrary sequence types are rejected.

@@ -1,0 +1,54 @@
+# Formalization decisions
+
+- P02: The series starts at k = 2 because log 1 = 0, so it is written with the index shifted to k + 2. p is real, so `^ p` is `Real.rpow`. "Diverges" is stated as `¬ Summable`. For terms that are eventually positive, this is equivalent to the partial sums tending to +∞.
+- P03, P60: "Normal Sylow p-subgroup for some prime p dividing |G|" requires `p ∣ |G|`. Otherwise the trivial Sylow subgroup for a prime not dividing |G| would make the statement trivial.
+- P04, P41: Z[i] is `GaussianInt` and 1+i is `⟨1, 1⟩`. "Field of order N" is `IsField (quotient) ∧ Nat.card (quotient) = N`. `Nat.card` is 0 for infinite types, so the cardinality clause also forces the quotient to be finite. In P41 q is a natural-number prime, because the claim is false for negative primes such as -5 ≡ 3 (mod 4).
+- P05, P12: a is an integer, read in `ZMod p`. "Primitive root mod p" is `IsPrimitiveRoot (a : ZMod p) (p - 1)`, and "order" is `orderOf` in `ZMod p`. If a ≡ 0, the order is 0, so both sides are false, which is consistent.
+- P06: Continuity of p is not assumed. The text only says "open map", and the result does not need continuity, so the statement is slightly stronger than Munkres's "map" (which means a continuous map). The restriction q : A → p(A) is written as an explicit map into the subtype `p '' A`.
+- P07: "Nonabelian" is `∃ a b, a * b ≠ b * a`. The conclusion is a multiplicative isomorphism with `Equiv.Perm (Fin 3)`.
+- P08: f : [a,b] → ℝ is a function ℝ → ℝ restricted to `Set.Icc a b` (`UniformContinuousOn`). μ : (0,∞) → (0,∞) is a total function ℝ → ℝ with the following conditions on `Ioi 0`: continuous, strictly increasing, maps into `Ioi 0`, and tends to 0 as s → 0⁺. The modulus inequality is required only for s ≠ t, because μ(0) is undefined in the text and the inequality is trivial when s = t.
+- P09: Derivatives are expressed with `HasDerivAt`. The limit is taken along the punctured neighbourhood `𝓝[≠] x`.
+- P10: Herstein works with finite groups, so `[Finite G]` and a prime p are assumed. The conclusion is that every Sylow p-subgroup equals P.
+- P11: Sylow subgroups exist in a finite group, so "has a normal Sylow 5-subgroup" is stated as an existence claim.
+- P13: f : ℝ → ℝ is differentiable at every x > 0, and `deriv f → 0` along `atTop`.
+- P15: "p has degree m" is `p.degree = m`. This excludes p = 0, for which the equivalence fails. "m distinct roots" is `p.roots.toFinset.card = m`. "No common roots" is ¬(p(z) = 0 ∧ p'(z) = 0) for every z.
+- P16: "Infinite order" is `¬ IsOfFinOrder x`. "The x^n are all distinct" is injectivity of n ↦ x^n on ℤ.
+- P17: "Bounded on E" is `∃ M, ∀ x ∈ E, |f x| ≤ M`.
+- P18: The rotation subgroup is `Subgroup.closure (Set.range DihedralGroup.r)`, which equals {r i}. "Maximal subgroup" is `IsCoatom`. The statement covers every n, including the degenerate Mathlib cases n = 0, 1, 2, for which the claim still holds, not just D&F's n ≥ 3.
+- P19: "Continuous third derivative" is `ContDiff ℝ 3 f`. The derivatives are iterated `deriv`.
+- P20: Sequences take values in a metric space (Pugh's setting). "The limit is unaffected" means that if p_n → L then p_{f(k)} → L.
+- P21: "Finite number of proper subspaces" is a family indexed by a finite type, each different from ⊤. This includes the empty family, for which the claim holds trivially.
+- P22: Mathlib's `NormalSpace` is used without T1. Munkres's "normal" also includes T1, but the separation-of-closures result does not need it, so the statement is slightly stronger. "Neighbourhood of a set" means an open set containing it.
+- P23: Λ is Mathlib's `ArithmeticFunction.vonMangoldt`, which is log p when n = p^k with k ≥ 1 and 0 otherwise, exactly the text's definition. The sum is over d ∣ n. The text's "A ∣ n" is a typo for d. The statement holds for every n : ℕ, including the junk case n = 0, where both sides are 0.
+- P24: F[x]/(q) is the quotient by `Ideal.span {q}`. "Exactly p^n elements" is `Nat.card = p^n`, with n = `natDegree q`.
+- P25: "Has a countable dense subset" is stated as an explicit existence hypothesis. The collection is a set of pairwise disjoint open sets.
+- P26: A Mathlib `Subring` always contains 1, which matches "contains the identity". The conclusion is `IsDomain`.
+- P27: Characteristic p ≠ 0 is `CharP F p` with p ≠ 0. n is a positive natural number.
+- P28: L(V) means linear endomorphisms over an arbitrary field. Invariance means v ∈ null(T − λI) ⇒ S v ∈ null(T − λI) for every λ.
+- P29: Connectedness of Ω is added as a hypothesis. Without it the claim is false: take φ = id on one component and a constant on another. The hint's argument, Cauchy estimates near z₀ and then the identity theorem, needs a region. "Linear" is read as φ(z) = a z + b on Ω. Given φ(z₀) = z₀ and φ'(z₀) = 1, this is equivalent to φ = id.
+- P30: The polynomials are taken over ℂ. Coprimality over ℚ, ℝ and ℂ coincide because the gcd does not change under field extension. Coprimality is `IsCoprime`. P_n is given by a defining hypothesis, since auxiliary definitions are not allowed.
+- P32: The ring is commutative (Artin's convention). The residue is `Ideal.Quotient.mk (I * J) x`.
+- P33: The group ring RG is `MonoidAlgebra R G` with R a commutative ring, as in D&F §7.2. N = Σ_g g is written as Σ_g `MonoidAlgebra.of R G g`. "Center" is `Subring.center`.
+- P35: |z| is written as the norm ‖z‖.
+- P36: The collection {A_α} is an indexed family. "Connected" is Mathlib's `IsConnected` (nonempty and preconnected).
+- P37: X and Y are connected spaces. "Proper subset" is `≠ univ`. The set (X×Y) − (A×B) is the complement of `A ×ˢ B`.
+- P38: "g ↦ g⁻¹ is a homomorphism" is stated as the existence of a monoid homomorphism G →* G that agrees with inversion.
+- P39: Mathlib's `Topology.IsQuotientMap` is used. Fibres are `IsConnected`, which is equivalent to Munkres's notion here because a quotient map is surjective, so every fibre is nonempty.
+- P40: Munkres's "regular" includes T1, so `T3Space` is used. Without T1, an indiscrete space would be a counterexample. "Pair of points" means distinct points.
+- P42: n is an integer. (n, pq) = 1 is `Int.gcd n (p*q) = 1`. The congruence is taken mod pq in ℤ.
+- P44: `[Nontrivial G]` is added because the trivial group has no proper subgroups but order 1, which is not prime. "No proper subgroups" means every subgroup is ⊥ or ⊤ (Herstein's sense). The conclusion is cyclic with prime `Nat.card`, which also forces G to be finite.
+- P45: n is a natural number greater than 1, so n(n−1) uses no truncation.
+- P46: H is an `AddSubgroup ℚ`. The conclusion is H = ⊥ or H = ⊤.
+- P47: "Every vector is an eigenvector" is ∀ v, ∃ c, T v = c v. This is equivalent to the eigenvector condition for v ≠ 0, and trivial for v = 0. The conclusion is T = c • id.
+- P48: sin x / x is not Lebesgue integrable on (0,∞), so the Bochner integral would be 0. The improper integral is therefore stated as the limit of ∫₀^R as R → ∞.
+- P49: The product of the two centers is `Subgroup.prod`.
+- P50: σ² = id is stated pointwise as σ(σ g) = g.
+- P51: Indexing starts at 0. The n = 0 term is √a₀/0 = 0 in Lean, which does not affect convergence.
+- P52: Rudin's "segments" are open intervals. Endpoints are allowed to be ±∞ (EReal endpoints with a < b, so the intervals are nonempty). With only bounded segments the claim is false, for example for U = ℝ or U = (0,∞), and those unbounded open sets are clearly intended.
+- P53: Preconnectedness of Ω is added. On a disconnected open set, f could equal different real constants on different components, so Im f would be constant but f would not. "Im f constant" is ∃ c : ℝ with Im f(z) = c on Ω.
+- P54: "Limit point of E" is `AccPt x (𝓟 E)`: every punctured neighbourhood of x meets E. x ranges over all of X.
+- P55: The indices run over `Finset.Icc 1 n`, with a, b : ℕ → ℝ.
+- P56: "Infinitely differentiable" is `ContDiff ℝ (⊤ : ℕ∞) f`, i.e. C^∞ and not analytic. f^{(n)} is `iteratedDeriv n f`, with n > 0.
+- P57: "Finite index n" is `H.index = n` with n > 0, since Mathlib uses index 0 for infinite index. The conclusion also requires `0 < K.index`. Otherwise an infinite-index K (index 0 ≤ n!), such as ⊥ in an infinite G, would satisfy it trivially.
+- P58: The product is `∀ α, X α` with the product topology over an arbitrary index type.
+- P59: "Irreducible in F₂" means irreducible in `Polynomial (ZMod 2)`.

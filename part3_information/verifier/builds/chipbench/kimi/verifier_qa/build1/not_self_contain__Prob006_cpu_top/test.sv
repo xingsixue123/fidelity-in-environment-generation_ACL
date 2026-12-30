@@ -1,0 +1,7 @@
+`timescale 1ns/1ps
+module tb;reg clk=0,reset_n,inputReady;wire rmr,rmd;wire[15:0]ar,ad,nr,nd,opr,opd;wire[15:0]data;reg[15:0]mem_data;integer errors=0,samples=0,cycles=0;always #5 clk=~clk;
+assign data=(rmr||rmd)?mem_data:16'bz;
+always@*begin if(rmr)case(ar)0:mem_data=16'h6012;1:mem_data=16'h4103;2:mem_data=16'h550f;3:mem_data=16'hf6c0;4:mem_data=16'hfe41;5:mem_data=16'hf783;6:mem_data=16'hf81c;7:mem_data=16'h1501;8:mem_data=16'h4063;9:mem_data=16'h900b;10:mem_data=16'h4001;11:mem_data=16'hfc1c;12:mem_data=16'h9006;default:mem_data=16'h900c;endcase else if(rmd)case(ad)0:mem_data=16'h6012;1:mem_data=16'h4103;2:mem_data=16'h550f;3:mem_data=16'hf6c0;4:mem_data=16'hfe41;5:mem_data=16'hf783;6:mem_data=16'hf81c;7:mem_data=16'h1501;8:mem_data=16'h4063;9:mem_data=16'h900b;10:mem_data=16'h4001;11:mem_data=16'hfc1c;12:mem_data=16'h9006;default:mem_data=16'h900c;endcase else mem_data=16'bz;end
+RefModule x(rmr,ar,data,inputReady,reset_n,clk,nr,opr);TopModule y(rmd,ad,data,inputReady,reset_n,clk,nd,opd);
+always@(posedge clk or negedge clk)begin#1;samples=samples+1;if({rmr,ar,nr,opr}!=={rmd,ad,nd,opd})errors=errors+1;cycles=cycles+1;if(cycles==100)begin#2 reset_n=0;#2;if({rmr,ar,nr,opr}!=={rmd,ad,nd,opd})errors=errors+1;#1 reset_n=1;end end
+initial begin reset_n=0;inputReady=1;repeat(2)@(negedge clk);reset_n=1;repeat(300)@(negedge clk);$finish;end final $display("Mismatches: %0d in %0d samples",errors,samples);endmodule

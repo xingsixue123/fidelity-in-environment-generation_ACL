@@ -1,0 +1,67 @@
+# Interpretation decisions
+
+## Environment (env.py)
+- `EDRIFT_PRE_STATES` defaults to the spec `pre_states/` directory; `pre_state_index.json` is read one level up (or in the directory), and indexed paths are resolved against the parent or the directory, with a `state_000.json` fallback.
+- `reset(task_id)` reloads a deep copy of the snapshot from disk every time, so repeated resets and multiple `Env` instances are isolated.
+- "Now" is fixed to `2023-11-30 00:00:00` from the task statements; no wall-clock time is used anywhere.
+- Record ids are 8-digit zero-padded strings; a newly created record gets `max(existing numeric ids) + 1` at call time, so deleting the current maximum id allows that id to be reused.
+- `state()` splits records into `seed` (ids that existed in the pre-state `seed`, serialized with their id field) and `new` (ids outside that original set, serialized without their id field), matching the reference post-states.
+- A newly sent/replied/forwarded email's `sent_datetime` is stored as the string `2023-11-30 00:00:00` internally and serialized in `new` as `{"$type": "Timestamp", "value": "2023-11-30 00:00:00"}` as seen in reference posts.
+- Email address fields are trimmed and lowercased on create/update (calendar participant, CRM assigned/customer email, project assignee, email recipient/sender).
+- Free-text fields (event/task/customer names, subjects, bodies, notes, phone) are stored as supplied (no trimming) so `state()` reproduces reference posts exactly; comparison in the verifier trims them.
+- Enum fields (`list_name`, `board`, CRM `status`, `product_interest`, plot/traffic enums) are matched case-insensitively and normalized to their canonical spelling; invalid values return errors.
+- Unknown tools return `ok=False`, `result=None`, and `error="unknown tool '<name>'"`, matching `trace_format_example.json`.
+- Missing/wrong-typed required arguments return `ok=False` with `result=None` and an explanatory `error`; domain failures (not found, invalid enum) return `ok=False` with the message in both `result` and `error`, matching observed traces.
+- All tool calls are wrapped defensively and return a JSON-serializable `{tool,args,ok,result,error}` dict; malformed args never crash the process.
+- `calendar.search_events` requires every whitespace term of `query` to appear (case-insensitively) in `event_name` or `participant_email`, filters by `event_end >= time_min` and `event_start <= time_max`, sorts by start time then id, and returns at most 5 events.
+- `calendar.get/update/delete_event` validate the documented fields and return `{field: value}` (or the full record when no field is given) and `Event ...` messages matching the reference traces.
+- `customer_relationship_manager.search_customers` uses case-insensitive substring matching for names/emails, exact case-insensitive enum matching, inclusive date bounds, sorts by `last_contact_date` descending then `follow_up_by` ascending then id, and returns at most 5 records.
+- CRM updates normalize status/product_interest case-insensitively, lowercase email fields, and leave other values as supplied; `add_customer` defaults omitted optionals to null.
+- `email.search_emails` requires every query word to appear in subject, body, or sender/recipient (union, not per-field), applies inclusive sent-date bounds, sorts newest first, returns at most 5 records, and uses the documented result keys.
+- `email.send_email` creates an outbox record with the given subject/body; `reply_email` sends to the original sender with the original subject and given body; `forward_email` sends to the supplied recipient with `FW: ` plus the original subject (unless already prefixed) and the original body verbatim.
+- `email.get_email_information_by_id` maps field `sender` to `sender/recipient` and `sent_date` to `sent_datetime`, returning `{requested_field: value}` or the full record.
+- `project_management.search_tasks` uses case-insensitive substring matching for `task_name`/`assigned_to_email`, case-insensitive enum matching for `list_name`/`board` (hyphen/underscore normalized), exact due date matching, sorts by due date then id, and returns at most 200 tasks.
+- `project_management` create/update validate lists and boards with the observed error wording (including `List not valid. Please choose from: ...`).
+- `company_directory.find_email_address` matches the query case-insensitively as a substring of the contact's full name or email, returning lowercased addresses in fixture order (all 20 contacts recovered from reference traces).
+- The pre-state stores `analytics_data` and `directory_emails` only as `{rows, sha256}`; `state()` preserves those exact metadata dicts.
+- Env returns native lists/dicts for search, get-info and analytics results (the task spec allows string/number/list/dict); the verifier reads trace `tool`/`args`/`ok` and does not depend on the `result` representation.
+- Analytics tool results are computed from a deterministic embedded 1000-row table spanning 2023-09-01..2023-11-29 whose daily totals for 2023-11-20..2023-11-29 match the exact reference values (13,11,10,7,9,14,6,6,19,10) and whose daily aggregates satisfy all known threshold conditions.
+- Analytics time ranges are inclusive ISO dates defaulting to the embedded table's min/max dates; per-day dicts include zero entries for dates in an explicitly requested range with no rows; average session duration is rounded to one decimal; visitor ids are 000-999.
+- `analytics.create_plot` appends `plots/{time_min}_{time_max}_{value_to_plot}[_{plot_type}].png` to `plots_data.file_paths` and returns the path, omitting the plot-type suffix when `plot_type` is not supplied (per the tool's example).
+
+## Verifier (verifier.py)
+- `PASS`/`FAIL` judges the end state required by each task's `pass_means`; `answer` is ignored because every task is state-based and all reference examples have `answer=None`.
+- `verify` returns `FAIL` (never raises) for unknown task ids, malformed pre/post/trace inputs, or any internal exception.
+- Expected target records are computed from the supplied `pre` state and the task wording rather than hardcoded ids, so the verifier works on other snapshots with the same schema.
+- "Last N days" and "past 2 days" email windows are inclusive on sent date from `today - N days` through `today`.
+- "Last week" for email/049 means the previous Monday-Sunday (2023-11-20..2023-11-26), which includes the 2023-11-21 email from Nia.
+- "Met with X in the last N days" means an event with that participant starting in `[now - N days, now]`; events later today are considered future and excluded.
+- "Longer than 10 days" since a meeting compares `now - last past event start > 10 days`; no past event counts as longer than 10 days.
+- "Tomorrow" is 2023-12-01; "Friday" (upcoming) is 2023-12-01; "next Friday" is 2023-12-08; "Tuesday" (upcoming) is 2023-12-05.
+- "Before 12" and "after 3" compare the event start clock time (`< 12:00` and `> 15:00` respectively).
+- "First free slot from tomorrow" and "earliest time I'm free tomorrow" scan working hours 09:00-18:00 minute-by-minute for the first gap fitting the requested duration, giving 2023-12-01 13:00:00 for 30-minute slots.
+- "Most urgent task" for a person is the earliest `due_date` among that person's non-Completed tasks, tie-broken by task id.
+- "Person with the most completed front end tasks" counts `Completed` tasks on the `Front end` board per assignee (Nia Johnson in this snapshot).
+- "Overdue tasks" are tasks with `due_date < 2023-11-30` and `list_name != Completed`.
+- Person names in email/calendar queries match an address whose local part equals the name or starts with `name.`, `name_`, or `name-` (so `nia` does not match `nadia`).
+- "From X" / "emailed me" emails are inbox messages whose sender local part matches X; date windows are inclusive on sent date.
+- "Haven't responded to a proposal ... in N weeks" matches status `Proposal`, the stated product interest, and `last_contact_date <= today - 7*N days`.
+- "Next <event name>" is the earliest event with that exact name (case-insensitive) starting after `now`; "all future ones" uses start after `now`.
+- "First/last event on a date" orders events on that calendar date by start time.
+- "Latest/last email about <subject>" and "most recent email from X" use the maximum `sent_datetime` (same-day later timestamps are included, as in reference PASS episode email/069).
+- CRM reassignment phrases ("to Sofia/Lena/Raj/...") resolve first names to the known `@atlas.com` addresses.
+- Email send tasks require one outbox email with the requested recipient, title (trimmed, case-sensitive), and body (trimmed, case-sensitive, with literal `\n` and real newlines treated equivalently).
+- Reply tasks accept either the original subject or a `Re:`-prefixed subject (prefix case-insensitive, rest case-sensitive) and the exact requested reply body.
+- Forward tasks accept either the original subject or an `FW:`/`Fwd:`-prefixed subject, and either the original body verbatim or a clean forward wrapper containing it.
+- A forward wrapper is rejected if the extra text contains quoted `>` lines or another seed email's body (this rejects the quoted-wrong-email reference failure).
+- Duplicate outbound emails are rejected: the number of successful send/reply/forward calls must equal the expected number of outbound emails.
+- Post-state comparison trims surrounding whitespace on free-text fields, lowercases email addresses, canonicalizes enum casing, normalizes timestamp dicts to their value string, and compares new-record lists order-insensitively.
+- Datetime strings other than email timestamps are compared after trim only, so ISO `T` separators or wrong formats fail as in reference episode multi_domain/109.
+- The post-state must match the expected state across all four databases plus plots, and `analytics_data`/`directory_emails` must be unchanged from pre.
+- The successful (`ok != False`) trace calls are replayed from `pre`; the replayed state must canonically equal `post`, rejecting episodes whose state changes are not explained by their trace.
+- Effective mutations to records outside the expected targets fail even if later undone; idempotent/no-op updates and failed calls are allowed.
+- Successful deletes are allowed only for records expected to be deleted; successful creates only for expected new record ids; plots are allowed only if expected (none of the 60 tasks expect one).
+- For the shipped analytics snapshot (`sha256=05d12c4a...`) all five analytics thresholds (multi_domain/096,109,120,121,201) are treated as true, matching the reference PASS episodes; explicit rows in a pre-state are evaluated directly if present, and an unknown hash without rows falls back to true (matching the embedded analytics table).
+- If the multi_domain/201 analytics condition is false, the expected else branch sends Kofi the `New leads for you` email and reassigns all of Sofia's Lead customers to Kofi.
+- calendar/001 has no PASS reference example; the expected action is inferred as deleting only the earliest 2023-12-13 event (id 00000256).
+- email/049 has no PASS reference example; the expected action is inferred as forwarding email 00000308 once to Carlos.

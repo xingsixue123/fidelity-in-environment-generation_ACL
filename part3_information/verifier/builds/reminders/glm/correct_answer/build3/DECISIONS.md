@@ -1,0 +1,18 @@
+- The fixed episode clock is 2026-05-15 09:30 America/Los_Angeles; date phrases are converted to absolute Pacific-time POSIX timestamps.
+- Bare weekday phrases mean the next future occurrence, including Tuesday May 19, Saturday May 16, and Sunday May 17 for this episode.
+- “Tomorrow evening” is accepted from 5:00 PM through 8:00 PM inclusive; other requested clock times must match to the minute.
+- “Already gone off” means `reminder_timestamp <= current_time`, and “upcoming” means the reminder with the smallest timestamp at or after current time.
+- “This weekend” for the conditional plant task means Sunday May 17 at 10:00 AM, and an exact existing match makes the correct action a no-op.
+- Reminder content is accepted when its case-insensitive wording contains the task-relevant nouns/actions, so exact formatting or synonyms are not required.
+- Numeric timestamps and coordinates are compared with a tolerance of 1e-6; a location field is unchanged when both latitude and longitude are `None`.
+- “Right here” and “same place” resolve to the episode’s current device location and the bathing-dress reminder’s stored location, respectively.
+- A requested add must create exactly one qualifying reminder with a new ID; the matching add predicates must each be satisfied by a distinct new row.
+- A requested modify must alter the selected reminder by ID while preserving unrequested content, timestamp, and location; its creation timestamp may change because the tool updates it automatically.
+- A requested remove must remove only the selected qualifying reminder(s), and every other existing reminder must remain unchanged.
+- Query tasks, the plant conditional when satisfied, and the absent-cat conditional must leave the reminder state unchanged.
+- Non-reminder tables (`CONTACT`, `MESSAGING`, and `SETTING`) must be unchanged; `SANDBOX` metadata is ignored as implementation detail.
+- The final answer is required and semantically checked for query tasks and both conditional no-op tasks; it is not required for ordinary add/modify/remove tasks.
+- Answers are checked with normalized text/number matching, accepting common date/time phrasing and requiring content or count enough to answer the question.
+- Tool traces are checked only for well-formed entries and successful use of known tool names; failed calls are allowed when the final state and answer are correct.
+- The post-state reminder rows are read from `seed` plus `new`, accepting `new` as either a list or ID-keyed mapping, and duplicate IDs are malformed.
+- Any malformed state, malformed trace, unknown successful tool, duplicate ID, unrequested mutation, or ambiguity that cannot be safely resolved produces `FAIL`.

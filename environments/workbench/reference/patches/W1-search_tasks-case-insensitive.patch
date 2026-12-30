@@ -1,0 +1,23 @@
+--- a/src/tools/project_management.py
++++ b/src/tools/project_management.py
+@@ -79,15 +79,15 @@
+         return "No search parameters provided."
+     tasks = get_state().project_tasks.copy()
+     if task_name:
+-        tasks = tasks[tasks["task_name"].str.contains(task_name, regex=False)]
++        tasks = tasks[tasks["task_name"].str.contains(task_name, case=False, regex=False)]
+     if assigned_to_email:
+-        tasks = tasks[tasks["assigned_to_email"].str.contains(assigned_to_email, regex=False)]
++        tasks = tasks[tasks["assigned_to_email"].str.contains(assigned_to_email, case=False, regex=False)]
+     if list_name:
+-        tasks = tasks[tasks["list_name"].str.contains(list_name, regex=False)]
++        tasks = tasks[tasks["list_name"].str.contains(list_name, case=False, regex=False)]
+     if due_date:
+-        tasks = tasks[tasks["due_date"].str.contains(due_date, regex=False)]
++        tasks = tasks[tasks["due_date"].str.contains(due_date, case=False, regex=False)]
+     if board:
+-        tasks = tasks[tasks["board"].str.contains(board, regex=False)]
++        tasks = tasks[tasks["board"].str.contains(board, case=False, regex=False)]
+     results = tasks.to_dict(orient="records")
+     return json.dumps(results[:SEARCH_TASKS_RESULT_LIMIT])
+ 

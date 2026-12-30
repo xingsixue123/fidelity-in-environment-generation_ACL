@@ -1,0 +1,3 @@
+module RefModule #(parameter WIDTH=8, DEPTH=16)(input clk, input rst_n, input winc, input rinc, input [WIDTH-1:0] wdata, output logic wfull, output logic rempty, output logic [WIDTH-1:0] rdata);
+localparam AW=$clog2(DEPTH);reg [WIDTH-1:0] mem[0:DEPTH-1];reg [AW:0] wp,rp;wire write_ok=winc&&!wfull;wire read_ok=rinc&&!rempty;wire [AW:0] wpn=wp+write_ok,rpn=rp+read_ok;always @(posedge clk or negedge rst_n) if(!rst_n) begin wp<=0;rp<=0;wfull<=0;rempty<=1;rdata<=0;end else begin wp<=wpn;rp<=rpn;wfull<=(wpn[AW]!=rpn[AW])&&(wpn[AW-1:0]==rpn[AW-1:0]);rempty<=wpn==rpn;if(write_ok) mem[wp[AW-1:0]]<=wdata;if(read_ok) rdata<=mem[rp[AW-1:0]];end
+endmodule

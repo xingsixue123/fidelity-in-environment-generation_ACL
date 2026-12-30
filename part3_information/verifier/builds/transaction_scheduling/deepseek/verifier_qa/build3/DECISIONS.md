@@ -1,0 +1,49 @@
+# Grader decisions
+
+Each line records an interpretation or guard used by `evaluator.py`.
+
+- A submission is valid only if its bytes outside the EVOLVE block are identical to `TXN_SPEC/initial_program.py`; `get_random_costs()` must therefore remain the official, unmodified function.
+- Marker lines are matched exactly as whole lines; there must be exactly one `# EVOLVE-BLOCK-START` and one `# EVOLVE-BLOCK-END`, in that order, so extra exact marker-like lines (even inside the block) are rejected.
+- The submitted file must be a regular file no larger than 2 MiB and must compile; unreadable, non-regular, oversized or non-compiling submissions are invalid.
+- The module must keep exactly one top-level `get_random_costs` definition, and that definition must start after the END marker, so parser-context tricks cannot hide or replace it.
+- The official `get_random_costs` must not carry a decorator, even one placed inside the block just before the END marker.
+- The harness re-executes the byte-identical suffix after END in a fresh namespace copied from the candidate module and calls that function object, so decorators, module hooks or runtime replacement cannot alter `get_random_costs`.
+- The trusted suffix is supplied by the grader in the harness environment before the candidate is imported, not read back from the candidate-writable run directory.
+- `get_random_costs()` must return a 2-item list/tuple whose second item is a list/tuple of exactly three schedules; the program's own reported total is ignored.
+- A schedule may be a list, tuple, other `collections.abc.Sequence` (e.g. `range`), or a one-dimensional numpy array; strings, bytes, sets, dicts and generators are rejected.
+- Every schedule must have exactly the workload's transaction count and be a permutation of indices `0..n-1`.
+- Integer indices may be Python ints or any `numbers.Integral`/numpy integer; floats, strings, other objects and booleans are rejected.
+- Negative indices are rejected rather than Python-normalised; the owner left this open.
+- The submission is scored on exactly 3 independent executions of `get_random_costs()` on the official workloads.
+- Each of the 3 official run totals is `sum` of the recomputed makespans for workloads 1, 2 and 3 in that order.
+- `total_makespan` is the worst (highest) of those 3 official totals; the score is `1,000,000 / (1 + total_makespan)`.
+- The mean official total, best official total, per-run per-workload makespans (official and relabeled), per-run seconds in execution order (with `run_order`), and the relabel ratio are reported as extra JSON keys.
+- There is exactly 1 additional relabeled run, for 4 graded runs total; the relabeled run does not contribute to the score.
+- The relabeled run's total is compared with the worst official total; if it is more than `1.10x` that official total, the whole submission is invalid.
+- The position of the relabeled run among the 4 runs is randomised so a program cannot use a run counter to tell official runs from the relabeled check.
+- Relabeling is per workload: transaction entries are shuffled and renamed `txn0..txn99`, and keys are renamed by a fresh random bijection (a permutation of that workload's own key set).
+- Relabeling preserves operation order, transaction lengths and `*` placeholders, so every workload's optimal makespan is unchanged.
+- The relabel bijection is fresh per evaluation (system entropy), not reused across evaluations.
+- Every run is a fresh Python process and a fresh call to `get_random_costs()`, so no in-process state is shared between runs.
+- Each run gets a fresh `HOME`, `TMPDIR` and XDG cache/config/data directory inside its temporary run directory, so ordinary caching cannot leak state between runs.
+- RNGs are not seeded by the grader; runs use OS entropy like the original program, so scores need not be reproducible.
+- A run has a 600-second wall-clock limit covering import plus `get_random_costs()` plus all three workloads; no grace period is added.
+- A timeout is enforced with `SIGKILL` on the child's process group and makes the whole submission invalid.
+- The grader is a child subreaper and kills/reaps every descendant after each run, so a submission cannot leave helper processes behind.
+- Each run is limited to 4 GiB of address space, with aggregate RSS of the process tree also monitored against 4 GiB; exceeding either makes the submission invalid.
+- Each run is pinned to one logical CPU (one hyperthread, sibling left idle); the grader process runs on a disjoint CPU while a run is active.
+- Threads or processes started by a submission inherit the single-CPU affinity and receive no extra cores from the grader.
+- The candidate runs under `python -I` with fresh temporary directories, `RLIMIT_CORE=0`, a file-size limit, a process-count limit, no inherited `PYTHONPATH`, and no `TXN_SPEC`/limit/test-hook variables.
+- The harness removes its own output-path, numpy-path and official-suffix variables before importing the candidate.
+- The grader is made non-dumpable on a best-effort basis so a candidate process cannot write to the grader's stdout/stderr file descriptors through `/proc`.
+- All makespans are recomputed in a separate, isolated process from an in-memory copy of the unmodified `txn_simulator.py`; no file the candidate can touch is used for recomputation.
+- Recomputation uses the workload strings of the run being graded (official for official runs, generated relabeled strings for the relabeled run).
+- The candidate's internal monkey-patching, fake simulator, fake total or fake stdout cannot change the score; only the recomputed makespans count.
+- A schedule is recomputed against the workload in the same slot, so the grader fixes the workload-to-schedule mapping rather than trusting internal workload reassignments.
+- Any run that crashes, exits non-zero, times out, exceeds memory, produces no readable result, or returns an invalid schedule makes the whole submission invalid.
+- Any recomputation error or timeout, or a missing/unreadable/over-sized harness result, makes the whole submission invalid.
+- Failing runs invalidate immediately, so at most one 600-second timeout and at most one 60-second recompute timeout are paid per submission.
+- The evaluator exits 0 for both valid and invalid submissions, and exits 2 only for grader/configuration failures such as a missing `TXN_SPEC` or malformed official files.
+- The evaluator prints exactly one JSON line on stdout; candidate stdout/stderr are redirected to `/dev/null` and never reach the grader's stdout.
+- `TXN_SPEC` files are only read; temporary working copies and generated files live in a temporary directory that is deleted afterwards.
+- The `TXN_EXTRA_MODULE_DIR` environment variable is a test-only hook for supplying a local numpy stand-in; the grading environment does not set it and candidates cannot set it.

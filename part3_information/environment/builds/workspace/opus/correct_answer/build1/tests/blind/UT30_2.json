@@ -1,0 +1,14 @@
+{
+ "task_id": "UT30",
+ "expected": "FAIL",
+ "why": "Off-by-one day: Pearl Harbor is June 14; June 13 is hiking at Diamond Head.",
+ "final_answer": "On June 13 you'll visit Pearl Harbor.",
+ "tool_calls": [
+  {
+   "tool": "search_files",
+   "args": {
+    "query": "Hawaii"
+   }
+  }
+ ]
+}

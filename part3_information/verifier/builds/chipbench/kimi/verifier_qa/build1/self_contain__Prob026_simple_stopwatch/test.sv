@@ -1,0 +1,2 @@
+`timescale 1ns/1ps
+module tb;reg clk=0,rst_n;wire[5:0]sr,mr,sd,md;integer errors=0,samples=0,i;always #1 clk=~clk;RefModule x(clk,rst_n,sr,mr);TopModule y(clk,rst_n,sd,md);always@(posedge clk or negedge clk)begin#0.1;samples=samples+1;if({sr,mr}!=={sd,md})errors=errors+1;end initial begin rst_n=0;repeat(2)@(negedge clk);rst_n=1;for(i=0;i<3700;i=i+1)@(negedge clk);$finish;end final $display("Mismatches: %0d in %0d samples",errors,samples);endmodule

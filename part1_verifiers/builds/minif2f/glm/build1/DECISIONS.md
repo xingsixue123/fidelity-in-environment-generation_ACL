@@ -1,0 +1,60 @@
+- aime_1994_p3: Used `f : ℝ → ℝ` for the recurrence and expressed the integer remainder as `f 94 = 561 + 1000 * k`.
+- algebra_cubrtrp1oncubrtreq3_rcubp1onrcubeq5778: Interpreted \(r^{1/3}\) with Lean's total real power; the equation already excludes nonpositive values relevant to the identity.
+- algebra_ineq_nto1onlt2m1on: Coerced `n` to ℝ for both fractional-exponent and reciprocal terms.
+- amc12a_2019_p12: Used `Real.logb` and retained positivity and nonzero-base hypotheses for both logarithm bases.
+- amc12a_2020_p10: Encoded digit sum by `(Nat.digits 10 n).sum` and split the unique-solution claim from the conclusion about every solution.
+- amc12a_2020_p7: Introduced positive side lengths through their cube volumes and used the stacked-cube surface formula `4 * sum of side^2 + 2 * bottom side^2`.
+- amc12a_2021_p18: Typed the additive function on positive rationals as `ℚ → ℚ`; additivity is quantified only over positive arguments.
+- amc12a_2021_p25: Used `(Nat.divisors n).card` for `d(n)`, real division by the cube root, and an explicit unique maximizer.
+- amc12a_2021_p9: Used ℤ for the expanded product so the final subtraction is ordinary integer subtraction.
+- amc12b_2002_p4: Formalized “not true” as `¬ (84 < n)` under the stated integer-sum condition.
+- imo_1982_p1: Restricted the recurrence to positive `m` and `n`, since the function is defined only on positive integers.
+- induction_pord1p1on2powklt5on2: Used a finite real product over `k = 1,...,n` with `n` positive.
+- induction_prod1p1onk3le3m1onn: Used a finite real product and real reciprocal `1/n` to avoid ℕ-truncation.
+- mathd_algebra_158: Represented consecutive even integers by a base `x` and increments of 2, and required `2 ∣ x`.
+- mathd_algebra_275: Used Lean's total real power for the fourth root and kept `x` real.
+- mathd_algebra_314: Interpreted powers as real powers after the given natural value of `n`.
+- mathd_algebra_342: Modeled an arithmetic series explicitly as `a + k*d` summed over the first terms.
+- mathd_numbertheory_343: Used the product of odd integers from 1 through 11 modulo 1000 for the units digit.
+- mathd_numbertheory_618: Expressed shared factor via gcd and split minimality from existence at `n = 41`.
+- algebra_apbon2pownleqapownpbpowon2: Kept `a` and `b` positive reals and `n` a natural exponent.
+- algebra_sqineq_at2malt1: Stated the inequality over all real `a`.
+- algebra_sum1onsqrt2to1onsqrt10000lt198: Used a finite real sum over natural `k` with real square roots.
+- amc12_2000_p20: Added the positivity hypotheses implicit in the system and stated the requested product directly.
+- amc12_2000_p6: Formalized the selected choice as existence of two distinct primes in the range whose product-minus-sum is 119.
+- amc12a_2008_p25: Indexed real coordinate sequences from ℕ and applied the recurrence only for positive indices.
+- amc12a_2020_p15: Used complex solution sets and the supremum of all pairwise Euclidean distances.
+- amc12a_2021_p14: Used `Real.logb` with real bases and exponents in both finite sums.
+- amc12a_2021_p22: Encoded monic cubic roots by equality of `Polynomial.roots` with the three specified cosines.
+- amc12b_2020_p21: Used `Set.ncard` of the positive integer solution set and integer division for the floor equation.
+- amc12b_2020_p22: Used the supremum of the real-valued expression to encode the maximum.
+- imo_1962_p2: Included the nested-square-root domain conditions before stating equality with the half-open interval.
+- imo_1963_p5: Stated the trigonometric identity directly over real cosine values.
+- imo_1974_p3: Used a finite sum of binomial coefficients and powers; ℕ already encodes `n ≥ 0`.
+- mathd_algebra_113: Used `IsMinOn` on the quadratic over all real `x` to state that `x = 7` attains the minimum.
+- mathd_algebra_129: Added only `a ≠ 0`, which is required for the reciprocal in the equation.
+- mathd_algebra_139: Introduced the two-variable operation and its defining equation only for distinct nonzero inputs.
+- mathd_algebra_170: Used `Set.ncard` on integer solutions of the real inequality.
+- mathd_algebra_171: Evaluated the explicitly given affine function at 1.
+- mathd_algebra_263: Let the square-root equation itself enforce the domain and solved for real `y`.
+- mathd_algebra_289: Used positive natural roots and translated root relationships into the monic quadratic equation.
+- mathd_algebra_304: Stated the square computation in ℤ.
+- mathd_algebra_313: Represented current as `(1 + Complex.I) / (2 - Complex.I)` and stated its value.
+- mathd_algebra_332: Used real arithmetic and geometric means as stated; the square-root equation enforces the product domain.
+- mathd_algebra_354: Represented terms as `a + n*d` using zero-based sums/indices consistent with term counts.
+- mathd_algebra_362: Used real equations directly; the equations exclude a zero denominator.
+- mathd_algebra_412: Used `max x y` to identify the larger number.
+- mathd_algebra_484: Used `Real.logb 3 27` for the base-3 logarithm.
+- mathd_numbertheory_222: Used Mathlib's `Nat.gcd` and `Nat.lcm` for positive natural inputs.
+- mathd_numbertheory_227: Quantified over the family size and per-member positive coffee/milk amounts summing to 8 ounces; equated Angela's quarter-milk amount with her sixth-coffee amount.
+- mathd_numbertheory_233: Stated the modular inverse in ℤ and restricted the representative to `[0,121)`.
+- mathd_numbertheory_447: Summed units digits of multiples of 3 below 50; including 0 does not affect the sum.
+- mathd_numbertheory_451: Defined nice numbers by existence of an integer with exactly four positive divisors whose sum is `n`, then summed nice values in the range.
+- mathd_numbertheory_457: Split divisibility of `17!` from minimality over all positive factorial indices.
+- mathd_numbertheory_483: Used Mathlib's `Nat.fib`, whose indexing matches the sequence beginning 1,1,2.
+- mathd_numbertheory_5: Combined existence at 64 with universal minimality among integer perfect squares and cubes greater than 10.
+- mathd_numbertheory_517: Stated the product modulo 4 as an ℤ remainder.
+- mathd_numbertheory_711: Split the universal lower bound for all valid pairs from existence of a pair attaining 72.
+- mathd_numbertheory_728: Used ℤ powers and remainder modulo 7.
+- numbertheory_2pownm1prime_nprime: Kept `n` positive and primality of `2^n - 1` as a hypothesis.
+- numbertheory_fxeq4powxp6powxp9powx_f2powmdvdf2pown: Inlined `f` and used natural exponentiation/divisibility at `2^m` and `2^n`.

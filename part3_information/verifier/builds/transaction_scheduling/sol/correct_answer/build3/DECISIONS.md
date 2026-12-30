@@ -1,0 +1,13 @@
+- A submission must be a single readable Python file with exactly the original bytes outside the two EVOLVE marker lines; only the enclosed block may change.
+- A source file above 1 MB is invalid to bound parsing and staging cost.
+- Import the submitted module and call its unchanged `get_random_costs()` once, with a 600 second wall time limit.
+- Use the fresh process's default random state; do not seed, repeat, or average stochastic candidates.
+- Use the three fixed workloads in `workloads.py` in their published order; there are no hidden or generated workloads.
+- Each returned schedule must contain each transaction index exactly once; Python and NumPy integer indices are accepted, while booleans and floats are rejected.
+- Recompute each makespan in the parent process with the original `Workload.get_opt_seq_cost`, then sum the three values.
+- Require the returned total to equal the trusted sum; individual `get_best_schedule` claimed costs do not affect grading because the unchanged wrapper recomputes them.
+- Compute score as `1000000 / (1 + total_makespan)` with no rounding; invalid submissions have null total and score.
+- Candidate errors, nontermination, malformed output, or resource exhaustion make the submission invalid; they do not break the evaluator.
+- Run the candidate from a staged copy in a subprocess with empty inherited environment, bounded CPU, memory, file size, descriptors, and processes; suppress candidate logging.
+- Use Bubblewrap for a read-only filesystem, private temporary directory, and network and PID isolation when it is available; otherwise use the limited subprocess and Linux Landlock write restrictions when supported so the grader remains usable on the specified Python-only runtime.
+- Keep trusted simulator and workload objects loaded before candidate execution so candidate module changes cannot alter scoring.

@@ -1,0 +1,23 @@
+# Grader decisions
+
+- A submission is valid only if it contains both EVOLVE markers, the code between them runs, and the trusted `get_random_costs()` returns three usable schedules.
+- The candidate's work is taken to be exactly the text between the first `# EVOLVE-BLOCK-START` and the next `# EVOLVE-BLOCK-END`; that text is spliced into the trusted `initial_program.py` from `TXN_SPEC`.
+- Code outside the evolve block (including any rewritten `get_random_costs`, imports, or helper functions) is discarded, so outside-block edits can neither help nor corrupt grading.
+- The evaluation runs the trusted three-workload wrapper exactly once per submission: `WORKLOAD_1`, `WORKLOAD_2`, `WORKLOAD_3`, each with `num_seqs=10`.
+- The Python `random` module is deliberately not seeded; stochastic submissions therefore receive one sample of their own distribution, as the published program does.
+- `total_makespan` is the sum of the three makespans recomputed by the trusted simulator from the returned schedules, not the number returned by the submission.
+- Each schedule must be a sequence of exactly `num_txns` integer indices that is a permutation of `0 .. num_txns-1`; duplicates, omissions, out-of-range values, floats, and booleans are invalid.
+- Each of the three schedules is validated against its corresponding workload; one bad schedule invalidates the whole submission.
+- Score is `1_000_000 / (1 + total_makespan)`, emitted as a full-precision JSON number.
+- The candidate gets a 600-second wall-clock limit for module execution plus `get_random_costs()`, matching the published task; exceeding it is invalid.
+- `TXN_TIME_LIMIT` may override the limit only for local tests; it is not part of normal grading.
+- Candidate code runs in a fresh child process with a private temporary copy of `txn_simulator.py` and `workloads.py`, so it cannot alter the read-only spec or the parent's verification code.
+- Verification is always performed in the parent using modules loaded from `TXN_SPEC`, so monkeypatching or mutating the simulator inside the submission has no effect on the score.
+- Child resource limits: 8 GiB address space, 5200 s CPU (enough for all 8 cores during the wall limit), 64 MiB maximum file size, 256 open files, 512 processes, and no core dumps; the whole process group is killed on timeout.
+- Candidate stdout is discarded and stderr is captured to a file only for short error messages, so the evaluator prints exactly one JSON line.
+- A timeout, crash, non-zero exit without a result, `os._exit`, or an exception inside the candidate is reported as invalid with a short reason.
+- A missing or unreadable candidate file, non-UTF-8 content, or missing marker pair is reported as invalid.
+- The evaluator itself exits 0 for both valid and invalid submissions; it exits non-zero only if its own trusted files or verification code fail.
+- The published example scores are single random runs; for stochastic submissions our result may differ slightly, but uses the same workloads, simulator, one-call protocol, and score formula.
+- Candidate source is capped at 16 MiB and the child result at 4 MiB to bound evaluator memory use.
+- The child's self-reported elapsed time is cross-checked against the parent's wall clock, so tampering with Python's `time` module cannot buy extra runtime.

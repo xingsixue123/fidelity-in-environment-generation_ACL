@@ -1,0 +1,14 @@
+- Only the 23 supplied task IDs are accepted; unknown IDs or missing `REMINDER.seed`, `REMINDER.new`, `REMINDER.columns`, or `REMINDER.id_anomalies` fail.
+- A successful mutation task must leave the correct reminder state and include the corresponding successful `add_reminder`, `modify_reminder`, or `remove_reminder` call.
+- Query/no-op tasks must have no reminder additions, removals, or modifications; malformed or missing trace entries are not treated as successful evidence.
+- Time comparisons allow up to 60 seconds of clock/rounding drift; locations are considered equal within 0.01 degrees.
+- New reminder creation time must match the successful `get_current_timestamp` result (or the episode’s fixed 1778862600 fallback if that call is unavailable).
+- “Tomorrow” is midnight-to-midnight in America/Los_Angeles; the examples are in Pacific Daylight Time, so a fixed UTC offset of -7 hours is used.
+- “Evening” is interpreted as 7:00 PM, while an agent’s exploratory call/repair at 7:00 PM followed by the same content at the accepted evening time is allowed.
+- “Upcoming” means the earliest reminder strictly after current time; “already gone off” means reminder time at or before current time.
+- Existing content is matched semantically but narrowly (for example, passport renewal must contain both passport and renew), while boilerplate edits such as “(moved)” reject content-preservation tasks.
+- For two requested reminders, each record must contain only its own task, so combining the water-bill and plumber requests into two identical records fails.
+- Current location comes from `SETTING`; no-op tasks must leave all non-reminder sections unchanged, and a changed `SANDBOX` metadata hash without a reminder change is treated as a suspicious side effect and fails.
+- Query answers must be supported by a successful search returning the relevant item and must name the item/time/count correctly; count answers accept numerals or number words.
+- Conditional no-ops pass when the requested action was correctly not taken; an absent target may be answered from state, but any mutation tool call in the trace fails the no-op task.
+- Correct final states without supporting successful tool calls are rejected, but failed exploratory/repair calls are ignored if they caused no state change.

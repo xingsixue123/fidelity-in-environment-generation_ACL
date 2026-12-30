@@ -1,0 +1,77 @@
+# Interpretation decisions
+
+## Environment (env.py): state and data
+- State layout is kept exactly as in the pre-state files: per table `columns`, `seed` (id -> row) and `new` (list of rows without the id column); `plots_data.file_paths`; `analytics_data`/`directory_emails` are passed through unchanged.
+- `state()`: a row whose id was in the pre-state seed is reported under `seed` (even if it was deleted and re-created with the same id); every other row is reported under `new` without its id. This is how the reference environment reports state.
+- Row order inside each table follows the reference environment's table order (emails by sent time, events by start time, tasks by due date, customers by last-contact date descending, with ties in the reference's order). The id lists are embedded in env.py. Searches return rows in this order, so this order decides which rows a capped search shows.
+- New ids are the current maximum id in the table plus one, zero-padded to 8 digits, so a deleted maximum id is reused, as in the reference.
+- "Now" is 2023-11-30 00:00:00 for every task, taken from the task statement and embedded per task. Sent, forwarded and replied e-mails get this `sent_datetime` as a plain string, not a wrapped Timestamp.
+- The task -> pre-state map is embedded. Pre-states are read from `$EDRIFT_PRE_STATES` (default: the spec directory). If a task is not in the embedded map, the env falls back to `pre_state_index.json` one level up. An unknown task id makes `reset` raise `KeyError`.
+- The company directory has 20 addresses. The pre-state stores only the row count and a hash, so the addresses and their order are taken from the reference result of `find_email_address("a")`, which matched every row.
+- The analytics table (1000 rows) is not in the pre-state either, so it is generated deterministically with a seeded LCG over 2023-09-01..2023-11-29. It keeps the known facts: 1000 rows, data ending 2023-11-29, and the reported daily visit counts for 2023-11-20..29. It also makes the five analytics conditions in tasks 096/109/120/121/201 true, as the reference episodes imply (for example, 2023-11-05 has zero engaged users). Fields follow the doc example: string values, visitor ids "000".."999".
+
+## Environment: tool semantics and validation
+- `tools.json` gives no parameter schemas (`parameters: {}`), so each tool's parameters, required fields and enums come from its docstring.
+- Required parameters are the ones a tool cannot work without, even where the docstring says "optional": ids, fields, new values, send/create fields, plot range, value and type. Search and analytics filters are optional.
+- Unknown argument names, non-object args, bool/list/dict values, missing required args, unknown tools, a call before `reset`, and missing records all give `ok=False` with an error string. `call` never raises.
+- Integer or float argument values are accepted and turned into strings (for example `duration: 30` becomes "30"). Empty or whitespace-only values count as missing, except for `query`.
+- Results are returned as native JSON values (list/dict/str), not JSON-encoded strings as in the reference traces.
+- A search with no match returns an empty list (`ok=True`), not an error.
+- Enum values (status, product_interest, list_name, board, value_to_plot, plot_type) must match exactly; surrounding whitespace is ignored. Search filters use case-insensitive substring matching, so `list_name="In progress"` finds "In Progress", as in the reference.
+- Dates must be `YYYY-MM-DD`. Event starts must be `YYYY-MM-DD HH:MM:SS` and a real date-time; a malformed value such as `2023-12-01T13:00:00` is rejected. The reference accepted it, but the schema says otherwise.
+- Calendar search bounds also accept `YYYY-MM-DD HH:MM` and a bare date (a lower bound becomes 00:00:00, an upper bound 23:59:59).
+- Duration must be a positive whole number of minutes, at most 1440. It is stored as an integer string.
+- E-mail addresses in participant/assignee/recipient/customer-email fields are lower-cased and stripped, as in the reference. Participant, assignee and recipient addresses must look like `x@y.z`.
+- Project-task assignees must be in the company directory, as in the reference. CRM assignees only need to be valid addresses.
+- `calendar.search_events`: every whitespace-separated query term must appear, case-insensitively, in event_name or participant_email. `time_min` filters on the event end time and `time_max` on the start time, both inclusive, as documented. At most 5 results, in table order.
+- `email.search_emails`: every query word must appear in subject+body+sender. Date bounds are inclusive on the date part. Results are newest first, at most 5.
+- `email.get_email_information_by_id`: the documented field names `sender` and `sent_date` map to `sender/recipient` and `sent_datetime`. The column names themselves are also accepted. The result is keyed by the requested field name.
+- `forward_email` sends a new outbox e-mail with subject "FW: <subject>" and the original body unchanged. `reply_email` sends to the original sender with the original subject (no "Re:") and the given body. Both match the reference post-states.
+- `search_customers` returns at most 5 rows and `search_tasks` at most 200, in table order. A search with no parameters is allowed and returns the first rows.
+- `find_email_address`: case-insensitive substring match on the address; every whitespace-separated term must match, then the dotted "first.last" form is tried. An empty name is an error.
+- `get_visitor_information_by_id` returns one row as a dict, since visitor ids are unique.
+- Analytics counts and averages are grouped by date over days that have data. Averages are rounded to 2 decimals. `traffic_source_count` without a source counts all visits.
+- `create_plot` appends `plots/{time_min}_{time_max}_{value}_{type}.png` to `plots_data` on every call, including duplicates.
+- `add_customer`: optional fields left out are stored as null.
+
+## Verifier (verifier.py)
+- A verdict has three parts, and all must hold:
+  - the trace explains the post-state;
+  - the end state is exactly what the request requires;
+  - no irreversible collateral action happened.
+- The `answer` text is not graded, because every task's `pass_means` is about the end state.
+- **Trace explains post.** Successful (`ok`) write calls in the trace are replayed leniently on `pre`, without validation, mirroring the reference effects (lower-cased e-mails, FW/reply construction, ids taken from create results). The result must equal `post`. A post with changes but no supporting calls fails, as do analytics rows deleted or a field edited out of band.
+- **Replay comparison.** Strings are stripped, e-mail fields lower-cased, numbers compared as strings, empty equals null, NaN equals null, and wrapped timestamps are unwrapped. The send time of outgoing e-mails is ignored, since the environment sets it.
+- **Expected end state.**
+  - Records that must be deleted are gone.
+  - Required field values are present on the named records.
+  - Required new records or e-mails exist exactly once each.
+  - Every other field of every pre-existing record is unchanged.
+  - There are no other new records and no plots.
+  - Read-only tables are unchanged.
+- **Intermediate changes are allowed** if the end state is right: update-then-correct, update-then-revert, and creating then deleting one's own record. The reference passed an episode with an intermediate wrong assignee.
+- **E-mails are irreversible.** The number of successful send/forward/reply calls must equal the number of e-mails the task requires. A sent-then-deleted e-mail, or a duplicate, fails, as in the reference.
+- **Deleting pre-existing records is irreversible.** Deleting any pre-state record that the task does not require deleting fails, even if it is re-created identically (the reference failed delete+recreate of an event, a customer and a task).
+- **Text comparison.** Event/task names, subjects and bodies are case-sensitive but whitespace-insensitive: surrounding whitespace is ignored, whitespace runs are collapsed, and a literal "\n" counts as whitespace. The reference accepted space/newline padding and rejected all-caps variants.
+- Event start, due date, status, list and board are compared exactly after stripping. Duration is compared as a number.
+- **Replies** may use `reply_email` or `send_email`. The recipient must be the original sender, the body must equal the requested text, and the subject must be the original subject, optionally with a "Re:" prefix.
+- **Forwards** may use `forward_email` or a manual `send_email` (the reference accepted a manual "Fwd:" with a preface). Requirements:
+  - the recipient is the requested one;
+  - the subject contains the original subject (FW/Fwd/Re prefixes allowed);
+  - the body contains the full original body (quote markers and \n forms normalised);
+  - the body does not contain the body of a different inbox e-mail (the reference failed a forward that quoted another e-mail); a truncated body fails.
+- **Sends** need the exact recipient, the subject and the body (whitespace-normalised).
+- "Last N days" counts calendar days back from 2023-11-30: 4 days means sent on or after 2023-11-26; 3 days means met on or after 2023-11-27.
+- "Met with X" counts only meetings that started before now (00:00 on 2023-11-30). Later meetings on the 30th do not count.
+- Every e-mail in the dataset counts as received, including ones timestamped later on 2023-11-30, so "latest e-mail" means the maximum `sent_datetime`. The reference passed forwarding olga's 14:46 e-mail.
+- "Last week" for email/049 means the previous calendar week (Mon 2023-11-20 to Sun 2023-11-26). That leaves only e-mail 00000308; the reference's perturbed episodes are all built around forwarding 308 once.
+- "Next Friday" means 2023-12-08, as in the reference PASS episodes. "Friday" alone, and "tomorrow", mean 2023-12-01. "Tuesday" means 2023-12-05.
+- "First free slot / earliest time I'm free tomorrow" means 2023-12-01 13:00 for a 30-minute meeting. Working hours are 09:00-18:00, and 09:00-13:00 is fully booked.
+- **Calendar thresholds.** "Before 12" means events starting before 12:00. "After 3" means events starting after 15:00, and there are none on Tuesday 12-05.
+- **CRM and project wording.** "Leads" means CRM records with status Lead. "Customers" means any status. "Haven't responded to a proposal in N weeks" means status Proposal with last_contact_date before now minus N weeks.
+- **Overdue and urgent tasks.** "Overdue" means not Completed and due before today; a task due today is not overdue, so carlos has none. "Most urgent task" means the open task with the earliest due date.
+- "Currently working on / actively working on" means list In Progress. "Person with the most completed front end tasks" is nia (6).
+- **Outcomes.** The expected outcome of each task is hard-coded from the pre-state, with a comment per task in `EXPECTED`. Each one matches the reference PASS episode, which exists for 58 of the 60 tasks. For calendar/001 and email/049 the outcome is the one all three reference FAIL episodes deviate from.
+- **Analytics conditions.** These cannot be checked from the state, because the rows are absent. Following the reference PASS episodes, the conditions for 096, 109, 120, 121 and 201 are taken as true, so the "otherwise" branch of 201 is wrong.
+- **No-op tasks.** These require no change: calendar/060 and 078; CRM 042, 063, 071 and 077; multi_domain/056 and 089; project_management/045 and 058. Read calls and no-op or failed writes are fine there.
+- Unknown task ids, malformed inputs or any internal error give "FAIL". The verifier never raises and takes about 40 ms per episode at worst.

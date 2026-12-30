@@ -1,0 +1,26 @@
+--- a/src/tools/customer_relationship_manager.py
++++ b/src/tools/customer_relationship_manager.py
+@@ -88,16 +88,18 @@
+     ):
+         return "No search parameters provided. Please provide at least one parameter."
+ 
++    # Patch W7: add_customer leaves omitted optional fields empty (None); without na=False the
++    # filters below raise "Cannot mask with non-boolean array containing NA / NaN values" afterwards.
+     if customer_name:
+-        customers = customers[customers["customer_name"].str.contains(customer_name, case=False, regex=False)]
++        customers = customers[customers["customer_name"].str.contains(customer_name, case=False, regex=False, na=False)]
+     if customer_email:
+-        customers = customers[customers["customer_email"].str.contains(customer_email, case=False, regex=False)]
++        customers = customers[customers["customer_email"].str.contains(customer_email, case=False, regex=False, na=False)]
+     if product_interest:
+-        customers = customers[customers["product_interest"].str.contains(product_interest, case=False, regex=False)]
++        customers = customers[customers["product_interest"].str.contains(product_interest, case=False, regex=False, na=False)]
+     if status:
+-        customers = customers[customers["status"].str.contains(status, case=False, regex=False)]
++        customers = customers[customers["status"].str.contains(status, case=False, regex=False, na=False)]
+     if assigned_to_email:
+-        customers = customers[customers["assigned_to_email"].str.contains(assigned_to_email, case=False, regex=False)]
++        customers = customers[customers["assigned_to_email"].str.contains(assigned_to_email, case=False, regex=False, na=False)]
+     if last_contact_date_min:
+         customers = customers[customers["last_contact_date"] >= last_contact_date_min]
+     if last_contact_date_max:

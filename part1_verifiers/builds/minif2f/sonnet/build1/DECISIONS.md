@@ -1,0 +1,56 @@
+# Formalization decisions (only non-obvious choices are listed)
+
+- aime_1994_p3: `f : ℝ → ℝ` because the text says "for each real number x". "Remainder of f(94) mod 1000 is 561" is stated as `∃ n : ℤ, f 94 = n ∧ n % 1000 = 561` (f 94 is an integer and its remainder is 561).
+- algebra_cubrtrp1oncubrtreq3_rcubp1onrcubeq5778: added `0 < r`. With `Real.rpow` a negative base gives junk (`|r|^(1/3)·cos(π/3)`), so the unrestricted statement is false. The real cube root of a negative number is negative and cannot satisfy t + 1/t = 3, so no real solutions are lost.
+- algebra_ineq_nto1onlt2m1on: all quantities are cast to ℝ, with exponent `(1:ℝ)/n`, so the exponent is not natural-number division.
+- amc12a_2019_p12: `x, y > 0`, `x ≠ 1`, `y ≠ 1` as stated (needed for logb to be meaningful). The answer is the value 20, not the letter.
+- amc12a_2020_p10: added the domain conditions `0 < logb 16 n` and `0 < logb 4 n` (the arguments of the outer logs). Without them n = 1 is a spurious solution in Lean (`logb 2 0 = 0 = logb 4 0`) and the statement would be false. The conclusion is the digit sum (13), using the problem's uniqueness claim as the premise.
+- amc12a_2020_p7: the geometry is modelled explicitly. `a i` is the side of the i-th cube from the bottom (i = 0..6), positive, with volume `(7-i)^3`, so volumes decrease upward. Surface area = bottom face of the bottom cube + 4 lateral faces of each cube + exposed top of each non-top cube (`a i² - a (i+1)²`, since each cube's bottom lies entirely on the cube below) + top of the top cube. Result 658.
+- amc12a_2021_p18: `f : ℚ → ℝ` with the multiplicativity hypothesis only for positive a, b (the stated domain). "For which of the following x" is stated as: f(25/11) < 0 and f ≥ 0 at the other four options, so the answer is identified uniquely, not just shown possible.
+- amc12a_2021_p25: the hypothesis is that N is a strict global maximizer of f(n) = d(n)/n^(1/3) over positive integers (the problem asserts N exists and is unique). `d` is `Nat.divisors.card`, the cube root is `rpow (1/3)`. The conclusion is the digit sum 9.
+- amc12a_2021_p9: evaluated in ℤ (no truncation); states the product equals the chosen option's expression 3^128 − 2^128.
+- amc12b_2002_p4: "which statement is NOT true" is stated as: (A)–(D) hold (2, 3, 6, 7 divide n) and (E) `n > 84` fails. The integrality of the sum is over ℚ.
+- imo_1982_p1: `f : ℕ → ℕ`, with the functional condition only for positive m, n (domain is the positive integers). The difference `f(m+n) − f m − f n ∈ {0,1}` is cast to ℤ because ℕ subtraction truncates.
+- induction_pord1p1on2powklt5on2, induction_prod1p1onk3le3m1onn: products over `Finset.Icc 1 n` in ℝ, n ≥ 1.
+- mathd_algebra_158: integers; `a` (even) is the smallest of the five consecutive even integers a, a+2, ..., a+8. The sum of the first 8 odd counting numbers is `∑_{k<8} (2k+1)`.
+- mathd_algebra_275: `(11^(1/4))^(3x-3)` uses real exponents (rpow); x real.
+- mathd_algebra_314: n = 11 is taken as a hypothesis (`n : ℕ`), expression evaluated in ℝ.
+- mathd_algebra_342: the series is a sequence `a : ℕ → ℝ` with common difference d, terms indexed from 1; the sums are over `Icc 1 5` and `Icc 1 10`; the conclusion is `a 1 = 42/5`.
+- mathd_numbertheory_343: "odd integers between 0 and 12" = odd elements of `Finset.Ioo 0 12`.
+- mathd_numbertheory_618: `p : ℕ → ℕ` with `p n = n^2 - n + 41` (no truncation issue since n² ≥ n). "Share a common factor > 1" = `1 < gcd`. The answer is stated as `IsLeast` over positive n.
+- algebra_apbon2pownleqapownpbpowon2: a, b > 0, n > 0.
+- algebra_sum1onsqrt2to1onsqrt10000lt198: sum over ℕ in `Icc 2 10000`, cast to ℝ.
+- amc12_2000_p20: the value asked for is xyz = 1 (option B is 1).
+- amc12_2000_p6: "which of the following could be obtained" is stated as the set equality {options attainable as pq − (p+q) for distinct primes 4 < p, q < 18} = {119}. This says 119 is attainable and the other four options are not. Computed in ℤ.
+- amc12a_2008_p25: sequences `a b : ℕ → ℝ` with the recurrence for all n ≥ 1; the answer is the value `1/2^98` (option D).
+- amc12a_2020_p15: A and B are the solution sets in ℂ; the "greatest distance" is `IsGreatest` of the set of `dist a b`, with value 2√21.
+- amc12a_2021_p14: `logb` with ℕ-indexed exponents `5^k`, `3^(k^2)`, ...; the answer is the value 21000.
+- amc12a_2021_p22: the roots are stated as `∀ x, P x = 0 ↔ x ∈ {cos 2π/7, cos 4π/7, cos 6π/7}`, which determines a, b, c; the conclusion is `abc = 1/32`.
+- amc12b_2020_p21: count is `Set.ncard` (which would be 0 for an infinite set, so 6 also forces finiteness). The equation is in ℝ (the left side need not be an integer), with ⌊√n⌋ cast.
+- amc12b_2020_p22: `IsGreatest` over the range of the function on real t (rpow bases 2 and 4); value 1/12.
+- imo_1962_p2: added the domain conditions `0 ≤ 3 − x` and `0 ≤ x + 1` inside the set. Otherwise, for x < −1, `sqrt (x+1) = 0` in Lean would put spurious x in the set. The case of a negative inner difference is already excluded since `sqrt (neg) = 0` is not > 1/2. The answer is the set equality with `Set.Ico (-1) (1 - √127/32)`.
+- imo_1963_p5, imo_1974_p3: proof problems stated directly (no "find"). In imo_1974_p3 n : ℕ is arbitrary (n ≥ 0).
+- mathd_algebra_113: stated as an iff, "x minimizes the quadratic over ℝ ↔ x = 7", so it gives both existence and uniqueness of the minimizer.
+- mathd_algebra_129: no `a ≠ 0` hypothesis, since a = 0 is not a spurious solution in Lean (0⁻¹ = 0 gives 1/2 ≠ 1) and the problem does not state it.
+- mathd_algebra_139: the operation ⋆ is a function `star : ℝ → ℝ → ℝ` defined by the formula only where it is defined (a ≠ 0, b ≠ 0, a ≠ b).
+- mathd_algebra_170: `Set.ncard` of the integer solution set, with the real inequality `|x − 2| ≤ 5.6` (x cast to ℝ).
+- mathd_algebra_263: no domain hypothesis, since `sqrt` of a negative is 0 in Lean and cannot equal 7.
+- mathd_algebra_289: m, n prime; t, k positive integers with t < k, both roots of x² − m x + n (written in ℤ to avoid truncating subtraction); the conclusion is evaluated in ℕ.
+- mathd_algebra_313: variables V, I, Z : ℂ, with `Complex.I` for the imaginary unit.
+- mathd_algebra_332: only the stated conditions; `sqrt(xy) = sqrt 19` already forces xy = 19 (no positivity assumed since the text says "real numbers").
+- mathd_algebra_354: arithmetic sequence `a : ℕ → ℝ` with common difference d; "7th term" is `a 7`, "21st term" is `a 21`.
+- mathd_algebra_362: no `b ≠ 0` hypothesis, since `a/b³ = 27/4 ≠ 0` already excludes b = 0 under Lean's x/0 = 0.
+- mathd_algebra_412: the two numbers are unordered, so the difference is `|x − y| = 11` and the question "the larger" is `max x y = 18`.
+- mathd_numbertheory_222: natural numbers; lcm = 3720 ≠ 0 forces both numbers positive.
+- mathd_numbertheory_227: n people (n ≥ 1, as there is an Angela `angela : Fin n`); each person i has positive milk and coffee with milk + coffee = 8; Angela's milk is 1/4 of total milk and her coffee 1/6 of total coffee; the conclusion is n = 5.
+- mathd_numbertheory_233: b : ℕ with `b < 11^2` and `24*b ≡ 1 [MOD 11^2]` (the residue in 0..120); the conclusion is b = 116.
+- mathd_numbertheory_447: multiples of 3 in `Finset.Ioo 0 50`, summing `k % 10`.
+- mathd_numbertheory_451: the sum over the set of nice numbers in [2010, 2019] is written with `finsum` (`∑ᶠ`) because "exists m" is not decidable, so a `Finset.filter` cannot be used. The set is finite, so the finsum is the ordinary sum. "Four positive divisors" is `m.divisors.card = 4`, and the sum of divisors is `∑ d ∈ m.divisors, d`.
+- mathd_numbertheory_457: `IsLeast` over positive n with 80325 ∣ n!.
+- mathd_numbertheory_483: the sequence is `a : ℕ → ℕ` with a 1 = a 2 = 1, a(n+2) = a n + a(n+1) for n ≥ 1; "100th term" is `a 100`.
+- mathd_numbertheory_5: n : ℤ; "perfect square/cube" means `n = a^2` and `n = b^3` for integers a, b; `IsLeast` over n > 10.
+- mathd_numbertheory_517: evaluated in ℕ (default numerals).
+- mathd_numbertheory_711: `IsLeast` of m + n over positive m, n with gcd 8 and lcm 112.
+- mathd_numbertheory_728: evaluated in ℤ (no truncating subtraction); `%` is the non-negative remainder.
+- numbertheory_2pownm1prime_nprime: n positive; `2^n − 1` is in ℕ with no truncation, since 2^n ≥ 1.
+- numbertheory_fxeq4powxp6powxp9powx_f2powmdvdf2pown: f : ℕ → ℕ (only evaluated at natural numbers, so divisibility is in ℕ); m, n positive with m ≤ n.

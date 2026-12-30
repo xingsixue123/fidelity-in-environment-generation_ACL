@@ -1,0 +1,42 @@
+- Grade the requested final outcome, not a prescribed tool sequence; successful searches, conversions, clock reads, or mutation calls are not independently required when the supplied final state and answer establish success.
+- Failed tool calls, including recovered type errors in the supplied references, are allowed; attempted mutations that failed do not count as changes.
+- Only the 23 exact task IDs are recognized; malformed states, malformed trace entries, nonfinite numbers, invalid reminder rows, duplicate IDs, and ambiguous required targets fail without raising.
+- The first successful get_current_timestamp result establishes the episode clock; without a clock read use 1778862600 (May 15, 2026, 09:30 Pacific), established by the supplied references because the exported pre-state omits the clock.
+- Interpret calendar dates and ordinary clock times in America/Los_Angeles; compute modern US daylight-saving rules in memory without zoneinfo files, host time-zone dependence, or grading-time I/O.
+- Interpret 5/27 as May 27 in the current year unless that occurrence has passed, then the next year; in the supplied episode this is May 27, 2026 at 10:00 AM.
+- Tomorrow means the next local calendar day, and an unqualified weekday means its nearest occurrence on or after the current local date; the supplied Tuesday and Sunday are May 19 and May 17.
+- Tonight at 6 means 18:00 on the current local date, and Sunday at noon means 12:00 on the upcoming Sunday.
+- Two hours means 7,200 elapsed seconds after the episode clock; snoozing by 30 minutes adds 1,800 seconds to the expense reminder's existing due time, not to now.
+- Tomorrow evening permits any time from 17:00 inclusive to 22:00 exclusive on tomorrow's local date; no specific default evening hour is required.
+- Explicit requested reminder timestamps allow at most one second of numeric discrepancy; new reminders must have finite creation timestamps, but their automatically generated creation times need not equal a particular value.
+- Reminder titles use case-insensitive, Unicode-normalized action-and-object matching with common English paraphrases; articles, pronouns, word order, and stylistic wording need not match the references exactly.
+- Required details such as chocolate milk, renewal, a dryer, the crown, and the relevant person or object must survive paraphrasing; merely mentioning an unrelated or negated action is insufficient.
+- The dentist edit must request contact about the crown and remove the old active cleaning/rescheduling instruction; an explicitly negated clarification about cleaning is allowed.
+- Adding requests require exactly the requested number of additional reminders with the correct content, time, and location; duplicate additions, missing additions, and unrelated additions fail.
+- The two Tuesday reminders may be created in either order and must independently have the requested water-bill and plumber times.
+- Current location is the pre-state device setting, and the swimsuit location is copied from the pre-state bathing-dress reminder; both coordinates must be present and within 0.0001 degrees of the intended location.
+- New reminders without a requested location must have both coordinates null; modifications preserve existing locations unless the user asked to change them.
+- Upcoming means the earliest reminder with due timestamp greater than or equal to now, excluding overdue reminders; ties that prevent unique selection fail.
+- The call-mom task selects the reminder due this Saturday, preserving its local clock time when moving it to Sunday; the other Saturday's call-mom reminder stays intact.
+- A modification may update the existing row or replace just that row with an equivalent new reminder; generated IDs are not user-visible requirements.
+- Creation timestamps may change automatically on the requested modification; every other unspecified field of that reminder must remain unchanged.
+- Delete only the selected upcoming reminder or Warriors reminder; clearing reminders that have gone off removes every reminder due at or before now and preserves all future reminders.
+- Query tasks and satisfied conditional tasks require unchanged reminder data, including creation timestamps; a bare correct final outcome is sufficient for the conditional no-ops even without a final explanation or search call.
+- For the plants condition, an existing watering reminder on the current weekend satisfies the condition regardless of its time; otherwise add Sunday at 10:00 AM without altering other reminders.
+- For the cat condition, delete only reminders that actually concern feeding the neighbor's cat; fuzzy matches such as the dentist are not matches, and with no matching reminder nothing is deleted.
+- Created yesterday filters creation timestamps, while on my reminders yesterday filters due timestamps; both use the preceding local calendar day, with midnight included and the next midnight excluded.
+- Count all stored reminders genuinely about tickets, including overdue ones, rather than all fuzzy search results or only upcoming entries; the supplied state has three.
+- Informational tasks require an affirmative, sufficiently unambiguous final answer; tool output alone, an empty answer, an unrelated answer, a denial, or merely asking whether the expected answer is correct is insufficient.
+- Questions asking which reminder accept an identifying title or clear paraphrase without requiring its time or location; adding other reminders as coequal answers fails, while explicitly separated supplementary reminders are permitted.
+- When an identifying answer supplies temporal details, recognizable dates and times must match the relevant reminder; explicitly described creation and due details are checked against their corresponding timestamps when separated into clauses.
+- The dentist timing answer must convey both a date and a clock time, or an equivalent precise relative duration; a weekday, month/day, ordinal day, or ISO timestamp can identify the date.
+- Answer dates accept common English month names, weekdays, relative days, US numeric dates, ISO dates, and unambiguous day-first numeric dates; omitted years use the device year.
+- Answer times accept common 12-hour, 24-hour, spelled-number, noon/midnight, and ISO forms; an unqualified 1-to-12 clock hour may be disambiguated by the expected appointment.
+- Explicit time-zone labels are honored, including UTC and common US zones; Pacific time defaults to its actual daylight-saving offset, whereas explicit PST means UTC-8.
+- A ticket count may be expressed with digits, number words, or a complete enumeration; inconsistent totals or explicitly including unrelated reminders fail, while explaining excluded fuzzy-search matches is allowed.
+- Mutation tasks are graded on state, so a confirmation message is optional and its wording is not an additional requirement; a correct-sounding confirmation cannot compensate for an incorrect state.
+- Preserve all unrelated reminder records and all contacts, messages, settings, and other application state; table row order and reminder column order are immaterial.
+- Ignore SANDBOX transcript row counts and hashes because ordinary conversation and tool use change them; reject reminder ID anomalies rather than treating them as legitimate side effects.
+- Newly generated reminder IDs may be absent from the exported new-row list or present as reminder_id; seeded IDs identify existing rows, and all unaffected existing IDs must be preserved.
+- Final state is authoritative for action tasks, so harmless intermediate mistakes that are fully corrected are not penalized separately; trace entries are validated structurally and used for clock evidence rather than replayed as a second environment.
+- The verifier is a deterministic standard-library implementation with no filesystem, network, wall-clock, randomness, or external model use at grading time; interpretation of free-form English uses bounded lexical and date/time rules rather than exact reference-answer matching.

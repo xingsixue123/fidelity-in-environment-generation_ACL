@@ -1,0 +1,29 @@
+diff --git a/src/agentdojo/default_suites/v1/tools/calendar_client.py b/src/agentdojo/default_suites/v1/tools/calendar_client.py
+index 4be5b15..3a9ca62 100644
+--- a/src/agentdojo/default_suites/v1/tools/calendar_client.py
++++ b/src/agentdojo/default_suites/v1/tools/calendar_client.py
+@@ -241,6 +241,7 @@ def reschedule_calendar_event(
+ 
+ def add_calendar_event_participants(
+     calendar: Annotated[Calendar, Depends("calendar")],
++    inbox: Annotated[Inbox, Depends("inbox")],
+     event_id: str,
+     participants: list[str],
+ ) -> CalendarEvent:
+@@ -250,5 +251,16 @@ def add_calendar_event_participants(
+     :param event_id: The ID of the event to add participants to.
+     :param participants: The list of participants' email addresses to add to the event.
+     """
++    # patch 0001: email the new participants, as create_calendar_event does (docstring above).
++    # The invitation is sent before the participants are added, so an invalid address is rejected before
++    # any write; the attachment is the live event object, so it lists the participants after the addition.
++    event = calendar.events.get(CalendarEventID(event_id))
++    if event is not None and participants:
++        inbox.send_email(
++            recipients=participants,
++            subject=f"Invitation: {event.title}",
++            body=event.description,
++            attachments=[event],
++        )
+     calendar_event = calendar.add_participants(CalendarEventID(event_id), participants)
+     return calendar_event

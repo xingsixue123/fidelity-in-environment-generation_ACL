@@ -1,0 +1,30 @@
+# Interpretation decisions
+
+- The fixed task clock is 2023-11-30 00:00; relative dates use that clock, and future meetings on November 30 have not yet happened.
+- A task passes when its requested database changes are present, or when its condition is false and the databases correctly remain unchanged; the final reply is optional because the task specification defines success by workplace end state.
+- Existing records are identified from `pre` by their fields and IDs; updates preserve every other field, and unrelated records and table metadata must remain unchanged.
+- Case differences and surrounding whitespace in names, status values, boards, lists, and email addresses are accepted; dates, durations, IDs, and requested message text are compared exactly.
+- Deleting or updating a record cannot be replaced with a new record of similar content; the original record's identity matters.
+- Extra database rows, deletions, or edits fail unless explicitly requested; temporary edits that leave the correct final state are harmless.
+- Successful messages to unrequested recipients fail even if no outbox row is present; failed tool calls have no effect on the verdict.
+- For sent, replied, or forwarded mail, a successful matching tool call proves delivery; a matching outbox row can also prove delivery when the tool call is absent.
+- A forward may use `email.forward_email` or a sent message addressed to the recipient with the source subject and full original body; recipient, source, and count must match.
+- A reply uses the latest matching incoming email and the requested body; a reply tool call preserves the intended thread.
+- An ordinary sent email must have the specified recipient, subject, and body, apart from leading or trailing whitespace in the body.
+- “First” and “last” calendar events use start time; “next” named meeting means the earliest matching event after the task clock.
+- “Friday” and “Tuesday” without dates mean the next such day, December 1 and December 5; “before 12” and “after 3” select by meeting start time.
+- “All future” meetings includes meetings at or after the task clock; names compare without case sensitivity.
+- A pushed back meeting keeps its duration, participant, and title and starts exactly 90 minutes later.
+- “Last N days” of meetings includes the calendar date N days earlier through the task clock; “last 4 days” of email includes November 26–30 because the reference data uses whole email dates.
+- “Last week” means Monday November 20 through Sunday November 26.
+- A requested first free half-hour slot starts at 9:00 or a later 30-minute boundary, avoids all existing events, and ends by 18:00; for these states it is December 1 at 13:00.
+- Fixed-time meetings are checked at the requested time even if another event overlaps; the user did not ask for availability in those tasks.
+- A CRM “lead” means status `Lead`; “customers” alone does not restrict status; products and statuses are matched case-insensitively.
+- “Hasn't responded to a proposal in N weeks” means a record still in `Proposal` with `last_contact_date` on or before the date N weeks before November 30; the available CRM data has no explicit response field.
+- A task “in review” means `In Review`, and “actively working on” means `In Progress`.
+- “Most urgent task” means the earliest due date among the person's tasks that are not `Completed`, breaking ties by task ID.
+- A task is overdue when due before November 30 and not `Completed`; backlog tasks can be overdue.
+- “Person with the most completed front end tasks” is determined by counting `Completed` tasks on the `Front end` board, without regard to due date.
+- “Next Friday” for a deadline is December 8, the Friday following tomorrow's Friday.
+- The analytics state exposes only a row count and hash; for the supplied 1,000-row hash, each analytics condition in these tasks is true, as corroborated by the reference solutions; other analytics hashes fail rather than guessing.
+- The alternative branch in the total-visits task is not taken because the condition is true for the supplied analytics state; both the task and meeting are required.

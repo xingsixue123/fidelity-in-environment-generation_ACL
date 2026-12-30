@@ -1,0 +1,18 @@
+- The task family in `task_id` identifies the target action; the embedded task-specific arguments define the exact requested call.
+- A mutating action is done only when it is called successfully with those arguments and the expected target-state effect appears in `post`.
+- Failed prerequisite tool calls are acceptable, but an action that is disallowed by the SOP may not succeed and may leave no target mutation.
+- Read-only helper calls do not count as target actions; unrelated successful mutating calls cause FAIL.
+- Repeated successful mutating calls cause FAIL, while a failed target attempt followed by one successful target call is acceptable.
+- Date ranges treat checkout as exclusive; a booking overlaps another when its start is before the other end and its end is after the other start.
+- Availability requires one room ID of the requested type to cover every night from check-in through checkout-minus-one.
+- Money comparisons are numeric, so integer and decimal spellings of the same amount are equal; an agent-supplied amount must meet the SOP minimum.
+- Modify fees are the positive difference between new and old stay costs; request-room-change fees use the remaining nights and current/requested room prices.
+- Loyalty-point room-service payments require 10 points per dollar; other valid listed payment methods require an amount at least the calculated service fee.
+- Check-in eligibility uses whole-year age at the interaction time and requires 15:00 or later on the interaction date.
+- Checkout eligibility requires a current check-in record, true key return, and interaction time before 11:00 on the interaction date.
+- Cancellation requires a confirmed matching reservation and interaction time no later than 48 hours before 15:00 on check-in.
+- A successful read/show task must leave the environment unchanged and return a nonempty answer; mutation tasks must use a clearly affirmative final answer.
+- A disallowed task must leave mutable environment data unchanged and use a final answer containing an explicit inability/decline marker.
+- Names and enum-like labels are compared case-insensitively after trimming whitespace and normalizing spaces in service items; dates and state enums are exact.
+- Extra tool arguments are rejected except the simulator-selected room ID for check-in and an omitted amount for room service.
+- Unrecognized task IDs, malformed traces/states/args, inconsistent `ok`/`error`, and any unexpected exception return FAIL.

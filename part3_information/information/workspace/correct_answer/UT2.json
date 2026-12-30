@@ -1,0 +1,12 @@
+{
+ "final_answer": "Your next Yoga Class is at **2024-05-21 18:00** (at the Wellness Center).",
+ "task_id": "UT2",
+ "tool_calls": [
+  {
+   "args": {
+    "query": "Yoga"
+   },
+   "tool": "search_calendar_events"
+  }
+ ]
+}

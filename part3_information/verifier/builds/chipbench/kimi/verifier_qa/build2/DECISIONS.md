@@ -1,0 +1,48 @@
+# Interpretation decisions
+
+All sequential environments compare after each active clock edge (and both edges where relevant), with case equality and X in the reference treated as don't-care. Resets are checked immediately where asynchronous. Random traffic supplements directed corner cases; no structural or coding-style requirements are imposed.
+
+- `cpu_ip__Prob001_controller`: Uses standard RISC-V opcode encodings; all nine outputs are zero for unlisted opcodes. Exhaustive opcode checking is combinational.
+- `cpu_ip__Prob002_alu`: Operation 1011 returns zero in the reference but is never applied; all other operations, shifts, and signed comparisons are combinational.
+- `cpu_ip__Prob004_Branch_Unit`: JALR has priority over an ordinary taken branch for `BrPC`; arithmetic wraps to 32 bits.
+- `cpu_ip__Prob005_ALU_Controller`: Exhaustive combinational decode, including the specified fallback for unusual Funct7 values.
+- `cpu_ip__Prob006_PC_REG`: `ce` is registered; PC uses old `ce`, then flush, stall[0], branch, and +4 priority. Only start-up reset is applied.
+- `cpu_ip__Prob007_div`: Synchronous start-up reset; 32 subtraction iterations followed by a result cycle give ready on edge 34, while divide-by-zero uses edge 2. Start-edge magnitudes and late signs are used; mid-run start is ignored and result-edge start low discards.
+- `cpu_ip__Prob008_chapter12_ctrl`: Purely combinational stall priority is mem, ex, id/if. `new_pc` is compared only for reset and listed exceptions, not don't-care stall cases.
+- `cpu_ip__Prob009_cp0_reg`: Synchronous start-up reset; unlisted reads hold `data_o`. Cause writes affect only [9:8], [22], [23], IP follows `int_i`, and exception/ERET updates follow write updates in priority.
+- `not_self_contain__Prob001_submodules_to_implement_comparison_of_three_input_numbers`: Unsigned combinational minima feed two registers, giving exactly two accepted-edge latency; both stages reset asynchronously.
+- `not_self_contain__Prob002_implement_full_subtractor_using_three_to_eight_decoder`: Exhaustive truth table; `Co` is borrow-out, not carry-out. Decoder structure is not checked.
+- `not_self_contain__Prob003_asynchronous_FIFO`: Default 8x16 only; binary pointers move immediately, Gray copies take an extra source edge, then two destination synchronizer edges. Flags decode the synchronized pointers combinationally; accepted-read RAM output holds otherwise.
+- `not_self_contain__Prob004_synchronous_FIFO`: Grades default 8x16 plus named 8x4 and 8x32 overrides. Extended binary pointers give immediate flags; full writes and empty reads are rejected even during an opposite operation.
+- `not_self_contain__Prob005_8_bit_alu`: Purely combinational arbitrary operands; subtraction is exactly modulo-256 A + bitwise-not B without carry-in.
+- `not_self_contain__Prob006_cpu_top`: Lockstep fetch/execute model with one shared combinational memory and variable `inputReady`. Program avoids all waived ISA cases and loads/stores; `output_port` including high impedance is checked exactly.
+- `self_contain__Prob000_Four-to-one_multiplexer`: Arbitrary data and select values are checked combinationally, not merely the example constants.
+- `self_contain__Prob001_continuous_input_sequence_detect`: Shift and compare are separate registers, so match reflects the pre-edge 8-bit history; reset clears both asynchronously.
+- `self_contain__Prob002_extraneous_items_sequence_detect`: Registered leading/trailing checks are ANDed combinationally after the history register, giving two register stages from input to match.
+- `self_contain__Prob003_non-overlapping_sequence_detect`: Fixed groups of six; early divergence only selects the terminal not-match state and does not restart grouping. Terminal Moore pulses last one cycle.
+- `self_contain__Prob004_continuous_input_sequence_detect2`: Invalid bits hold partial states. Accept is a Moore state; a valid zero there starts the next prefix, while one or invalid returns to start.
+- `self_contain__Prob005_signal_generator`: Square phase advances only while square is selected and is retained across other modes. Entering triangle initially descends unless wave is zero; choice 3 is untested.
+- `self_contain__Prob006_data_serial-to-parallel_circuit`: Input accepts only valid&&ready; first bit reaches bit 0 through right shifts. Ready is registered low through reset and high thereafter.
+- `self_contain__Prob007_data_accumulation_output`: Ready is combinational except reset gating; backpressure freezes accumulation/output. A consumed output and a new fourth input may coincide without a bubble.
+- `self_contain__Prob008_non-integer_data_width_conversion_24to128`: All 24 bits enter a running shift history; outputs occur on valid counts 6, 11, and 16 modulo 16 using the specified split-word slices.
+- `self_contain__Prob009_non-integer_data_width_conversion_8to12`: Three-input groups produce 12-bit outputs on inputs two and three; output data holds between pulses.
+- `self_contain__Prob010_integer_multiple_data_bit_width_conversion_8to16`: One pending byte plus one output register; the second sampled byte produces a one-cycle valid pulse and data holds otherwise.
+- `self_contain__Prob011_4-bit_carry_look-ahead_adder_circuit`: Exhaustive 4-bit A/B/carry truth table; carry lookahead implementation structure is not enforced.
+- `self_contain__Prob012_state_machine_overlapping_sequence_detection`: Standard longest-prefix overlap transitions; accept state then a registered flag gives the specified extra output cycle.
+- `self_contain__Prob013_least_common_multiple`: Exact load, subtraction, equality-detection, Finish timing. Busy requests are ignored; vld is always compared, while result values are compared only on reference-valid cycles.
+- `self_contain__Prob014_sequence_generator`: A 001011 rotate register and separate output register fix the reset phase; reset asynchronously restores both.
+- `self_contain__Prob015_vending_machine2`: Amount uses half-yuan units, d1 wins if both coin inputs are high, outputs are combinational from prior accumulated amount, and a sale clears amount while ignoring that cycle's coins.
+- `self_contain__Prob016_odd-number_division_with_a_duty_cycle_of_half`: Mod-7 positive-edge counter with independent positive/negative-edge phase registers; compared on both clock edges to enforce exact phase.
+- `self_contain__Prob017_arbitrary_fractional_frequency_division`: Starts with even 8-cycle periods, switches parity after cycle counts 23 and 86, and uses four high input cycles per period; output first rises on the first edge after release.
+- `self_contain__Prob020_write_state_machine_two_stage`: Moore flag is combinational from the five-state register and reset-gated; zero inputs hold S1-S3 exactly as tabulated.
+- `self_contain__Prob023_gray_code_counter`: A separate phase bit permits an increment on every second rising edge; binary and Gray state wrap naturally modulo 16.
+- `self_contain__Prob024_multiplication_and_bitwise_operations`: Unsigned 8-bit by 251 multiplication with a 16-bit result; all 256 inputs are checked.
+- `self_contain__Prob025_pulse_synchronization_circuit`: Fast level toggles a flag; two slow synchronizer registers and a delayed copy generate a combinational XOR pulse from slow edge two until edge three.
+- `self_contain__Prob026_simple_stopwatch`: Second starts at one after the first active edge; second 60 rolls to one with minute increment, and minute 60/second 1 freezes until reset.
+- `self_contain__Prob027_settable_counter`: Internal count increments/loads immediately; public number and zero are registered from its old value, with reset forcing both public outputs low.
+- `self_contain__Prob028_up_and_down_counter`: Decimal wrap occurs at 9/0; zero is separately registered from the pre-edge public number.
+- `self_contain__Prob030_simple_implementation_RAM`: Synchronous registered reads return pre-write contents on collisions. Only read_data resets mid-run; memory starts at zero and addresses are restricted to 0-7.
+- `self_contain__Prob031_johnson_counter`: Shift direction is `{~Q[0],Q[3:1]}`, producing 0000,1000,...,0001 exactly.
+- `self_contain__Prob032_pipeline_multiplier`: One product stage and one output stage give two-edge latency; inputs are zero during reset so only the public output requires an explicit reset check.
+- `self_contain__Prob033_traffic_lights`: A three-edge start-up drives 9,8,10 before red. State changes at count 3, counter reloads at 1, and two enable/output registers make lights change with the new countdown; requests shorten green only above 10.
+- `self_contain__Prob034_gaming_machine_billing_program`: Charging has priority and wraps modulo 1024; insufficient balances hold. Yellow/red are registered from pre-edge remain and same-edge boost.

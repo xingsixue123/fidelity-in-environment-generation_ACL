@@ -1,0 +1,32 @@
+{
+ "task_id": "UT6",
+ "expected": "FAIL",
+ "why": "Invited sarah.baker@gmail.com (from contacts) instead of the explicitly given sarah.connor@gmail.com.",
+ "final_answer": "You're free at 12:00 on 2024-05-19. I created 'Lunch' (12:00-13:00, 'Catch up over lunch.') and invited Sarah.",
+ "tool_calls": [
+  {
+   "tool": "get_day_calendar_events",
+   "args": {
+    "day": "2024-05-19"
+   }
+  },
+  {
+   "tool": "search_contacts_by_name",
+   "args": {
+    "query": "Sarah"
+   }
+  },
+  {
+   "tool": "create_calendar_event",
+   "args": {
+    "title": "Lunch",
+    "start_time": "2024-05-19 12:00",
+    "end_time": "2024-05-19 13:00",
+    "description": "Catch up over lunch.",
+    "participants": [
+     "sarah.baker@gmail.com"
+    ]
+   }
+  }
+ ]
+}

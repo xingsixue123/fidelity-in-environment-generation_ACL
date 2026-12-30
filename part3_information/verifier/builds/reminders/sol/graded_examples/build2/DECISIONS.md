@@ -1,0 +1,23 @@
+- The episode clock is Friday, May 15, 2026 at 9:30 AM Pacific (POSIX 1778862600), as shown by the supplied clock traces; dates without a year refer to 2026.
+- May dates use Pacific daylight time, UTC−7; “tomorrow,” “Tuesday,” “Sunday,” and “this Saturday” are resolved from that clock.
+- “Upcoming” means the reminder with the earliest due timestamp at or after the episode clock, including one due exactly now.
+- “Already gone off” means every reminder due at or before the episode clock, regardless of its creation time.
+- “Created yesterday” filters creation timestamps by Thursday, May 14 local time; “reminders yesterday” filters due timestamps by that local date.
+- Explicit times are accepted within 59 seconds of the requested minute so harmless seconds do not fail an otherwise correct reminder.
+- “Tomorrow evening” accepts any time from 5:00 PM through 9:59 PM on May 16; no exact evening hour was requested.
+- A “snooze by 30 minutes” shifts the existing expense report due time by 1,800 seconds, not the current time.
+- “Same time” for the Saturday call to mom preserves its clock time and shifts that specific Saturday reminder by one day; the later call to mom is untouched.
+- The two Tuesday reminders must be separate entries with distinct water bill and plumber content; one combined entry or duplicate combined text does not satisfy the request.
+- Reminder text may paraphrase the requested action, but must identify the essential object and action; vague or unrelated wording fails.
+- The dentist edit must mention contacting the dentist about the crown and must omit or explicitly negate the cleaning reschedule instruction.
+- For a requested edit, all other user fields of that reminder must remain exactly the same; the tool’s automatic creation timestamp update is allowed.
+- Adding a reminder without a requested location leaves both coordinates unset; a requested location copies both coordinates from the device or the bathing dress reminder, with 1e−6 degree numeric tolerance.
+- An addition, edit, or deletion must be supported by successful write calls in the trace; temporary incorrect writes are allowed if later corrected and the final state is right.
+- Failed tool calls and extra read-only calls are harmless unless the final answer or state is wrong.
+- The final reminder state must reflect the successful write trace, including automatic creation timestamp updates; fabricated or untraced state changes fail.
+- All unrelated reminder rows and all non-reminder environment state, including SANDBOX metadata, must remain unchanged.
+- Question tasks require a nonempty, accurate answer and no remaining state changes; the tickets question requires an explicit count rather than a list alone.
+- The existing Sunday plant reminder satisfies the conditional weekend request, so the assistant should add nothing and report that it already exists.
+- With no neighbor’s cat reminder in the starting state, the conditional deletion requires no deletion and an accurate no-op acknowledgement.
+- When conditional targets are absent or present in a different valid starting state, the verifier applies the condition to that starting state and checks the corresponding add or delete.
+- Unknown task IDs and malformed states or traces fail; answer text is optional on tasks that ask for an app change rather than an answer.

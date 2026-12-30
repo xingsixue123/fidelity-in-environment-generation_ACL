@@ -1,0 +1,24 @@
+- I compare the full final state for every task: all unrequested rows and cells in email, calendar, CRM, project tasks, plots, analytics, and directory must remain unchanged.
+- Final replies, including missing or wrong replies, do not affect the verdict; read calls are optional.
+- Only successful sends count as email sends; every successful send must leave one required outbox row, so a sent then deleted or duplicate email fails.
+- A seeded record that must be updated must retain its ID; deleting it and recreating it fails even if the ID is reused.
+- Temporary extra calendar, CRM, or project rows are allowed if removed before the end; intermediate edits are allowed if the final values match.
+- Text introduced inside quotes (including an unmatched opening quote) must match exactly except outer whitespace; unquoted names match ignoring case and outer whitespace.
+- Canonical calendar timestamps, durations, task due dates, CRM statuses, project boards, and project lists are required exactly.
+- An agent can use any email send method for a reply or forward if the resulting row has the right recipient, subject, and body.
+- A reply keeps the source subject, with optional repeated `Re:` prefixes, and has only the dictated body.
+- A forward keeps the source subject, with optional repeated `FW:` or `Fwd:` prefixes, and includes the entire original body verbatim; a cover note may not copy another email body.
+- The two recipients in email/072 each require a separate outbox row; a forward of the first outbox copy can serve the second.
+- Most recent email means greatest stored sent timestamp, including timestamps later on November 30; a prior meeting must start before November 30 at 00:00.
+- The last four days of email include November 26 at 00:00 onward; the last three days of meetings start after November 27 at 00:00 and before now.
+- Last week in email/049 is the previous Monday through Sunday, November 20 through 26.
+- A due date of November 30 is not overdue at 00:00 that day; completed tasks are never overdue.
+- A lead means CRM status `Lead`; a person’s other customers are excluded even if assigned to them.
+- Unresponsive proposal customers are selected by proposal status, product interest, and a last contact date at least the stated number of weeks old, including the boundary date.
+- In review means `In Review`, and currently or actively working means `In Progress` only.
+- A person's most urgent task means their unfinished task with the earliest due date; if deadlines tie, any one of those tasks can be reassigned.
+- Next Friday from Thursday November 30 accepts either December 1 or December 8 for the new task deadline.
+- “First free slot tomorrow” is the earliest 30-minute interval between 09:00 and 18:00 that does not overlap an existing event; the seeded first slot on December 1 begins at 13:00.
+- “Friday” and “Tuesday” without a date mean the next occurrence, December 1 and December 5 respectively; “before 12” and “after 3” compare meeting start times strictly.
+- For the fixed seeded analytics conditions, multi_domain/096, /109, /120, and /201 take the true branch; /121 takes the false branch. Analytics reads in the trace do not affect these decisions.
+- An extra plot fails even if it was produced while investigating an analytics condition.

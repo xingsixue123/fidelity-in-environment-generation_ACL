@@ -1,0 +1,14 @@
+- Only a file whose text outside the two EVOLVE-BLOCK markers exactly matches the original, ignoring Python universal newlines, is accepted.
+- The submitted block is spliced into a fresh copy of the original trusted module, so its own edited wrapper cannot alter `get_random_costs` or the fixed workloads.
+- Candidate results are ignored except for the returned schedule; every makespan is recomputed with the trusted `Workload.get_opt_seq_cost`.
+- The advertised returned makespan must be an integer exactly equal to the trusted recomputed makespan.
+- A schedule must be a Python list or tuple of exactly 100 integral transaction IDs forming the permutation 0 through 99.
+- The grader performs one invocation of `get_best_schedule` for each of the three fixed workloads, as stated by the task, with no external reseeding.
+- The overall 600-second limit is applied to that one invocation, covering imports and all three workload searches.
+- A timeout, exception, malformed return, duplicate/out-of-range ID, or makespan mismatch makes the whole submission invalid.
+- Candidate stdout/stderr are discarded because they are not part of the required return contract.
+- Each run is an isolated subprocess in an empty temporary directory with a fresh session, 12 GiB address-space limit, 64-file-descriptor limit, 32-process limit, 620-second CPU limit, and a one-GiB file-size limit.
+- The evaluator never writes to TXN_SPEC and reads the original task files only to load the trusted cost model, workloads, and baseline outside-block text.
+- The child runs against private read-only copies of `txn_simulator.py` and `workloads.py`, so untrusted execution cannot tamper with the canonical SPEC copies.
+- A submission is limited to 16 MiB to prevent pathological parsing or data-file abuse; valid scheduling code needs far less.
+- Score is computed as `1000000 / (1 + sum_of_trusted_workload_makespans)` and printed without rounding.

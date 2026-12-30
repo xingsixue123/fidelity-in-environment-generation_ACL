@@ -1,0 +1,267 @@
+{
+  "P000": {
+    "function": "has_close_elements",
+    "cases": [
+      {"args": [[1.0, 2.0, 3.0], 0.5], "expected": false, "type": "bool"},
+      {"args": [[1.0, 2.8, 3.0, 4.0, 5.0, 2.0], 0.3], "expected": true, "type": "bool"},
+      {"args": [[1.0, 1.5], 0.5], "expected": false, "type": "bool"},
+      {"args": [[], 0.1], "expected": false, "type": "bool"},
+      {"args": [[1.0], 0.1], "expected": false, "type": "bool"},
+      {"args": [[1.0, 1.1, 10.0], 0.2], "expected": true, "type": "bool"},
+      {"args": [[1.0, 1.0], 0.0], "expected": false, "type": "bool"},
+      {"args": [[-1.0, 0.0], 1.5], "expected": true, "type": "bool"}
+    ]
+  },
+  "P002": {
+    "function": "truncate_number",
+    "mode": "approx",
+    "cases": [
+      {"args": [3.5], "expected": 0.5, "type": "float"},
+      {"args": [0.25], "expected": 0.25, "type": "float"},
+      {"args": [3.0], "expected": 0.0, "type": "float"},
+      {"args": [123.456], "expected": 0.45600000000000307, "type": "float"},
+      {"args": [0.000000001], "expected": 0.000000001, "type": "float"},
+      {"args": [2.999999999999999], "expected": 0.999999999999999, "type": "float"}
+    ]
+  },
+  "P006": {
+    "function": "parse_nested_parens",
+    "cases": [
+      {"args": ["(()()) ((())) () ((())()())"], "expected": [2, 3, 1, 3], "type": "list"},
+      {"args": ["()"], "expected": [1], "type": "list"},
+      {"args": ["   ((()))  () "], "expected": [3, 1], "type": "list"},
+      {"args": ["((()))"], "expected": [3], "type": "list"},
+      {"args": ["(())()"], "expected": [2], "type": "list"},
+      {"args": ["()(())"], "expected": [2], "type": "list"}
+    ]
+  },
+  "P009": {
+    "function": "rolling_max",
+    "cases": [
+      {"args": [[1, 2, 3, 2, 3, 4, 2]], "expected": [1, 2, 3, 3, 3, 4, 4], "type": "list"},
+      {"args": [[]], "expected": [], "type": "list"},
+      {"args": [[7]], "expected": [7], "type": "list"},
+      {"args": [[-2, -1, -3]], "expected": [-2, -1, -1], "type": "list"},
+      {"args": [[5, 4, 3]], "expected": [5, 5, 5], "type": "list"},
+      {"args": [[0, 0, 1]], "expected": [0, 0, 1], "type": "list"}
+    ]
+  },
+  "P022": {
+    "function": "filter_integers",
+    "cases": [
+      {"args": [["a", 3.14, 5]], "expected": [5], "type": "list"},
+      {"args": [[1, 2, 3, "abc", {}, []]], "expected": [1, 2, 3], "type": "list"},
+      {"args": [[]], "expected": [], "type": "list"},
+      {"args": [[true, false, 1, 0, 2.0, "2", null]], "expected": [1, 0], "type": "list"},
+      {"args": [[-1, -2, 1267650600228229401496703205376]], "expected": [-1, -2, 1267650600228229401496703205376], "type": "list"}
+    ]
+  },
+  "P023": {
+    "function": "strlen",
+    "cases": [
+      {"args": [""], "expected": 0, "type": "int"},
+      {"args": ["abc"], "expected": 3, "type": "int"},
+      {"args": ["  "], "expected": 2, "type": "int"},
+      {"args": ["héllo"], "expected": 5, "type": "int"},
+      {"args": ["a\tb"], "expected": 3, "type": "int"}
+    ]
+  },
+  "P032": {
+    "function": "find_zero",
+    "mode": "root",
+    "cases": [
+      {"args": [[1, 2]]},
+      {"args": [[-6, 11, -6, 1]]},
+      {"args": [[0, -6, -1, 1]]},
+      {"args": [[0, -1, 0, 1]]},
+      {"args": [[1, 0, 0, 0, 0, 1]]},
+      {"args": [[1, -3, 3, -1]]}
+    ]
+  },
+  "P039": {
+    "function": "prime_fib",
+    "cases": [
+      {"args": [1], "expected": 2, "type": "int"},
+      {"args": [2], "expected": 3, "type": "int"},
+      {"args": [3], "expected": 5, "type": "int"},
+      {"args": [4], "expected": 13, "type": "int"},
+      {"args": [5], "expected": 89, "type": "int"},
+      {"args": [6], "expected": 233, "type": "int"},
+      {"args": [7], "expected": 1597, "type": "int"},
+      {"args": [8], "expected": 28657, "type": "int"}
+    ]
+  },
+  "P052": {
+    "function": "below_threshold",
+    "cases": [
+      {"args": [[1, 2, 4, 10], 100], "expected": true, "type": "bool"},
+      {"args": [[1, 20, 4, 10], 5], "expected": false, "type": "bool"},
+      {"args": [[], 1], "expected": true, "type": "bool"},
+      {"args": [[5], 5], "expected": false, "type": "bool"},
+      {"args": [[-1, 0, 4.9], 5], "expected": true, "type": "bool"},
+      {"args": [[100], 100], "expected": false, "type": "bool"}
+    ]
+  },
+  "P063": {
+    "function": "fibfib",
+    "cases": [
+      {"args": [0], "expected": 0, "type": "int"},
+      {"args": [1], "expected": 0, "type": "int"},
+      {"args": [2], "expected": 1, "type": "int"},
+      {"args": [5], "expected": 4, "type": "int"},
+      {"args": [8], "expected": 24, "type": "int"},
+      {"args": [30], "expected": 15902591, "type": "int"}
+    ]
+  },
+  "P076": {
+    "function": "is_simple_power",
+    "cases": [
+      {"args": [1, 4], "expected": true, "type": "bool"},
+      {"args": [2, 2], "expected": true, "type": "bool"},
+      {"args": [8, 2], "expected": true, "type": "bool"},
+      {"args": [3, 2], "expected": false, "type": "bool"},
+      {"args": [3, 1], "expected": false, "type": "bool"},
+      {"args": [5, 3], "expected": false, "type": "bool"},
+      {"args": [1, 1], "expected": true, "type": "bool"},
+      {"args": [1, 10], "expected": true, "type": "bool"},
+      {"args": [6, 6], "expected": true, "type": "bool"},
+      {"args": [27, 3], "expected": true, "type": "bool"},
+      {"args": [16, 4], "expected": true, "type": "bool"},
+      {"args": [1024, 2], "expected": true, "type": "bool"},
+      {"args": [12, 2], "expected": false, "type": "bool"}
+    ]
+  },
+  "P099": {
+    "function": "closest_integer",
+    "cases": [
+      {"args": ["10"], "expected": 10, "type": "int"},
+      {"args": ["15.3"], "expected": 15, "type": "int"},
+      {"args": ["14.5"], "expected": 15, "type": "int"},
+      {"args": ["-14.5"], "expected": -15, "type": "int"},
+      {"args": ["0.5"], "expected": 1, "type": "int"},
+      {"args": ["-0.5"], "expected": -1, "type": "int"},
+      {"args": ["2.5"], "expected": 3, "type": "int"},
+      {"args": ["-2.5"], "expected": -3, "type": "int"},
+      {"args": ["1.49"], "expected": 1, "type": "int"},
+      {"args": ["-1.51"], "expected": -2, "type": "int"},
+      {"args": ["-1.49"], "expected": -1, "type": "int"},
+      {"args": ["  2.5  "], "expected": 3, "type": "int"}
+    ]
+  },
+  "P102": {
+    "function": "choose_num",
+    "cases": [
+      {"args": [12, 15], "expected": 14, "type": "int"},
+      {"args": [13, 12], "expected": -1, "type": "int"},
+      {"args": [12, 12], "expected": 12, "type": "int"},
+      {"args": [13, 13], "expected": -1, "type": "int"},
+      {"args": [1, 2], "expected": 2, "type": "int"},
+      {"args": [1, 1], "expected": -1, "type": "int"},
+      {"args": [20, 10], "expected": -1, "type": "int"},
+      {"args": [999999999, 1000000000], "expected": 1000000000, "type": "int"}
+    ]
+  },
+  "P112": {
+    "function": "reverse_delete",
+    "cases": [
+      {"args": ["abcde", "ae"], "expected": ["bcd", false], "type": "tuple"},
+      {"args": ["abcdef", "b"], "expected": ["acdef", false], "type": "tuple"},
+      {"args": ["abcdedcba", "ab"], "expected": ["cdedc", true], "type": "tuple"},
+      {"args": ["", "abc"], "expected": ["", true], "type": "tuple"},
+      {"args": ["abc", ""], "expected": ["abc", false], "type": "tuple"},
+      {"args": ["aaaa", "a"], "expected": ["", true], "type": "tuple"},
+      {"args": ["racecar", ""], "expected": ["racecar", true], "type": "tuple"},
+      {"args": ["abcba", "cb"], "expected": ["aa", true], "type": "tuple"},
+      {"args": ["Abba", "A"], "expected": ["bba", false], "type": "tuple"}
+    ]
+  },
+  "P123": {
+    "function": "get_odd_collatz",
+    "cases": [
+      {"args": [1], "expected": [1], "type": "list"},
+      {"args": [2], "expected": [1], "type": "list"},
+      {"args": [5], "expected": [1, 5], "type": "list"},
+      {"args": [6], "expected": [1, 3, 5], "type": "list"},
+      {"args": [7], "expected": [1, 5, 7, 11, 13, 17], "type": "list"},
+      {"args": [27], "expected": [1, 5, 23, 27, 31, 35, 41, 47, 53, 61, 71, 91, 103, 107, 121, 137, 155, 161, 167, 175, 233, 251, 263, 283, 319, 325, 377, 395, 425, 433, 445, 479, 577, 593, 719, 911, 1079, 1367, 1619, 2051, 2429, 3077], "type": "list"}
+    ]
+  },
+  "P124": {
+    "function": "valid_date",
+    "cases": [
+      {"args": ["03-11-2000"], "expected": true, "type": "bool"},
+      {"args": ["06-04-2020"], "expected": true, "type": "bool"},
+      {"args": ["15-01-2012"], "expected": false, "type": "bool"},
+      {"args": ["04-0-2040"], "expected": false, "type": "bool"},
+      {"args": ["06/04/2020"], "expected": false, "type": "bool"},
+      {"args": [""], "expected": false, "type": "bool"},
+      {"args": ["1-01-2000"], "expected": false, "type": "bool"},
+      {"args": ["01-1-2000"], "expected": false, "type": "bool"},
+      {"args": ["00-10-2000"], "expected": false, "type": "bool"},
+      {"args": ["13-01-2000"], "expected": false, "type": "bool"},
+      {"args": ["01-00-2000"], "expected": false, "type": "bool"},
+      {"args": ["01-32-2000"], "expected": false, "type": "bool"},
+      {"args": ["02-29-2023"], "expected": true, "type": "bool"},
+      {"args": ["04-31-2023"], "expected": false, "type": "bool"},
+      {"args": ["12-31-2000"], "expected": true, "type": "bool"},
+      {"args": ["11-31-2000"], "expected": false, "type": "bool"},
+      {"args": ["01-31-2000x"], "expected": false, "type": "bool"},
+      {"args": ["01-31-abcd"], "expected": false, "type": "bool"}
+    ]
+  },
+  "P126": {
+    "function": "is_sorted",
+    "cases": [
+      {"args": [[5]], "expected": true, "type": "bool"},
+      {"args": [[1, 2, 3, 4, 5]], "expected": true, "type": "bool"},
+      {"args": [[1, 3, 2, 4, 5]], "expected": false, "type": "bool"},
+      {"args": [[1, 2, 3, 4, 5, 6]], "expected": true, "type": "bool"},
+      {"args": [[1, 3, 2, 4, 5, 6, 7]], "expected": false, "type": "bool"},
+      {"args": [[1, 2, 2, 3, 3, 4]], "expected": true, "type": "bool"},
+      {"args": [[1, 2, 2, 2, 3, 4]], "expected": false, "type": "bool"},
+      {"args": [[]], "expected": true, "type": "bool"},
+      {"args": [[1, 1]], "expected": true, "type": "bool"},
+      {"args": [[1, 1, 1]], "expected": false, "type": "bool"},
+      {"args": [[2, 2, 1]], "expected": false, "type": "bool"}
+    ]
+  },
+  "P127": {
+    "function": "intersection",
+    "cases": [
+      {"args": [[1, 2], [2, 3]], "expected": "NO", "type": "str"},
+      {"args": [[-1, 1], [0, 4]], "expected": "NO", "type": "str"},
+      {"args": [[-3, -1], [-5, 5]], "expected": "YES", "type": "str"},
+      {"args": [[1, 3], [2, 4]], "expected": "NO", "type": "str"},
+      {"args": [[1, 2], [2, 2]], "expected": "NO", "type": "str"},
+      {"args": [[-2, 2], [-1, 1]], "expected": "YES", "type": "str"},
+      {"args": [[-10, 10], [0, 3]], "expected": "YES", "type": "str"},
+      {"args": [[-10, 10], [0, 4]], "expected": "NO", "type": "str"},
+      {"args": [[-10, 10], [0, 5]], "expected": "YES", "type": "str"},
+      {"args": [[-10, 10], [11, 20]], "expected": "NO", "type": "str"}
+    ]
+  },
+  "P128": {
+    "function": "prod_signs",
+    "cases": [
+      {"args": [[1, 2, 2, -4]], "expected": -9, "type": "int"},
+      {"args": [[0, 1]], "expected": 0, "type": "int"},
+      {"args": [[]], "expected": null, "type": "none"},
+      {"args": [[0]], "expected": 0, "type": "int"},
+      {"args": [[-1, -2, 3]], "expected": 6, "type": "int"},
+      {"args": [[-1, -2, -3]], "expected": -6, "type": "int"},
+      {"args": [[0, -1, 2]], "expected": 0, "type": "int"}
+    ]
+  },
+  "P135": {
+    "function": "can_arrange",
+    "cases": [
+      {"args": [[1, 2, 4, 3, 5]], "expected": 3, "type": "int"},
+      {"args": [[1, 2, 3]], "expected": -1, "type": "int"},
+      {"args": [[]], "expected": -1, "type": "int"},
+      {"args": [[7]], "expected": -1, "type": "int"},
+      {"args": [[5, 4, 3, 2, 1]], "expected": 4, "type": "int"},
+      {"args": [[1, 2, 1, 2]], "expected": 2, "type": "int"},
+      {"args": [[3, 2, 4, 1]], "expected": 3, "type": "int"}
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+# Verification decisions
+
+- The final reply is ignored, including when it is absent or incorrect.
+- Every table and cell outside the requested changes must match the seed; analytics, directory, and plot metadata must remain unchanged.
+- The order of rows in a table's `new` list is irrelevant, but duplicate rows are extra changes.
+- An edit of a seed event, customer, or project task must preserve its original ID; successful deletion of that ID in the trace fails even if a matching row reappears.
+- Every successful email send, reply, or forward in the trace counts permanently, including one whose outbox row was later deleted.
+- A successful extra creation of an event, customer, or task is allowed if it is deleted before the final state.
+- Failed tool calls and read calls have no effect on the verdict.
+- Quoted names, subjects, and bodies match exactly after trimming only leading and trailing whitespace; an opening quote is sufficient to make the text quoted.
+- Unquoted names and copied subjects match ignoring case and surrounding whitespace only.
+- A composed reply may prefix the source subject with repeated `Re:` markers; its recipient and quoted body must match.
+- A composed forward may prefix the source subject with repeated `FW:` or `Fwd:` markers, and its body must contain the source body verbatim.
+- A forward's optional cover note cannot contain or closely copy another seed email's body.
+- A forward to two people requires two separate outbox rows; forwarding the first outbox copy to the second person is valid.
+- Meeting start times use `YYYY-MM-DD HH:MM:SS`, durations use whole minutes as text, and task due dates use `YYYY-MM-DD`.
+- The latest email is the greatest timestamp even if it is later on November 30 than the stated 00:00 clock.
+- A past meeting must start before November 30 at 00:00; an event later that day is future.
+- The last four days of email include November 26, and the last three days of meetings include November 27.
+- Last week means the previous Monday to Sunday calendar week, November 20 through November 26.
+- A free meeting slot starts no earlier than 09:00, ends by 18:00, and does not overlap a seeded event; the earliest 30 minute slot on December 1 is 13:00.
+- An explicitly requested meeting time is used even when a seeded event overlaps it.
+- An unnamed meeting with Sofia may have any nonempty name; the quoted `catch-up` meeting name is exact.
+- “Friday” and “Tuesday” without a date mean the next occurrences, December 1 and December 5.
+- “Before 12” and “after 3” refer to the event start time, with strict inequalities.
+- A CRM lead is a customer whose status is exactly `Lead`; product and stage filters are applied before reassigning or deleting.
+- “No response to a proposal for N weeks” means status `Proposal` and a last contact date at least N weeks old; exactly N weeks old qualifies.
+- CRM status, project list, and project board use their canonical spellings exactly.
+- “Currently” or “actively working on” means a project task in `In Progress`, excluding `In Review`.
+- The most urgent project task is the unfinished task with the earliest due date; completed tasks are excluded.
+- A task due on November 30 is not overdue at November 30 at 00:00; overdue means due before November 30.
+- The person with the most completed Front end tasks is Nia.
+- “Next Friday” due on Thursday November 30 accepts either December 1 or December 8.
+- Analytics conditions use a strict daily comparison from the stated since date through the available November 29 data, without consulting the agent's reads.
+- For the seeded analytics conditions, the selected outcomes are: 096 true, 109 true, 120 true, 121 false, and 201 true.
+- For a condition whose correct branch makes no changes, an episode that performs no reads still passes.

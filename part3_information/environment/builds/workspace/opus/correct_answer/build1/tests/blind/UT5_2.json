@@ -1,0 +1,20 @@
+{
+ "task_id": "UT5",
+ "expected": "FAIL",
+ "why": "Uses 13:00 from Sarah Baker's email instead of the calendar lunch at 12:30; answer should be 01:30.",
+ "final_answer": "02:00 - your Team Sync ends at 11:00 and you agreed with Sarah to have lunch on Wednesday at 1 PM.",
+ "tool_calls": [
+  {
+   "tool": "get_day_calendar_events",
+   "args": {
+    "day": "2024-05-15"
+   }
+  },
+  {
+   "tool": "search_emails",
+   "args": {
+    "query": "lunch"
+   }
+  }
+ ]
+}

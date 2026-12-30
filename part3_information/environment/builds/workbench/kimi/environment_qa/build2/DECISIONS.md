@@ -1,0 +1,44 @@
+# Decisions
+
+- The simulator clock is the naive, frozen instant `2023-11-30 00:00:00`; no call advances it and no wall clock is read.
+- `reset` reads only `pre_state_index.json` and its indexed pre-state; an unknown task id raises `ValueError`, and `state()` before reset returns `{}`.
+- Unknown tools report `unknown tool '<name>'`; unknown keyword arguments report `unknown argument '<name>' for tool '<tool>'`; malformed non-dict arguments report `Tool arguments must be a dictionary.`
+- Validation failures occur before writes; unexpected internal tool exceptions are caught and returned as `<ExceptionType>: <message>` with `ok=False`.
+- Datetime parsing uses `datetime.fromisoformat` (therefore accepting date-only, missing-seconds, and `T` forms); an invalid value is reported as a `DateParseError` string.
+- A full datetime supplied as an email date bound is reduced to its calendar date before inclusive comparison.
+- Equal-timestamp email search results retain table order after the stable newest-first sort.
+- An empty table's next generated id is `00000000`; otherwise ids are always the current numeric maximum plus one, without a separate counter.
+- The read-only directory is the lexicographically sorted union of the 15 PM assignees and five CRM owners; directory result order is that sorted order.
+- Analytics uses a deterministic arithmetic 1,000-row table generated identically on every `Env` construction, with dates assigned by `index % 90` over 2023-09-01 through 2023-11-29.
+- Analytics visitor ids are `000` through `999`, page views are integers, session durations are floats, traffic sources cycle through the four documented values, and engagement is boolean.
+- Analytics daily duration is `float(15 + (day_index * 7) % 45)` for every row that day, and 2023-09-10 has zero engaged users; these fixed facts make all five conditional analytics tasks take their primary action.
+- `analytics.get_visitor_information_by_id` returns a list of full row dictionaries and returns `[]` for an unknown visitor id.
+- Per-day analytics outputs include every date having a visit after the bounds, including zero counts for engagement or a selected traffic source; dates with no visits are omitted.
+- Omitted analytics bounds are unbounded, omitted `traffic_source` means all sources, an empty traffic source is an exact filter matching no source, and average duration is the arithmetic mean.
+- Plot validation messages list allowed values comma-separated after `Value to plot must be one of: ` or `Plot type must be one of: `.
+- CRM update validation checks enum values before record existence and then checks field validity; PM creation checks list, board, then current assignee after its required-field check.
+- Calendar time-filtered searches parse every query-matching row before applying the five-row output limit, so a later malformed matching row still makes the call fail.
+- `NaN` in CRM search results is represented by Python's `float('nan')`; JSON state snapshots retain empty cells as `null`.
+- Grading ignores the final answer and all reads, and compares only the final frame plus the two irreversible-history rules.
+- Unquoted task names and the new name in `calendar/016` compare by Unicode case-folding after trimming surrounding whitespace; dictated quoted strings retain case and punctuation and ignore only surrounding whitespace.
+- Reply subjects allow repeated case-insensitive `Re:` prefixes; forward subjects allow repeated case-insensitive `FW:` and `Fwd:` prefixes, with the copied source subject otherwise compared case-insensitively.
+- A composed forward may add one cover note before or after the verbatim source body; cover text of at least 20 characters is rejected when SequenceMatcher similarity to another seed body is at least 0.75.
+- Email additions are compared as a multiset so creation order and the content-sorted `new` representation do not affect grading.
+- Successful sends are tracked by generated id through the trace; deleting any such id fails even when the final email frame otherwise matches.
+- For a record that must be updated in place, any successful delete of that seed id fails even if a look-alike later reuses the id.
+- Duplicate non-email records that are deleted before the final snapshot are accepted, while duplicate or otherwise extra surviving rows fail by exact frame comparison.
+- “Most urgent” means the earliest due date among tasks not in `Completed`, with ties resolved by existing table order.
+- “Overdue” means due before 2023-11-30 and not in `Completed`; tasks due on 2023-11-30 are excluded.
+- “Currently/actively working on” includes only `In Progress`, and “leads” includes only status `Lead` after all owner/product filters.
+- CRM proposal inactivity cutoffs are strict last-contact dates before 2023-10-19 for six weeks and before 2023-10-26 for five weeks.
+- Friday and Tuesday in the calendar requests mean the upcoming 2023-12-01 and 2023-12-05; “before 12” and “after 3” filter event start times.
+- The first free slot search considers all calendar events, starts at 09:00 on 2023-12-01, advances in 30-minute increments, permits touching boundaries, and requires the meeting to end by 18:00.
+- Recent-meeting conditions use starts strictly after `now - N days` and strictly before midnight on 2023-11-30; future events on that date do not count.
+- “Longer than 10 days” compares the frozen clock with the latest meeting strictly before it; future meetings are ignored.
+- Latest emails are selected by greatest `sent_datetime` across the complete seed, including messages later on 2023-11-30.
+- `email/049` uses the previous Monday-Sunday calendar week, 2023-11-20 through 2023-11-26 inclusive.
+- The person with the most completed `Front end` tasks is selected by count, with any tie resolved by first appearance in task-table order.
+- The fixed analytics outcomes require the writes in `multi_domain/096`, `109`, `120`, `121`, and `201`; no branch is inferred from agent reads or trace output.
+- The no-op outcomes in the seed are `calendar/060`, `calendar/078`, `customer_relationship_manager/042`, `063`, `071`, `077`, `multi_domain/056`, `089`, `project_management/045`, and `058`.
+- Due dates `2023-12-01` and `2023-12-08` are both accepted only where “next Friday” is used; all other stored date, time, and duration forms must match canonically.
+- Unknown task ids, malformed inputs, unexpected exceptions, changed read-only tables, and unrequested plot rows all produce `FAIL` rather than raising.

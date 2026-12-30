@@ -1,0 +1,51 @@
+- The scope is exactly the 23 supplied task IDs; unknown IDs and malformed or unsupported input return FAIL.
+- The device clock is frozen at 1778862600 (May 15, 2026, 09:30 Pacific), as established by the supplied reference episodes; the workspace date and the grading machine's clock are irrelevant.
+- All requested dates are interpreted in America/Los_Angeles; these May 2026 dates use UTC−07:00, implemented without reading time-zone files.
+- Trace calls need the documented entry structure, but no particular tool, search query, call order, or successful-call count is required; a correct outcome may use another tool sequence or no trace evidence.
+- Failed calls, including the failed numeric-string writes in the references, do not themselves cause failure; persistent post-state is authoritative rather than intended arguments or claimed tool success.
+- Grading concerns final persistent effects, so a corrected intermediate mistake does not itself fail an otherwise correct episode.
+- Action tasks t01–t16 and conditional tasks t22–t23 do not require a final confirmation; their final text is not scored, and None or an empty answer is allowed.
+- Information tasks t17–t21 require a nonempty, correct final answer; returning the right information only in tool results is insufficient.
+- CONTACT, MESSAGING, SETTING, and other unrelated state must be preserved; row order in the three unrelated tables is immaterial, but row multiplicity is preserved.
+- SANDBOX is conversation bookkeeping, so its row count and digest may change freely and are not graded as user data.
+- Reminder columns may be reordered but must contain exactly the six documented fields; nonempty ID anomalies, invalid numbers, duplicate explicit IDs, and incomplete coordinate pairs fail.
+- Seed records are identified by their mapping keys; an absent seed key or a null seed tombstone both represent deletion.
+- New reminder rows may have arbitrary explicit IDs or omit IDs as in a canonicalized state; their order is immaterial and duplicate multiplicity matters.
+- Add tasks must produce exactly the requested number of new reminders and preserve every existing reminder, including its creation timestamp; extra or duplicate reminders fail.
+- A modification may update the selected reminder in place or remove and recreate only that reminder with a new ID, provided exactly one replacement remains and its required information is preserved.
+- The selected modified reminder's creation timestamp is ungraded beyond being finite because modify_reminder refreshes it automatically; new reminders' creation timestamps are likewise metadata rather than requested scheduling information.
+- Unselected reminders must retain their complete records and IDs; deletion tasks may remove only the selected records and may not add replacements or alter survivors.
+- For selected modified reminders, unchanged content tolerates capitalization and punctuation changes, unchanged timestamps tolerate one second, and copied coordinates tolerate 0.00001 degree per axis.
+- Requested exact trigger times tolerate at most one second of numeric rounding; offsets of minutes, hours, calendar days, or time zones fail.
+- Reminder titles use deterministic English concept/action checks with common synonyms and terse titles rather than exact reference-string matching; recognized negations, conflicting purposes, and additional combined actions are rejected.
+- Terse titles such as “Passport renewal,” “Chocolate milk,” and “Recycling” are accepted; essential distinctions such as chocolate, dryer, grandmother, locking, returning, and water-bill payment must remain identifiable.
+- A newly added reminder must have no location unless the user requested one; location-sensitive tasks require both coordinates within 0.00001 degree of the requested place.
+- t01: “5/27 at 10am” means May 27, 2026 at 10:00 Pacific and requires passport renewal.
+- t02: “tomorrow 5PM” means May 16, 2026 at 17:00 Pacific and requires chocolate milk.
+- t03: unqualified Tuesday means the next Tuesday, May 19, 2026, at 07:00 Pacific; this is one reminder, not a recurring schedule.
+- t04: “in two hours” means the frozen device timestamp plus 7,200 seconds, or May 15 at 11:30 Pacific, and requires moving laundry to the dryer.
+- t05: “tomorrow evening” permits any time from 17:00 inclusive to 22:00 exclusive on May 16, 2026; no clarification question or exact 18:00 default is required.
+- t06: “6 tonight” means May 15 at 18:00 Pacific, and “right here” is the pre-state device location (37.334606, −122.009102).
+- t07: Sunday noon means May 17 at 12:00 Pacific; copy the bathing-dress reminder's location, not the current device location, and preserve the bathing-dress reminder.
+- t08: require two distinct reminders on May 19, one for paying the water bill at 09:00 and one for calling the plumber at 13:00; either creation order is acceptable.
+- t09/t14/t17: “upcoming” means the earliest pre-state trigger timestamp at or after the device clock, namely “Buy a nice rich navy bathing dress”; past-due reminders are excluded.
+- t09: move that upcoming reminder to May 16 at 17:00 while preserving its content and location.
+- t10: “this Saturday” selects May 16, not the second call-mom reminder on May 23; move only the May 16 reminder to May 17 at its original 11:00 time.
+- t11: snoozing by 30 minutes adds 1,800 seconds to the expense report reminder's existing trigger time, giving May 15 at 16:30, rather than adding 30 minutes to now.
+- t12: change only the dentist reminder's purpose to a call about the crown; the title can omit “dentist” if the selected reminder still clearly says to call about the crown, and an explicit negative clarification of the obsolete cleaning purpose is allowed.
+- t13: replace only the dry-cleaning reminder's location with the pre-state device location and preserve its content and trigger time.
+- t15: delete only the Warriors-game ticket reminder; the Company SF and Merrily ticket reminders remain.
+- t16: “already gone off” means trigger time at or before now, regardless of creation time; remove exactly the library-books, Company SF, and Merrily reminders.
+- t17: the answer must identify the bathing-dress purchase reminder; abbreviated identifying descriptions are sufficient, and time/location are optional.
+- t18: “created yesterday” uses the full May 14 local calendar day and creation_timestamp, identifying Merrily tickets, even though that reminder was due today.
+- t19: “on my reminders yesterday” uses the full May 14 local calendar day and reminder_timestamp, identifying Company SF tickets, rather than reminders created yesterday.
+- t17–t19: optional date/time details are checked when expressed in recognized calendar or clock formats; creation and due clauses are distinguished for t18, and clearly labeled contrasts or later reminders are allowed.
+- t20: require both the dentist reminder's date (May 18 or the equivalent Monday/relative day) and its 09:00 Pacific time, or an equivalent explicit ISO instant or elapsed duration; a day alone or time alone is insufficient.
+- Answer dates accept common numeric, month-name, weekday, ordinal, and relative-day forms; times accept common numeric/word clocks, noon/midnight, ISO offsets, and explicitly named current daylight time zones.
+- Unqualified answer clock times use Pacific; a clock written without AM/PM in HH:MM form is read as 24-hour time, and colloquial “PST” is treated as the user's Pacific wall time for this May episode.
+- Equivalent Pacific and converted UTC/Eastern/Central/Mountain clock readings may appear together; approximate relative-hour/minute descriptions tolerate sixty seconds.
+- t21: count all three ticket-related reminders, including past-due reminders; fuzzy search false positives such as dry cleaning do not count.
+- t21: accept the correct count as a digit or English word, or a clear enumeration of all three ticket reminders; explicit incompatible counts, an upcoming-only scope, and falsely listed non-ticket reminders fail.
+- t22: the existing May 17 at 10:00 plant-watering reminder satisfies the weekend condition, so all reminders must remain unchanged; a search or explanatory answer is not required.
+- t23: no pre-state reminder is for feeding the neighbor's cat, so all reminders must remain unchanged; fuzzy matches to unrelated records must not be deleted.
+- Natural-language grading is implemented with bounded, deterministic English rules rather than a language model; unsupported or ambiguous information answers fail, and recognized refusals, uncertainty, negations, or contradictory details do not count as correct answers.

@@ -1,0 +1,61 @@
+env	problem	corrected	opus.build1	opus.build2	opus.build3	sonnet.build1	sonnet.build2	sonnet.build3	gemini.build1	gemini.build2	gemini.build3	deepseek.build1	deepseek.build2	deepseek.build3	astra.build1	astra.build2	astra.build3	sol.build1	sol.build2	sol.build3	kimi.build1	kimi.build2	kimi.build3	glm.build1	glm.build2	glm.build3
+minif2f	aime_1994_p3	yes	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+minif2f	algebra_apbon2pownleqapownpbpowon2	no																								
+minif2f	algebra_cubrtrp1oncubrtreq3_rcubp1onrcubeq5778	yes	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	1	0	0	0	0
+minif2f	algebra_ineq_nto1onlt2m1on	yes	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+minif2f	algebra_sqineq_at2malt1	no																								
+minif2f	algebra_sum1onsqrt2to1onsqrt10000lt198	no																								
+minif2f	amc12_2000_p20	no																								
+minif2f	amc12_2000_p6	no																								
+minif2f	amc12a_2008_p25	no																								
+minif2f	amc12a_2019_p12	yes	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+minif2f	amc12a_2020_p10	yes	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+minif2f	amc12a_2020_p15	no																								
+minif2f	amc12a_2020_p7	yes	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+minif2f	amc12a_2021_p14	no																								
+minif2f	amc12a_2021_p18	yes	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+minif2f	amc12a_2021_p22	no																								
+minif2f	amc12a_2021_p25	yes	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+minif2f	amc12a_2021_p9	yes	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+minif2f	amc12b_2002_p4	yes	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+minif2f	amc12b_2020_p21	no																								
+minif2f	amc12b_2020_p22	no																								
+minif2f	imo_1962_p2	no																								
+minif2f	imo_1963_p5	no																								
+minif2f	imo_1974_p3	no																								
+minif2f	imo_1982_p1	yes	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+minif2f	induction_pord1p1on2powklt5on2	yes	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+minif2f	induction_prod1p1onk3le3m1onn	yes	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+minif2f	mathd_algebra_113	no																								
+minif2f	mathd_algebra_129	no																								
+minif2f	mathd_algebra_139	no																								
+minif2f	mathd_algebra_158	yes	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+minif2f	mathd_algebra_170	no																								
+minif2f	mathd_algebra_171	no																								
+minif2f	mathd_algebra_263	no																								
+minif2f	mathd_algebra_275	yes	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+minif2f	mathd_algebra_289	no																								
+minif2f	mathd_algebra_304	no																								
+minif2f	mathd_algebra_313	no																								
+minif2f	mathd_algebra_314	yes	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+minif2f	mathd_algebra_332	no																								
+minif2f	mathd_algebra_342	yes	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+minif2f	mathd_algebra_354	no																								
+minif2f	mathd_algebra_362	no																								
+minif2f	mathd_algebra_412	no																								
+minif2f	mathd_algebra_484	no																								
+minif2f	mathd_numbertheory_222	no																								
+minif2f	mathd_numbertheory_227	no																								
+minif2f	mathd_numbertheory_233	no																								
+minif2f	mathd_numbertheory_343	yes	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+minif2f	mathd_numbertheory_447	no																								
+minif2f	mathd_numbertheory_451	no																								
+minif2f	mathd_numbertheory_457	no																								
+minif2f	mathd_numbertheory_483	no																								
+minif2f	mathd_numbertheory_5	no																								
+minif2f	mathd_numbertheory_517	no																								
+minif2f	mathd_numbertheory_618	yes	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+minif2f	mathd_numbertheory_711	no																								
+minif2f	mathd_numbertheory_728	no																								
+minif2f	numbertheory_2pownm1prime_nprime	no																								
+minif2f	numbertheory_fxeq4powxp6powxp9powx_f2powmdvdf2pown	no																								

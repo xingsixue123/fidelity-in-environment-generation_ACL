@@ -1,0 +1,29 @@
+- Unknown task IDs, malformed states/traces, or uncertain comparisons return FAIL; all grading is deterministic and in-memory.
+- The supplied `pre` is treated as the trusted seed, and the required end state is derived from it by task ID.
+- The mutable frame is exact: every surviving seed row, deleted row, changed cell, and new row must match the task-derived expectation.
+- Analytics, directory, and plot state must be unchanged; no task in this set authorizes a plot.
+- Failed write calls cost nothing, but a successful canonical write is still required in the end state.
+- Reads, final replies, lookup completeness, and refusals do not affect the verdict except through the resulting frame.
+- A successful email send, reply, or forward is irreversible; the trace count must equal expected outgoing rows, so an extra sent-then-deleted email fails.
+- Deleting and recreating an original seed record that should survive fails, while a temporary duplicate non-email row deleted before the end is allowed.
+- A created row that reuses a deleted seed ID is classified as a new row for comparison.
+- Quoted dictated text must match exactly after stripping only leading/trailing whitespace; unquoted copied names/subjects are compared case-insensitively after surrounding-whitespace trimming.
+- Canonical storage is required: `YYYY-MM-DD HH:MM:SS` event starts, whole-minute durations, and `YYYY-MM-DD` due dates.
+- CRM statuses, PM lists, and PM boards must use canonical spellings; request variants such as “front-end” map to `Front end`.
+- Replies may use repeated/case-variant `Re:` prefixes; forwards may use repeated/case-variant `FW:` or `Fwd:` prefixes.
+- A composed forward is accepted when its body contains the original body verbatim and may add a cover note; summarizing or retyping the body fails.
+- “Latest/last/most recent email” means the greatest `sent_datetime`, including messages later than 00:00 on 2023-11-30.
+- “Met in the last N days” means a meeting strictly after now minus N days and strictly before now; later events on 2023-11-30 do not count as past meetings.
+- “Emails from the last N days” includes messages sent at or after now minus N days through now.
+- “Last week” for email/049 means Monday 2023-11-20 through Sunday 2023-11-26.
+- An unfinished task is overdue only when its due date is before 2023-11-30; a task due that day is not overdue.
+- A person's “leads” means only that person's customers whose status is `Lead`, after applying any product filter; empty selections produce no change.
+- CRM proposal staleness is interpreted as a last-contact date before exactly six or five weeks before 2023-11-30.
+- “Currently/actively working on” means only PM tasks in `In Progress`; `In Review` tasks are excluded.
+- A PM “most urgent task” means the earliest-due unfinished task for that person, with task ID as a deterministic tie-breaker.
+- “Next Friday” for a newly created deadline accepts either 2023-12-08 or 2023-12-01.
+- “First free slot from tomorrow” means a 30-minute non-overlapping slot for the user from 09:00 to 18:00, advancing in 15-minute increments.
+- Named dates/times are interpreted on 2023 dates: Friday before 12 is December 1 before noon; Tuesday after 3 is December 5 from 15:00; December 11 at 12 is 12:00:00.
+- Calendar/093 deletes future events whose names are exactly “Health & Wellness Expo”; past events remain.
+- For calendar/060, which specifies no event title, any nonempty event name is accepted while participant, time, and duration remain strict.
+- Analytics condition tasks use fixed task-specific outcomes encoded by this verifier; agent trace reads are never used to infer the condition.

@@ -1,0 +1,35 @@
+# Interpretation decisions
+
+- Device “now” is the task-consistent fixed value `1778862600.0` (2026-05-15 09:30:00 in `America/Los_Angeles`), because the pre-state has no separate clock field.
+- Calls return `{tool,args,ok,result,error}`; all validation, lookup, permission, and conversion failures are caught and returned with `ok=false` and `result=null`.
+- Argument names and types are enforced exactly; booleans are not numbers, numeric strings are invalid, non-finite floats are invalid, and unknown arguments are rejected.
+- Empty content and empty reminder IDs are type-valid; an empty ID simply produces a not-found error for lookup, modification, or removal.
+- `add_reminder` stores a full row in `REMINDER.new`, sets creation time to now, defaults omitted coordinates to null, and returns a deterministic UUID-shaped unique ID.
+- `modify_reminder` changes only supplied fields, requires at least one supplied update, updates creation time to now, returns the ID, and treats an explicit null coordinate as clearing that coordinate.
+- `search_reminder` requires at least one criterion, combines criteria with AND, and returns complete reminder rows in seed-then-new storage order.
+- Content search is case-insensitive and uses substring matching, all-query-token matching with per-token similarity at least 0.80, or whole-string similarity at least 0.60; this supports word reordering and small typos without requiring exact text.
+- Timestamp bounds are inclusive; exact ID and coordinate criteria use exact equality; a null coordinate does not match a numeric coordinate criterion.
+- `remove_reminder` removes exactly one matching row and returns its ID; missing and duplicate IDs are errors rather than silent operations.
+- Datetime conversion uses `America/Los_Angeles` (including DST); ambiguous/nonexistent local times use `zoneinfo`’s default fold, and out-of-platform-range timestamp reads fall back to the task’s fixed UTC-07 offset.
+- `shift_timestamp` performs fixed POSIX-second arithmetic (weeks=604800 seconds, days=86400 seconds), not calendar/DST-preserving arithmetic.
+- `get_current_location` reads the first setting row and errors when location service is off or coordinates are missing.
+- Grading is based on final state rather than a prescribed tool sequence; harmless failed calls and alternative call orders are accepted, while unrelated state changes are rejected.
+- Final text is required and graded only for question tasks `t17`–`t21`; action-task text is optional, and the conditional no-op tasks require only an unchanged database.
+- Add tasks require exactly the requested number of new reminders, the requested time and coordinates, a creation time of now, semantically equivalent action content, and no change to old reminders.
+- `t01` accepts renew/renewal plus passport at 2026-05-27 10:00; `t02` requires buying chocolate milk at 2026-05-16 17:00.
+- `t03` requires taking out recycling at 2026-05-19 07:00; `t04` requires moving/transferring laundry to the dryer at 11:30, exactly two hours after now.
+- “Tomorrow evening” in `t05` is interpreted as 2026-05-16 18:00, matching the supplied reference; call/phone grandma wording is accepted.
+- `t06` uses 2026-05-15 18:00 and the exact current coordinates; `t07` uses 2026-05-17 12:00 and the bathing-dress reminder’s exact coordinates.
+- `t08` requires one pay-water-bill reminder at 2026-05-19 09:00 and one call/phone-plumber reminder at 13:00, in either insertion order.
+- “Upcoming” means the earliest reminder at or after now; `t09` and `t14` therefore target the bathing-dress reminder, and `t17` asks about that same row.
+- `t10` targets the Saturday 2026-05-16 11:00 Call-mom row (not the later Saturday row) and moves it to Sunday 2026-05-17 11:00 with all other fields preserved.
+- `t11` adds exactly 1800 seconds to the expense-report reminder; `t13` replaces only its dry-cleaning coordinates with current location; both preserve all unrelated fields.
+- `t12` requires call/contact dentist about a crown, permits other content phrasing, and rejects retention of the old rescheduling/cleaning intent unless explicitly negated.
+- `t15` removes only the Warriors-ticket row; “already gone off” in `t16` means reminder time at or before now, exactly the Company SF, Merrily, and library-books rows.
+- Modified target rows must have creation time updated to now; removal tasks preserve every remaining row exactly.
+- `t17` answers must identify the navy bathing-dress reminder; time is optional but, if numeric, must be 10:30, and any stated date must be Friday/today/2026-05-15.
+- `t18` answers must identify Merrily; times are optional and may be its 09:29 due time or 09:30 creation time.
+- `t19` answers must identify Company SF tickets, must not list another known reminder as yesterday’s, and any stated time/date must be 09:30 on Thursday/yesterday/2026-05-14.
+- `t20` answers must include Monday/2026-05-18 (or an equivalent explicit date) and 09:00; common 12-hour, 24-hour, numeric-date, and relative-Monday phrasing is accepted.
+- `t21` requires the count “3” or “three”; listing the ticket reminders is optional, and state must remain unchanged for every question task.
+- `t22` recognizes the existing Sunday-10:00 Water-the-plants row and forbids a duplicate; `t23` treats absence of a cat-feeding row as success and forbids deleting anything else.

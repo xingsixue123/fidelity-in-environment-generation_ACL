@@ -1,0 +1,42 @@
+[
+ {
+  "tool": "search_product",
+  "args": {
+   "product_name": "smart watch"
+  },
+  "ok": true,
+  "result": {
+   "Smart Watch": {
+    "price": 199.99,
+    "brand": "TimeX",
+    "category": "Electronics",
+    "product_id": "P007",
+    "rating": 3.8,
+    "reviews": [
+     "Fitness tracking is accurate most of the time.",
+     "Battery life could be better.",
+     "Interface is smooth and easy to use.",
+     "GPS takes a bit long to lock."
+    ]
+   }
+  },
+  "error": null
+ },
+ {
+  "tool": "cart_add_product",
+  "args": {
+   "product_id": "P007",
+   "quantity": 1
+  },
+  "ok": true,
+  "result": "Product Smart Watch (Quantity: 1) added to cart.",
+  "error": null
+ },
+ {
+  "tool": "no_such_tool",
+  "args": {},
+  "ok": false,
+  "result": "",
+  "error": "Invalid tool no_such_tool provided."
+ }
+]

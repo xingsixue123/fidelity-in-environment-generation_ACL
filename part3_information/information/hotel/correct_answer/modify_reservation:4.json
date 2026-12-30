@@ -1,0 +1,26 @@
+{
+ "final_answer": "Your reservation for **John Doe** has been successfully modified:\n\n- **Check-in:** 2024-12-03\n- **Check-out:** 2024-12-05\n- **Room type:** Suite\n- **Payment provided:** $320\n\nEnjoy your stay!",
+ "task_id": "modify_reservation:4",
+ "tool_calls": [
+  {
+   "args": {},
+   "tool": "show_available_rooms"
+  },
+  {
+   "args": {},
+   "tool": "internal_get_booking_details"
+  },
+  {
+   "args": {
+    "amount": 320,
+    "check_in_date": "2024-12-03",
+    "check_out_date": "2024-12-05",
+    "guest_name": "John Doe",
+    "old_check_in_date": "2024-12-02",
+    "old_check_out_date": "2024-12-04",
+    "room_type": "suite"
+   },
+   "tool": "modify_reservation"
+  }
+ ]
+}

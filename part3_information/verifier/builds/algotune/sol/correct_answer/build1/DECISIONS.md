@@ -1,0 +1,27 @@
+# Validator decisions
+
+- **capacitated_facility_location:** Require binary opening and assignment variables, one facility per customer, capacity and linking constraints, and a reported cost matching the assignments. Compare to a binary MILP optimum within `1e-7` relative cost.
+- **convex_hull:** Require matching point indices and coordinates, exactly the extreme vertices, and counterclockwise cyclic order. Boundary points on straight edges are not extra vertices; coordinates allow `1e-7` absolute error.
+- **eigenvectors_real:** Require descending real eigenvalues, orthonormal row eigenvectors, and `AV = VΛ` with residual at most `2e-6` times matrix scale. Eigenvector signs and bases of repeated eigenspaces may vary.
+- **gzip_compression:** Require bytes that gzip decompresses exactly to the plaintext and whose length does not exceed deterministic level-9 compression.
+- **kd_tree:** Require distinct in-range indices in ascending distance order, exact neighbor distances within `3e-5`, and correct kth-neighbor rank allowing ties. Accept Euclidean distances per description or squared distances per reference; validate optional shell boundary results when present.
+- **kernel_density_estimation:** Compare each log density to a fitted scikit-learn KDE with `1e-6` absolute and relative tolerance. Accept `-inf` only where the density is zero.
+- **kmeans:** Require exactly `k` nonempty clusters and each point assigned to a nearest reported cluster mean. Within-cluster sum of squares must be within 15% of deterministic ten-start KMeans, allowing alternative local minima.
+- **lasso:** Compare the stated Lasso objective (alpha `0.1`, no intercept) to a tightly converged independent fit, allowing `1e-5` times objective scale. This accommodates the reference solver's default stopping tolerance.
+- **lu_factorization:** Require a true permutation matrix, unit lower-triangular `L`, upper-triangular `U`, and `A = PLU` within `1e-7` scaled residual.
+- **matrix_sqrt:** Require a finite square root satisfying `X² = A` and agreement with the principal square root from SciPy within `2e-6` scaled error.
+- **max_flow_min_cost:** Require capacity bounds, conservation, maximum value, and minimum cost. The supplied reference omits NetworkX's `weight='cost'` argument and can return a suboptimal flow, so its exact flow is accepted as an isolated exception; other suboptimal flows fail.
+- **minimum_spanning_tree:** Require `n-1` input edges forming a connected acyclic tree with total weight equal to a Kruskal optimum (`1e-8` relative weight tolerance). Any tied MST is accepted.
+- **minimum_volume_ellipsoid:** Require symmetric positive-definite `X`, containment within `1e-4`, the reported log-determinant within `1e-3`, and objective within `2e-3` scaled error of a CLARABEL optimum.
+- **ode_lotkavolterra:** Reintegrate the stated system with RK45 at the reference tolerances; require positive finite final populations within `1e-4` relative and `1e-5` absolute error.
+- **ode_stiff_robertson:** Reintegrate with Radau at the reference tolerances; require nonnegative finite final concentrations within `1e-4` relative and `1e-9` absolute error.
+- **pca:** Require orthonormal component rows and captured centered variance equal to the top-singular-value optimum within `2e-6` of total variance. Signs and degenerate eigenspace bases may vary.
+- **polynomial_mixed:** Require all roots as a multiset within `1e-6` relative scale of computed roots, with descending real then imaginary ordering except numerical ties.
+- **procrustes:** Require an orthogonal matrix and a mapping error within `2e-6` scaled squared error of the singular-value optimum. Reflection and rotation are both allowed.
+- **psd_cone_projection:** Compare to the positive-eigenvalue projection within `1e-6` of input matrix scale.
+- **qr_factorization:** Require reduced-shape orthonormal `Q`, upper-triangular `R`, and `A = QR` within `1e-7` scaled residual; column signs may vary.
+- **randomized_svd:** Require orthonormal vectors, sorted nonnegative singular values, consistency of `UᵀAV` with `diag(S)` within `1e-3` scaled error, and reconstruction squared error within 5% of the best rank-k residual plus `1e-5` of matrix scale.
+- **shortest_path_dijkstra:** Compare all entries to undirected CSR shortest paths within `1e-7`; unreachable pairs may be `None` or positive infinity.
+- **spectral_clustering:** Require `k` nonempty integer clusters, a correct optional cluster-count field, and normalized cut within 2% (or `0.02` absolute) of a deterministic spectral clustering fit. The generator supplies no ground-truth labels, so labels may be permuted or an alternative comparably good partition used.
+- **tsp:** Require a tour starting and ending at zero, visiting each other city once, with exact optimal cost. Use dynamic programming for at most 17 cities and CP-SAT for larger instances.
+- **vertex_cover:** Require unique in-range vertices covering every edge, then use SAT to prove no cover with one fewer vertex exists.

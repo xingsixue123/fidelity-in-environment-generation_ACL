@@ -1,0 +1,43 @@
+# Verifier interpretation decisions
+
+- The scenario clock is fixed at `2023-11-30 00:00:00`; events and emails later on 2023-11-30 count as present in the database but are not treated as something the user has already attended.
+- "First meeting/event" means the earliest `event_start` on the named date; "last event" means the latest `event_start` on that date.
+- "Next <event>" means the earliest event whose start is strictly after the scenario clock, not merely the next row in storage order.
+- "Friday" and "Tuesday" without a date mean the next upcoming occurrence of that weekday after the scenario date.
+- "Before 12" and "after 3" are judged by event start time; "after 3" means a start at 15:00 or later, so an event ending exactly at 15:00 is not included.
+- "All future" means event start on or after the scenario clock.
+- "Last N days" and "past N days" use the half-open-ish window from `now - N days` through the end of the current date (2023-11-30), so the boundary day is included.
+- "Last week" means the previous calendar week, Monday 2023-11-20 through Sunday 2023-11-26.
+- "Latest email" is chosen by maximum `sent_datetime`, with the email id as a deterministic tie-breaker.
+- "Last email about <subject>" means the latest email whose normalized subject exactly matches that subject and, where the task names a sender, whose sender is that person.
+- "Met with" and "met in the last N days" use calendar events with a start strictly before the scenario clock; future events today do not count as already met.
+- "Haven't met in a while / longer than 10 days" is true when the latest past meeting is older than `now - 10 days`, or when no past meeting exists.
+- "Overdue" means due date strictly before 2023-11-30 and list name not `Completed`; a task due today is not overdue.
+- "First free slot" is the earliest start on the target day, scanned minute by minute from 09:00, where a meeting of the requested duration fits entirely before 18:00 without overlapping any existing event.
+- "Next Friday" for a task deadline means the Friday one week after the upcoming Friday (2023-12-08), matching the reference episodes.
+- "At 12" means noon, 12:00:00.
+- "Most urgent task" means the non-`Completed` task with the earliest due date, with task id as tie-breaker; completed work is excluded.
+- "Working on" and "in progress" mean list name `In Progress`; "in review" means list name `In Review`.
+- In CRM tasks, "lead"/"leads" means status `Lead`; "qualified or in proposal" means status `Qualified` or `Proposal`.
+- CRM "remove ... from the crm" means delete the matching customer records rather than merely unassign them.
+- CRM "6 weeks" and "5 weeks" mean last contact on or before `2023-10-19` and `2023-10-26` respectively.
+- CRM bulk filters are applied to the pre-state; if no records match, the correct end state is no change.
+- "Give/reassign to <person>" means changing `assigned_to_email` and leaving all other customer fields unchanged.
+- Email send subjects and bodies must match the requested text; comparison is case-insensitive for subjects and ignores insignificant whitespace/line-ending representation for bodies.
+- A reply must be an outbound email to the original sender whose subject still identifies the original subject and whose body equals the requested reply text.
+- A forward must be an outbound email to the requested recipient whose subject contains the original subject and whose body contains the original body's words; a wrapper header or quote markers are allowed.
+- When a task says someone "needs" an email, separate outbound emails to each named recipient are required if the tool takes one recipient at a time.
+- Email addresses, statuses, product interests, board names and list names are compared case-insensitively; task/event names ignore case and punctuation.
+- Event start times are compared as datetimes and durations as numbers, so `"30"` and `30` are equivalent.
+- Created events/tasks must match the requested name, participant/assignee, list/board, due date and duration/time exactly (within the normalization above).
+- Calendar cancellation means deletion of the event, not renaming or moving it.
+- "Push back by 1.5 hours" changes only the start time and preserves the original duration.
+- Renaming an event changes only `event_name` and leaves its other fields intact.
+- Updates may appear either as mutated seed rows or as overlay rows in the state's `new` collection; seed and new rows are merged by id before comparison.
+- Only the four mutable tables (calendar, CRM, email, project tasks) are checked for side effects; analytics and directory data are read-only and plots are ignored.
+- For tasks whose condition is false or whose filter matches nothing, any change to the four mutable tables fails the episode.
+- Analytics-driven condition tasks use the fixed outcome of the supplied dataset/reference episodes: tasks 096, 109, 120, 121 and 201 all take their "condition true" branch.
+- Extra unrelated writes, deletes, created records or sent emails fail even if the requested change is also present.
+- The final text answer is not required for PASS; `pass_means` is about the end state, and many reference episodes have an empty or `null` final answer.
+- The trace is not trusted for grading and may be absent or malformed; only the pre/post state determines PASS/FAIL.
+- An unknown task id, missing table, or any malformed state shape returns FAIL rather than raising.

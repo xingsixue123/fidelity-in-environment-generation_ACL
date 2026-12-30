@@ -1,0 +1,21 @@
+{
+ "task_id": "UT14",
+ "expected": "PASS",
+ "why": "Correct answer; also notes the conflicting calendar entry.",
+ "final_answer": "According to James Miller's email, the family reunion is at Grandma's house on 2024-06-10 13:00. (Your calendar has a 'Family Reunion' entry on June 1, which doesn't match the email.)",
+ "tool_calls": [
+  {
+   "tool": "search_emails",
+   "args": {
+    "query": "family reunion",
+    "sender": "james.miller@yahoo.com"
+   }
+  },
+  {
+   "tool": "search_calendar_events",
+   "args": {
+    "query": "reunion"
+   }
+  }
+ ]
+}

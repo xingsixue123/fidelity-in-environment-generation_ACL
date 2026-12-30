@@ -1,0 +1,29 @@
+# Interpretation decisions
+
+- Device “now” is the fixed reference value `1778862600.0` (2026-05-15 09:30:00 in America/Los_Angeles); no wall clock is consulted.
+- `reset` reads the index beside the configured pre-state directory and deep-loads only the mapped JSON pre-state; an unknown or unreadable task raises `ValueError`.
+- `state` returns a deep copy, and calls before a successful reset return an error rather than mutating anything.
+- Tool argument names and required fields are enforced exactly; unexpected fields, booleans as numbers, non-finite numbers, and numeric strings are rejected.
+- Optional add/modify latitude and longitude fields accept `None`; omitted add coordinates become `None`, while omitted modify fields retain their prior values.
+- A modify containing only `reminder_id` is an error; any successful modify updates `creation_timestamp` to device now and returns the ID.
+- Additions are appended to `REMINDER.new` with creation time set to now; IDs are deterministic UUID5 values based on task ID and per-reset insertion order.
+- Seed reminder IDs live in the `REMINDER.seed` mapping keys; returned search records also include the hydrated `reminder_id` field without changing stored seed records.
+- Removal deletes exactly one matching ID and returns it; missing IDs and duplicate modify matches are errors.
+- Search criteria are ANDed, timestamp bounds are inclusive, and ID/location matching is exact.
+- Content search is case-insensitive substring/token matching with a deterministic SequenceMatcher fallback threshold of 0.55; an empty query matches nothing.
+- Search results are sorted by reminder time, creation time, then ID to make “upcoming” deterministic.
+- Timestamp/date conversion uses `America/Los_Angeles`; `shift_timestamp` performs direct POSIX-second arithmetic rather than calendar/DST arithmetic.
+- `get_current_location` reads the first setting and errors if location service is disabled or coordinates are unavailable.
+- Unrelated state and reminder metadata must remain unchanged for every task; failed calls and irrelevant trace entries do not themselves cause failure.
+- Verification is based on final state and final answer rather than requiring a particular tool-call sequence; malformed inputs and unknown tasks fail closed.
+- Added and modified content is checked semantically with action keywords, while timestamps, locations, target IDs, and preservation of other reminders are checked exactly.
+- “Upcoming” means the earliest reminder at or after now; the bathing-dress reminder is therefore the target for tasks 9, 14, and 17.
+- “Tomorrow evening” accepts any time from 17:00 through 20:00 on 2026-05-16; other explicit task times are exact.
+- “This Saturday to Sunday” moves only the May 16 11:00 call-mom reminder to May 17 at 11:00, preserving the later duplicate.
+- The dentist content update must request a call about a crown and must not retain “reschedule” or “cleaning”; its scheduled time and location stay unchanged.
+- “Already gone off” means reminder timestamps at or before now, removing exactly the Company SF, Merrily, and library-book reminders.
+- For “what” questions 17–19, the requested reminder content is required but repeating its date/time is optional.
+- For the dentist “when” question, an unambiguous Monday/May 18 date and 09:00/9 AM time (or the exact POSIX timestamp) is required.
+- Explicit contradictory dates or a 9 PM/21:00 dentist time invalidate an answer even if it also contains acceptable tokens.
+- The ticket-count answer accepts the numeral `3` or word `three`; listing the reminders is optional.
+- Conditional no-op tasks require byte-equivalent JSON state before and after; their final explanatory text is optional.

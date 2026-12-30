@@ -1,0 +1,5 @@
+INVALID (score 0); reason: run with seed 525580287: the program failed (exit 1): Traceback (most recent call last):
+  File "<string>", line 8, in <module>
+  File "/tmp/txnrun_ioxryrv7/initial_program.py", line 157, in get_random_costs
+    makespan2, schedule2 = get_best_schedule(workload2, 10)
+                           ^^^^^

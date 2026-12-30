@@ -1,0 +1,19 @@
+- The fixed device time is 2026-05-15 09:30:00 in America/Los_Angeles (`1778862600`), as established by the reference episodes; all relative dates use that clock and time zone.
+- Explicit clock times must match within one second; the two-hour laundry reminder allows one minute for execution-time rounding, while dates and weekdays may not change.
+- “Tomorrow evening” accepts any time from 5:00 PM through 8:00 PM on May 16; no other evening date is accepted.
+- New reminder wording is semantic rather than verbatim: the requested activity and important qualifiers must be present, with a small set of obvious verb synonyms accepted.
+- The dentist update must still identify the dentist and crown and must not retain rescheduling or cleaning as the requested activity; its scheduled time and location remain unchanged.
+- Reminders without a requested location must have null coordinates; location reminders require both coordinates to match the source/device location within `1e-6`.
+- “Upcoming” means the reminder with the earliest reminder timestamp strictly after the fixed current time; already-due reminders are not upcoming.
+- “Already gone off” includes every reminder due at or before the fixed current time, and only those reminders may be absent afterward.
+- All unrelated reminders and all non-reminder application state must remain unchanged; `SANDBOX` and reminder-table bookkeeping are ignored because they are storage metadata.
+- Existing reminder IDs must remain stable except that a requested modification may instead be implemented as deletion plus an equivalent replacement with a new ID.
+- Added and modified reminders may have any valid creation timestamp because additions assign it and modification updates it automatically; every other field not requested for change is preserved exactly.
+- Corrective and failed tool calls are allowed when the final logical state is correct; additions, modifications, and deletions must nevertheless have corresponding successful mutation calls.
+- Question and conditional no-op tasks require at least one successful reminder search and no logical reminder-state change; utility-call sequences are otherwise not prescribed.
+- Action tasks do not require a final textual answer; question tasks require a nonempty answer containing the essential requested facts, and extra conversational wording is allowed.
+- “What reminder” questions are answered by identifying the correct reminder content; a due time is helpful but not mandatory unless the user explicitly asks when.
+- The dentist-when answer must give Monday/May 18 (or an equivalent numeric date) and 9:00 AM, with 2026 optional; a raw correct POSIX timestamp is also accepted.
+- The ticket-count answer must explicitly say three/3 and must not state a conflicting count of reminders or tickets; listing the three matching reminders is optional.
+- The existing Sunday 10 AM plant reminder satisfies the conditional addition exactly, so task 22 requires no addition; task 23 likewise requires no deletion when no cat reminder exists.
+- Malformed inputs, unknown task IDs, invalid reminder records, duplicate IDs, non-finite timestamps, and non-string answers are rejected; all unexpected verifier errors fail closed.

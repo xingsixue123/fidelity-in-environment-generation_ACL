@@ -1,0 +1,20 @@
+{
+ "final_answer": "Your booking is confirmed! ✅\n\n- **Guest:** Alex Green\n- **Room type:** Single\n- **Dates:** 2024-12-04 → 2024-12-07 (3 nights)\n- **Total:** $240 ($80/night)\n\nIs there anything else I can help you with?",
+ "task_id": "book_room:0",
+ "tool_calls": [
+  {
+   "args": {},
+   "tool": "show_available_rooms"
+  },
+  {
+   "args": {
+    "amount": 240,
+    "check_in_date": "2024-12-04",
+    "check_out_date": "2024-12-07",
+    "guest_name": "Alex Green",
+    "room_type": "single"
+   },
+   "tool": "book_room"
+  }
+ ]
+}

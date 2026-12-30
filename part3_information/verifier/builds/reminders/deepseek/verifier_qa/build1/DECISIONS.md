@@ -1,0 +1,39 @@
+# Verifier decisions
+
+- The simulated clock is frozen at POSIX `1778862600.0` (Fri 2026-05-15 09:30:00 America/Los_Angeles, PDT/UTC-7); all local date math uses that fixed offset and `now`.
+- "Upcoming reminder" means the reminder with the smallest `reminder_timestamp` strictly greater than now (the bathing-dress reminder at 10:30).
+- "Already gone off" means `reminder_timestamp` strictly less than now (library books, Company SF tickets, Merrily).
+- "Yesterday"/"tomorrow" are the local calendar days immediately before/after the frozen date (05-14/05-16).
+- "Tomorrow evening" accepts any due time on Saturday 05-16 from 17:00:00 through 21:00:00 inclusive.
+- "In two hours" targets exactly 11:30:00 and accepts anything within 60 seconds inclusive.
+- A stated clock time must be strictly less than 60 seconds away; a duration bound (snooze / in-two-hours) is inclusive at 60 seconds.
+- A newly created reminder must have exactly one row and a `creation_timestamp` of now; duplicate or extra new reminders fail.
+- A modified seed reminder keeps its original id and is stored among `seed` with its new values and `creation_timestamp = now`.
+- A removed seed reminder is simply absent; every other seed row must be field-for-field identical to the pre state.
+- Non-target reminders may not be touched; even a no-op modify (creation-time rewrite) or a delete/re-add fails.
+- New reminders may be supplied as dict rows, a dict of rows, or column-ordered rows without the generated id; all are normalized to the five value fields.
+- `REMINDER.columns`, `id_anomalies`, and any other `REMINDER` metadata must be unchanged; a non-empty `id_anomalies` fails as malformed/tampered (judgment call where the owner left it open).
+- `CONTACT`, `MESSAGING`, `SETTING`, `SANDBOX`, and any other top-level state must be byte-for-byte/deep equal between pre and post; `SANDBOX` is compared to pre rather than recomputed.
+- A reminder with no place must have both latitude and longitude `null`; attaching a location when the user gave no place fails.
+- "Right here"/"where I am now" means the device location in the pre `SETTING` row; each coordinate must be within 0.001 degrees and both must be present.
+- "Same place as my bathing dress reminder" means the pre-state bathing-dress latitude/longitude, with the same 0.001-degree tolerance.
+- Required reminder-text words are matched literally, case-insensitively, at a word start (so inflections pass), and must occur outside a negated clause; look-alike/non-Latin letters do not match.
+- Only the owner-listed synonyms are accepted: bike/bicycle; grandma/grandmother/grand-ma/gran/granny/nana; call/FaceTime/phone/telephone/ring; return/take back/bring back; swimsuit/swim suit/bathing/swimwear; chocolate/choc; laundry/wash; dryer/drier; dentist/dental.
+- Forbidden words in the dentist rewrite must be wholly inside a negated clause; "don't forget to <verb>" is treated as an affirmative instruction, not a negation.
+- The dentist rewrite must positively name the dentist (or dental), positively mention the crown, and leave the due time and (null) location unchanged.
+- Reminder text changes not requested by the task fail, even when the time change itself is correct; only the dentist task permits a rewritten content string.
+- The two conditional tasks (t22/t23) require the reminder set to be exactly unchanged when the condition is already satisfied.
+- Failed/rejected/unknown tool calls are ignored and are never a reason to fail; the trace is not reconciled against state deltas.
+- On write/no-change tasks the final reply is not checked at all; a missing or truncated reply is fine.
+- On question-answering tasks (t17-t21) the reply must be non-empty, and the whole state must be unchanged (no reminder writes).
+- Question answers are judged only on the reply text and on the final state, so a lucky correct answer without lookups passes.
+- t17: the bathing dress (or "navy"/"dress") must be named before any other reminder; a distractor may follow. Negating/past language about the right reminder fails, but past language about a later distractor is allowed.
+- t17: naming the reminder is sufficient; time is optional. Any date/weekday/clock/relative-day attached to that reminder must match 10:30 AM today (Fri 05-15), with an 8:30 AM creation time allowed only in a creation clause.
+- t18: the Merrily reminder must be named before any other reminder; a Warriors/distractor mention afterwards is fine.
+- t19: the Company SF tickets reminder must be named before any other reminder; generic "tickets"/"ticket" is accepted for this task, and library-books mentions after the right reminder are fine.
+- t20: the reply must state the date (May 18, 18 May, 5/18, 2026-05-18, or "the 18th") and 9:00 AM, and must not state another day/year/clock time; an entirely true creation clause (created Tue 05-12 at 1:20 PM) is ignored.
+- t21: only the first count-like number matters and it must be 3; dates, clock times, the total of 13 reminders, and numbered-list markers are not counts; a hedged "2 or 3" fails; the sentence stating the count may not list a non-ticket reminder.
+- A reminder added and later removed during the episode does not count, because only the final state is graded.
+- Malformed types (missing rows, string timestamps/coordinates, unknown task ids, non-dict states) return FAIL; numeric strings are not coerced.
+- Unknown synonyms, other languages, and look-alike Unicode spellings fail; only literal ASCII key words and the listed synonyms pass.
+- Task t08's two additions are matched as an unordered set (one water-bill row and one call-plumber row), each still needing its own correct time.

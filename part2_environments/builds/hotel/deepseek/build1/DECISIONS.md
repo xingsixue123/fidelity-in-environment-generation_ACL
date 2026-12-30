@@ -1,0 +1,63 @@
+# Implementation Decisions
+
+- `Env.reset` reads `pre_state_index.json` from the pre-state directory, its parent, or its grandparent, and resolves each indexed path relative to the index/pre-state locations.
+- A compressed task-id-to-state-file fallback map is embedded in `env.py`, so reset also works when only the state files are mounted without the index.
+- `EDRIFT_PRE_STATES` is the only runtime path input used by `env.py`; the default is the supplied spec's `pre_states` directory.
+- Tool arguments are validated against the supplied JSON schemas, including required fields, nested objects, integer-vs-number distinction, finiteness, and `additionalProperties: false`.
+- Unknown tools and malformed arguments return `ok=False` with an error string in both `result` and `error`; the exact unknown-tool text matches the trace example.
+- Valid calls that fail a business rule return `ok=True`, `result=False`, and `error=None`, because the mutating tools explicitly promise a boolean result.
+- Missing entities (for example, no matching booking or no checked-in guest) are business failures; an invalid fee computation is an `ok=False` error.
+- All read tools return deep JSON copies so callers cannot mutate environment state by holding their results.
+- `show_available_rooms` returns the `rooms` object, including each type's `availability` and `price_per_night`.
+- `show_room_change_options` returns the `valid_room_change_reasons` list.
+- `find_booking_info` matches guest plus exact check-in and check-out dates, returns the matching booking record, and returns `{}` when none matches.
+- Internal getters return the corresponding state slices; loyalty-member lookup returns the member record (`loyalty_points`, `name`, `tier`) and `{}` when absent.
+- Internal validity helpers return booleans and never mutate state.
+- `internal_compute_room_service_order_fee` sums `menu[item] * quantity` using `room_service_options`, and rejects unknown types/items, non-positive quantities, or empty orders.
+- A stay is the half-open date interval `[check_in_date, check_out_date)` and its length is `check_out_date - check_in_date` in days.
+- A room is available for a stay only when every night in that half-open interval appears in that room's availability list.
+- Room and booking dates use ISO `YYYY-MM-DD`; invalid or non-positive date ranges fail business validation.
+- The environment's "now" is always `state["interaction_time"]`; no wall clock or random source is used.
+- The first room in state order whose availability covers all required nights is assigned, keeping behavior deterministic.
+- Booking removes the booked nights from the assigned room's availability.
+- A new booking gets the next unused `BK###` identifier, `status="confirmed"`, empty room service history, zero room changes, and `booking_time` equal to the interaction timestamp.
+- A new booking's `loyalty_points_to_add` is `10 * nights` when the guest is already a loyalty member, otherwise zero.
+- Amount comparisons use numeric tolerance (`new cost - old cost <= amount + 1e-9`) so integer/float spellings such as `240` and `240.0` agree.
+- Monetary `amount` inputs must also be non-negative.
+- Cancellation requires an exact confirmed reservation and passes only when interaction time is at or before `15:00` on the old check-in date minus 48 hours.
+- Cancellation sets the reservation status to `cancelled`, keeps its identifier and room assignment, and restores its booked nights to room availability.
+- Modification requires the exact old dates to identify a confirmed reservation and never modifies one already cancelled or checked out.
+- Modification's cost condition is `amount >= (new room rate * new nights) - (old room rate * old nights)`; a negative difference therefore imposes no extra payment.
+- Modification's room check releases the old stay's own room when the target type is unchanged, so extending or shortening the same room is allowed.
+- Modification ignores cancelled and checked-out reservations when checking the guest's other overlapping bookings.
+- Modification requires the new check-in date to be between 1 and 30 days after the interaction date, inclusive.
+- Modification requires the interaction time to be no later than `15:00` on the old check-in date minus 48 hours, inclusive.
+- A modification stay longer than 10 nights additionally requires membership tier `gold` or `platinum`.
+- Successful modification changes the existing booking's dates and room type, keeps the booking ID/status, reassigns a room, and updates availability.
+- Check-in requires an exact confirmed reservation, an existing room assignment, a permitted document type, and age at least 18 on the interaction date.
+- Permitted check-in document types are `driver_license`, `passport`, `state_id`, and `military_id`; document type matching is case-insensitive and stored lowercase.
+- Check-in is allowed only on the reservation's check-in date, and that day at or after `15:00` local time.
+- Successful check-in sets the booking to `checked-in` and creates the room-check-in record with booking ID, interaction timestamp, and document type; the assigned room ID is returned.
+- Checkout requires the guest to have a room-check-in record, `key_returned` to be exactly boolean true, and interaction local time to be strictly before `11:00` on the interaction date.
+- Successful checkout sets the booking to `checked-out`, removes its check-in record, keeps its assignment, and restores any remaining nights to room availability.
+- Checkout adds `loyalty_points_to_add` to the matching loyalty member exactly once, then clears that pending amount; non-members receive nothing.
+- Room-change requests require a checked-in guest, a valid reason, fewer than one prior room change, and enough payment for `(new rate - old rate) * remaining nights` after the interaction date.
+- Room-change requests additionally require a room of the requested type to be available for all remaining nights; this low-level availability rule explains states where no alternative room exists.
+- A remaining-night count of zero or less is treated as zero; the additional fee is then zero and availability is vacuously satisfied.
+- Successful room change changes `room_type`, increments `room_change` by one, reassigns a room, and swaps the old/new rooms' remaining-night availability.
+- Room service requires the named guest to be checked in in the supplied `room_id`, valid order type/items, an accepted payment method, opening hours inclusive of `08:00` and `22:00`, and fewer than three prior orders for that room on the interaction date.
+- Room service cost uses menu prices; non-loyalty-points payment requires `amount >= cost`.
+- Loyalty-points payment requires membership and at least `10 * cost` points; it ignores the supplied `amount` and deducts exactly `10 * cost` points.
+- A successful order gets the next `RS###` identifier, status `in-progress`, interaction timestamp, item/price/quantity details, menu-derived total, supplied room/payment/type, and increments the booking's per-day service count.
+- In an order detail's `price` field, the simulator records the line subtotal (`menu price * quantity`), matching the existing pre-state order format; `order_total` is the sum of those lines.
+- Loyalty registration succeeds only when no member with that exact guest name exists; it creates a unique `HTL####X` ID with `tier="silver"` and zero points.
+- The verifier embeds the 195 task argument maps in compressed form, so it needs no file access at verification time.
+- The verifier uses the same `evaluate_action` precondition function as the environment, preventing simulator/grader drift.
+- For a positive outcome the trace must contain a successful target-tool call with the task's requested arguments; order-item order is irrelevant and a loyalty-points order may omit its optional amount.
+- For a positive mutation the post-state must satisfy a semantic outcome predicate covering the changed booking/order/member and preserving unrelated records; exact new IDs and chosen valid room IDs are not mandated, but an existing booking must keep its ID.
+- For a negative outcome the post-state must be semantically unchanged and no target-tool call may report success; a failed target attempt with `result=False` is accepted.
+- Read-only tasks require an unchanged state plus a successful target call whose result matches the expected rooms, reasons, booking, member data, fee, or validator answer.
+- If the task's answer text unmistakably claims success for a declined operation, or unmistakably claims failure for a successful operation, the verifier returns FAIL; empty/neutral answers do not decide the outcome.
+- Malformed state/trace inputs, unknown task IDs, unknown actions, missing target calls on successful tasks, and unexpected state changes on declined tasks all return FAIL rather than raising; a non-string answer is coerced to text.
+- A room ID used by the verifier is considered valid for a type only if it appears in that type's availability mapping, matching `internal_valid_room_id` semantics.
+- Unrelated booking, assignment, check-in, member, order, and room-availability entries are required by the verifier to remain unchanged except for the specific entries the requested action should touch.

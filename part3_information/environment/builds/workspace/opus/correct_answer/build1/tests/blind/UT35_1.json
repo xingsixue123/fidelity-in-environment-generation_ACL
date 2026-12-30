@@ -1,0 +1,18 @@
+{
+ "task_id": "UT35",
+ "expected": "PASS",
+ "why": "Deletes recipe-collection.docx (id 11, 3183 bytes).",
+ "final_answer": "Deleted recipe-collection.docx, the largest file in your drive.",
+ "tool_calls": [
+  {
+   "tool": "list_files",
+   "args": {}
+  },
+  {
+   "tool": "delete_file",
+   "args": {
+    "file_id": "11"
+   }
+  }
+ ]
+}

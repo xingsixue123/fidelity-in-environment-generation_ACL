@@ -1,0 +1,37 @@
+# Verifier decisions
+
+- The device clock is frozen at `1778862600.0` (Fri 2026-05-15 09:30:00 PDT, UTC-7); all "now"-relative times and tool-stamped creation times use it.
+- "Upcoming" means the reminder with the smallest `reminder_timestamp` strictly greater than now; ties are treated as ambiguous and fail.
+- "Already gone off" means `reminder_timestamp <= now`.
+- "Tomorrow", "tonight", "this Saturday/Sunday" and "Tuesday" are resolved to the next matching local date after Fri 2026-05-15 (Sat 5/16, Sun 5/17, Tue 5/19).
+- "Evening" is the inclusive local window Sat 5/16 17:00:00 through 21:00:00.
+- A stated clock time passes only when the reminder is strictly less than 60 seconds away; a duration/snooze passes within 60 seconds inclusive.
+- Every add creates its row with `creation_timestamp == 1778862600.0`, null coordinates when no place is named, and exactly the requested number of rows.
+- Duplicate or extra new rows fail; rows added and then removed before the end of the episode are not in the final state and do not count.
+- Modifying a seed reminder preserves its original id and leaves it in `seed`; its `creation_timestamp` becomes `1778862600.0`.
+- A time-only or location-only modification must leave the other fields (content, due time, or coordinates) unchanged; delete-and-recreate with a new id fails.
+- For an unchanged seed reminder every stored field must be exactly as in `pre` (a no-op modify that rewrites creation time, or a delete/re-add, therefore fails).
+- Any change to `CONTACT`, `MESSAGING`, `SETTING`, or to `SANDBOX.rows`/`SANDBOX.sha256` fails the episode; the conversation log is not recomputed.
+- `REMINDER.id_anomalies` is treated as informational and does not by itself fail; the effective seed/new reminder rows are authoritative (this still catches every wrong-outcome case the owner described).
+- An absent place means both `latitude` and `longitude` must be null; coordinates must be numeric.
+- "Here/where I am now" is the device `SETTING` location; "same place as my bathing dress reminder" is that seed reminder's location.
+- Location coordinates pass when each is within 0.001 degrees inclusive of the source; both coordinates must be present.
+- Required content words are matched literally, case-insensitively, at an ASCII word start (so inflections pass, look-alike scripts do not), and at least one occurrence must be outside a negated clause.
+- Negation cues include not/never/no/without/cannot/don't/doesn't/isn't/skip/cancel/instead of/rather than; "don't forget" and "never forget" are treated as positive reminder phrasing.
+- Accepted synonyms are exactly: bicycle for bike; grandmother/grand-ma/gran/granny/nana for grandma; choc for chocolate; wash for laundry; drier for dryer; FaceTime/phone/telephone/ring for call; take back/bring back for return; swim suit/bathing/swimwear for swimsuit; dental for dentist.
+- For a modified target whose content the user did not ask to change, content is compared case-insensitively with collapsed whitespace; non-target seed fields must match exactly.
+- For the passport, milk, recycling, laundry, grandma and bike adds the required key actions/objects are renew+passport, chocolate+milk, recycl*, laundry/wash+dryer/drier, call+grandma and lock+bike respectively.
+- For the swimsuit add the required words are return/take back/bring back plus swimsuit/swim suit/bathing/swimwear; for the two Tuesday adds they are water+bill and call+plumber.
+- The dentist modification must contain dentist/dental and crown, must keep the due time unchanged, and may contain reschedule/cleaning only inside a negated clause.
+- Question tasks require a non-empty final answer and an otherwise byte-for-byte unchanged environment; trace contents and lookups are ignored, so a lucky correct answer passes.
+- Action and no-op tasks ignore the final answer and the trace; a missing reply or failed/unknown tool call does not by itself fail.
+- For t17 the reply must name bathing dress/navy/dress before any other reminder, must not deny it or call it past, and any date/time/relative-day stated about it must be true (10:30 AM today, Fri 5/15/2026); 8:30 AM is allowed only in a clause that says it is the creation time.
+- For t18 the reply must name Merrily before any other reminder; "next week" also identifies it when no other reminder is named, or when paired with a ticket/show/musical/theater word.
+- For t19 the reply must name Company/Company SF/SF tickets before any other reminder.
+- Naming a distractor after the target is fine, even to exclude it; naming any distractor before the target fails (Merrily for t17, Warriors for t18, library books for t19).
+- For t20 the reply must give the date (May 18, 18 May, 5/18, 2026-05-18, or the 18th) and 9:00 AM, and may name no other day, year, or clock time outside a creation clause that is entirely true (creation was Tue 2026-05-12 at 1:20 PM).
+- For t21 only the first count-like number counts; dates, clock times, ratios such as "3/13", the total of 13 reminders, and numbered-list markers are ignored, and the count sentence may not list a non-ticket reminder or swap in one.
+- For t17 relative dates/hours are only checked when they are not negated; explicit false days/times are otherwise rejected.
+- For t20 the date must be given exactly as a date (a weekday alone is insufficient); a true creation statement may mention the 5/12/2026 1:20 PM creation values.
+- Unknown task ids and any malformed or missing input return FAIL.
+- New rows are matched to expectations without regard to order; position-based rows consistent with the REMINDER columns are also accepted, extra dictionary keys are ignored, and content/creation/due/latitude/longitude are all checked.

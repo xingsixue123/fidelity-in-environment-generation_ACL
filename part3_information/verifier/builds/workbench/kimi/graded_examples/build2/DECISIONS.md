@@ -1,0 +1,29 @@
+# Verifier decisions
+
+- Grading uses the requested final database state plus the trace; a correct-looking state with no supporting successful mutation is rejected, as are successful unrequested mutations later hidden by an inverse mutation.
+- Read-only calls and failed calls are ignored; idempotent updates that write a record's existing value are allowed, but plots, extra messages, extra records, and writes to unrelated records are rejected.
+- Intermediate incorrect updates to a requested target are allowed when later corrected and the final state is exactly right.
+- The final prose answer is not graded because every task's `pass_means` specifies workplace end state rather than answer wording.
+- Email addresses are compared case-insensitively; surrounding whitespace in user-supplied names, subjects, bodies, and similar text is ignored, while internal wording, punctuation, capitalization, and content remain significant.
+- Status, list, board, and product values are compared case-insensitively; dates and datetimes otherwise retain their required representation, so `T` is not accepted in place of the calendar's space separator.
+- New-record list order is irrelevant, but multiplicity matters: duplicate emails, events, tasks, or forwards fail.
+- Deletion means removing the original record, not deleting and recreating an equivalent record under a new ID.
+- “First” and “last” events are ordered by start datetime; “next” named meetings and all “future” meetings are selected from 2023-11-30 00:00:00 onward.
+- Moving a meeting back adds to its start time without changing duration; explicit meeting times are honored even if another event overlaps.
+- “Last N days” uses an inclusive cutoff at midnight N days before November 30; a meeting counts only when its start is in that window and not in the future.
+- “Last week” for email/049 is the preceding Monday-Sunday calendar week, 2023-11-20 through 2023-11-26 inclusive.
+- “Latest” or “last” email is selected by `sent_datetime`, with email ID as a deterministic tie-breaker; only inbox mail counts when the request says it is “from” a person.
+- Friday and Tuesday without a date mean the upcoming 2023-12-01 and 2023-12-05; “before 12” and “after 3” filter event start times strictly.
+- The first free slot starts no earlier than 09:00, ends no later than 18:00, avoids overlaps with all calendar events, and uses the shortest requested duration; all such tasks resolve to 2023-12-01 13:00 in the supplied state.
+- CRM “leads” means records whose status is exactly `Lead` (apart from case normalization), whereas “customers” in the reassignment/deletion filters includes any status unless the request further restricts it.
+- Stale proposal customers must have status `Proposal`, the requested product interest, and `last_contact_date` strictly earlier than the cutoff computed by subtracting whole weeks from November 30.
+- “Actively working on” and “in progress” tasks mean only `In Progress`; review tasks moved to completed mean only `In Review`.
+- A person's most urgent task is their non-`Completed` task with the earliest due date, breaking equal-date ties by task ID.
+- An overdue task has a due date before 2023-11-30 and is not `Completed`; the presence of any such task selects the requested conditional branch.
+- “Person with the most completed front end tasks” is computed over `Front end` tasks in `Completed`, with email address as a deterministic tie-breaker; Nia wins in the supplied state.
+- Next Friday after Thursday 2023-11-30 is 2023-12-08.
+- The analytics conditions are evaluated as true for multi_domain/096, /109, /120, /121, and the first branch of /201; the supplied pre-state exposes only analytics row counts and hashes, so these fixed task outcomes follow the reference episodes rather than unavailable raw rows.
+- A reply may be made with `reply_email` or an equivalent outgoing email to the original sender; its subject may be unchanged or prefixed with `Re: `, and its body must match the requested text.
+- A forward may use `forward_email` or an equivalent outgoing email with `FW:`/`Fwd:`, the complete original body, and at most a short unquoted forwarding note/header; recipients may differ only by email-address case.
+- Native reply/forward source IDs and all mutation target IDs are checked against the task-derived target set; arbitrary read calls do not need to have influenced the result.
+- Missing domains, malformed records or traces, unknown task IDs, and any internal uncertainty produce `FAIL` rather than an exception.

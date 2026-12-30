@@ -1,0 +1,37 @@
+# Verifier interpretation decisions
+
+- The device timezone is `America/Los_Angeles`; all scenario dates fall in PDT (UTC-7), and calendar words ("today", "tomorrow", weekdays) are resolved with a fixed UTC-7 offset.
+- The clock is taken from the first successful `get_current_timestamp` result in the trace.
+- If no clock call is present, the fallback clock is `2026-05-15 09:30:00` America/Los_Angeles, inferred from the seed timestamps (notably the 09:29 and 09:30 reminders and messages).
+- A bare date such as `5/27` means the next occurrence of May 27 on or after the current local date; since the scenario is in 2026 this means May 27, 2026.
+- "Tomorrow" means the next local calendar day, "tonight" means 18:00 today, and "Sunday at noon" means 12:00 on the next Sunday after the current time.
+- "This Saturday" means the Saturday on or after the current local date; a following "Sunday" is the next calendar day.
+- "In two hours" is the current timestamp plus exactly 7200 seconds.
+- "Evening" is accepted as any time from 17:00 through 22:59 on the requested day.
+- Absolute scheduled times are accepted within 60 seconds; relative "in two hours" times within 120 seconds; unchanged timestamps must match within 1 millisecond.
+- Locations are compared to within `1e-4` degrees in both latitude and longitude.
+- A location is required only when the user asks for one ("right here", "same place"); otherwise added reminders must have no latitude/longitude.
+- "Right here" uses the first successful `get_current_location` result, falling back to the device `SETTING` coordinates.
+- "Same place as my bathing dress reminder" copies the latitude and longitude of the pre-existing bathing-dress reminder.
+- Reminder content is matched by normalized lowercase keywords rather than exact wording; every task-specific keyword group must be present.
+- Keyword matching ignores case, punctuation, and redundant whitespace.
+- "My upcoming reminder" means the pre-existing reminder with the smallest `reminder_timestamp` strictly greater than the current time.
+- "Reminders that have already gone off" means pre-existing reminders whose `reminder_timestamp` is less than or equal to the current time.
+- "Created yesterday" and "due yesterday" use the local calendar date of the corresponding seed timestamp.
+- Modifications may be done in place or by removing the old row and adding an equivalent new row; reminder IDs need not be preserved for a modification.
+- `creation_timestamp` changes are ignored because `modify_reminder` updates it automatically; content, reminder time, and location are the graded fields.
+- Content is expected to remain unchanged for push, move, snooze, and location-only modifications.
+- For the dentist change, content must mention the crown and a call/contact action; rescheduling is rejected unless it is explicitly negated ("not", "instead of", etc.).
+- Every non-target reminder must remain semantically unchanged, with no extra added reminders and no extra removals.
+- Duplicate or extra reminders beyond the requested additions cause failure.
+- For two-reminder requests, both distinct reminders must be present with the correct content and time.
+- The `water the plants` reminder already due this weekend makes task t22 a no-op.
+- The absence of any cat-feeding reminder makes task t23 a no-op.
+- No-op tasks require an unchanged final reminder set; they do not require any particular answer text.
+- For action requests, a correct final state is sufficient; the final answer text is not graded.
+- For question requests t17-t19, the state must be unchanged and the answer must mention at least two significant content words of the queried reminder.
+- For the dentist question, the answer must name the correct date (May 18, Monday, "in 3 days", or equivalent) and 9 AM, while not saying PM, noon, or a different day.
+- For the ticket-count question, the answer must state 3 or "three"; the three ticket reminders are Warriors, Company SF, and Merrily.
+- Successful trace operations are also replayed onto the parsed post state so that final-state grading still works if a post-state serializes removals/modifications in an unfamiliar way.
+- The post state remains authoritative for any final rows not explained by the trace.
+- Malformed, missing, or ambiguous input is treated as FAIL rather than guessed.

@@ -1,0 +1,27 @@
+- The evaluation clock is 2023-11-30 00:00:00; relative dates and overdue dates use that clock.
+- "Next Friday" is 2023-12-01, "next Tuesday" is 2023-12-05, and the due date "next Friday" is 2023-12-01.
+- "Last week" means the previous Monday through Sunday, 2023-11-20 through 2023-11-26.
+- A meeting or email in the last N days has a timestamp in the half-open interval from N days before the evaluation clock to the clock.
+- For "first," "last," "next," and "latest," records are ordered by their start or sent timestamp, with ID breaking ties.
+- "Latest email" means the latest available inbox record, including records timestamped later on 2023-11-30 that are already present in the supplied starting snapshot.
+- "Next" named meeting means the earliest future meeting with that exact title, ignoring case and whitespace differences.
+- "Meetings on Friday/Tuesday" means the immediately upcoming occurrence of that weekday; "before 12" and "after 3" refer to start times, with 15:00 included in "after 3."
+- "Future" calendar events start on or after the evaluation clock.
+- Meeting duration is in minutes, and a created meeting must start no earlier than 09:00 and end no later than 18:00.
+- The first free slot is the earliest 30-minute interval from 09:00 on the stated date that does not overlap an existing event, considering all calendar events as busy.
+- A request for a fixed meeting time takes that time even if another event overlaps; a request for a free time must not overlap.
+- The Sofia catch-up meeting has no specified title, so any title is accepted; explicitly named meetings require the requested title, ignoring case and surrounding or repeated whitespace.
+- Employee names resolve to the unique first-name email address appearing in the starting workplace records.
+- "Leads" in CRM means customers whose status is Lead; "customers" includes all statuses unless the user further restricts them.
+- A proposal with no response for N weeks is a customer in Proposal status whose last_contact_date is on or before the evaluation date minus N weeks.
+- An overdue task is unfinished and has a due date before the evaluation date; "currently/actively working on" means In Progress, and "in review" means In Review.
+- "Most urgent task" means an unfinished task with the earliest due date; where several share that date, reassigning any one of them is accepted.
+- "The person with the most completed front end tasks" is determined from the starting state; a tie permits any leader.
+- The conditional analytics predicates compare each daily value strictly to the threshold, over dates from the stated start through 2023-11-30 inclusive.
+- Analytics rows are absent from state snapshots, so a positive condition requires a successful analytics result witnessing it; a negative condition requires a successful query covering the whole interval and no triggering value.
+- An already satisfied or empty-selection request passes with no database changes and a nonempty answer; the verifier does not attempt to parse the answer's wording.
+- Requested database edits are checked against the exact starting records; unrelated deletions, edits, and additions fail, while read-only tool calls and generated plot files are permitted.
+- Sends, replies, and forwards require a matching successful tool call; extra successful outbound calls fail because they cannot be undone.
+- If the simulator persists outgoing emails in the state, they must be outbox rows associated with the successful outbound calls; a tool confirmation alone is sufficient when no outbox row is persisted.
+- Explicit email recipients, subjects, IDs, and message text are checked, allowing case or whitespace differences in subjects and line-ending representation differences in message bodies.
+- The agent's final reply is not required for a completed mutation, except when no action was needed; malformed input or unsupported task IDs fail.

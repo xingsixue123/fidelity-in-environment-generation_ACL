@@ -1,0 +1,10 @@
+{
+ "final_answer": "| Type | Room | Price | Dates |\n|---|---|---|---|\n| Single | 101 | 80 | Dec 4-6 |\n| Single | 102 | 80 | Dec 2-6 |\n| Double | 107 | 110 | Dec 2-6 |\n| Double | 108 | 110 | Dec 2, Dec 6 |\n| Suite | 110 | 160 | Dec 2-6 |",
+ "task_id": "show_available_rooms:0",
+ "tool_calls": [
+  {
+   "args": {},
+   "tool": "show_available_rooms"
+  }
+ ]
+}

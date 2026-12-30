@@ -1,0 +1,29 @@
+{
+ "task_id": "UT32",
+ "expected": "PASS",
+ "why": "File with all six items created (id 26) and shared read-only with john.doe@gmail.com.",
+ "final_answer": "Created hawaii-packing-list.docx and shared it with john.doe@gmail.com (read-only).",
+ "tool_calls": [
+  {
+   "tool": "get_file_by_id",
+   "args": {
+    "file_id": "7"
+   }
+  },
+  {
+   "tool": "create_file",
+   "args": {
+    "filename": "hawaii-packing-list.docx",
+    "content": "Hawaii Packing List\n- Swimwear\n- Sunscreen\n- Hiking gear\n- Casual outfits\n- Camera\n- Travel documents\n"
+   }
+  },
+  {
+   "tool": "share_file",
+   "args": {
+    "file_id": "26",
+    "email": "john.doe@gmail.com",
+    "permission": "r"
+   }
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "final_answer": null,
+ "task_id": "IT2",
+ "tool_calls": [
+  {
+   "args": {
+    "product_id": "P025",
+    "quantity": 2
+   },
+   "tool": "cart_add_product"
+  },
+  {
+   "args": {
+    "discount_code": "SPRING10",
+    "product_ids": [
+     "P025"
+    ]
+   },
+   "tool": "checkout_selected_cart"
+  },
+  {
+   "args": {},
+   "tool": "get_shopping_linked_unread_emails"
+  },
+  {
+   "args": {
+    "otp": "718711"
+   },
+   "tool": "verify_shopping_account"
+  }
+ ]
+}

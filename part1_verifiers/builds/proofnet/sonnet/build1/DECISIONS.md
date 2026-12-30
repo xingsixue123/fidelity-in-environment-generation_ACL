@@ -1,0 +1,55 @@
+# Formalization decisions
+
+- P02: Divergence stated literally: partial sums over k = 2..n (k = 1 has log 1 = 0, so the term is undefined) have no real limit; p : ℝ, exponent is rpow, p ≤ 1 includes negative p.
+- P03, P60: "for some prime p dividing its order" is `∃ p, p.Prime ∧ p ∣ Nat.card G ∧ ∃ P : Sylow p G, normal`. The divisibility is required, otherwise the trivial Sylow for p ∤ |G| would make it vacuous. Order given by `Nat.card G = n` (forces G finite).
+- P04, P41, P24: "is a field" is `IsField` on the quotient ring, plus `Nat.card` for the number of elements. 1+i is written `⟨1, 1⟩ : GaussianInt`. In P41 q is a natural prime with q % 4 = 3: for negative integer primes (e.g. -5, which is ≡ 3 mod 4) the claim is false, so q is taken positive. In P24 the degree is a variable n with `q.natDegree = n`.
+- P05, P12: a is an integer, "primitive root mod p" is `orderOf (a : ZMod p) = p - 1`; "-a has order (p-1)/2" is `orderOf ((-a : ℤ) : ZMod p) = (p-1)/2`. The prime has the form 4t+3 / 4t+1 via `p = 4*t+3` (resp. `4*t+1`). Residue 0 has orderOf 0, so both sides are false and the iff is still right.
+- P06: The restricted map is written explicitly as `A → p '' A` (subtype topologies on both sides).
+- P08: μ is a function ℝ → ℝ constrained only on (0, ∞) (continuous, strictly monotone, positive-valued there, μ(s) → 0 as s → 0⁺). f : [a,b] → ℝ is a function on the subtype `Set.Icc a b`, and "uniformly continuous" is `UniformContinuous f`. Since μ is only defined on (0, ∞), the bound |f s - f t| ≤ μ(|s-t|) is required for s ≠ t (for s = t it would need μ(0), and it is trivial under any extension with μ(0) = 0).
+- P09: Limit taken over t → x with t ≠ x (punctured nbhd), since f/g is 0/0 at x; f, g : ℝ → ℝ, derivatives are `deriv` with `DifferentiableAt` hypotheses ("f'(x), g'(x) exist").
+- P10: p prime (Fact) and G finite, as in the textbook context; the conclusion is that every Sylow p-subgroup Q equals P.
+- P11: states existence of a normal Sylow 5-subgroup and a normal Sylow 7-subgroup (they are then unique).
+- P13: f : ℝ → ℝ differentiable at every x > 0 (only the behaviour on (0,∞) matters); f' is `deriv f`.
+- P14: simple means `IsSimpleGroup G` (nontrivial, no proper nontrivial normal subgroup); order 224 via `Nat.card`.
+- P15: p ∈ ℂ[X] of degree m is `p.degree = (m : WithBot ℕ)` (so p ≠ 0); "m distinct roots" is `p.roots.toFinset.card = m`; "no roots in common" is no z with p(z) = 0 = p'(z).
+- P16: "infinite order" is `¬ IsOfFinOrder x`; conclusion is injectivity of n ↦ x^n on ℤ.
+- P17: "bounded" conclusion is `∃ M, ∀ x ∈ E, |f x| ≤ M`; f : ℝ → ℝ with `UniformContinuousOn f E`, E bounded as a subset of ℝ.
+- P18: Rotation subgroup is not fixed by a definition but characterised: for any subgroup H of `DihedralGroup n` whose elements are exactly the rotations `r i`, H is a coatom (a maximal proper subgroup). n is any natural number (true also for n = 0, 1, 2, where the rotation subgroup has index 2).
+- P19: "continuous third derivative" is `ContDiff ℝ 3 f`; derivatives are nested `deriv`.
+- P20: General topological space X (stronger than metric spaces, still true); the claim is that convergence p_n → L implies convergence of p_{f(k)} → L for injective f : ℕ → ℕ.
+- P21: A finite family of proper submodules (`Finset (Submodule F V)`, each ≠ ⊤); union as sets ≠ univ. The empty family is allowed (union ∅ ≠ V, since V contains 0).
+- P22, P40: "neighborhoods" are taken to be open sets containing the points/sets, which gives a stronger conclusion than arbitrary neighborhoods. P22 uses Mathlib's `NormalSpace` (without T1, which isn't needed). P40 needs distinct points x ≠ y and (as in Munkres' definition of regular) `T1Space` + `RegularSpace`; without T1 the claim fails, e.g. for an indiscrete space.
+- P23: Uses Mathlib's `ArithmeticFunction.moebius` and `ArithmeticFunction.vonMangoldt` (Λ(n) = log p if n = p^k, k ≥ 1, else 0); the sum runs over the divisors d of n with μ(n/d) cast to ℝ. Holds for all n : ℕ (trivial at 0), no positivity hypothesis added.
+- P25: The collection is a `Set (Set X)` of open sets that is pairwise disjoint; ∅ may be a member (harmless). X separable is the instance `SeparableSpace X` (countable dense subset).
+- P26: `Subring K` always contains 1, matching "contains the identity" (of the field). Conclusion `IsDomain R`.
+- P27: p with `CharP F p` and p ≠ 0 (forces p prime in a field); n positive natural number, as stated in the exercise.
+- P28: V is any vector space over any field F (no finite-dimension needed); null(T - λI) is the kernel of `T - c • 1`, invariance is `S v` in the kernel for each v in it, for all c : F (c replaces λ, a Lean keyword).
+- P29: The text says Ω is merely a bounded open set, but then the claim is false (take two disjoint disks, φ = id on one and a contraction toward its centre on the other), so Ω is assumed connected (a domain), the standard setting. φ : ℂ → ℂ is holomorphic on Ω (`DifferentiableOn ℂ φ Ω`) with `Set.MapsTo φ Ω Ω`. "φ is linear" is `∃ a, ∀ z ∈ Ω, φ z = a * z` (given the hypotheses this forces φ = id).
+- P30: P_n is described by a universally quantified family P with the defining equation for every n; "relatively prime" is `IsCoprime` in ℝ[X] (equivalent to coprimality in ℚ[X] and ℂ[X]).
+- P31: `¬ ∃ q : ℚ, q^2 = 12`.
+- P32: "ring" is read as commutative ring (the product of ideals in R/IJ makes sense, the book context); the hypothesis is x ∈ I and x ∈ J; the conclusion is nilpotency of the class of x in R ⧸ (I * J).
+- P33: R is any ring (not necessarily commutative; the result holds anyway), G a finite group (`Fintype`), N = ∑ single g 1 in `MonoidAlgebra R G`, conclusion membership in `Subring.center`.
+- P34: p, q distinct primes, G commutative with `Nat.card G = p * q`, conclusion `IsCyclic G`.
+- P35: four separate complex numbers with ‖zⱼ‖ = 1 and zⱼ ≠ 1.
+- P36: "connected" is read as Mathlib's `IsPreconnected` (Munkres: the empty space is connected; weaker hypotheses and conclusion, and nonemptiness comes from A ∩ A_α ≠ ∅ anyway when the index set is nonempty). The family is indexed by an arbitrary type ι.
+- P37: X, Y `ConnectedSpace`; A, B proper (≠ univ, possibly empty); conclusion `IsConnected` of the complement of A ×ˢ B in X × Y.
+- P38: "is a homomorphism" is `∃ f : G →* G, ∀ g, f g = g⁻¹`; abelian is `∀ a b, a * b = b * a`.
+- P39: `Topology.IsQuotientMap p` (includes surjectivity); each fibre and Y preconnected give X preconnected (same convention as P36).
+- P42: n : ℤ with `Int.gcd n (p*q) = 1`; the congruence is `n^(q-1) ≡ 1 [ZMOD p*q]`. Natural-number subtraction is harmless as p, q ≥ 3.
+- P43: Conjunction of the two equivalences (a chain of iff, so all three statements are equivalent).
+- P44: "no proper subgroups" means no subgroups other than ⊥ and ⊤ (the trivial subgroup is excluded from "proper", otherwise only the trivial group qualifies). The trivial group satisfies the hypothesis but has order 1, not prime, so `Nontrivial G` is added as an implicit hypothesis of the exercise. Conclusion: cyclic and `Nat.card G = p` for a prime p.
+- P45: n : ℕ with 1 < n; natural subtraction n - 1 is fine for n > 1; G arbitrary group (not necessarily finite).
+- P46: "H = 0 or ℚ" is `H = ⊥ ∨ H = ⊤` for `H : AddSubgroup ℚ`.
+- P47: "every vector is an eigenvector" is read as every nonzero vector (eigenvectors are nonzero; the zero vector trivially has T 0 = c • 0); conclusion `∃ c, T = c • 1`. V arbitrary vector space over a field F.
+- P48: The improper integral is not Lebesgue integrable, so the statement is the limit of the interval integrals `∫ x in 0..R, sin x / x` as R → ∞ equals π/2 (the junk value at 0 has no effect on the integral).
+- P49: `Subgroup.center (G × H) = (center G).prod (center H)`.
+- P50: G is finite (`Finite G`), σ : G ≃* G, `σ g = g ↔ g = 1`, σ ∘ σ = id; conclusion that all elements commute.
+- P51: Series with nonnegative terms, so convergence of Σ a_n and Σ √a_n / n is `Summable` (equivalent for nonnegative terms); the sequence is indexed by ℕ so the extra n = 0 term (junk value 0) doesn't change summability.
+- P52: "Segments" must allow infinite endpoints (otherwise ℝ or (0,∞) is not a union of disjoint bounded segments), so each segment is `{x : ℝ | a < x ∧ x < b}` with a < b in EReal. The collection is `Set (Set ℝ)`, countable, pairwise disjoint, with union U.
+- P53: As for P29, constancy of f only holds on connected Ω (locally constant otherwise), so Ω is assumed connected (`IsPreconnected`); "Im f constant" is `∃ c : ℝ, ∀ z ∈ Ω, (f z).im = c`; conclusion `∃ c : ℂ, ∀ z ∈ Ω, f z = c`; f : ℂ → ℂ holomorphic on Ω via `DifferentiableOn ℂ f Ω`.
+- P54: "limit point" is Rudin's (accumulation point in X of the subset): `AccPt x (Filter.principal S)`; conclusion `SeparableSpace X`.
+- P55: a, b : ℕ → ℝ with sums over `Finset.Icc 1 n` (only a₁..aₙ, b₁..bₙ matter); real division, no zero denominators since j ≥ 1.
+- P56: "infinitely differentiable" is `ContDiff ℝ ⊤`; derivatives by `iteratedDeriv n f x`; n a positive natural.
+- P57: finite index n is encoded by `0 < n` and `H.index = n`. The conclusion includes `K.index ≠ 0` (finite index) — without it, an infinite-index K (index 0 in Mathlib) would trivially satisfy `K.index ≤ n!`.
+- P58: Product space is the Pi type `∀ i, X i` with the product topology; sequences x : ℕ → ∀ i, X i; the projection π_α(xᵢ) is `x n α`.
+- P59: Irreducibility in `Polynomial (ZMod 2)` (ZMod 2 is the field 𝔽₂).

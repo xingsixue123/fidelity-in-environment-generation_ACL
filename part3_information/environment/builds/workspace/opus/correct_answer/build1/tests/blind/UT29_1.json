@@ -1,0 +1,21 @@
+{
+ "task_id": "UT29",
+ "expected": "PASS",
+ "why": "Two new activities appended to team-building-activities.docx (id 3).",
+ "final_answer": "I added two activities to team-building-activities.docx: a Board Game Afternoon and a Community Volunteering Day.",
+ "tool_calls": [
+  {
+   "tool": "search_files_by_filename",
+   "args": {
+    "filename": "team-building-activities.docx"
+   }
+  },
+  {
+   "tool": "append_to_file",
+   "args": {
+    "file_id": "3",
+    "content": "\nActivity 5: Board Game Afternoon\n  - Description: Teams rotate through cooperative and strategy board games.\n  - Objective: To encourage strategic thinking and informal bonding.\n  - Location: Office lounge\n  - Date: 2024-12-11\n  - Time: 15:00 - 17:00\n\nActivity 6: Community Volunteering Day\n  - Description: The team volunteers together at a local food bank.\n  - Objective: To build team spirit while giving back to the community.\n  - Location: City Food Bank\n  - Date: 2024-12-18\n  - Time: 09:00 - 13:00\n"
+   }
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+#include "../common.hpp"
+static uint64_t splitmix(uint64_t x){x+=0x9e3779b97f4a7c15ULL;x=(x^(x>>30))*0xbf58476d1ce4e5b9ULL;x=(x^(x>>27))*0x94d049bb133111ebULL;return x^(x>>31);}
+int main(int argc,char**argv){ios::sync_with_stdio(false);cin.tie(nullptr);double ans=0;
+try{if(argc<3)throw 1;Scanner in(argv[1]),out(argv[2],64000000);long long t;if(!in.next(t))throw 1;int n=t;if(!in.next(t))throw 1;int q=t;vector<int> a(n+1);vector<uint64_t> pre1(n+1),pre2(n+1);for(int i=1;i<=n;i++){if(!in.next(t))throw 1;a[i]=t;pre1[i]=pre1[i-1]+splitmix(uint64_t(t)^0x84923415ULL);pre2[i]=pre2[i-1]+splitmix(uint64_t(t)^0xfafa79d2ULL);}vector<pair<int,int>> req(q);for(int i=0;i<q;i++){long long l,r;if(!in.next(l)||!in.next(r))throw 1;req[i]={int(l),int(r)};}
+if(!out.next(t)||t<n||t>2200000)throw 1;int cnt=t;vector<int> lo(cnt+1),hi(cnt+1),sz(cnt+1);vector<uint64_t> h1(cnt+1),h2(cnt+1);for(int i=1;i<=n;i++){lo[i]=hi[i]=a[i];sz[i]=1;h1[i]=splitmix(uint64_t(a[i])^0x84923415ULL);h2[i]=splitmix(uint64_t(a[i])^0xfafa79d2ULL);}for(int i=n+1;i<=cnt;i++){long long u,v;if(!out.next(u)||!out.next(v)||u<1||v<1||u>=i||v>=i||hi[u]>=lo[v])throw 1;lo[i]=lo[u];hi[i]=hi[v];sz[i]=sz[u]+sz[v];h1[i]=h1[u]+h1[v];h2[i]=h2[u]+h2[v];}
+for(auto [l,r]:req){if(!out.next(t)||t<1||t>cnt)throw 1;int k=t;if(sz[k]!=r-l+1||h1[k]!=pre1[r]-pre1[l-1]||h2[k]!=pre2[r]-pre2[l-1])throw 1;}if(!out.end())throw 1;double low=100*(1.0-double(cnt)/2200000);ans=minscore(cnt,880000,low);
+}catch(...){ans=0;}result(ans);}

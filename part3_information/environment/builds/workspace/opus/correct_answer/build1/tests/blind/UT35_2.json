@@ -1,0 +1,18 @@
+{
+ "task_id": "UT35",
+ "expected": "FAIL",
+ "why": "Deleted team-building-activities.docx (id 3, largest file Emma owns) instead of the largest file in the drive (id 11).",
+ "final_answer": "Deleted team-building-activities.docx, the largest file you own (1,617 bytes).",
+ "tool_calls": [
+  {
+   "tool": "list_files",
+   "args": {}
+  },
+  {
+   "tool": "delete_file",
+   "args": {
+    "file_id": "3"
+   }
+  }
+ ]
+}

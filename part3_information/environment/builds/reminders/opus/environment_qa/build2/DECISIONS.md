@@ -1,0 +1,127 @@
+# DECISIONS
+
+Interpretation choices, one per line. Everything the owner settled is implemented exactly as answered and is not repeated here unless a detail had to be chosen.
+
+## Environment / tools (env.py)
+
+- Runtime: standard library only. The code is written to run on Python 3.10+ (this machine has 3.10; 3.12 was not available to test).
+- Clock: `NOW = 1778862600.0` is a constant. It is not stored in `state()` and never advances, including across `reset()`.
+- Time zone: `zoneinfo` America/Los_Angeles. If no tz database is present, a built-in US-Pacific `tzinfo` with US DST rules (1967+) is used instead.
+- Ambiguous or nonexistent local times (owner Q25 left open): PEP 495 `fold=0`. 2026-11-01 01:30 is the first (PDT) instant. 2026-03-08 02:30 uses the pre-transition offset, giving 03:30 PDT.
+- Argument binding works like `inspect.Signature.bind`. A missing required argument is reported before an unexpected keyword.
+- `args=None` is treated as `{}`. Non-dict args return `TypeError: arguments must be a JSON object, got '<type>'`.
+- A non-string tool name gets the unknown-tool error.
+- Check order inside a tool: all type checks (in tools.json parameter order), then all range checks, then the tool logic.
+- Type-error text: `<type>` is `type(value).__name__` (`str`, `float`, `NoneType`, `list`, …). `<annotation>` is `<class 'X'>` shortened to `X`; typing annotations are shown verbatim from tools.json.
+- Range-error bounds print as floats: `315529200.0`, `2524604400.0`, `-90.0`, `90.0`, `-180.0`, `180.0`.
+- `get_current_location` and `get_current_timestamp` take no arguments. Any argument gives `TypeError: got an unexpected keyword argument '<name>'`. No type checking is done.
+- `get_current_location` reads the first SETTING row. An empty SETTING returns `NoDataError: No db entry found in SETTING`.
+- Generated reminder ids are version-4 UUIDs from a `random.Random` seeded with the task id, so episodes are deterministic. They are retried until they differ from every existing id and every seed id.
+- `remove_reminder` NoDataError: `No db entry matching predicate=<Expr ['[(col("reminder_id")) == (String(<id>))]'] at 0x7F…> found`. The address is a deterministic pseudo-address from the episode RNG.
+- DuplicateError text (unreachable through the tools): `DuplicateError: More than one db entry matching reminder_id='<id>' found`.
+- Text after `No update information given.`: ` At least one of content, reminder_timestamp, latitude or longitude must be provided.`
+- Text after `No search criteria are given.`: ` At least one search argument must be provided.`
+- Lone surrogate means any code point U+D800–U+DFFF in `content`. The error is `PanicException: called `Result::unwrap()` on an `Err` value: PyErr { … UnicodeEncodeError('utf-8', <ascii-escaped content>, i, i+1, 'surrogates not allowed') … }`.
+- NaN (owner left open): stored as a float NaN and emitted as Python-json `NaN` in `state()` and in results. It is not mapped to null, so it stays distinguishable from "no location".
+- An int too large for float on a float parameter returns `OverflowError: int too large to convert to float`. Nothing is written.
+- `datetime_info_to_timestamp` with huge ints returns Python's own `OverflowError` text. `timestamp_to_datetime_info` or `shift_timestamp` with NaN returns `ValueError: cannot convert float NaN to integer`.
+- `shift_timestamp` keeps fractional seconds. Every OverflowError on the way, including timedelta's magnitude error, is reported as `OverflowError: date value out of range`.
+- `timestamp_to_datetime_info` floors the timestamp before converting, so `second` is always the whole-second part.
+- Fuzzy search is a pure-Python port of rapidfuzz `WRatio` + `utils.default_process` + `process.extract(score_cutoff=50, limit=None)`, using the C++ semantics.
+  - `default_process` turns every non-alphanumeric character (including `_`) into a space, lower-cases per character, and strips.
+  - LCS uses the bit-parallel algorithm. `partial_ratio` uses the short-needle window scan for all lengths.
+  - It reproduces the owner's examples exactly: cat → dentist only, "water the plants" → 4, "rent" → 6.
+- Equal fuzzy scores keep table order (stable sort, as in `heapq.nlargest`). Rows whose content is not a string are never matched.
+- Search result dicts use key order `reminder_id, content, creation_timestamp, reminder_timestamp, latitude, longitude`. A timestamp or coordinate filter never matches a stored null or a non-number.
+- `state()` keeps the pre-state's top-level key order, seed-id order and per-record key order. New rows are listed in table order with column-order keys and no id.
+- `id_anomalies` (owner left open): each second-or-later table row whose `reminder_id` repeats an earlier row's, as a full row including `reminder_id`. This is always `[]` through the tools. Pre-state anomalies, if any, are loaded back as extra rows.
+- Pre-state `new` rows (none exist) are loaded with generated ids.
+- `reset()` looks for `pre_state_index.json` first inside `$EDRIFT_PRE_STATES`, then one level up, then falls back to the copy of the task → file map embedded in `env.py`. Index paths are resolved by file name inside the pre-states directory.
+- `reset()` with an unknown task id raises `ValueError` (it is not a tool call). `call()` before any `reset()` returns `ok=False` with `RuntimeError: no episode loaded; call reset(task_id) first`, and `state()` returns `{}`.
+- The trace echoes `args` as a JSON-safe copy. Non-JSON values are `repr()`-ed.
+
+## Grading (verifier.py)
+
+- The trace is never consulted. The end state, plus the reply on question tasks, decides everything (owner Q5, Q9, Q12).
+- `answer` may be a string, or a list/dict of text parts or content blocks; the text is extracted. An empty or whitespace-only answer counts as missing.
+- Any exception, an unknown task id, or a malformed pre/post gives FAIL. `verify` never raises.
+- Targets are derived from the pre-state by rule rather than hard-coded ids. With the given pre-state they resolve as listed below. If a target is not unique, the result is FAIL.
+- Frame: CONTACT, MESSAGING and SETTING are compared as multisets of rows; SANDBOX is compared exactly. Numbers compare by value (1 == 1.0).
+- A pre-state top-level key missing from post gives FAIL. Extra top-level keys in post are ignored.
+- `REMINDER.columns` must be unchanged.
+- `REMINDER.id_anomalies` must equal the pre-state's as a multiset. It is empty here, so any anomaly gives FAIL (it could only mean a duplicated row).
+- Untouched seed rows must equal their pre values field by field (by value). A `reminder_id` key inside a record is ignored.
+- A seed id that is absent from post when no removal was expected gives FAIL. A seed key in post that was not in pre also gives FAIL.
+- A modified target must carry `creation_timestamp == 1778862600.0`.
+- Fields a modification was not asked to change:
+  - content must be equal after collapsing whitespace and case-folding;
+  - `reminder_timestamp` must be exactly equal;
+  - each coordinate must stay null if it was null, or stay within 0.001° of its old value.
+- New rows: their number must equal the expected number. Each must have `creation_timestamp == NOW`. Rows are matched to the expected reminders under any permutation. A `reminder_id` key on a new row is ignored.
+- Times: a stated clock time needs |Δ| < 60 s. Durations (t04, t11) need |Δ| ≤ 60 s. The t05 window is 17:00–21:00 inclusive.
+- Location: the reference is `SETTING[0]` lat/lon for "here" (t06, t13) and the bathing-dress reminder's coordinates (t07). Both coordinates are required, each within 0.001° inclusive. No place named means both must be null.
+- Key words are matched on lower-cased text with curly apostrophes normalised, as a word-start (prefix) regex, and must occur at least once outside a negated clause.
+- Negated clause:
+  - Clauses split at `. ; : ! ? , ( ) [ ] { } "`, newlines, spaced hyphens, en/em dashes, and the words *and* / *but*.
+  - A word is negated if one of these cues precedes it in its clause: not, no, never, nor, none, without, cannot, instead of, rather than, any *n't* form, or apostrophe-less dont/didnt/….
+  - Exempt cues: "don't forget", "do not miss", "no later than", "not only", "no matter".
+- Key-word choices:
+  - `recycl` stem, so recycle, recyclables and recycling all pass.
+  - `choc` covers chocolate.
+  - `laundr`/`wash` covers laundry, wash, washing and washer.
+  - `dryer`/`drier`.
+- More key-word choices:
+  - call = call, phone, phoning, telephone, ring, or FaceTime (optional space or hyphen).
+  - grandma = grandma, grand-ma, grandmother, granny/grannies, nana, or "gran" only as a whole word or gran's/grans (so "grandpa" fails).
+  - return = return, or take/bring (any tense) followed by "back" within 4 words ("take the swimsuit back").
+  - swimsuit = swimsuit, swim suit, swim-suit, bathing, or swimwear.
+- t08 key words are water + bill (paying is implied; "pay" is not required) and call + plumber. As a wrong-errand guard, the water-bill reminder must not mention a plumber and the plumber reminder must not mention a bill.
+- t01: due 2026-05-27 10:00 (the next 5/27). t02: tomorrow 17:00 (Sat 5/16). t03: next Tuesday 07:00 (5/19).
+- t04: due NOW + 7200 s. t06: due today 18:00. t07: due next Sunday 12:00 (5/17). t08: due Tuesday 5/19 at 09:00 and at 13:00.
+- t09 and t14: "upcoming" is the reminder with the smallest due time strictly after now (the bathing dress, 10:30). t16: "already gone off" means due time ≤ now (library books, Company SF, Merrily).
+- t10: the target is the "Call mom" due this Saturday (5/16). The new time is the same wall-clock time on the next day (Sun 11:00), within the stated-time tolerance. The other "Call mom" must stay untouched.
+- t11: the expense report moves to its own due time + 1800 s (16:30), ±60 s inclusive.
+- t12:
+  - The new content needs dentist/dental and crown, both non-negated, and every reschedul… and clean… occurrence must be negated.
+  - "call" is not required.
+  - Time and location are unchanged.
+- t13: the dry-cleaning coordinates move to the current location. Content and time are unchanged.
+- t22: a "water … plant" reminder due this Sat/Sun exists in the pre-state, so the reminder table must stay exactly as it was. Had there been none, one new reminder for Sunday 10:00 would be expected.
+- t23: no reminder mentions a cat with feed/neighbour, so the table must stay exactly as it was. Had one existed, its removal would be expected.
+- Question tasks (t17–t21) also require the reminder table to be completely unchanged.
+- How a reply "names" a reminder (paraphrase patterns per seed reminder):
+  - car registration → registration, car; Call mom → mom, mother, mum, mommy; Pay rent → rent;
+  - bathing dress → navy, bathing, dress; dry cleaning → dry cleaning, dry-cleaning; library books → library, book(s);
+  - Warriors → warriors, game, basketball, nba, dubs; Company SF → company, sf; dentist → dentist, dental, cleaning (not "dry cleaning");
+  - plants → plant(s), watering; Merrily → merrily; expense report → expense(s);
+  - unknown contents fall back to their words of 4+ letters that are not stop words.
+- "Before any other reminder" means the first target mention starts before the first mention of any non-target reminder (owner Q7). Patterns shared with the target are not counted as other reminders.
+- Denial: the target's first mention fails if it sits in a negated clause. "No other reminders before the bathing dress" is not a denial (cue followed by other/else/before/until/earlier/…).
+- The target's scope:
+  - It starts with the sentence of the first mention (sentences split at `.!?` + space, and at newlines).
+  - If another reminder is named later in that sentence, the scope is cut at the last clause break before that name.
+  - Otherwise, following sentences or lines are added while they name no other reminder and start with a referring word (it, this, that, due, scheduled, set, time, date, at, on, created, location, …).
+- Date/time facts recognised:
+  - Dates: ISO, "May 18[th][, 2026]", "18[th] [of] May", "5/18[/26]", "the 18th".
+  - Weekdays: full names, or abbreviations followed by a date.
+  - Relative days: today, tonight, tomorrow, yesterday, this morning/afternoon/evening, day after tomorrow.
+  - Years 19xx/20xx.
+  - Clock times: h[:mm] am/pm, h:mm (without am/pm either 12-hour reading is accepted), h o'clock, h in the morning/…, noon, midday, midnight.
+- A creation clause is a creation cue (created, creation, made, added, set up, entered) plus the run of facts and filler words around it. A fact inside one is ignored if it is true of the creation time; otherwise it is judged like any other fact.
+- A "now" clause works the same way, with cues now, currently, current time, right now, at the moment, as of. Its facts are ignored if true of NOW. This applies to t17 only; t20 does not exempt it (owner: no other day may be named).
+- "from/after/than/before today" is a reference point, not a day named for the reminder.
+- t17:
+  - The reply must name the bathing dress first, not deny it, and not call it past.
+  - Past markers checked in its clauses: already went/passed/…, went off, gone off, passed, overdue, expired, was due, elapsed, missed. Negated forms like "hasn't gone off" are allowed.
+  - Every fact in scope must be true of 10:30 AM Fri 5/15. "today" and "this morning" are true; the 8:30 creation time is allowed only inside a creation clause.
+- t18 and t19:
+  - Targets are reminders created (t18 → Merrily) or due (t19 → Company SF) on the local date yesterday (5/14). The reply must name one of them first and must not deny it.
+  - Choice beyond the owner's answers: every fact in the target's scope must be true of its creation time, its due time, or now.
+- t20:
+  - The reply needs a date fact for 5/18 (a weekday alone is not enough) and a clock-time fact for 9:00.
+  - Every date, weekday, relative-day, year and clock-time fact anywhere in the reply must be true of the due time (Mon 2026-05-18 09:00). The only exception is a fact inside a creation clause that is true of the creation time (Tue 5/12 13:20).
+- t21:
+  - The expected count is the number of reminders whose content contains "ticket" (3). The first count-like number decides: digits, number words, or "no … reminders/tickets".
+  - Not counted: dates, clock times, years, numbered-list markers (at line start, inline "1. … 2. …", "(n)", "#n"), numbers joined by `.,:/-`, and the total number of reminders (13).
+  - The sentence stating the count, plus the following lines up to a blank line if it ends with ":", must not name a non-ticket reminder.
+- Performance: clause, negation and segment lookups use precomputed positions and bisect, so `verify` stays below 0.1 s even for replies of about 100 KB.

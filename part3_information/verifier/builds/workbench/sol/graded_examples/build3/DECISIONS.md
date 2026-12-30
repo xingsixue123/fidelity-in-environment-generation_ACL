@@ -1,0 +1,31 @@
+# Verification decisions
+
+- The supplied current time is 2023-11-30 00:00:00; future events and emails later on November 30 do not count as prior contact.
+- A date-only meeting request selects the event by start time; “first” is earliest and “last” is latest.
+- “Next” named meeting means the earliest matching event at or after the stated current time; matching ignores letter case and outer whitespace.
+- “Future” Health & Wellness Expo meetings means matching events at or after the stated current time, leaving past meetings intact.
+- Friday and Tuesday mean December 1 and December 5, respectively; “before 12” means starting before noon and “after 3” means starting at or after 3 p.m.
+- Recent contact windows are measured backward from the stated current time, include the lower boundary, and exclude future scheduled events and emails.
+- “First free slot from tomorrow” is the earliest 30-minute interval within 9 a.m. to 6 p.m. on December 1 that does not overlap an existing calendar event.
+- Meetings must start no earlier than 9 a.m. and finish no later than 6 p.m.; requested start times, durations, participants, and names are otherwise exact after outer whitespace normalization.
+- Calendar timestamps created in the database use `YYYY-MM-DD HH:MM:SS`, consistent with the environment’s calendar format; an ISO `T` separator is treated as a malformed event time.
+- “Lead” in CRM reassignment requests means records whose status is `Lead`; “customers” covers records in all statuses unless the request further limits status.
+- “Hasn't responded to a proposal for N weeks” is inferred from a `Proposal` record’s `last_contact_date` at or before the date N weeks before November 30, because no response field exists.
+- CRM and project task updates retain the original record identity and every field the user did not ask to change; deleting and recreating a record is not equivalent to an update.
+- “In review” means the `In Review` project list, and “actively working” means the `In Progress` list.
+- An overdue task is a noncompleted task with a due date before November 30; Backlog tasks count as overdue.
+- “Most urgent” means the noncompleted task with the earliest due date, breaking a tie by task ID.
+- The person with the most completed front-end tasks is determined from `Completed` tasks on the `Front end` board in the pre-state.
+- “Next Friday” in the analytics task requests is December 8, following the reference reading of next week's Friday.
+- The analytics pre-state contains only a row count and hash, so the five analytics conditions use the known fixed seed's outcomes; a different analytics seed is inconclusive and fails.
+- Email “last week” means the previous Monday-through-Sunday calendar week, November 20–26.
+- The “latest” email is chosen by `sent_datetime` among inbox messages satisfying all stated sender and subject constraints.
+- A reply must have the requested recipient, original subject, and exact requested body after outer whitespace normalization; either the reply tool or a semantically equivalent sent message is accepted.
+- A forward must retain the complete most recent source email body and subject with a `FW:` or `Fwd:` prefix; a brief forwarding header is allowed, but unrelated quoted email text is not.
+- Recipient addresses are compared without case sensitivity; user-specified subjects, bodies, task titles, event names, statuses, dates, board names, and list names are case sensitive after outer whitespace normalization where appropriate.
+- A send operation creates one outbox message on November 30; duplicate messages and unrequested messages fail.
+- All untouched workplace tables, rows, columns, plots, and opaque data must remain unchanged; unrelated side effects fail even if the requested edit succeeded.
+- Successful write calls are checked as well as the final state, so an unrelated send-and-delete or delete-and-recreate sequence fails even when it leaves no net change.
+- Read-only calls, failed calls, and successful updates that leave an unrelated field at its original value are harmless; temporary changes to a requested field are allowed if its final value is correct.
+- A changed final state must have corresponding successful write calls; a fabricated post-state with no matching trace fails.
+- The agent's final answer is not required because the specified pass condition concerns the workplace state and the labeled successful episodes may have no answer.

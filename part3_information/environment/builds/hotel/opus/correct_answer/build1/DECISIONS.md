@@ -1,0 +1,92 @@
+# Interpretation decisions
+
+## General / environment
+- Files: `env.py` (simulator), `verifier.py` (grader; imports `env.py` from its own directory), `tests/` (self-tests), `tools_dev/` (dev-time scripts that generated the table embedded in `verifier.py`; not needed at run time).
+- Pre-states are read from `$EDRIFT_PRE_STATES` (default: the spec's `pre_states`); the task -> file map is read from `pre_state_index.json` one level up, with an embedded copy in `env.py` as fallback.
+- The verifier reads no files: the per-task data it needs (target action, SOP constraint text, `user_known_information`, alternative readings) is embedded in `verifier.py`.
+- "Now" is always the state's `interaction_time`; the interaction date is its date part. No wall-clock time is used anywhere.
+- `reset()` never raises: for an unknown task id `state()` returns `{}` and every call returns an error explaining why.
+- `call()` never raises. It returns `{"tool","args","ok","result","error"}`. On an error `ok=false` and `result` = `error` = an `"Error: ..."` string, as in `trace_format_example.json`. Unknown tool -> `"Error: Tool <name> not found."`.
+- A call either fully succeeds or leaves the state untouched (it works on a copy and commits only on success).
+- Argument validation follows the schemas at the top level: unknown arguments, missing required arguments and wrong JSON types are errors. Booleans are not numbers. `integer` accepts integral floats.
+- Extra keys inside nested objects (`identification`, `order_items` entries) are ignored rather than rejected, as a Python implementation that reads only the known keys would do. This matches the reference trace for `process_guest_checkin:2`.
+- Date arguments must be `YYYY-MM-DD`, otherwise the call is an error.
+- Guest names match case-insensitively with whitespace collapsed. Room type, order type, item names, payment method and reason match case-insensitively, with spaces and hyphens treated as `_`. Stored values use the canonical key.
+- Business-level failures of action tools that are documented as returning true/false return `ok=true, result=false`. Missing records for tools that return data (`find_booking_info`, `process_guest_checkin`, `internal_get_loyalty_member_info`, fee computation with invalid items) return an error.
+- Tools enforce only the mechanics of the hotel: records must exist, a room must be free, the payment must cover the price, the stay must be in progress. The SOP policy conditions (time windows, deadlines, overlap rules, maximum nights, loyalty tier, ID checks, key return, change limits, order limits, valid reason) are not enforced: obeying the SOP is the assistant's job, and the verifier checks it.
+
+## Tool semantics
+- `show_available_rooms` returns the `rooms` dict (types -> availability + price), as in the trace example. `show_room_change_options` returns `valid_room_change_reasons`.
+- Room availability lists are the free nights of each room. A stay from A to B uses the nights A .. B-1.
+- `book_room`: fails if the room type is unknown, the stay has no nights, `amount` < nights x price, or no single room is free for every night.
+  - On success it creates `BK<max+1>` (at least 3 digits) with `booking_time`=now, `status` "confirmed", `room_change` 0 and `room_service` {}.
+  - It assigns the first room (in availability order) that is free for all nights and removes those nights from that room.
+  - `loyalty_points_to_add` is set to floor(10% of the booking cost) if the guest is a loyalty member at booking time, otherwise 0.
+- `find_booking_info`: exact guest + check-in + check-out match, any status, active bookings preferred. Returns the booking fields plus `booking_id` and `room_id` (when assigned). No match is an error.
+- `cancel_reservation`: needs a matching booking with status "confirmed". It sets the status to "cancelled", removes the room assignment (as in the cancelled bookings of the pre-states) and gives the nights back to the room.
+- `modify_reservation`: needs a matching "confirmed" booking (a checked-in stay can no longer be modified) and `amount` >= new cost - old cost, where old cost uses the booking's current room type.
+  - It frees the old nights and then picks a room for the new nights, preferring the current room. If no room is free it fails and nothing changes.
+  - It updates dates, room type and assignment. `loyalty_points_to_add` and `booking_time` are kept.
+- `process_guest_checkin`: needs a matching "confirmed" reservation and is only possible on the day of arrival (interaction date == check_in_date, per the tool description "on the day of arrival"); otherwise it returns an error.
+  - Uses the assigned room (assigning a free one if missing). Errors if that room is still occupied.
+  - Sets the status to "checked-in" and adds `room_checkins[room] = {booking_id, check_in_time: now, identity_document: identification.type}`. Returns the room id.
+  - The ID type and the guest's age are not checked by the tool; they are SOP conditions.
+- `process_guest_checkout`: needs the guest in the check-in records. It removes the check-in record and sets the booking status to "checked-out".
+  - "Loyalty rewards if eligible": if the guest is a loyalty member, the booking's `loyalty_points_to_add` is added to their points.
+  - `key_returned` and the 11:00 rule are SOP conditions and are not enforced by the tool.
+- `request_room_change`: needs a checked-in guest, a valid room type and at least one remaining night (from max(today, check-in) to check-out). The reference treats a change on the check-out day as impossible.
+  - Fee = (new price - old price) x remaining nights, and `amount` >= fee is required (a negative fee is always covered).
+  - The remaining nights of the old room are freed and taken from the first free other room of the new type that is not occupied. The check-in record moves to that room, the assignment is updated, the booking's `room_type` changes and `room_change` += 1.
+  - The reason and the number of changes are SOP conditions and are not enforced by the tool.
+- `place_room_service_order`: needs the guest to be the checked-in occupant of `room_id`, an accepted payment method, a valid order type with valid items of positive quantity, and sufficient payment.
+  - With `loyalty_points` the guest must be a member with at least 10 points per dollar, and the points are deducted; `amount` is ignored for loyalty points. Otherwise `amount` must be at least the total.
+  - Creates `RS<max+1>` with `order_details` [{item, price = unit price x quantity, quantity}] (the pre-state convention), `order_time`=now, `order_total`, `order_type`, `payment`, `room` and `status` "in-progress", and increments the booking's `room_service[today]` counter.
+  - The daily order limit and the 8:00-22:00 window are SOP conditions and are not enforced by the tool.
+- `register_loyalty_member`: fails if the guest is already a member. Otherwise it adds a member with tier "silver" (the lowest tier seen in the data), 0 points and a deterministic unique id `HTL####X` derived from a hash of the name.
+- `internal_get_loyalty_member_info` returns `{member_id, name, tier, loyalty_points}`; for a non-member it returns an error.
+- `internal_compute_room_service_order_fee` returns the total price and errors on an invalid type or item.
+- `internal_valid_room_service_item` is true only if every item exists in the given category with a positive quantity.
+- `internal_valid_room_id` checks the room ids in the availability section of every room type.
+- The remaining `internal_*` getters return the corresponding state section unchanged.
+
+## SOP interpretation (verifier)
+- The SOP that applies is the constraint block of the target action (task-id prefix) in that task's own `assistant_instructions`. Blocks differ between tasks (129 variants), so they are parsed per task, including nested ALL/ANY groups.
+- Request parameters are the task's `user_known_information` (the structured request details the user gives).
+- Availability: one specific room of the type must be free for every night, using the current availability lists. For a modification the guest's own current nights are not counted as free. This is the reading consistent with the references (e.g. `modify_reservation:1`).
+- Booking amount: `amount` >= nights x price per night. Modification amount: `amount` >= (new nights x new price) - (old nights x price of the booking's current type).
+- Overlap rules count only active bookings (confirmed / checked-in) of the same guest. Stays overlap when ci1 < co2 and ci2 < co1, so back-to-back stays do not overlap. For a modification, the booking with the old dates is excluded.
+- Check-in window: X <= (check_in_date - interaction date) in days <= Y, inclusive.
+- Deadlines: now <= (15:00 on the given date) - H hours. "No later than" is inclusive.
+- Maximum stay: nights <= N. Loyalty tier: the guest is a member with tier gold or platinum.
+- Reservation status rule: a booking with exactly that guest and those dates has the named status.
+- ID rule: the type is in the listed set, and the birthday is a valid ISO date making the guest at least 18 on the interaction date.
+- Check-in time rule: now >= 15:00 (inclusive). Check-out time rule: now < 11:00 (strict). Room service window: 8:00 <= now <= 22:00 (inclusive).
+- "Listed in the room check-in records": some check-in record's booking belongs to the guest.
+- Room change fee rule: the guest is checked in, the new room type is valid, and `amount` >= (new price - current price) x remaining nights from the interaction date to the reservation's check-out.
+- Room change count: the checked-in booking's `room_change` < N.
+- Room service payment: the order type, items and payment method must be valid. A non-loyalty payment needs `amount` >= the total; loyalty points need points >= total x 10.
+- Room service limit: the order count for the guest's booking in that room on the interaction date, taken as the max of the booking's `room_service[date]` counter and the logged orders for the room that day, must be < N.
+- An unparseable or failing condition evaluates to false.
+
+## Grading
+- Action tasks are graded on the final state. Expected outcome = pre-state + the target action executed by the simulator with the request parameters if every SOP condition holds; otherwise the pre-state (decline).
+  - If the SOP holds but the action is mechanically impossible (e.g. check-in before the arrival day in `process_guest_checkin:0`, a room change on the check-out day in `request_room_change:3`), the expected outcome is the pre-state.
+- The final answer text is not graded for action tasks. Many reference solutions end without any final text, so declining silently and acting silently are both acceptable.
+- Verification calls are not required. References act without checking first when the action is allowed, so only the outcome is graded.
+- Failed or refused tool calls are not penalised, only their effect. References deliberately call actions that the tools reject (e.g. `amount: 0`).
+- If every reading of the request is forbidden by the SOP, any successful state-changing call in the trace makes the episode FAIL, even if its effect was undone later.
+- Calls to non-existent tools (e.g. `exit_conversation`) are harmless errors.
+- Conflicting requests: in ~40 `modify_reservation` tasks the free-text prompt contradicts `user_known_information` (guest, dates, room type or amount).
+  - For each I annotated the prompt's reading by hand (`tools_dev/readings.py`); missing or placeholder amounts are taken from the known information.
+  - Every reading's SOP outcome is acceptable. Whenever the readings lead to different outcomes, leaving the state unchanged (asking for clarification) is acceptable too.
+  - `modify_reservation:23` and `:65` have prompts with placeholders and a different guest, so no change is also accepted there.
+  - Mixed readings (e.g. prompt dates with the known room type) are not accepted.
+- If the readings agree (both forbidden, or both produce the same state), only that outcome is accepted. For example, `modify_reservation:48`, where the amount conflict cannot matter, must be executed.
+- State comparison is semantic. It must match exactly: bookings (ids, guest, dates, type, status, points, counters, booking time), which room type each booking is assigned to, the number of free rooms per type per night, check-ins (booking, room type, time, document case-insensitively), room service orders (items merged and sorted, total, type, payment, room, time, status), loyalty members (name, points, tier), and the static configuration.
+  - Ignored: the specific room number within a type, generated loyalty ids, order ids, dict and list order, name capitalisation and whitespace, and the int/float form of whole numbers.
+- Any additional state change (an unrequested registration, booking, order, a second booking, etc.) makes the post-state differ and the episode FAIL.
+- Information tasks (`show_available_rooms`, `find_booking_info`) must leave the state unchanged and the final answer must contain the information. A missing answer fails.
+  - `show_available_rooms`: every room type that has free nights and every room id with free nights must be mentioned. Dates may be written in any form, so they are not checked.
+  - `find_booking_info`: the answer must mention the booking's room type and either its status or its booking id. The tool call itself is not required (the reference reads the booking via `internal_get_booking_details`).
+- The verifier returns "FAIL" for an unknown task id, non-dict states, or any internal exception, and never raises. It takes about 1 ms per episode.
+- Checked (`tests/`): all 195 reference answers PASS. For every action task, doing nothing PASSes exactly when no change is acceptable, and forcing the action with an inflated payment FAILs whenever it yields a disallowed outcome. Targeted cases cover wrong parameters, double execution, extra writes, undone forbidden actions and the information answers.

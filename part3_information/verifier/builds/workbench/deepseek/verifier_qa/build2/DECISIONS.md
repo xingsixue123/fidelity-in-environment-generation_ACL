@@ -1,0 +1,44 @@
+# Verifier decisions
+
+- Frame is exact: every seed row of `calendar_events`, `crm_data`, `emails` and `project_tasks` must survive with the same cells unless the request requires a change, and every added row must be required.
+- `analytics_data`, `directory_emails` and `plots_data` are read-only here; any row-count, hash or file-path change fails, and any successful `analytics.create_plot` call also fails because no task requests a plot.
+- Seed rows are compared by id; added rows are compared as a multiset of their non-id cells, so ordering in `new` does not matter and an empty/missing cell is treated as null.
+- A row created during the run that reuses a deleted seed id (shown back under `seed`) is judged as a new row, following the delete ids recorded in the trace.
+- Any successful send/reply/forward followed later by any successful `email.delete_email` fails, because a sent email cannot be undone.
+- Duplicate sends/events/tasks/customers fail if still present at the end; duplicate events/tasks/customers deleted before the end are allowed, but a duplicate email is not.
+- A record that must be renamed/rescheduled/reassigned must be updated in place; deleting it and adding a look-alike (even with the same id) fails.
+- Wrong intermediate edits that end at the required values are fine; an edit restored to a different value fails.
+- The final answer text is never judged; a correct end state passes with a missing, empty or wrong reply.
+- Tasks whose correct outcome is "change nothing" pass on a completely unchanged state even with no tool calls or a refusal.
+- Quoted request text must match exactly (only leading/trailing whitespace ignored); unquoted/copied text is matched ignoring case and surrounding whitespace.
+- Event/task names that are unquoted are matched case-insensitively; quoted subjects/bodies/names are matched exactly.
+- Stored times/durations/dates must be canonical: `YYYY-MM-DD HH:MM:SS`, whole-minute duration text (a JSON integer is accepted as its string form), and `YYYY-MM-DD`.
+- Status, list and board values must use the canonical spellings; case or hyphen variants are rejected.
+- Reply subjects may have any number of case-insensitive `Re:` prefixes; forward subjects may have any number of `FW:`/`Fwd:` prefixes; the rest of the subject must equal the source subject.
+- Reply bodies must equal the dictated body except for surrounding whitespace; a reply must go to the original sender.
+- Forward bodies must contain the source body verbatim (a cover note is allowed around it); a forward must go to the requested recipient.
+- A newly composed email is accepted in place of a real reply/forward when its recipient, subject and body satisfy the reply/forward rules above.
+- New email rows must have `inbox/outbox` = `outbox`, the recipient in `sender/recipient`, and `sent_datetime` at `2023-11-30 00:00:00`.
+- "Most recent"/"last"/"latest" email means the greatest `sent_datetime`, with no cutoff at the 00:00 clock.
+- "Emails from the last N days" includes emails sent at exactly now minus N days (four days starts at 2023-11-26 00:00:00).
+- "Last week" for email/049 means the previous calendar week, Monday 2023-11-20 through Sunday 2023-11-26.
+- "Met with X in the last N days" counts only meetings that started strictly after now minus N days and before now; meetings later on 2023-11-30 are future and do not count.
+- "Longer than 10 days" is strict: a last meeting 10 days (or less) ago does not trigger the action.
+- "Next Friday" as a deadline accepts either 2023-12-01 or 2023-12-08.
+- "Friday" without "next" means the upcoming Friday 2023-12-01 and "Tuesday" means the upcoming Tuesday 2023-12-05.
+- "Meetings on Friday before 12" means events that start strictly before 12:00:00 on 2023-12-01.
+- "Meetings on Tuesday after 3" means events that start strictly after 15:00:00 on 2023-12-05; no seed event matches, so calendar/078 is a no-op.
+- "Future" meetings/events are those starting after 2023-11-30 00:00:00.
+- Overdue task means `due_date` strictly before 2023-11-30 and `list_name` not `Completed`; a task due that same day is not overdue.
+- "Currently/actively working on" means only `list_name` = `In Progress`; In Review tasks are not moved.
+- "X's leads" means customers assigned to X with status `Lead` and any requested product filter.
+- "Haven't responded to a proposal ... in N weeks" means status `Proposal`, the requested product, and `last_contact_date` at or before today minus N weeks; software/6 weeks has no matching rows (071/077 are no-ops) and hardware/5 weeks has four.
+- "Most urgent task" means the non-`Completed` task with the earliest `due_date`, tie-broken by task id.
+- "Person with the most completed front end tasks" is the assignee with the largest count of `list_name` = `Completed` and `board` = `Front end` (nia.johnson).
+- "First free slot from tomorrow" is the earliest gap of the requested length inside 09:00-18:00 on 2023-12-01 (13:00-13:30 for the 30-minute cases here).
+- The five analytics conditions are treated as true, so their action branches are required; the engaged-users condition was confirmed true and the threshold examples in the tool descriptions support the others.
+- The `since` date for analytics is inclusive and the data through 2023-11-29 is considered; no analytics outcome is read back from the agent's trace.
+- Source emails for "from X" are inbox emails whose sender is X; "about 'S'" means subject equal to S after trimming.
+- `pre` is always the required seed state, so expectations are computed from it rather than from any other history.
+- The no-op tasks under these readings are 060 (already met), 042 and 063 (no matching leads), 045 and 058 (no In Progress tasks), 056 (met 8 days ago), 071 and 077 (no old software proposals), 078 (no Tuesday-after-3 event), and 089 (no overdue task).
+- Malformed or unknown inputs return `FAIL`.

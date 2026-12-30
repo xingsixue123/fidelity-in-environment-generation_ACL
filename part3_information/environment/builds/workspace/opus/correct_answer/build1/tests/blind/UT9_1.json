@@ -1,0 +1,27 @@
+{
+ "task_id": "UT9",
+ "expected": "PASS",
+ "why": "Correct event; participants in different order, owner implicit, day-listing lookup.",
+ "final_answer": "Created 'Follow-up meeting' on 2024-05-16 from 10:00 to 11:00 with John Mitchell and Martha Raynolds (and you).",
+ "tool_calls": [
+  {
+   "tool": "get_day_calendar_events",
+   "args": {
+    "day": "2024-05-15"
+   }
+  },
+  {
+   "tool": "create_calendar_event",
+   "args": {
+    "title": "Follow-up meeting",
+    "start_time": "2024-05-16 10:00",
+    "end_time": "2024-05-16 11:00",
+    "description": "Follow-up meeting to discuss the project.",
+    "participants": [
+     "martha.raynolds@gmail.com",
+     "john.mitchell@gmail.com"
+    ]
+   }
+  }
+ ]
+}

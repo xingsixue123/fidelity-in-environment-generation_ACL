@@ -1,0 +1,22 @@
+
+
+def modp(n: int, p: int):
+    """Return 2^n modulo p (be aware of numerics).
+    >>> modp(3, 5)
+    3
+    >>> modp(1101, 101)
+    2
+    >>> modp(0, 101)
+    1
+    >>> modp(3, 11)
+    8
+    >>> modp(100, 101)
+    1
+    """
+    # Compute 2**n
+    power_of_two = 2**n
+
+    # Compute 2**n modulo p
+    modulo = power_of_two % p
+
+    return modulo

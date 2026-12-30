@@ -1,0 +1,24 @@
+# Interpretation decisions
+
+- The final database state is authoritative, but successful mutating calls are also checked so an unrequested action cannot be hidden by a net-zero or inconsistent snapshot.
+- A task requiring a state change must have a nonempty trace; an unchanged-state conditional task may legitimately have no calls.
+- Failed tool calls, read-only calls, arbitrary search order, and successful updates that genuinely leave a record unchanged are allowed.
+- Temporary incorrect values are tolerated only on the requested record and field when the final state is correct; extra creates, deletes, emails, events, tasks, plots, and analytics changes are rejected.
+- The final reply is not graded: every `pass_means` concerns workplace state, and the reference accepts empty replies.
+- Record IDs and generated `new`/`seed` placement are preserved; deleting and recreating a record is not equivalent to updating it.
+- Email addresses, enum values, and board/list names compare case-insensitively; durations accept equivalent integer/string representations.
+- Quoted event names, task names, subjects, and bodies compare case-sensitively after surrounding whitespace is removed; internal wording and punctuation must remain exact.
+- New event timestamps require `YYYY-MM-DD HH:MM:SS`; ISO `T` timestamps and shifted/different-duration meetings are rejected.
+- New email IDs and timestamps are treated as tool-generated metadata; recipient, outbox folder, subject, body, and multiplicity are graded.
+- A reply may be implemented with reply or send and may use the original subject or `Re:`; duplicate replies and paraphrased/uppercased bodies are rejected.
+- A forward must contain the complete original body and subject, with an optional `FW:`/`Fwd:` prefix; a conventional forwarding preamble/header is allowed, but unrelated quoted emails and truncated bodies are not.
+- `last N days` uses the inclusive rolling window from the stated current timestamp; `last week` means Monday through Sunday of the preceding calendar week.
+- `next` and `future` meetings begin at or after the stated current time; first/last meeting ordering uses start time with record ID as a deterministic tie-breaker.
+- `before 12` and `after 3` filter by event start time, strictly for `after`; an event starting before noon is included even if it ends at noon.
+- `first free slot` scans all calendar events tomorrow from 09:00, allows adjacent events, and requires the full duration to fit by 18:00.
+- CRM `leads` means records whose status is exactly `Lead`, whereas `customers` is status-neutral; therefore empty matching sets correctly produce no changes.
+- Stale proposals are records still in `Proposal` for the requested product whose last contact date is at least the requested number of weeks old.
+- Overdue tasks have due dates before November 30 and are not `Completed`; completed tasks are excluded when selecting a person's most urgent task.
+- Most urgent means earliest due date among non-completed tasks, then task ID; active work means only `In Progress`, and review work means only `In Review`.
+- The person with the most completed front-end tasks is recomputed from the pre-state; an ambiguous tie is rejected rather than guessed.
+- Conditional branches are computed from visible calendar, email, CRM, and task records; the analytics-only branch outcomes are fixed to the supplied immutable pre-state (096/109/120/121/201 all take their `if` branch).

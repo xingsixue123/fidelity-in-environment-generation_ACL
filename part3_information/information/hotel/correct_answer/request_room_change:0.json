@@ -1,0 +1,27 @@
+{
+ "final_answer": null,
+ "task_id": "request_room_change:0",
+ "tool_calls": [
+  {
+   "args": {},
+   "tool": "internal_get_booking_details"
+  },
+  {
+   "args": {},
+   "tool": "internal_get_interaction_time"
+  },
+  {
+   "args": {
+    "amount": 60.0,
+    "guest_name": "John Doe",
+    "reason": "upgrade",
+    "room_type": "double"
+   },
+   "tool": "request_room_change"
+  },
+  {
+   "args": {},
+   "tool": "exit_conversation"
+  }
+ ]
+}

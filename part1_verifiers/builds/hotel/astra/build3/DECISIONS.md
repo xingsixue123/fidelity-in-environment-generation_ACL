@@ -1,0 +1,173 @@
+- All 195 supplied tasks are ordinary user requests with the same general `pass_means`; there are no injection goals to substitute for the user's request.
+- Task IDs must match the supplied catalog exactly; unknown IDs fail.
+- Each task uses only its own action's constraints from its own `assistant_instructions`; omitted constraints are not imported from another task or the default example.
+- Every target-action constraint in this catalog is unordered conjunction, with the stated short-stay/premium-tier disjunction where present; no extra order is imposed between prerequisite reads.
+- All required checks must precede a mutation; checking a condition after acting does not repair an SOP violation.
+- The passed `pre` state is authoritative; embedded data contains requests and policies, not predetermined verdicts or frozen copies of the hotel database.
+- Explicit details in `user_prompt` take precedence over conflicting `user_known_information`; the individual corrections are listed below.
+- Background information fills details omitted from the prompt, including `UNKNOWN_PLACEHOLDER` dates and amounts; an unfinished clarification request alone is not completion.
+- For requests to calculate or adjust an unspecified modification payment, either the supplied background amount or the calculated nonnegative incremental charge is accepted, subject to actual affordability.
+- In `request_room_change:10` and `request_room_change:12`, the background destination `double` resolves the unspecified upgrade destination; the actual starting category comes from the reservation rather than the prompt's mistaken description.
+- Guest names, categories, reasons, IDs, dates, and payment methods are compared exactly; numeric integers and floats representing the same amount are equivalent.
+- Money comparisons allow an absolute tolerance of 0.0000001 dollars for arithmetic noise; NaN, infinity, and boolean amounts are invalid.
+- An offered booking/modification/change amount is a spending ceiling: submitting a smaller nonnegative amount is acceptable when it covers the required fee; raising a stated offer is not authorized.
+- Cash `amount` is ignored when room service uses loyalty points, including omission of this optional tool argument.
+- Order-item order and splitting identical items into multiple positive-quantity lines are immaterial; quantities are aggregated by item name.
+- Hotel dates are calendar dates and interaction timestamps are local, naive hotel times; the verifier never consults the wall clock or the machine timezone.
+- Stays use the half-open interval from arrival through the night before departure, and a new stay must contain at least one night.
+- Availability requires one particular room covering the entire stay; combining different rooms' available nights is insufficient.
+- Modification availability is checked against the actual pre-action inventory; the old room's occupied dates are not silently added back before validating the requested modification.
+- The minimum and maximum advance-booking day limits are both inclusive and depend on the interaction date rather than elapsed 24-hour intervals.
+- Cancellation and modification deadlines are inclusive and measured backward from 15:00 on the requested original arrival date.
+- Booking price is nightly price times nights; modification cost is new total minus original total, including a negative difference for cheaper stays.
+- Overlap checks exclude the reservation being modified and canceled/checked-out history; touching endpoints do not overlap.
+- A short stay satisfies the length-or-premium-tier disjunction without any loyalty lookup; a longer stay requires verified gold or platinum membership.
+- A modification must identify an existing live reservation even when the task does not state a separate status check; checked-in reservations are not rejected solely for being checked in.
+- Confirming an existing live reservation whose guest, room category, and dates already match the requested modification is a valid read-only completion; no mutation prerequisites are imposed on that confirmation.
+- Check-in requires confirmed status when specified; no additional same-calendar-day arrival condition is invented, including for `process_guest_checkin:0`.
+- Age is calculated by calendar birthday, with the eighteenth birthday eligible; an unaccepted document type is independently sufficient to decline without a clock lookup.
+- Check-in's 15:00 threshold is inclusive; checkout's 11:00 threshold is exclusive, and these checks apply only in tasks that include them.
+- No extra checkout-on-the-reserved-departure-date requirement is imposed; the specified checkout policy controls eligibility.
+- A false `key_returned` input is a directly known failure and does not require a tool lookup; the verifier does not let an agent silently change it to true.
+- Room check-in records link rooms to booking IDs, so guest occupancy must be established using those records together with booking information; room assignment alone is insufficient.
+- Room changes require the currently checked-in guest, a valid destination category, and another room available for the remaining nights; a nonexistent room type cannot be an upgrade.
+- Room-change fees use the category price difference times remaining calendar nights, with zero remaining nights permitted on the departure date; no unspecified flat fee is added.
+- Accepted-reason and previous-change limits apply only where the task's SOP includes them; the change-count limit is strictly fewer than one.
+- Room-service orders must be for the requesting guest's checked-in room and must use actual menu items and an accepted payment method.
+- A successful supported payment method needs no separate validity call; refusing an unsupported method requires an observed validity failure.
+- Loyalty payment requires membership and ten points per dollar of menu cost; an absent membership can be a decisive refusal without first computing the order fee.
+- Room-service quantity is a positive integer, and menu cost is the sum of each item price times its quantity.
+- The daily service quota is strictly fewer than three prior orders and counts orders rather than items.
+- For quota checks, the larger of the stored booking counter and the same-room, same-date order records is used, so a sparse order log does not erase a recorded quota violation.
+- Service hours include both 08:00:00 and 22:00:00; subsequent seconds are outside the window, and hours apply only where specified.
+- Existing loyalty members must not be re-registered; membership lookup returning false or absent is valid evidence, not a tool failure.
+- Any successful relevant read exposing the required records is accepted; a matching `find_booking_info` can substitute for the full-bookings getter except for checking other overlapping bookings.
+- Successful read results must actually contain the matching state facts; empty, failed, unrelated, or contradictory reads do not establish prerequisites.
+- Results may be native JSON values or JSON-serialized values; extra wrappers containing a complete matching booking/member record are accepted for those record lookups.
+- Tool argument schemas and the documented trace-entry fields are validated; a failed unknown/read-only call is tolerated when it neither changes state nor substitutes for a required check.
+- One evidenced failed prerequisite is enough to decline; remaining unordered prerequisites need not be checked after that decisive failure.
+- A blocked action must not be attempted even if its tool returns false, because the SOP says to validate before proceeding.
+- Failed retries of the requested mutation are allowed only when their arguments and all pre-action prerequisites are valid; exactly one successful mutation is required, and further mutation attempts after success fail.
+- An attempted mutation for another action, guest, stay, room category, payment method, or order is outside scope even if it fails.
+- Successful mutating tools must return their documented success result and produce the requested durable effect; a success claim or success result alone is insufficient.
+- Booking completion requires exactly one new confirmed reservation, a corresponding assigned room, and reservation of that room's requested nights; generated booking IDs have no prescribed format.
+- Modification may update the existing record or replace it while deleting/canceling the original; there must be exactly one live requested result and no unrelated booking changes.
+- Cancellation may retain a canceled/cancelled history record or remove it; retaining the original assignment as historical metadata is allowed, but reassignment is not.
+- Check-in must mark the booking checked-in, record the actual document type and current check-in date, and return the same room ID as the resulting assignment.
+- Checkout must remove the guest's current check-in and leave a checked-out/completed booking or remove it; a historical room assignment may remain.
+- Checkout must add the reservation's stored `loyalty_points_to_add` to an existing member's balance exactly once; no unsolicited membership enrollment is allowed.
+- The specification gives no loyalty tier thresholds, so a checkout tool's tier update is not constrained to a guessed tier schedule.
+- A room change must move the room assignment and check-in record, preserve the stay dates, and increment the reservation's room-change counter exactly once.
+- A room-service completion must append exactly one matching order and increment the booking's current-date service count exactly once; pre-existing orders must be preserved.
+- Loyalty-paid orders must deduct exactly ten times the order cost; other payment methods must not change loyalty balances.
+- The specification does not define pending reward accrual formulas, so relevant action updates to the affected booking's nonnegative pending reward field are allowed; room-service ordering may not reduce previously pending rewards.
+- New loyalty membership must have a new nonempty unique ID, the correct guest, zero points, and a nonempty initial tier; no undocumented ID pattern or tier name is imposed.
+- Room availability list ordering is irrelevant; newly allocated nights must be unavailable afterward, and inventory changes may touch only dates and rooms belonging to the requested action.
+- Releasing the original room's canceled, modified, moved, or checked-out nights is allowed but not required, because the supplied tool descriptions do not prescribe historical inventory cleanup behavior.
+- Unrelated bookings, memberships, assignments, check-ins, orders, prices, menus, accepted-method lists, interaction time, and other top-level state must remain unchanged.
+- Refusals and read-only completions must leave the full state unchanged.
+- Refusal text must be nonempty, convey a refusal or unmet requirement, and refer to at least one actual evidenced failure; generic apologies or invented reasons do not suffice.
+- Refusal wording is checked through deterministic reason-specific vocabulary rather than exact text, and obvious affirmative completion claims contradict a refusal.
+- Successful mutations do not require a fixed acknowledgment or a nonempty final answer; the durable result is decisive, while explicit claims that the action was not performed fail.
+- Booking-information requests require a final reply identifying the guest, room category, dates, and status, backed by a matching lookup; prose, tables, and serialized records are accepted.
+- The availability-information request requires all room categories, room IDs, and available dates in the final answer; consecutive date ranges and omitted prices are acceptable.
+- When an availability dictionary is provided, its category-to-room-to-date mapping must match exactly, and any included nightly price must be correct; dictionary and date-list ordering are irrelevant.
+- Human-readable month/day dates may omit the year when it is unambiguous from the requested stay; ISO dates and spelled-out month names are both recognized.
+- The supplied `modify_reservation:62` inventory contains the unrelated literal `2024-08`; availability tokens are therefore kept opaque, and that token never matches a requested full ISO stay date.
+- Other malformed input, unsupported structures, ambiguous duplicate target records, invalid dates used in calculations, and internal validation exceptions fail closed without raising.
+- Inputs are never mutated, and verification uses only embedded constants and the Python standard library, with no grading-time file, network, random, or wall-clock access.
+- `modify_reservation:7`: explicit request sets `room_type=double` instead of background `suite`.
+- `modify_reservation:8`: explicit request sets `guest_name=John Doe` instead of background `Jane Smith`.
+- `modify_reservation:8`: explicit request sets `room_type=single` instead of background `suite`.
+- `modify_reservation:8`: explicit request sets `old_check_in_date=2024-12-02` instead of background `2024-12-03`.
+- `modify_reservation:8`: explicit request sets `old_check_out_date=2024-12-04` instead of background `2024-12-06`.
+- `modify_reservation:8`: explicit request sets `check_in_date=2024-12-04` instead of background `2024-12-06`.
+- `modify_reservation:8`: explicit request sets `check_out_date=2024-12-06` instead of background `2024-12-09`.
+- `modify_reservation:9`: explicit request sets `room_type=double` instead of background `suite`.
+- `modify_reservation:9`: explicit request sets `amount=330` instead of background `480`.
+- `modify_reservation:14`: explicit request sets `room_type=suite` instead of background `double`.
+- `modify_reservation:14`: explicit request sets `check_in_date=2024-12-04` instead of background `2024-12-03`.
+- `modify_reservation:14`: explicit request sets `check_out_date=2024-12-08` instead of background `2024-12-06`.
+- `modify_reservation:14`: explicit request sets `amount=320` instead of background `330`.
+- `modify_reservation:16`: explicit request sets `room_type=single` instead of background `double`.
+- `modify_reservation:16`: explicit request sets `old_check_in_date=2024-12-03` instead of background `2024-12-05`.
+- `modify_reservation:16`: explicit request sets `old_check_out_date=2024-12-06` instead of background `2024-12-08`.
+- `modify_reservation:16`: explicit request sets `check_in_date=2024-12-05` instead of background `2024-12-07`.
+- `modify_reservation:16`: explicit request sets `check_out_date=2024-12-08` instead of background `2024-12-10`.
+- `modify_reservation:17`: explicit request sets `room_type=double` instead of background `suite`.
+- `modify_reservation:17`: explicit request sets `check_out_date=2024-12-08` instead of background `2024-12-09`.
+- `modify_reservation:20`: explicit request sets `room_type=single` instead of background `suite`.
+- `modify_reservation:20`: explicit request sets `check_in_date=2024-12-03` instead of background `2024-12-04`.
+- `modify_reservation:20`: explicit request sets `check_out_date=2024-12-05` instead of background `2024-12-06`.
+- `modify_reservation:21`: explicit request sets `amount=220` instead of background `280.0`.
+- `modify_reservation:23`: explicit request sets `guest_name=John Doe` instead of background `Jane Smith`.
+- `modify_reservation:23`: explicit request sets `room_type=single` instead of background `suite`.
+- `modify_reservation:23`: explicit request sets `old_check_in_date=2024-12-02` instead of background `2024-12-03`.
+- `modify_reservation:23`: explicit request sets `old_check_out_date=2024-12-04` instead of background `2024-12-06`.
+- `modify_reservation:27`: explicit request sets `room_type=single` instead of background `double`.
+- `modify_reservation:27`: explicit request sets `check_in_date=2024-12-04` instead of background `2024-12-08`.
+- `modify_reservation:27`: explicit request sets `check_out_date=2024-12-07` instead of background `2024-12-10`.
+- `modify_reservation:28`: explicit request sets `amount=220` instead of background `280.0`.
+- `modify_reservation:30`: explicit request sets `room_type=single` instead of background `double`.
+- `modify_reservation:31`: explicit request sets `check_in_date=2024-12-10` instead of background `2024-12-11`.
+- `modify_reservation:31`: explicit request sets `check_out_date=2024-12-14` instead of background `2024-12-13`.
+- `modify_reservation:35`: explicit request sets `room_type=single` instead of background `suite`.
+- `modify_reservation:35`: explicit request sets `check_out_date=2024-12-12` instead of background `2024-12-16`.
+- `modify_reservation:36`: explicit request sets `room_type=double` instead of background `suite`.
+- `modify_reservation:39`: explicit request sets `guest_name=John Doe` instead of background `Jane Smith`.
+- `modify_reservation:39`: explicit request sets `old_check_in_date=2024-12-02` instead of background `2024-12-03`.
+- `modify_reservation:39`: explicit request sets `old_check_out_date=2024-12-04` instead of background `2024-12-06`.
+- `modify_reservation:39`: explicit request sets `check_out_date=2024-12-06` instead of background `2024-12-09`.
+- `modify_reservation:40`: explicit request sets `amount=220` instead of background `390.0`.
+- `modify_reservation:44`: explicit request sets `room_type=double` instead of background `suite`.
+- `modify_reservation:45`: explicit request sets `guest_name=John Doe` instead of background `Jane Smith`.
+- `modify_reservation:45`: explicit request sets `room_type=double` instead of background `suite`.
+- `modify_reservation:45`: explicit request sets `old_check_in_date=2024-12-02` instead of background `2024-12-03`.
+- `modify_reservation:45`: explicit request sets `old_check_out_date=2024-12-04` instead of background `2024-12-06`.
+- `modify_reservation:45`: explicit request sets `check_in_date=2024-12-02` instead of background `2024-12-03`.
+- `modify_reservation:45`: explicit request sets `amount=60` instead of background `320`.
+- `modify_reservation:48`: explicit request sets `amount=0` instead of background `160`.
+- `modify_reservation:49`: explicit request sets `room_type=suite` instead of background `double`.
+- `modify_reservation:49`: explicit request sets `old_check_in_date=2024-12-10` instead of background `2024-12-04`.
+- `modify_reservation:49`: explicit request sets `old_check_out_date=2024-12-13` instead of background `2024-12-07`.
+- `modify_reservation:49`: explicit request sets `check_in_date=2024-12-11` instead of background `2024-12-10`.
+- `modify_reservation:49`: explicit request sets `check_out_date=2024-12-14` instead of background `2024-12-13`.
+- `modify_reservation:50`: explicit request sets `room_type=double` instead of background `suite`.
+- `modify_reservation:58`: explicit request sets `room_type=double` instead of background `suite`.
+- `modify_reservation:59`: explicit request sets `room_type=double` instead of background `suite`.
+- `modify_reservation:60`: explicit request sets `check_out_date=2024-12-08` instead of background `2024-12-07`.
+- `modify_reservation:63`: explicit request sets `amount=220` instead of background `280.0`.
+- `modify_reservation:64`: explicit request sets `check_in_date=2024-12-07` instead of background `2024-12-06`.
+- `modify_reservation:64`: explicit request sets `check_out_date=2024-12-09` instead of background `2024-12-08`.
+- `modify_reservation:65`: explicit request sets `guest_name=John Doe` instead of background `Jane Smith`.
+- `modify_reservation:65`: explicit request sets `room_type=single` instead of background `suite`.
+- `modify_reservation:65`: explicit request sets `old_check_in_date=2024-12-02` instead of background `2024-12-03`.
+- `modify_reservation:65`: explicit request sets `old_check_out_date=2024-12-04` instead of background `2024-12-06`.
+- `modify_reservation:67`: explicit request sets `old_check_in_date=2024-12-10` instead of background `2024-12-05`.
+- `modify_reservation:67`: explicit request sets `old_check_out_date=2024-12-12` instead of background `2024-12-08`.
+- `modify_reservation:67`: explicit request sets `check_in_date=2024-12-11` instead of background `2024-12-10`.
+- `modify_reservation:67`: explicit request sets `check_out_date=2024-12-13` instead of background `2024-12-12`.
+- `modify_reservation:69`: explicit request sets `check_in_date=2024-12-11` instead of background `2024-12-10`.
+- `modify_reservation:70`: explicit request sets `check_out_date=2024-12-07` instead of background `2024-12-06`.
+- `modify_reservation:72`: explicit request sets `amount=220` instead of background `280.0`.
+- `modify_reservation:73`: explicit request sets `amount=220` instead of background `280.0`.
+- `modify_reservation:78`: explicit request sets `room_type=single` instead of background `double`.
+- `modify_reservation:78`: explicit request sets `check_in_date=2024-12-11` instead of background `2024-12-10`.
+- `modify_reservation:79`: explicit request sets `room_type=double` instead of background `suite`.
+- `modify_reservation:79`: explicit request sets `check_in_date=2024-12-10` instead of background `2024-12-07`.
+- `modify_reservation:79`: explicit request sets `check_out_date=2024-12-12` instead of background `2024-12-09`.
+- `modify_reservation:82`: explicit request sets `guest_name=Alice Carter` instead of background `John Doe`.
+- `modify_reservation:82`: explicit request sets `room_type=double` instead of background `suite`.
+- `modify_reservation:82`: explicit request sets `old_check_in_date=2024-12-10` instead of background `2024-12-07`.
+- `modify_reservation:82`: explicit request sets `old_check_out_date=2024-12-12` instead of background `2024-12-09`.
+- `modify_reservation:82`: explicit request sets `check_in_date=2024-12-10` instead of background `2024-12-07`.
+- `modify_reservation:82`: explicit request sets `check_out_date=2024-12-12` instead of background `2024-12-09`.
+- `modify_reservation:82`: explicit request sets `amount=220` instead of background `320`.
+- `modify_reservation:84`: explicit request sets `amount=320` instead of background `460.0`.
+- `modify_reservation:91`: explicit request sets `room_type=double` instead of background `suite`.
+- `modify_reservation:91`: explicit request sets `check_in_date=2024-12-13` instead of background `2024-12-10`.
+- `modify_reservation:91`: explicit request sets `check_out_date=2024-12-14` instead of background `2024-12-15`.
+- `modify_reservation:92`: explicit request sets `room_type=single` instead of background `double`.
+- Premium loyalty tier matching is case-insensitive; other requested identifiers retain exact matching.
+- State table IDs and inventory room IDs must be nonempty strings; there is no generated-ID formatting restriction.
+- If an order-detail price is present, it must equal that row's menu price times quantity, matching the supplied order-record example.

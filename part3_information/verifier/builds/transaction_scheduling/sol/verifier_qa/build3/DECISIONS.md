@@ -1,0 +1,23 @@
+- The candidate is one regular `initial_program.py` file of at most 2 MiB; larger or unreadable files are invalid.
+- The original marker lines and every byte outside them must match the starting program; any extra marker text inside the block is invalid.
+- The entire submitted file must compile before any execution; the evaluator never splices the block into another file.
+- A run imports the complete submitted module and calls its unmodified `get_random_costs()` exactly once.
+- The candidate's claimed makespans are ignored; only its three returned schedules are used.
+- Each schedule must have exactly the workload's transaction count, with every index from 0 through n−1 exactly once.
+- Any index implementing Python's integer index protocol is accepted, including NumPy integers; booleans, negative indices, floats, and names are rejected.
+- Candidate output and exceptions cannot alter scoring; a missing result, crash, invalid schedule, or timeout invalidates the submission.
+- Candidate stdout and stderr are discarded, and the result protocol is limited to 64 KiB of JSON containing only schedules.
+- Each candidate process has a 64 MiB per-file output limit, and remaining children in its process group are killed after the run.
+- Each run has a strict 600-second monotonic wall-clock budget including process startup, imports, and all three workloads, with no grace.
+- Candidate processes inherit a 4 GiB address-space and data limit, are pinned to one logical CPU, and use the grading container's offline and core isolation.
+- When `bwrap` is available, each run also gets fresh process, mount, and network namespaces with a read-only host view; otherwise the grader uses its already-offline outer container.
+- The three official runs use fresh, independent unpredictable Python and NumPy random seeds in separate processes.
+- The official total makespan is the highest of the three independently recomputed totals, and the score is `1000000 / (1 + total_makespan)`.
+- The output also reports the official mean, best, per-workload totals, run seconds, relabeled totals, and relabeled-to-official ratio.
+- One fresh relabeling shuffles transactions independently within each workload, renames them `txn0` through `txn99`, and applies one random bijection to all observed key labels.
+- The relabeled run uses a fresh candidate process and the same original simulator; its total must be no more than 1.10 times the worst official total.
+- An invalid submission has null `total_makespan` and `score`, including when only the relabel check fails.
+- The threshold is interpreted as a makespan ratio, since comparing a makespan directly with the task's inverse score has incompatible units.
+- The trusted simulator source and official workload strings are snapshotted before candidate execution, and fresh `Workload` objects score schedules in the grader process.
+- Official and relabeled runs are sequential; failure of any run invalidates the whole submission without running later checks.
+- The `TXN_SPEC` environment variable selects the read-only specification directory; the task's supplied path is a local fallback.

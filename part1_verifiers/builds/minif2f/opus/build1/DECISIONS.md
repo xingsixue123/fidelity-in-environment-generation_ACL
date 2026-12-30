@@ -1,0 +1,43 @@
+# Formalization decisions
+
+- aime_1994_p3: ℝ has no `%`, so the conclusion says f(94) is an integer k with `k % 1000 = 561` (ℤ remainder, in 0..999). f(94) is forced by the hypotheses, so `∃` loses nothing.
+- algebra_cubrtrp1oncubrtreq3_rcubp1onrcubeq5778: added `0 ≤ r`. For r < 0 Lean's `rpow` is not the real cube root (it gives |r|^(1/3)·cos(π/3) > 0), so some negative r would satisfy the Lean hypothesis and make the statement false. In the real problem, cbrt(r) + 1/cbrt(r) = 3 already forces cbrt(r) > 0, so the added hypothesis is implied by the problem and loses nothing.
+- algebra_ineq_nto1onlt2m1on: real `rpow` n^(1/n) with n cast to ℝ; `1/n` is real division.
+- amc12a_2020_p10: added `0 < logb 16 n` and `0 < logb 4 n`, which say the outer logarithms are defined. Without them n = 1 satisfies the Lean equation (log 0 = 0) and the claim would be false. The "unique n" premise becomes "every such n has digit sum 13".
+- amc12a_2020_p7: stated geometrically, not as a pre-solved formula. Cube i (i = 0 is the bottom) has side 7 − i (volume (7−i)³) and is an axis-aligned box at an arbitrary position. Each cube's bottom is at the top height of the cube below, with its xy-projection inside the lower cube's top face. "Total surface area" = 2-dimensional Hausdorff measure of the frontier of the union, in `Fin 3 → ℝ`. On axis-aligned planes that measure equals ordinary area, because there μH[2] = Lebesgue measure. Rotations about the vertical axis are not modelled; they don't change the answer.
+- amc12a_2021_p18: f : ℚ → ℝ, with the functional equation only for positive a, b. Per the multiple-choice rule, the conclusion is the property of option E: f(25/11) < 0.
+- amc12a_2021_p25: f is defined by a hypothesis on ℕ (d(n) = `(Nat.divisors n).card`, real cube root via rpow with n ≥ 0). The "unique maximiser" is given as N > 0 with f n < f N for every positive n ≠ N; the conclusion is the digit sum of N.
+- amc12a_2021_p9: stated in ℤ so `3^128 − 2^128` is not truncated subtraction.
+- amc12b_2002_p4: "is an integer" is `∃ k : ℤ, (sum : ℚ) = k`. The chosen option's property is "n > 84 is not true", i.e. `¬ (n > 84)`.
+- imo_1982_p1: f : ℕ → ℕ (non-negative integer values). The condition is required only for positive m, n. The difference f(m+n) − f(m) − f(n) is taken in ℤ to avoid truncation.
+- mathd_algebra_158: the five even integers are a, a+2, …, a+8 with a even, so a is the smallest. "First 8 odd counting numbers" = Σ_{k<8} (2k+1).
+- mathd_algebra_342: arithmetic series with first term a and common difference d; the k-th term (from 0) is a + k·d.
+- mathd_numbertheory_343 / mathd_numbertheory_447: "between 0 and 12/50" read as the open interval (endpoints are not odd / contribute units digit 0 anyway).
+- mathd_numbertheory_618: p is ℤ-valued, so n² − n + 41 has no truncated subtraction. "Share a common factor > 1" is gcd > 1. "Smallest positive n" is `IsLeast` over positive n.
+- amc12_2000_p6: per the multiple-choice rule, the statement says option C can be obtained: there are distinct primes p, q with 4 < p, q < 18 and pq − (p+q) = 119 (computed in ℤ). It does not say the other options cannot be obtained.
+- amc12a_2008_p25: the recurrence is assumed only for n ≥ 1, as in the problem. Answer (D) is the value 1/2^98.
+- amc12a_2020_p15: "greatest distance" is `IsGreatest` of the set of distances ‖a − b‖, with a a root of z³ − 8 and b a root of the other cubic.
+- amc12a_2021_p22: "the roots of P are …" is the real zero set of P equal to the set of the three cosines. They are distinct, so the monic cubic is determined.
+- amc12b_2020_p21: "how many" is `Set.ncard` of the solution set (ncard = 6 also implies finiteness). The equation is read over ℝ with ⌊√n⌋ = `Int.floor`.
+- amc12b_2020_p22: "maximum value" is `IsGreatest` of the range (attained), with real exponents 2^t, 4^t.
+- imo_1962_p2: the solution set is restricted to the domain −1 ≤ x ≤ 3 of the inner roots. Without that, Lean's √(negative) = 0 would admit every x < −1. If the inner difference is negative, Lean's √ gives 0, which is not > 1/2, so the outer root's domain needs no explicit condition. The conclusion is a set equality with `Set.Ico (-1) (1 − √127/32)`.
+- imo_1974_p3: stated for every natural n (n ≥ 0 as in the problem); binomial sum over k = 0..n in ℕ.
+- mathd_algebra_113: "the value of x giving the minimum" is: the set of global minimisers of x² − 14x + 3 is exactly {7} (existence and uniqueness).
+- mathd_algebra_129: no `a ≠ 0` hypothesis. a = 0 does not satisfy the Lean equation (0⁻¹ = 0 gives 1/2 ≠ 1), so the statement is equivalent either way.
+- mathd_algebra_139: the operation ⋆ is a function given by its defining formula for all real a, b (Lean's total division). Only 3 ⋆ 11 is used, where the formula is genuinely defined.
+- mathd_algebra_170: x ranges over ℤ and |x − 2| ≤ 5.6 is read in ℝ; the count is `Set.ncard`.
+- mathd_algebra_289: k, t, m, n ∈ ℕ with k, t > 0. "Solutions" means the quadratic vanishes at k and t, checked in ℤ to avoid truncated subtraction. Since k > t they are the two distinct roots.
+- mathd_algebra_313: variable `I` is the current, distinct from `Complex.I`.
+- mathd_algebra_332: the arithmetic mean is (x+y)/2 = 7 and the geometric mean is √(xy) = √19.
+- mathd_algebra_354: the sequence u is indexed from 1, with u(n+1) = u(n) + d for n ≥ 1. The 7th, 11th and 21st terms are u 7, u 11, u 21.
+- mathd_algebra_412: "difference is 11" is |x − y| = 11 and "the larger number" is max x y. This avoids presupposing which variable is larger.
+- mathd_numbertheory_222: a, b ∈ ℕ with the hypotheses in text order (lcm, gcd, a = 120).
+- mathd_numbertheory_227: n family members with coffee c i and milk m i (i : Fin n), each positive, summing to 8 per cup. Angela is some member A, which also forces n ≥ 1. She drank 1/4 of the total milk and 1/6 of the total coffee. Conclusion: n = 5.
+- mathd_numbertheory_233: the residue b ∈ ℕ with 24b ≡ 1 (mod 11²) and b ≤ 11² − 1.
+- mathd_numbertheory_451: the set of nice numbers in {2010..2019} is a Finset S given by a membership characterisation (the "nice" predicate is undecidable as written). Nice means ∃ m > 0 with exactly 4 divisors whose sum is n.
+- mathd_numbertheory_483: the sequence 1, 1, 2, 3, … is Mathlib's `Nat.fib` (fib 1 = fib 2 = 1), so the 100th term is `Nat.fib 100`.
+- mathd_numbertheory_5: stated over ℤ ("integer"), with perfect square/cube meaning ∃ an integer a with a² = n (resp. b³ = n). Smallest is `IsLeast`.
+- mathd_numbertheory_711: "least possible m + n" is `IsLeast` of the set of sums over positive m, n with gcd 8 and lcm 112.
+- mathd_numbertheory_728: computed in ℤ (`%` is the non-negative remainder) so the difference is not truncated.
+- mathd_numbertheory_457 / mathd_numbertheory_618 / mathd_numbertheory_711 / mathd_numbertheory_5: "least/smallest … such that" is formalised with `IsLeast` (membership and minimality), not as a bare implication.
+- numbertheory_fxeq4powxp6powxp9powx_f2powmdvdf2pown: f : ℕ → ℕ is given by a defining hypothesis. All arguments are natural numbers.

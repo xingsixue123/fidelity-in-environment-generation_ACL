@@ -1,0 +1,1 @@
+INVALID (score 0); reason: structure: the text from '# EVOLVE-BLOCK-END' to the end differs from the seed program (get_random_costs must stay as it is)

@@ -1,0 +1,27 @@
+# Validator decisions
+
+- **capacitated_facility_location:** Require binary facility and assignment arrays, exact coverage, capacity and opening constraints, and an objective matching the arrays within `1e-5` relative. Compare cost with one HIGHS mixed integer optimum within `1e-5` relative.
+- **convex_hull:** Require matched point indices and coordinates, all and only extreme vertices, and counterclockwise convex order. Coordinates allow `1e-8` absolute error; the start vertex can vary.
+- **eigenvectors_real:** Require descending eigenvalues and rowwise corresponding orthonormal eigenvectors. Orthogonality and residual allow roughly `1e-6` relative error; signs and bases in repeated eigenspaces can vary.
+- **gzip_compression:** Require one valid gzip stream that decompresses exactly to the plaintext, with no trailing data. Compressed byte count cannot exceed `gzip.compress(..., compresslevel=9, mtime=0)`.
+- **kd_tree:** Require unique, ordered true nearest neighbor indices and matching distances within `2e-5`. Accept either Euclidean distances from the description or squared distances used by the reference; validate optional boundary results if supplied.
+- **kernel_density_estimation:** Recompute the requested sklearn kernel density and compare each log density with `1e-5` absolute and `1e-6` relative tolerance. Matching negative infinity is accepted for compact kernels.
+- **kmeans:** Require exactly `k` nonempty clusters and a Lloyd fixed point (`1e-5` nearest center slack). Inertia must be within 25% for `k <= 4`, or 15% otherwise, of a deterministic three start sklearn result; this accommodates reference local optima observed in small instances.
+- **lasso:** Check the Lasso KKT conditions for `alpha=0.1` with maximum violation `2e-3`. This accepts any optimal coefficient vector, including nonunique solutions.
+- **lu_factorization:** Check a true permutation matrix, unit lower triangular `L`, upper triangular `U`, and `P L U = A`, all at about `1e-7` relative error.
+- **matrix_sqrt:** Compare to SciPy's principal matrix square root and require `X X = A`, each within `1e-6` relative error. Complex objects and parseable complex strings are accepted.
+- **max_flow_min_cost:** Require a feasible flow with conserved intermediate nodes, maximum flow value, and minimum total input cost; cost tolerance is `1e-7` relative. Fractional optimal flows are accepted. The reference module passes costs to NetworkX as `cost` instead of `weight`, so some reference flows are not minimum cost and are rejected.
+- **minimum_spanning_tree:** Require input edges forming an acyclic spanning forest for every connected component and minimum total weight within `1e-7` relative. A forest is accepted because generated graphs can be disconnected; order and orientation of edges may vary.
+- **minimum_volume_ellipsoid:** Require finite symmetric positive definite `X`, point containment within `1e-4`, a matching log determinant objective within `1e-4` relative, and objective within `2e-3` of a CLARABEL optimum.
+- **ode_lotkavolterra:** Reintegrate independently with DOP853; require positive final populations and agreement within `2e-5` absolute and relative error.
+- **ode_stiff_robertson:** Reintegrate with Radau; require nonnegative final concentrations up to `1e-10` roundoff and agreement within `1e-8` absolute and `1e-5` relative error.
+- **pca:** Require the stated shape and orthonormal rows within `1e-6`. Center the data and require captured variance within `1e-4` relative of the leading eigenspace optimum, allowing rotations in tied subspaces.
+- **polynomial_mixed:** Require every root, including multiplicity, matched to a NumPy root within `1e-6` relative error and descending real then imaginary order, allowing near ties.
+- **procrustes:** Require an orthogonal matrix within `1e-6` and objective within `1e-6` of the singular value optimum. Equivalent optimal rotations are accepted.
+- **psd_cone_projection:** Compare to the positive part of the symmetric eigendecomposition within `1e-6` relative error.
+- **qr_factorization:** Require orthonormal columns, upper trapezoidal `R`, and reconstruction within `1e-7` relative error. Accept economy or full QR shapes consistent with `A`.
+- **randomized_svd:** Require orthonormal factors, nonnegative descending singular values, and reconstruction error no more than the deterministic reference randomized SVD error plus `1e-4 ||A||_F²`. Singular vector signs and rotations can vary.
+- **shortest_path_dijkstra:** Recompute undirected CSR shortest paths and compare finite entries within `1e-6` absolute and relative error. Accept `None` or infinity for unreachable pairs.
+- **spectral_clustering:** Require exactly the requested number of nonempty clusters and a normalized cut no more than 1.25 times the deterministic reference cut (or `0.02` additive slack). Cluster labels may be permuted; `n_clusters` in the output is optional because the reference omits it.
+- **tsp:** Require a closed tour visiting every city once, with cost equal to a proven CP-SAT optimum. Any start city is accepted; this uses directed distances as generated.
+- **vertex_cover:** Require distinct valid vertices covering every edge and prove no smaller cover exists using SAT cardinality constraints.

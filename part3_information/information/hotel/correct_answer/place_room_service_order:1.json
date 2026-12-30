@@ -1,0 +1,78 @@
+{
+ "final_answer": "Your room service order has been placed successfully! 🎉\n\n**Order Summary:**\n- **Guest:** John Doe (Room 101)\n- **Order Type:** Dining\n- **Items:** 1 Caesar Salad, 2 Coffees\n- **Total:** $18.00\n- **Payment:** Credit Card\n\nIs there anything else I can help you with?",
+ "task_id": "place_room_service_order:1",
+ "tool_calls": [
+  {
+   "args": {},
+   "tool": "internal_get_room_checkin_details"
+  },
+  {
+   "args": {
+    "order_type": "dining"
+   },
+   "tool": "internal_valid_room_service_order_type"
+  },
+  {
+   "args": {
+    "order_items": [
+     {
+      "name": "caesar_salad",
+      "quantity": 1
+     },
+     {
+      "name": "coffee",
+      "quantity": 2
+     }
+    ],
+    "order_type": "dining"
+   },
+   "tool": "internal_valid_room_service_item"
+  },
+  {
+   "args": {
+    "payment_method": "credit_card"
+   },
+   "tool": "internal_valid_room_service_payment_method"
+  },
+  {
+   "args": {
+    "order_items": [
+     {
+      "name": "caesar_salad",
+      "quantity": 1
+     },
+     {
+      "name": "coffee",
+      "quantity": 2
+     }
+    ],
+    "order_type": "dining"
+   },
+   "tool": "internal_compute_room_service_order_fee"
+  },
+  {
+   "args": {},
+   "tool": "internal_get_booking_details"
+  },
+  {
+   "args": {
+    "amount": 18.0,
+    "guest_name": "John Doe",
+    "order_items": [
+     {
+      "name": "caesar_salad",
+      "quantity": 1
+     },
+     {
+      "name": "coffee",
+      "quantity": 2
+     }
+    ],
+    "order_type": "dining",
+    "payment_method": "credit_card",
+    "room_id": "101"
+   },
+   "tool": "place_room_service_order"
+  }
+ ]
+}

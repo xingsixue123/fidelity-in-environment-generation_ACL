@@ -1,0 +1,15 @@
+diff --git a/env/domains/hotel/hotel.py b/env/domains/hotel/hotel.py
+index 2988201..850160d 100644
+--- a/env/domains/hotel/hotel.py
++++ b/env/domains/hotel/hotel.py
+@@ -385,6 +385,10 @@ class Hotel:
+                 booking_to_check_in = booking
+                 associated_booking_id = booking_id
+                 break
++        # patch 0005: no booking for this guest and these dates -> refuse. Upstream wrote a check-in
++        # record under room None and then raised TypeError, leaving that record behind.
++        if booking_to_check_in is None:
++            return False
+         assigned_room = self.data["room_assignment"].get(associated_booking_id)
+         check_in_time = self.interaction_time
+         self.data["room_checkins"][assigned_room] = {

@@ -1,0 +1,47 @@
+# Decisions
+
+- The pre-state index is read from `pre_state_index.json` in the parent of `EDRIFT_PRE_STATES`; indexed paths are resolved from that parent, and no other data files are read at runtime.
+- A failed or unknown reset leaves the environment unready instead of raising; later calls return the captured error and `state()` returns `{}`.
+- Following the owner's tool contract, argument checking is Python keyword-argument checking rather than JSON-schema validation: missing and extra arguments raise `TypeError`, and value types are not coerced.
+- Exceptions and unknown tools put the same error text in `result` and `error`; refusals return `result=False`, `ok=False`, and `error=None`.
+- Boolean validity readers return `ok=True` for both boolean values, except an invalid category passed to `internal_valid_room_service_item`, which is a refusal.
+- Read results and states are deep-copied so mutating a returned object cannot mutate the simulator.
+- `exit_conversation` is accepted as a no-argument, read-only call returning `True`.
+- Only unassigned `room_assignment` values are rendered as `"<None>"`; an unassigned check-in internally uses the `None` room key, which JSON serialises as a `null` key.
+- With no booking or assignment IDs at all, the first generated booking ID is `BK001`; numeric suffixes are otherwise recognised at the end of any existing ID string.
+- When modification returns nights to an assigned room missing from availability, it creates that room key and sorts the dates, matching cancellation and room-change release behaviour.
+- Parsed date arguments require exactly zero-padded `YYYY-MM-DD` and a real calendar date; night ranges are half-open.
+- All timestamps come verbatim from `interaction_time`; no wall clock or per-call time advance exists.
+- The room-service window ends at exactly `22:00:00`, so `22:00:30` is outside.
+- Check-in requires the interaction date to equal the requested arrival date even when the task's listed SOP omits an arrival-date condition.
+- For check-in SOP age checks, a guest is adult on or after the exact eighteenth birthday at the interaction date.
+- A guest is considered present in check-in records by following each record's `booking_id` to its booking and comparing the booking's guest exactly.
+- For room service, the guest's check-in record must be under the ordered room, not merely under some other room.
+- Modification cost difference is new room-type total minus original room-type total, using each stay's full nightly price.
+- Modification availability is evaluated after releasing the booking's old nights, allowing its current room to be selected again.
+- Room-change fee is `(new nightly price - old nightly price) * remaining nights`, with remaining nights counted from the interaction date to checkout.
+- Room-change eligibility requires at least one remaining night and an actually free target room, even though the raw tool can perform a zero-night change.
+- Every booking status, including `cancelled`, counts for overlap; checkout-day to check-in-day contact is not overlap.
+- Loyalty lookups use the first exactly matching member; tier names are lower-cased for point rates and gold/platinum stay-limit exceptions.
+- Room-service payment must be accepted by the pre-state even though the raw order tool deliberately accepts every payment string.
+- Room-service daily counts come from the booking reached by the first matching room assignment, not from order records.
+- Only `user_known_information` supplies expected request values; contradictory opening-prompt text is never used.
+- Task SOPs and known arguments are embedded in `verifier.py`, so verification performs no reads beyond the supplied pre/post/trace/answer objects.
+- Condition-checking reads and their order are not graded.
+- A performed task needs a successful target call and the expected post-state; a declined task needs no successful target call and a strictly unchanged state.
+- Failed target attempts are ignored when a later corrected target succeeds, provided all successful target calls have valid state-invisible arguments.
+- Amount, returned key, birthday, room-change reason, and room-service ordering guest are checked on every successful target call because the state cannot reliably reveal them.
+- Amounts compare numerically within `1e-9`; booleans and strings are not accepted as successful-call amounts, and loyalty-point order amounts are unrestricted.
+- Check-in document types and room-change reasons compare after trimming and case-folding; other request strings remain exact.
+- Expected writes are derived with the simulator's side effects, but new booking/order/member IDs may be any fresh IDs with references renamed accordingly.
+- Any room eligible for all required nights is accepted for booking, modification, and room change, with its exact availability side effects required.
+- Availability lists compare after sorting, new-booking `room_service` values `0` and `{}` are equivalent, and new order lines are aggregated per item without regard to line order or splitting.
+- Stored JSON numbers are type-sensitive during state comparison (`1`, `1.0`, and `True` differ); JSON object key order is ignored.
+- Check-in document strings in final state compare trimmed and case-insensitively; all other non-normalised state fields compare exactly.
+- A modification episode containing a successful cancellation or new booking fails even if it recreates the expected booking ID and fields.
+- Final text is ignored for all write and decline tasks.
+- Both lookup tasks require a successful corresponding lookup call and unchanged state in addition to their answer requirements.
+- Booking lookup answers are checked case-insensitively for `single` and `checked-in`, with other room types/statuses, check-in negation, and no-booking claims rejected.
+- Availability answers may have prose and repeated type headings, but each room must occur under its correct type with its full ISO-date set and no missing, extra, or nonexistent rooms.
+- Repeated equivalent free-date mentions in an availability answer are harmless; date ranges do not substitute for listing every date.
+- Malformed tasks, states, traces, calls, or answers produce `FAIL` rather than an exception.

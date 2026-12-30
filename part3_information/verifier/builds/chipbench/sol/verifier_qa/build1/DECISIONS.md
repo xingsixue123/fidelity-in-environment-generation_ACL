@@ -1,0 +1,44 @@
+- cpu_ip__Prob001_controller: Standard RISC-V nine opcode classes; every unlisted opcode yields all zero outputs.
+- cpu_ip__Prob002_alu: All listed operations combinational; code 11 out of scope.
+- cpu_ip__Prob004_Branch_Unit: JALR takes priority over branch; unsigned zero extension of PC.
+- cpu_ip__Prob005_ALU_Controller: Table decoded literally; unsupported right-shift Funct7 returns zero.
+- cpu_ip__Prob006_PC_REG: Registered ce; pc uses old ce and priority clear, flush, stall, branch, +4.
+- cpu_ip__Prob007_div: 34 edges to normal result, 2 for zero divisor; signs from prior computation edge; start drop discards result, annul cancels.
+- cpu_ip__Prob008_chapter12_ctrl: Exception priority; new_pc unchecked for stall-only cycles.
+- cpu_ip__Prob009_cp0_reg: Synchronous register writes; combinational reads. Exception updates win overlapping bits; cause IP refreshes each edge.
+- not_self_contain__Prob001_submodules_to_implement_comparison_of_three_input_numbers: Unsigned minimum delayed through two registers; only I/O hierarchy checked.
+- not_self_contain__Prob002_implement_full_subtractor_using_three_to_eight_decoder: Subtractor truth table; provided decoder structure not checked.
+- not_self_contain__Prob003_asynchronous_FIFO: Pointer Gray copy adds one source edge then two destination synchronizer edges; flags combinational from binary pointers; RAM output holds.
+- not_self_contain__Prob004_synchronous_FIFO: Full and empty combinational from pointers; full writes and empty reads ignored, including simultaneous opposite operation; rdata holds.
+- not_self_contain__Prob005_8_bit_alu: Four combinational operations including A+~B modulo 256; provided helper modules supplied by candidate.
+- not_self_contain__Prob006_cpu_top: Lockstep fetch/execute, one execute cycle, WWD drives bus only in execute. Program excludes loads/stores and disputed opcodes.
+- self_contain__Prob000_Four-to-one_multiplexer: Combinational for all data values and select values.
+- self_contain__Prob001_continuous_input_sequence_detect: Match compares the previous shift register contents.
+- self_contain__Prob002_extraneous_items_sequence_detect: Both partial checks and their AND are registered.
+- self_contain__Prob003_non-overlapping_sequence_detect: Disjoint six bit groups, pulse after the sixth sampled bit.
+- self_contain__Prob004_continuous_input_sequence_detect2: Moore accept state; valid zero in accept state starts a new detection.
+- self_contain__Prob005_signal_generator: Square interval restarts on selection; triangle starts downward from current wave; choice 3 untested.
+- self_contain__Prob006_data_serial-to-parallel_circuit: Ready rises after first released edge; sixth accepted bit emits registered word.
+- self_contain__Prob007_data_accumulation_output: Running sum updates on each accepted input; fourth asserts valid; simultaneous consume and next input supported.
+- self_contain__Prob008_non-integer_data_width_conversion_24to128: 128 bit cuts at valid input counts 6, 11, 16; registered output follows one edge later and retains last word.
+- self_contain__Prob009_non-integer_data_width_conversion_8to12: Three byte groups produce two adjacent registered words.
+- self_contain__Prob010_integer_multiple_data_bit_width_conversion_8to16: Pair completion is pipelined one further rising edge; data holds between words.
+- self_contain__Prob011_4-bit_carry_look-ahead_adder_circuit: Only arithmetic I/O checked; C_1 is carry-in.
+- self_contain__Prob012_state_machine_overlapping_sequence_detection: Registered Moore accept output one edge after entering accept state, overlap retained.
+- self_contain__Prob013_least_common_multiple: One subtract per edge, equality detection edge, then Finish pulse; zero inputs never accepted.
+- self_contain__Prob014_sequence_generator: Registered output of pre-rotation MSB.
+- self_contain__Prob015_vending_machine2: Level coins; d1 priority; vend and one change coin are current-cycle combinational outputs.
+- self_contain__Prob016_odd-number_division_with_a_duty_cycle_of_half: Both edge phases checked; high begins at falling edge with counter 3.
+- self_contain__Prob017_arbitrary_fractional_frequency_division: Interpret 24 cycles of divide by 8 then 63 cycles of divide by 9 within 87-cycle schedule.
+- self_contain__Prob020_write_state_machine_two_stage: Moore S4 flag, async reset.
+- self_contain__Prob023_gray_code_counter: Gray value changes on every second rising edge.
+- self_contain__Prob024_multiplication_and_bitwise_operations: Unsigned constant multiplication modulo 16 bits.
+- self_contain__Prob025_pulse_synchronization_circuit: Fast toggle and slow synchronizer; pulse after second slow edge.
+- self_contain__Prob026_simple_stopwatch: Second rolls 60 to 1 as minute increments; freeze at minute 60, second 1.
+- self_contain__Prob027_settable_counter: Number and zero follow the internal count by a register stage.
+- self_contain__Prob028_up_and_down_counter: Decimal wrap; zero registered from old number.
+- self_contain__Prob030_simple_implementation_RAM: Read returns old data on collision; reset clears output only. Addresses 0-7 checked.
+- self_contain__Prob031_johnson_counter: Twisted ring shifts right with inverted LSB.
+- self_contain__Prob032_pipeline_multiplier: Two register stages; first output edge after reset remains zero.
+- self_contain__Prob033_traffic_lights: Initial red begins third released edge; transition at count 3 with delayed light registers; green request shortens to 10.
+- self_contain__Prob034_gaming_machine_billing_program: Charge priority, modulo 1024; warnings use old remain and current boost.

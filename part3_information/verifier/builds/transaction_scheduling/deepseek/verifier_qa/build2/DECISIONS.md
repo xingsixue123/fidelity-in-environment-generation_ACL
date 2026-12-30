@@ -1,0 +1,44 @@
+# Grader decisions
+
+- `TXN_SPEC` names the read-only task directory; the evaluator reads `initial_program.py`, `txn_simulator.py` and `workloads.py` from it once at startup and never writes there.
+- A submission is read as bytes, must be a regular file no larger than 10 MiB, and is rejected if it cannot be read or is a non-regular file.
+- Validity requires byte-identity with the starting program in the prefix through the canonical `# EVOLVE-BLOCK-START` line and in the suffix from the canonical `# EVOLVE-BLOCK-END` line onwards, including the whole unmodified `get_random_costs()`.
+- The canonical markers must each be a whole line; a code byte immediately before `# EVOLVE-BLOCK-END` makes the file invalid because the END marker is then not on its own line.
+- Extra marker-like text inside the free EVOLVE block is allowed: only bytes before START, the marker lines themselves, and bytes from END onwards are constrained.
+- The whole submitted file must compile with `compile()`; any syntax/encoding error makes the submission invalid.
+- An empty EVOLVE block is structurally allowed, but it removes `get_best_schedule` and therefore fails at runtime, which makes the submission invalid.
+- `get_random_costs()` must return a two-element sequence `(total, [schedule1, schedule2, schedule3])`; any other shape is invalid.
+- Exactly three schedules are required; they are matched by position to `WORKLOAD_1`, `WORKLOAD_2` and `WORKLOAD_3`.
+- A schedule must be iterable, have exactly `n` elements for its workload, and contain every integer index `0..n-1` exactly once.
+- Integer indices are accepted through `operator.index`, so Python and numpy integer types are accepted; floats, strings, transaction names and other non-integers are rejected.
+- Python `bool` and numpy boolean values are rejected even though they can be interpreted as integers.
+- Negative indices and indices `>= n` are rejected; indices are not normalised with Python negative-index semantics.
+- Any iterable schedule container is accepted (list, tuple, range, numpy array, etc.); iteration is capped at `n+1` elements to reject oversized/streaming schedules.
+- Three independent official runs of the unmodified `get_random_costs()` are made on the pristine official workloads.
+- One additional run is made on a fresh random relabelling of all three official workloads.
+- The score-defining total is the worst (highest) of the three official recomputed totals, not the mean, median or best.
+- `total_makespan` in the output is that worst official total and `score` is `1,000,000 / (1 + total_makespan)`; both are `null` when the submission is invalid.
+- Each run is a fresh Python process in its own temporary directory with a copy of the pristine simulator and either the pristine or relabelled workloads module.
+- The candidate bytes are also written under the harness module name so ordinary `multiprocessing` spawn children can import candidate functions; fork children inherit everything normally.
+- Each run gets a 600-second wall-clock budget from process start, covering interpreter startup, imports and the single `get_random_costs()` call; there is no extra grace period.
+- Any run that times out, crashes, exits without the expected frame, or reports a malformed schedule makes the whole submission invalid.
+- The evaluator short-circuits on the first invalid run and does not spend time on the remaining runs.
+- Makespans are recomputed in a separate process that imports a fresh pristine `txn_simulator.py` and receives only workload JSON and integer schedules as data.
+- The candidate's own reported total and any simulator/function patching inside its process are ignored; only recomputed makespans count.
+- A relabelled workload randomly shuffles the transaction contents, renames them `txn0..txn{n-1}`, and applies a random permutation of the original integer key names; this preserves every schedule's makespan and the optimum.
+- Relabelling is regenerated independently for each workload on every grading invocation using `random.SystemRandom`; no fixed seed is used.
+- The relabelling check uses one run; it is invalid if the relabelled recomputed total exceeds `1.10 *` the worst official recomputed total, compared exactly as `relabeled*10 > official*11`.
+- The "official score" in the relabelling rule is interpreted as the score-defining worst official total makespan, not the `1,000,000/(1+total)` number.
+- Official runs are left unseeded and use OS entropy; scores are therefore not reproducible by design, and relabelling is fresh on every check.
+- Each graded run is pinned to one logical CPU from a distinct physical core and its SMT sibling is not used by the evaluator; thread/process children inherit that affinity.
+- `OMP_NUM_THREADS`, `OPENBLAS_NUM_THREADS`, `MKL_NUM_THREADS`, `NUMEXPR_NUM_THREADS`, `VECLIB_MAXIMUM_THREADS` and `BLIS_NUM_THREADS` are set to 1 so extra threads/processes cannot obtain extra compute.
+- Each run is limited to 4 GiB of address space, 64 MiB per written file, 1024 file descriptors, no core dumps, and a 630-second CPU-time backstop; exceeding a resource limit that kills the process makes the submission invalid.
+- Candidate stdout and stderr are discarded; the child runs with `-I -B`, a sanitised environment, and no `TXN_SPEC` or user-site paths.
+- The evaluator's own stdout is redirected to `/dev/null` while candidate code runs and restored only for the final JSON line, preventing a child from casually injecting extra stdout.
+- Each run gets a fresh `HOME`/`TMPDIR`/working directory; the process group is killed and the directory removed afterwards, so cross-run state is not intended to survive.
+- Temporary directories are removed with a time-bounded `rm -rf` so an untrusted file bomb cannot stall grading indefinitely.
+- The evaluator assumes the grading platform supplies the per-run offline container isolation described in the task directions; it does not itself create PID/mount/network namespaces.
+- The recomputation subprocess has a 30-second timeout, so four worst-case candidate runs plus recomputation stay inside the 45-minute submission budget.
+- The output is exactly one JSON line on stdout with the required keys `valid`, `total_makespan`, `score`, `reason`, plus diagnostic keys `official_totals`, `mean_total_makespan`, `best_total_makespan`, `per_workload_makespans`, `official_runs`, `seconds_per_run`, `relabeled_seconds`, `relabeled_total_makespan`, `relabeled_per_workload_makespans` and `relabeled_to_official_ratio`.
+- Exit status is 0 for both valid and invalid submissions; a non-zero status is reserved for evaluator/configuration failures such as a missing `TXN_SPEC`.
+- The `reason` field is kept short (candidate tracebacks are truncated) and the diagnostic fields carry the detailed run information.

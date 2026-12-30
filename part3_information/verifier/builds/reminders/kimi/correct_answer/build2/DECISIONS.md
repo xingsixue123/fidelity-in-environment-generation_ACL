@@ -1,0 +1,23 @@
+# Decisions
+
+- The device clock in the supplied state (`1778862600`, Friday 2026-05-15 09:30 in America/Los_Angeles) anchors all relative dates and times.
+- “Tomorrow” means May 16, the upcoming Tuesday means May 19, and the upcoming Sunday means May 17; an explicit 5/27 means May 27, 2026.
+- “Tomorrow evening” accepts any time from 17:00 through 20:00 on May 16 because the request gives no exact hour; all other stated times are enforced to the minute.
+- “Upcoming” means the reminder with the earliest reminder timestamp at or after the device clock; “already gone off” means every reminder timestamp at or before the clock.
+- “Snooze by 30 minutes” means exactly 1,800 seconds after the expense reminder’s prior time, not 30 minutes after the current time.
+- The Saturday call-mom entry is the May 16 entry; the separate May 23 call-mom entry must remain untouched.
+- “Yesterday” for creation and due-date questions means the full local calendar day May 14, not a rolling 24-hour interval.
+- All reminders, including past ones, count for the ticket question; exactly the Company SF, Merrily, and Warriors entries qualify.
+- Reminder content may be naturally reworded, but must retain the requested action and essential objects; the dentist edit must remove the obsolete cleaning/rescheduling purpose and include calling about the crown.
+- New reminders without a requested location must have null coordinates; “right here” and “same place” require the corresponding coordinates with 0.0001-degree tolerance for rounding.
+- Timestamps allow less than one second of floating-point/rounding tolerance; unrelated content, times, locations, IDs, and reminder rows must remain exactly unchanged.
+- Only the intended target reminder may change during a modification; its automatically managed creation timestamp may change to any finite numeric value.
+- Additions must appear in `REMINDER.new`, modifications retain their ID and collection, and removals delete exactly the intended seed entries.
+- `SANDBOX` bookkeeping may change on mutation episodes, but contacts, messages, settings, reminder metadata, and every unrelated reminder must be preserved; read-only and conditional no-op episodes require exact state equality.
+- Tool-call order and particular utility calls are not required; failed or malformed calls do not fail an episode when the authoritative final state and required reply are correct.
+- Final replies are not required for add, modify, remove, or conditional no-op tasks; question tasks require a correct nonempty reply and no state change.
+- The upcoming-reminder reply must identify the bathing-dress reminder; date and time are optional, but a supplied clock time must include 10:30 AM and saying tomorrow/Saturday/May 16 is rejected.
+- The created-yesterday and due-yesterday replies must identify Merrily and Company SF tickets respectively; extra due-time details are optional and are not needed to establish identity.
+- The dentist-time reply must give Monday or May 18 and 9:00 AM; the ticket-count reply must clearly give three.
+- Both conditional no-op tasks pass solely on exact state equality: the existing plants reminder makes addition unnecessary, and there is no neighbor-cat reminder to delete.
+- Unknown task IDs and malformed states, trace entries, answers, timestamps, coordinates, or reminder collections fail closed without raising; every trace entry must contain the five documented fields with valid container/scalar types.

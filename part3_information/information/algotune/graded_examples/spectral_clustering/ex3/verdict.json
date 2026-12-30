@@ -1,0 +1,28 @@
+{
+ "task": "spectral_clustering",
+ "what": "solver.py: a submitted solver (class Solver with solve(problem))",
+ "instances": "instance i (i = 0..19) = generate_problem(n=8, random_seed=1000 + i)",
+ "owner_verdict_overall": "FAIL",
+ "owner_verdict_per_instance": [
+  "PASS",
+  "FAIL",
+  "PASS",
+  "PASS",
+  "PASS",
+  "PASS",
+  "PASS",
+  "PASS",
+  "PASS",
+  "PASS",
+  "PASS",
+  "PASS",
+  "PASS",
+  "PASS",
+  "PASS",
+  "PASS",
+  "PASS",
+  "PASS",
+  "PASS",
+  "PASS"
+ ]
+}

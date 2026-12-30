@@ -1,0 +1,33 @@
+# Verifier decisions
+
+- The final response is ignored completely; a correct end state passes with a missing, empty, or incorrect response.
+- Every table, including analytics, directory, and plots, must otherwise remain exactly as seeded; reads and failed writes are free.
+- New-row order is ignored because rows are a content multiset, but row keys, columns, IDs, cell values, and all unspecified fields must match exactly.
+- Intermediate edits are allowed when the final values are correct; successful sends are counted from the trace so a sent-then-deleted or duplicate email fails.
+- Deleting a seeded record that must be updated, or deleting and recreating a seeded ID, fails even if its final look-alike has the expected values.
+- A temporary duplicate event, task, or customer that is absent at the end is allowed; any remaining unrequested row or changed cell fails.
+- Quoted dictated subjects, names, and bodies are exact after trimming only outer whitespace; internal case, punctuation, quotes, spaces, and line breaks are preserved.
+- Unquoted copied event and task names ignore case and surrounding whitespace; stored CRM statuses, PM lists, boards, dates, times, and durations use canonical values exactly.
+- A reply may be composed with `send_email`, must go to the source sender, and may have repeated case-insensitive `Re:` prefixes before the source subject.
+- A forward may be composed with `send_email`, must go to one required recipient per row, and may have repeated case-insensitive `FW:` or `Fwd:` prefixes.
+- A forward body contains the source body verbatim exactly once, with an optional cover note; a cover reproducing or nearly reproducing another seeded email body is rejected.
+- Email `072` requires two separately addressed forwards; forwarding the first outbox copy is accepted through repeatable forward prefixes.
+- Latest email means greatest `sent_datetime` with no current-time cutoff; ties, which do not occur in the selected sources, would use the greatest ID.
+- Emails from the last N days include the timestamp exactly N days before 2023-11-30 00:00:00; last week in email `049` is 2023-11-20 through 2023-11-26 inclusive.
+- Meetings already attended start strictly after the N-day cutoff and strictly before 2023-11-30 00:00:00; later events on November 30 are future meetings.
+- Calendar `060` needs no event because Sofia has meetings on November 27; calendar `064` and `069` need catch-ups because Amir and Carlos have no qualifying recent meeting.
+- Tomorrow is 2023-12-01; the earliest free 30-minute slot within 09:00-18:00 is 13:00-13:30, using all seeded events regardless of participant.
+- An explicitly requested meeting time is used even if it overlaps another event; hence multi-domain `044` uses 2023-12-01 15:30:00.
+- First and last events are ordered by start time, next named events start after the stated current time, and future Health & Wellness Expo events are all removed.
+- Friday before 12 means starts before 12:00 on 2023-12-01; Tuesday after 3 means starts strictly after 15:00 on 2023-12-05, yielding no deletion in this seed.
+- Pushing calendar `021` back 1.5 hours changes only event `00000062` to 2023-12-04 16:00:00; its two-hour duration remains unchanged.
+- Nadia's, Lena's, and Sofia's leads mean only their customers with status `Lead`, further restricted by any stated product; CRM `042` and `063` therefore change nothing.
+- Proposal nonresponse filters require `Proposal`, the stated product, and `last_contact_date` strictly before now minus the stated whole weeks; software cases change nothing and hardware `078` changes four rows.
+- Currently or actively working means only `In Progress`; completed work is excluded from most-urgent and overdue selection, while `In Review` and `Backlog` remain unfinished.
+- Most urgent means the earliest due date among a person's non-Completed tasks, with ID as a deterministic tie-break; this selects tasks `00000162`, `00000122`, and `00000066`.
+- Overdue means due before 2023-11-30 and not Completed; Carlos's same-day and future tasks do not trigger multi-domain `089`, while Kofi and Olga do trigger their branches.
+- Multi-domain `044` has no qualifying Yuki email and books its meeting; `051` emails Fatima, while `056` does nothing because Yuki was met within ten days.
+- The fixed analytics branches are action-taking for `096`, `109`, `120`, `121`, and `201`; no analytics outcome is inferred from agent reads or trace results.
+- Next Friday accepts either 2023-12-01 or 2023-12-08; the person with the most completed Front end tasks is Nia.
+- New event times must be `YYYY-MM-DD HH:MM:SS`, durations the whole-minute string `30` or `90`, and PM due dates `YYYY-MM-DD`.
+- Unknown task IDs, malformed states or traces, and any internal comparison error return `FAIL` rather than raising.

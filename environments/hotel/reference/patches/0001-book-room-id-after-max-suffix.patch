@@ -1,0 +1,17 @@
+diff --git a/env/domains/hotel/hotel.py b/env/domains/hotel/hotel.py
+index 6c7683f..f1b9209 100644
+--- a/env/domains/hotel/hotel.py
++++ b/env/domains/hotel/hotel.py
+@@ -240,7 +240,11 @@ class Hotel:
+                 elif tier == "platinum":
+                     loyalty_points_to_add = 50 * num_days
+                 break
+-        new_booking_id = "BK" + str(len(self.data["bookings"]) + 1).zfill(3)
++        # patch 0001: number new bookings after the highest BK suffix in use (bookings and room assignments);
++        # len+1 overwrote an existing booking whenever the seed numbering had gaps (only BK002 present -> new BK002).
++        used = [int(k[2:]) for k in list(self.data["bookings"]) + list(self.data["room_assignment"])
++                if isinstance(k, str) and k.startswith("BK") and k[2:].isdigit()]
++        new_booking_id = "BK" + str(max(used, default=0) + 1).zfill(3)
+         booking_entry = {
+             "guest": guest_name,
+             "room_type": room_type,

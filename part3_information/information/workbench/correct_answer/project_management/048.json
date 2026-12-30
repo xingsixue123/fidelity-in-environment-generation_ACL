@@ -1,0 +1,22 @@
+{
+ "final_answer": null,
+ "task_id": "project_management/048",
+ "tool_calls": [
+  {
+   "args": {
+    "field": "assigned_to_email",
+    "new_value": "aisha.chen@atlas.com",
+    "task_id": "00000137"
+   },
+   "tool": "project_management.update_task"
+  },
+  {
+   "args": {
+    "field": "assigned_to_email",
+    "new_value": "yuki.tanaka@atlas.com",
+    "task_id": "00000137"
+   },
+   "tool": "project_management.update_task"
+  }
+ ]
+}

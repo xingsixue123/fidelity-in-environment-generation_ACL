@@ -1,0 +1,16 @@
+- A submission is one regular Python file of at most 2 MB with exactly one ordered pair of evolve block markers.
+- Bytes before the start marker and from the end marker onward must match the published initial program exactly.
+- The entire submitted file must parse as Python; runtime errors make the submission invalid.
+- Run the published `get_random_costs()` once, which calls `get_best_schedule` with `num_seqs=10` on each of the three published workloads.
+- Seed Python's `random` module with 10 before importing the candidate to reduce random variation; candidates may reseed or depend on time.
+- Treat the owner's random and time-bounded example totals as samples; a rerun can differ by a few makespan units.
+- Allow 600 seconds of wall time for the candidate run, matching the task statement; a timeout is invalid.
+- Accept each returned schedule as an iterable of integer-indexable values, including NumPy integer scalars; reject booleans.
+- Require each of the three schedules to be an exact permutation of its workload's transaction indices.
+- Ignore candidate-reported makespans and independently evaluate the returned schedules with the unmodified published simulator and workloads.
+- Sum the three independently computed makespans and score valid submissions as `1000000 / (1 + total_makespan)`.
+- Candidate output and exceptions do not appear on evaluator stdout; stdout contains exactly one JSON result line.
+- Execute candidate code in a subprocess with CPU, address-space, file-size, process-count, and file-descriptor limits; use a read-only filesystem and isolated network/PID namespaces when `bwrap` is available.
+- If `bwrap` is unavailable or its startup probe fails, use the same subprocess resource limits and independent parent-side scoring without namespace isolation.
+- Copy task modules into the candidate's temporary runtime directory; never write to `TXN_SPEC`.
+- Limit the candidate result to 64 KB and reject malformed or missing results.

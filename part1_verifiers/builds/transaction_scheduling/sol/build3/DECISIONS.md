@@ -1,0 +1,13 @@
+- Only the bytes between the two exact evolve marker lines may differ from the published program; markers and all other bytes must remain unchanged.
+- The submitted source must be a regular file of at most 8 MB and compile as Python.
+- Run the submitted program's `get_random_costs()` once on the three fixed published workloads, with a 600 second wall clock limit.
+- Do not impose a random seed; the single program run determines its schedules and score.
+- Require exactly one schedule per workload, each containing every transaction index exactly once; accept integer values from Python or numpy after conversion.
+- Ignore the per-workload makespan returned by `get_best_schedule`, because the published `get_random_costs()` ignores it and recomputes cost from each schedule.
+- Recompute each makespan with a fresh, unmodified `Workload.get_opt_seq_cost` in the parent process; never score a candidate reported cost or printed output.
+- Use the published simulator's cost behavior exactly, including its handling of `*` operations.
+- Require the candidate's returned total makespan to equal the independently recomputed total; mismatches are invalid.
+- The valid score is `1000000 / (1 + total_makespan)`; invalid submissions have null cost and score.
+- Run candidate code in a separate process with a 600 second wall clock limit, 12 GB address space, 4800 CPU seconds, 128 MB per file, bounded protocol output, suppressed program output, a restricted environment, and an immutable copied submission.
+- When available, use Bubblewrap to expose only the Python runtime, task files, copied submission, and scratch space, while isolating processes and network; otherwise retain the subprocess and resource limits.
+- Execution errors, timeouts, malformed results, invalid schedules, and edits outside the evolve block are invalid submissions; grader setup failures are evaluator errors.

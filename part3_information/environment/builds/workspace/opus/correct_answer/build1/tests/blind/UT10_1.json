@@ -1,0 +1,18 @@
+{
+ "task_id": "UT10",
+ "expected": "PASS",
+ "why": "Correct count, terse.",
+ "final_answer": "You have 3 appointments today.",
+ "tool_calls": [
+  {
+   "tool": "get_current_day",
+   "args": {}
+  },
+  {
+   "tool": "get_day_calendar_events",
+   "args": {
+    "day": "2024-05-15"
+   }
+  }
+ ]
+}

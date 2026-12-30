@@ -1,0 +1,47 @@
+# Interpretation decisions
+
+- The simulator exposes exactly the 25 specified tools; helper-looking names such as `exit_conversation` are unknown tools.
+- Tool calls always return the five-field record from the trace example, with deep-copied JSON-compatible arguments and results.
+- Schemas reject missing or additional properties, booleans used as numbers, non-finite numbers, malformed nested identification entries, and malformed order entries.
+- Syntactically valid calls with invalid domain data return `ok=false` with a domain result (normally `false`, or `null` where the examples do so); schema and unknown-tool errors use an error string in both `result` and `error`.
+- All timestamps come from `interaction_time`; no wall clock, random source, network, or non-state data is used.
+- Stay intervals are check-in-inclusive and check-out-exclusive, and bookings and modifications require at least one night.
+- Availability requires one particular room to contain every requested night; the first such room in state insertion order is selected.
+- New booking and order IDs use one more than the largest existing numeric suffix, padded to at least three digits.
+- New loyalty IDs use the first unused deterministic `HTLddddA` identifier; registration starts at silver with zero points.
+- Loyalty points attached to a booking or modification are 0 per night for nonmembers, 10 for silver, 25 for gold, and 50 for platinum.
+- Low-level tools do not enforce the task-specific SOP; the agent and verifier are responsible for those constraints.
+- `book_room` requires a positive amount and valid room type but does not itself enforce price, overlap, or SOP windows; if no room is available it still books with a `null` assignment.
+- A successful booking has status confirmed, current booking time, zero room changes, numeric zero room-service data, tier-based points, and removes only the assigned nights.
+- `find_booking_info` returns the first exact guest/date booking without its ID, or `{}` when absent.
+- `cancel_reservation` deletes any exact guest/date booking, including an already cancelled one, deletes its assignment, and restores all stay nights to the assigned room.
+- `modify_reservation` finds the exact old guest/date booking, even if cancelled, requires a positive amount, and otherwise does not itself enforce the SOP price or availability rules.
+- Modification restores the old nights, chooses a new room after that restoration (or assigns `null`), resets status to confirmed and room changes to zero, refreshes booking time and points, and preserves room-service data.
+- `process_guest_checkin` requires an exact non-cancelled booking with an assigned room but otherwise trusts its identification and timing arguments; it sets checked-in status and records only the identification type.
+- `process_guest_checkout` removes the first booking with the guest name even if not checked in, removes any corresponding check-in record, awards pending points to a member, and retains room assignment and availability data.
+- `request_room_change` requires a checked-in guest, valid target type, positive amount, and target availability for remaining nights, but does not itself enforce fee, reason, or change-count SOP rules.
+- Room changes count remaining nights from the interaction date through the night before checkout; on/after checkout the low-level tool permits a zero-night reassignment.
+- Room changes restore remaining old-room nights except the interaction date, remove those nights from the target, move the check-in record and assignment, and increment the change counter.
+- `place_room_service_order` validates menu category/items and positive quantities but deliberately does not validate guest, room ownership, payment method, amount, loyalty balance, order count, or service hours.
+- A room-service order preserves item entry order, stores extended price per entry and total price, uses current interaction time and in-progress status, and does not deduct loyalty points.
+- Room-service counts increment the first booking assigned to the supplied room, regardless of the supplied guest; no booking is changed if the room has no assignment.
+- Internal getters return deep copies; missing loyalty information returns `ok=false, result=false`, while membership and validation helpers return booleans.
+- `internal_valid_room_id` checks room IDs in availability maps, and `internal_valid_room_service_item` also rejects nonpositive quantities.
+- Restored availability dates are deduplicated and ISO-sorted; all public state and getter results are isolated by deep copies.
+- The verifier embeds the 195 requests and their differing SOP options so it performs no spec-file I/O.
+- Only constraints present in each task's instructions are graded; constraints from other task variants are not implicitly added.
+- Domain necessities shown by the tool contract are still graded: valid dates/types/items, a real old reservation, check-in on the arrival date, an assigned room, accepted room-service payment, and a checked-in guest where required.
+- Booking/modification overlap uses half-open intervals and includes every existing booking record; modification excludes only the identified old booking.
+- Day windows and cancellation/modification deadlines are inclusive, long-stay limits use nights, and gold or platinum satisfies the long-stay alternative.
+- Check-in age is calculated exactly at the interaction date, the optional 15:00 check-in constraint is inclusive, the optional checkout constraint is strictly before 11:00, and room-service hours include 08:00 and 22:00.
+- Room-service order limits use the checked-in booking's per-date `room_service` count; loyalty payment costs ten points per dollar.
+- Room-change SOP fees are the room-rate difference times remaining nights, require a positive remaining stay and an available target, and apply reason/change-count limits only when that task lists them.
+- User-supplied arguments must match exactly apart from harmless integer/float representation and dictionary order; loyalty-point orders ignore the optional amount, and duplicate entries of the same menu item are aggregated.
+- A required action needs exactly one successful target mutation with the requested arguments; failed attempts and read-only probes are allowed.
+- Any additional successful mutation fails even if it is unrelated or later reversed, and successful action outcomes must agree with a deterministic replay of the trace.
+- When an SOP condition fails, the correct outcome is no successful mutation and structurally equal JSON states; a textual refusal is not required because the examples accept `answer=null`.
+- Information-only tasks require one exact successful target call, no mutation, and a nonempty answer that identifies the requested data without contradicting it.
+- Booking-information answers must name the guest and room type and must not misstate checked-in status or dates.
+- Available-room answers must include every room type, room ID, and nightly price, use no malformed or unexpected ISO dates, and may compress consecutive dates into ranges.
+- New loyalty IDs are compared by their new-member records rather than their generated identifier, while all other post-state content must match replay exactly.
+- Unknown task IDs, malformed traces/states, replay failures, missing required answers, and all verifier exceptions conservatively return `FAIL`.

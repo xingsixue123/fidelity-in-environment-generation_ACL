@@ -1,0 +1,28 @@
+- Only the final state decides the task, except for trace checks for an unrequested plot, a sent-then-deleted email and delete-then-recreate of a calendar, CRM or PM record; the reply text is never judged.
+- The frame is exact: analytics, directory and plot state must be unchanged, and all four mutable tables must have exactly the expected seed IDs, cell values and new rows.
+- A failed write is not itself a side effect, but a malformed table or row fails.
+- For new rows, IDs are ignored; new rows are compared after sorting by content.
+- Email sends are expected as one outbox row at 2023-11-30 00:00:00 with the recipient lowercased and subject/body stored verbatim.
+- The sent timestamp in a new email row is represented as the environment's `Timestamp` object for 2023-11-30 00:00:00.
+- Dictated quoted text is compared exactly except for leading/trailing whitespace; unquoted event and task names are compared ignoring case and surrounding whitespace only.
+- Email subjects copied by a reply may have any repeated `Re:` prefix, and forward subjects may have any repeated `FW:` or `Fwd:` prefix, all case-insensitive.
+- After removing an allowed reply/forward prefix, a copied subject is compared ignoring case and surrounding whitespace.
+- A forward body must contain the source body exactly once verbatim; an added cover note may be either before or after it, but may not be a close copy of another email body.
+- A new email addressed to the right person with a reply/forward-compatible row is accepted whether it was made with the dedicated tool or `send_email`.
+- `send_email` for a reply is accepted as a real reply if the row has the original sender, original subject (possibly `Re:` prefixed) and dictated body.
+- Calendar deletes select by exact event start and participant/name interpretation; creation times and durations must be in canonical `YYYY-MM-DD HH:MM:SS` and whole-minute text form.
+- Meetings are scheduled from 09:00 through 18:00, and an event overlapping the start of the next day occupies that time.
+- The first free 30-minute slot tomorrow is 13:00 after accounting for the event that runs from midnight into December 1.
+- “First/last/next” calendar selections are ordered by start time, with ID as a deterministic tie-breaker.
+- “Currently/actively working on” and “overdue” mean In Progress and a due date before November 30, respectively.
+- “Most urgent task” means the earliest-due non-completed task; if there is none, no change is required.
+- CRM and PM status/list/board values are accepted only in their canonical spelling; “front-end” maps to the stored value `Front end`.
+- If a requested time slice contains no meetings, the correct calendar outcome is no change.
+- CRM conditions use the seeded `last_contact_date`, inclusive cutoffs of October 19 for six weeks and October 26 for five weeks.
+- A person’s leads means only that person’s records whose status is `Lead`, after any requested product/status filters.
+- Last-N-day email windows include the boundary date (`now - N days`); meetings in the last N days start after `now - N days` and before now.
+- At 00:00 on November 30, a task due that same day is not overdue.
+- “Last week” for email/049 means the calendar week November 20–26.
+- “Next Friday” deadlines are accepted as either 2023-12-01 or 2023-12-08.
+- The fixed seeded analytics outcomes are encoded as true for multi_domain/096, 109, 120, 121 and 201; agent reads are never used to infer the condition.
+- Unknown task IDs and any structurally malformed episode return `FAIL`.

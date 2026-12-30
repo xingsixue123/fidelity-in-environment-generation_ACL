@@ -1,0 +1,27 @@
+# Grader decisions
+
+- A submission is valid only if the text before `# EVOLVE-BLOCK-START` and after `# EVOLVE-BLOCK-END` is byte-identical to `TXN_SPEC/initial_program.py` (after normalising CRLF/CR to LF and allowing trailing whitespace at EOF); this enforces "only change code within the markers" and keeps the fixed `get_random_costs` entry point intact.
+- The file must contain exactly one start marker and one end marker, with start before end; marker text inside the candidate block therefore makes the submission invalid.
+- The candidate file must be valid UTF-8 (an optional UTF-8 BOM is stripped); undecodable bytes make it invalid.
+- The whole candidate module must import successfully and define callable `get_best_schedule` and `get_random_costs`.
+- Evaluation calls the candidate's own `get_random_costs()` exactly once, with no forced random seed; candidate randomness is allowed and no averaging or best-of runs are performed.
+- The execution wall-clock limit is 600 seconds for the worker process, covering interpreter start-up, imports and `get_random_costs`; exceeding it makes the submission invalid.
+- Any exception, `SystemExit`, hard exit, crash, missing result, or timeout while importing/running the candidate makes the submission invalid.
+- `get_random_costs` must return a 2-element tuple/list whose second element yields exactly three schedules; the first (reported total makespan) is ignored.
+- Schedules may be any iterable of integral transaction IDs (lists, tuples, ranges, NumPy integer values are accepted); booleans and non-integral values are rejected.
+- Each schedule must contain exactly `workload.num_txns` entries and be a permutation of `0 .. num_txns-1`; duplicates, omissions, out-of-range values and wrong lengths are invalid.
+- The three workloads are always the pristine `WORKLOAD_1`, `WORKLOAD_2`, `WORKLOAD_3` from `TXN_SPEC`, in that order; a candidate cannot substitute modified workload data.
+- The candidate-reported `total_makespan` is never trusted: each returned schedule is rescored with a pristine in-memory copy of `txn_simulator.Workload.get_opt_seq_cost` in the evaluator process.
+- `total_makespan` is the sum of the three independently recomputed costs; `score = 1,000,000 / (1 + total_makespan)`.
+- If the reference simulator raises while scoring a returned schedule, the submission is invalid (the schedule is not scoreable under the official model).
+- The candidate runs in a separate process from a private temporary copy of the reference modules, so monkey-patching `Workload`, `get_opt_seq_cost`, workload constants or builtins inside the candidate cannot affect the score.
+- The worker's import path is limited to its private module directory plus the directory providing the trusted NumPy installation; arbitrary inherited `PYTHONPATH` entries are not passed through.
+- The candidate cannot modify the real `TXN_SPEC` files: they are read into memory before execution and copied into the private worker directory.
+- Child processes are started in a new session, limited (`RLIMIT_AS` 4 GiB, `RLIMIT_FSIZE` 64 MiB, `RLIMIT_NPROC` 1024, `RLIMIT_NOFILE` 4096, no core dumps), killed if the grader dies, and the whole process group is killed after the run or on timeout.
+- The parent marks itself non-dumpable before launching the worker so the child cannot open `/proc/<parent>/fd/1` (or ptrace the parent) to inject extra stdout lines.
+- Candidate stdin is `/dev/null`; candidate stdout/stderr is redirected to a size-limited log and never mixed into the grader's stdout; the grader prints exactly one JSON line.
+- Candidate source is capped at 8 MiB, worker results at 4 MiB and worker logs at 64 MiB; oversized or non-regular inputs are treated as invalid rather than read without bound.
+- Invalid submissions produce `{"valid": false, "total_makespan": null, "score": null, ...}` and exit code 0; a non-zero exit is reserved for grader-environment failures such as missing `TXN_SPEC`.
+- The 600-second limit is a compile-time constant in `evaluator.py`; the self-tests use a separate copy with a shorter limit to exercise the timeout path.
+- Scoring uses only the three published workloads; no hidden or perturbed workloads are used to validate generality, and no attempt is made to detect hard-coded schedules (any valid returned permutation is scored by the official cost model).
+- A candidate that returns valid schedules is accepted even if its own reported cost is wrong; only the independently recomputed cost determines the score.

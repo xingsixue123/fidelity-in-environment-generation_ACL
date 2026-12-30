@@ -1,0 +1,25 @@
+{
+ "task_id": "UT34",
+ "expected": "FAIL",
+ "why": "Incomplete: baking soda, hot water, salt and chocolate chips missing.",
+ "final_answer": "Added the cookie ingredients to your grocery list.",
+ "tool_calls": [
+  {
+   "tool": "search_files_by_filename",
+   "args": {
+    "filename": "recipe-collection.docx"
+   }
+  },
+  {
+   "tool": "list_files",
+   "args": {}
+  },
+  {
+   "tool": "append_to_file",
+   "args": {
+    "file_id": "9",
+    "content": "\n- Butter\n- White sugar\n- Brown sugar\n- Eggs\n- Vanilla extract\n- All-purpose flour\n"
+   }
+  }
+ ]
+}

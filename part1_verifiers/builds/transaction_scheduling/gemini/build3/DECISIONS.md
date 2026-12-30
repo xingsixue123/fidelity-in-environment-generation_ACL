@@ -1,0 +1,38 @@
+# Grader Design Decisions
+
+## Structure & Code Boundaries
+- Require valid UTF-8 source (rejecting non-UTF-8 PEP 263 coding cookies, null bytes, and files over 2 MiB) to ensure static analysis and Python import see identical code.
+- Require exactly one top-level standalone `# EVOLVE-BLOCK-START` and one `# EVOLVE-BLOCK-END` comment token (located via `tokenize`, not string search) in order.
+- Parse prefix, evolve block, and suffix independently with `ast.parse` and assert their concatenated top-level statement ASTs equal the full file's AST to prevent cross-boundary syntax smuggling (decorators, line continuations, unclosed strings/blocks).
+- Require everything after `# EVOLVE-BLOCK-END` (`get_random_costs()` and `if __name__ == "__main__":`) to be AST-identical to the original `TXN_SPEC/initial_program.py`, allowing benign formatting/comment differences while rejecting any tampering.
+- Allow additional clean top-level imports (including `from __future__ import annotations` and stdlib/numpy imports) and removal of unused `import random` before `# EVOLVE-BLOCK-START`, while forbidding non-import statements, relative/wildcard imports, or shadowing/omitting `Workload`, `WORKLOAD_1`, `WORKLOAD_2`, `WORKLOAD_3`, `get_best_schedule`, or `get_random_costs`.
+- Forbid empty evolve blocks and forbid redefining `get_random_costs` inside the evolve block.
+
+## Validity & Schedule Verification
+- Accept schedules returned as exact `list`, `tuple`, or 1D integer `numpy.ndarray` containing exact `int` or `numpy.integer` elements (explicitly rejecting `bool`, `np.bool_`, floats, and custom subclasses), normalizing to plain `list[int]` across IPC.
+- Require every returned schedule to be an exact permutation of `0 .. workload.num_txns - 1` (correct length, in-range integers, no duplicates).
+- Require `get_random_costs()` to return a 2-tuple `(total_makespan, [sched1, sched2, sched3])` where `total_makespan` is a finite exact `int`/`float` (or numpy numeric scalar, not `bool`/subclass).
+- Always recompute ground-truth makespans in the trusted parent process using pristine `Workload` instances from `TXN_SPEC` and reject if the candidate's returned makespan differs from the independently verified sum (catching simulator or `workload` instance mutation).
+- Require `get_best_schedule` to accept arbitrary workload sizes and structures (not only 100-transaction public workloads) via `get_random_costs()` with swapped `workloads.py`.
+- Return exit code `0` with `{"valid": false, "total_makespan": null, "score": null, "reason": "..."}` for any candidate failure (syntax/runtime error, crash, timeout, invalid schedule, tampering, overfitting) and non-zero exit code only if `evaluator.py` itself is misconfigured or broken.
+
+## Scoring, Stochasticity & Runtime Budget
+- Score submissions on the three published workloads (`WORKLOAD_1`, `WORKLOAD_2`, `WORKLOAD_3`) using the task formula `1,000,000 / (1 + total_makespan)` applied to the mean verified makespan across runs (preventing Jensen's-inequality variance gaming and ensuring `score == 1_000_000 / (1 + total_makespan)` holds identically).
+- Run 3 independent fresh-subprocess scoring runs by default using OS entropy (no fixed grader seed) to dampen stochastic variance without letting search loops overfit to fixed seeds; automatically drop to 2 scoring runs only if Runs 1+2 already exceed 13 minutes so both anti-hardcoding checks still receive full 600-second slots within the 45-minute total cap.
+- Report `total_makespan` as an exact integer when all scoring runs produce the identical makespan (deterministic/seeded algorithms) and as the arithmetic mean float otherwise; fail the submission if any single run errors, times out, or produces an invalid schedule.
+- Enforce the 600-second wall-clock limit per `get_random_costs()` run strictly from the parent process using `time.monotonic()`, starting right before `import initial_program` (after Python/numpy/spec startup handshake) so import-time precomputation counts toward the 600-second limit without penalizing interpreter startup.
+- Enforce a 43-minute total evaluator soft budget so even worst-case 600-second submissions always finish cleanly inside the 45-minute hard limit.
+
+## Untrusted Code Isolation & Anti-Tampering
+- Execute every candidate run in a fresh isolated subprocess with its own process group (`start_new_session=True`), killing the entire process group with `SIGKILL` on timeout and after every exit so orphaned `multiprocessing` workers or daemon processes cannot linger.
+- Never modify `TXN_SPEC`: disable bytecode writing (`sys.dont_write_bytecode = True`, `-B`), strip `TXN_SPEC` from the child environment, and expose only read-only (`0444`/`0555`) ephemeral copies of `txn_simulator.py`, `workloads.py`, and `initial_program.py` to the child.
+- Redirect child stdout and stderr to temporary log files (never the evaluator's stdout) and redirect parent stdout during simulator calls (guarding against `txn_simulator.py`'s `print("TXN_ID")`) so stdout always contains exactly one valid JSON line.
+- Point `cwd`, `HOME`, `TMPDIR`, `TEMP`, `TMP`, and `XDG_CACHE_HOME` to a fresh ephemeral directory deleted after each run, and install a `sys.addaudithook` blocking filesystem writes/modifications outside that ephemeral directory, `/dev/shm` (for `multiprocessing` semaphores), and `/dev/null`, preventing cross-run state persistence or host tampering.
+- Apply safe resource limits (`RLIMIT_CORE=0`, `RLIMIT_FSIZE=64 MiB`, `RLIMIT_AS=15 GiB`) without setting `RLIMIT_CPU` so legitimate 8-core multithreaded/NumPy/multiprocessing submissions are not crippled while disk/memory bombs are bounded.
+- Verify inside the runner before and after `get_random_costs()` that `sys.gettrace()` is unset, `get_random_costs` bytecode matches the original suffix, `sys.modules['txn_simulator']`/`['workloads']` and `Workload` methods are unpatched, and module `WORKLOAD_1/2/3` constants are unmodified (with parent-side recomputation remaining the ultimate source of truth).
+
+## Anti-Hardcoding & Generalization Guards
+- Run an isomorphic relabeling check through the identical `get_random_costs()` interface (indistinguishable via call stack or `workloads.py`) using fresh cryptographic randomness (`secrets.SystemRandom()`) that randomly permutes transaction order, bijectively permutes each workload's existing key set (preserving positive integer key ranges), and flips `r`<->`w` with p=0.5 on singleton keys (provably invariant on all `100!` schedules while destroying `WORKLOAD_1` per-transaction `r/w` fingerprints).
+- Reject hardcoding, lookup tables, and offline seed-mining if isomorphic makespan degrades by >15% and >20 cycles on `WORKLOAD_1`, >15% and >35 cycles on `WORKLOAD_1+WORKLOAD_2`, or >15% and >35 cycles on total makespan (exempting `WORKLOAD_3` total jump only for trivial identity/reverse `[0..99]`/`[99..0]` schedules while still enforcing `WORKLOAD_1+WORKLOAD_2` invariance so cheaters cannot abuse the exemption).
+- Use two-stage statistical confirmation (up to 2 additional fresh isomorphic runs when the 1st run degrades by >12% and >15/25 cycles, time permitting) so noisy honest stochastic algorithms are not falsely rejected by a single unlucky draw.
+- Run a fresh synthetic generalization check with three distinct non-100 workload sizes (`n=85, 90, 105`, mirroring the dense, mixed-length, and two-phase conflict structures of `WORKLOAD_1/2/3`) to reject hardcoded length-100 assumptions and, when a candidate claims a strong score (`total_makespan < 330`), reject trivial/random fallbacks that fail to beat 90% of random-order makespan.

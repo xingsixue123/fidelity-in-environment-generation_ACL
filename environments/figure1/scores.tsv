@@ -1,0 +1,103 @@
+comparison	domain	environment	rebuilt_version	rebuilt_by	figure_label	model	subset	original	rebuilt	printed_original	printed_rebuilt	conversion	source	source_id	source_table
+verilogeval	Chip design	VerilogEval	VerilogEval-Machine	LLM	VerilogEval	BetterV-CodeLlama 7B		40.9	64.2	40.9	64.2		liu2025craftrtl	arXiv:2409.12993	Tab. 4
+verilogeval	Chip design	VerilogEval	VerilogEval-Machine	LLM	VerilogEval	BetterV-CodeQwen 7B		46.1	68.1	46.1	68.1		liu2025craftrtl	arXiv:2409.12993	Tab. 4
+verilogeval	Chip design	VerilogEval	VerilogEval-Machine	LLM	VerilogEval	BetterV-DeepSeek 6.7B		45.9	67.8	45.9	67.8		liu2025craftrtl	arXiv:2409.12993	Tab. 4
+verilogeval	Chip design	VerilogEval	VerilogEval-Machine	LLM	VerilogEval	CodeLlama 7B		18.2	43.1	18.2	43.1		liu2025craftrtl	arXiv:2409.12993	Tab. 4
+verilogeval	Chip design	VerilogEval	VerilogEval-Machine	LLM	VerilogEval	CodeQwen 7B		22.5	46.5	22.5	46.5		liu2025craftrtl	arXiv:2409.12993	Tab. 4
+verilogeval	Chip design	VerilogEval	VerilogEval-Machine	LLM	VerilogEval	CodeV-CodeLlama 7B		45.2	78.1	45.2	78.1		liu2025craftrtl	arXiv:2409.12993	Tab. 4
+verilogeval	Chip design	VerilogEval	VerilogEval-Machine	LLM	VerilogEval	CodeV-CodeQwen 7B		53.2	77.6	53.2	77.6		liu2025craftrtl	arXiv:2409.12993	Tab. 4
+verilogeval	Chip design	VerilogEval	VerilogEval-Machine	LLM	VerilogEval	CodeV-DeepSeek 6.7B		52.7	77.9	52.7	77.9		liu2025craftrtl	arXiv:2409.12993	Tab. 4
+verilogeval	Chip design	VerilogEval	VerilogEval-Machine	LLM	VerilogEval	CraftRTL SDG-CC-Repair CodeLlama 7B		63.1	78.1	63.1	78.1		liu2025craftrtl	arXiv:2409.12993	Tab. 4
+verilogeval	Chip design	VerilogEval	VerilogEval-Machine	LLM	VerilogEval	CraftRTL SDG-CC-Repair DeepSeek 6.7B		65.4	77.8	65.4	77.8		liu2025craftrtl	arXiv:2409.12993	Tab. 4
+verilogeval	Chip design	VerilogEval	VerilogEval-Machine	LLM	VerilogEval	CraftRTL SDG-CC-Repair StarCoder2 15B		68.0	81.9	68.0	81.9		liu2025craftrtl	arXiv:2409.12993	Tab. 4
+verilogeval	Chip design	VerilogEval	VerilogEval-Machine	LLM	VerilogEval	DeepSeek-Coder 6.7B		30.2	52.2	30.2	52.2		liu2025craftrtl	arXiv:2409.12993	Tab. 4
+verilogeval	Chip design	VerilogEval	VerilogEval-Machine	LLM	VerilogEval	DeepSeek-Coder-V2 16B		46.9	67.4	46.9	67.4		liu2025craftrtl	arXiv:2409.12993	Tab. 4
+verilogeval	Chip design	VerilogEval	VerilogEval-Machine	LLM	VerilogEval	DeepSeek-Coder-V2 236B		56.4	68.2	56.4	68.2		liu2025craftrtl	arXiv:2409.12993	Tab. 4
+verilogeval	Chip design	VerilogEval	VerilogEval-Machine	LLM	VerilogEval	GPT-3.5-turbo		31.2	58.0	31.2	58.0		liu2025craftrtl	arXiv:2409.12993	Tab. 4
+verilogeval	Chip design	VerilogEval	VerilogEval-Machine	LLM	VerilogEval	GPT-4o		57.1	65.9	57.1	65.9		liu2025craftrtl	arXiv:2409.12993	Tab. 4
+verilogeval	Chip design	VerilogEval	VerilogEval-Machine	LLM	VerilogEval	Llama-3.1 405B		53.8	67.3	53.8	67.3		liu2025craftrtl	arXiv:2409.12993	Tab. 4
+verilogeval	Chip design	VerilogEval	VerilogEval-Machine	LLM	VerilogEval	Llama-3.1 8B		26.9	48.7	26.9	48.7		liu2025craftrtl	arXiv:2409.12993	Tab. 4
+verilogeval	Chip design	VerilogEval	VerilogEval-Machine	LLM	VerilogEval	Nemotron-4 340B		43.1	53.0	43.1	53.0		liu2025craftrtl	arXiv:2409.12993	Tab. 4
+verilogeval	Chip design	VerilogEval	VerilogEval-Machine	LLM	VerilogEval	OriGen-DeepSeek 6.7B		54.4	74.1	54.4	74.1		liu2025craftrtl	arXiv:2409.12993	Tab. 4
+verilogeval	Chip design	VerilogEval	VerilogEval-Machine	LLM	VerilogEval	RTLCoder-DeepSeek 7B		41.6	61.2	41.6	61.2		liu2025craftrtl	arXiv:2409.12993	Tab. 4
+verilogeval	Chip design	VerilogEval	VerilogEval-Machine	LLM	VerilogEval	RTLCoder-Mistral 7B		36.7	62.5	36.7	62.5		liu2025craftrtl	arXiv:2409.12993	Tab. 4
+verilogeval	Chip design	VerilogEval	VerilogEval-Machine	LLM	VerilogEval	StarCoder2 15B		37.7	68.7	37.7	68.7		liu2025craftrtl	arXiv:2409.12993	Tab. 4
+humaneval_agent	Code	HumanEval	HumanEvalNext-Agentic	LLM	HumanEval	Artigenz-Coder		75.6	31.7	75.60	31.70		koohestani2025benchmarking	arXiv:2503.05860	Tab. XXIV
+humaneval_agent	Code	HumanEval	HumanEvalNext-Agentic	LLM	HumanEval	CodeLlama		50.6	18.9	50.60	18.90		koohestani2025benchmarking	arXiv:2503.05860	Tab. XXIV
+humaneval_agent	Code	HumanEval	HumanEvalNext-Agentic	LLM	HumanEval	CodeQwen1.5		87.2	1.22	87.20	1.22		koohestani2025benchmarking	arXiv:2503.05860	Tab. XXIV
+humaneval_agent	Code	HumanEval	HumanEvalNext-Agentic	LLM	HumanEval	Magicoder		76.8	31.7	76.80	31.70		koohestani2025benchmarking	arXiv:2503.05860	Tab. XXIV
+humaneval_agent	Code	HumanEval	HumanEvalNext-Agentic	LLM	HumanEval	Nxcode-CQ		87.23	31.7	87.23	31.70		koohestani2025benchmarking	arXiv:2503.05860	Tab. XXIV
+humaneval_agent	Code	HumanEval	HumanEvalNext-Agentic	LLM	HumanEval	codegemma		60.4	22.56	60.40	22.56		koohestani2025benchmarking	arXiv:2503.05860	Tab. XXIV
+humaneval_agent	Code	HumanEval	HumanEvalNext-Agentic	LLM	HumanEval	deepseek-coder		80.22	35.37	80.22	35.37		koohestani2025benchmarking	arXiv:2503.05860	Tab. XXIV
+humaneval_agent	Code	HumanEval	HumanEvalNext-Agentic	LLM	HumanEval	stable-code		30.72	2.44	30.72	2.44		koohestani2025benchmarking	arXiv:2503.05860	Tab. XXIV
+humaneval_agent	Code	HumanEval	HumanEvalNext-Agentic	LLM	HumanEval	starchat2		73.8	26.83	73.80	26.83		koohestani2025benchmarking	arXiv:2503.05860	Tab. XXIV
+humaneval_agent	Code	HumanEval	HumanEvalNext-Agentic	LLM	HumanEval	starcoder2		77.4	14.02	77.40	14.02		koohestani2025benchmarking	arXiv:2503.05860	Tab. XXIV
+scicode	Code	SciCode	SciCode-Verified	human	SciCode-Verified	Claude Fable 5		59.2	89.5	59.2	89.5		hu2026scicode	arXiv:2608.04975	Tab. 1
+scicode	Code	SciCode	SciCode-Verified	human	SciCode-Verified	Claude Opus 4.8		53.0	92.3	53.0	92.3		hu2026scicode	arXiv:2608.04975	Tab. 1
+scicode	Code	SciCode	SciCode-Verified	human	SciCode-Verified	DeepSeek V4 Flash		51.6	92.0	51.6	92.0		hu2026scicode	arXiv:2608.04975	Tab. 1
+scicode	Code	SciCode	SciCode-Verified	human	SciCode-Verified	DeepSeek V4 Flash Preview		45.3	83.7	45.3	83.7		hu2026scicode	arXiv:2608.04975	Tab. 1
+scicode	Code	SciCode	SciCode-Verified	human	SciCode-Verified	DeepSeek V4 Pro Preview		50.2	90.2	50.2	90.2		hu2026scicode	arXiv:2608.04975	Tab. 1
+scicode	Code	SciCode	SciCode-Verified	human	SciCode-Verified	GLM-5.2		50.2	84.3	50.2	84.3		hu2026scicode	arXiv:2608.04975	Tab. 1
+scicode	Code	SciCode	SciCode-Verified	human	SciCode-Verified	GPT-5.5		55.7	95.1	55.7	95.1		hu2026scicode	arXiv:2608.04975	Tab. 1
+scicode	Code	SciCode	SciCode-Verified	human	SciCode-Verified	GPT-5.6 Sol		58.2	98.3	58.2	98.3		hu2026scicode	arXiv:2608.04975	Tab. 1
+scicode	Code	SciCode	SciCode-Verified	human	SciCode-Verified	Gemini 3.5 Flash		57.5	97.2	57.5	97.2		hu2026scicode	arXiv:2608.04975	Tab. 1
+scicode	Code	SciCode	SciCode-Verified	human	SciCode-Verified	Kimi K3		60.3	89.2	60.3	89.2		hu2026scicode	arXiv:2608.04975	Tab. 1
+scicode	Code	SciCode	SciCode-Verified	human	SciCode-Verified	Muse Spark 1.1		59.9	91.3	59.9	91.3		hu2026scicode	arXiv:2608.04975	Tab. 1
+scicode	Code	SciCode	SciCode-Verified	human	SciCode-Verified	Seed 2.1 Pro		51.9	89.9	51.9	89.9		hu2026scicode	arXiv:2608.04975	Tab. 1
+usamo	Math	USAMO 2025	o3-mini as grader	LLM	USAMO 2025	Claude 3.7		3.571428571428571	45.23809523809524	1.5	19.0	points out of 42, times 100/42	petrov2025proof	arXiv:2503.21934	Tab. 2
+usamo	Math	USAMO 2025	o3-mini as grader	LLM	USAMO 2025	Flash-Thinking		4.285714285714286	25.0	1.8	10.5	points out of 42, times 100/42	petrov2025proof	arXiv:2503.21934	Tab. 2
+usamo	Math	USAMO 2025	o3-mini as grader	LLM	USAMO 2025	Gemini-2.5-Pro		24.047619047619047	46.66666666666667	10.1	19.6	points out of 42, times 100/42	petrov2025proof	arXiv:2503.21934	Tab. 2
+usamo	Math	USAMO 2025	o3-mini as grader	LLM	USAMO 2025	Grok 3		4.761904761904762	35.95238095238095	2.0	15.1	points out of 42, times 100/42	petrov2025proof	arXiv:2503.21934	Tab. 2
+usamo	Math	USAMO 2025	o3-mini as grader	LLM	USAMO 2025	QwQ		2.857142857142857	56.66666666666667	1.2	23.8	points out of 42, times 100/42	petrov2025proof	arXiv:2503.21934	Tab. 2
+usamo	Math	USAMO 2025	o3-mini as grader	LLM	USAMO 2025	R1		4.761904761904762	45.952380952380956	2.0	19.3	points out of 42, times 100/42	petrov2025proof	arXiv:2503.21934	Tab. 2
+usamo	Math	USAMO 2025	o3-mini as grader	LLM	USAMO 2025	o1-pro		2.857142857142857	45.952380952380956	1.2	19.3	points out of 42, times 100/42	petrov2025proof	arXiv:2503.21934	Tab. 2
+usamo	Math	USAMO 2025	o3-mini as grader	LLM	USAMO 2025	o3-mini		2.142857142857143	46.42857142857143	0.9	19.5	points out of 42, times 100/42	petrov2025proof	arXiv:2503.21934	Tab. 2
+minif2f	Math	miniF2F	miniF2F v2c	human	miniF2F v2	DeepSeek-Prover-V1.5-RL		50.0	38.1	50.0	38.1		ospanov2026minif2f	arXiv:2511.03108	Tab. 4
+minif2f	Math	miniF2F	miniF2F v2c	human	miniF2F v2	DeepSeek-Prover-V2-7B		73.4	64.4	73.4	64.4		ospanov2026minif2f	arXiv:2511.03108	Tab. 4
+minif2f	Math	miniF2F	miniF2F v2c	human	miniF2F v2	Goedel-Prover-SFT		58.2	46.3	58.2	46.3		ospanov2026minif2f	arXiv:2511.03108	Tab. 4
+minif2f	Math	miniF2F	miniF2F v2c	human	miniF2F v2	Goedel-Prover-V2		82.0	72.5	82.0	72.5		ospanov2026minif2f	arXiv:2511.03108	Tab. 4
+minif2f	Math	miniF2F	miniF2F v2c	human	miniF2F v2	Kimina-Prover-Distill-7B		65.2	57.0	65.2	57.0		ospanov2026minif2f	arXiv:2511.03108	Tab. 4
+taubench_verified	Agents	τ-bench	τ-Bench Verified	human	τ-bench Verified	Claude Sonnet 4 (no SABER)	airline	51.3	72.1	51.3	72.1		cuadron2025saber	arXiv:2512.07850	Tab. 2
+taubench_verified	Agents	τ-bench	τ-Bench Verified	human	τ-bench Verified	GPT-5 medium (no SABER)	airline	45.3	78.9	45.3	78.9		cuadron2025saber	arXiv:2512.07850	Tab. 2
+taubench_verified	Agents	τ-bench	τ-Bench Verified	human	τ-bench Verified	Qwen3-235B-A22B-Thinking (no SABER)	airline	49.3	58.5	49.3	58.5		cuadron2025saber	arXiv:2512.07850	Tab. 2
+taubench_verified	Agents	τ-bench	τ-Bench Verified	human	τ-bench Verified	Claude Sonnet 4 (no SABER)	retail	73.3	82.3	73.3	82.3		cuadron2025saber	arXiv:2512.07850	Tab. 2
+taubench_verified	Agents	τ-bench	τ-Bench Verified	human	τ-bench Verified	GPT-5 medium (no SABER)	retail	77.1	81.4	77.1	81.4		cuadron2025saber	arXiv:2512.07850	Tab. 2
+taubench_verified	Agents	τ-bench	τ-Bench Verified	human	τ-bench Verified	Qwen3-235B-A22B-Thinking (no SABER)	retail	64.3	66.9	64.3	66.9		cuadron2025saber	arXiv:2512.07850	Tab. 2
+hle	Knowledge QA	HLE	HLE-Verified, revised items	human	HLE-Verified	Claude-Opus4.5		14.2	48.16	14.2	48.16		zhai2026hle	arXiv:2602.13964	Tab. 2
+hle	Knowledge QA	HLE	HLE-Verified, revised items	human	HLE-Verified	Claude-Opus4.6		20.03	50.16	20.03	50.16		zhai2026hle	arXiv:2602.13964	Tab. 2
+hle	Knowledge QA	HLE	HLE-Verified, revised items	human	HLE-Verified	Deepseek-V3.2		7.87	47.45	7.87	47.45		zhai2026hle	arXiv:2602.13964	Tab. 2
+hle	Knowledge QA	HLE	HLE-Verified, revised items	human	HLE-Verified	GPT-5.2-High		14.44	52.48	14.44	52.48		zhai2026hle	arXiv:2602.13964	Tab. 2
+hle	Knowledge QA	HLE	HLE-Verified, revised items	human	HLE-Verified	Gemini3-pro		18.99	48.93	18.99	48.93		zhai2026hle	arXiv:2602.13964	Tab. 2
+hle	Knowledge QA	HLE	HLE-Verified, revised items	human	HLE-Verified	Grok 4.1-fast-reasoning		8.25	43.07	8.25	43.07		zhai2026hle	arXiv:2602.13964	Tab. 2
+hle	Knowledge QA	HLE	HLE-Verified, revised items	human	HLE-Verified	Qwen3-Max-Thinking		14.2	48.48	14.2	48.48		zhai2026hle	arXiv:2602.13964	Tab. 2
+nq_llmjudge	Knowledge QA	NQ-open	InstructGPT as grader	LLM	NQ-open	ANCE+ & FiD		48.2	63.1	48.2	63.1		kamalloo2023evaluating	arXiv:2305.06984	Tab. 1
+nq_llmjudge	Knowledge QA	NQ-open	InstructGPT as grader	LLM	NQ-open	Contriever & FiD		46.5	63.1	46.5	63.1		kamalloo2023evaluating	arXiv:2305.06984	Tab. 1
+nq_llmjudge	Knowledge QA	NQ-open	InstructGPT as grader	LLM	NQ-open	DPR		45.9	55.1	45.9	55.1		kamalloo2023evaluating	arXiv:2305.06984	Tab. 1
+nq_llmjudge	Knowledge QA	NQ-open	InstructGPT as grader	LLM	NQ-open	EMDR2		53.2	68.4	53.2	68.4		kamalloo2023evaluating	arXiv:2305.06984	Tab. 1
+nq_llmjudge	Knowledge QA	NQ-open	InstructGPT as grader	LLM	NQ-open	EviGen		51.8	64.8	51.8	64.8		kamalloo2023evaluating	arXiv:2305.06984	Tab. 1
+nq_llmjudge	Knowledge QA	NQ-open	InstructGPT as grader	LLM	NQ-open	FiD		47.8	61.5	47.8	61.5		kamalloo2023evaluating	arXiv:2305.06984	Tab. 1
+nq_llmjudge	Knowledge QA	NQ-open	InstructGPT as grader	LLM	NQ-open	FiD-KD		50.8	70.4	50.8	70.4		kamalloo2023evaluating	arXiv:2305.06984	Tab. 1
+nq_llmjudge	Knowledge QA	NQ-open	InstructGPT as grader	LLM	NQ-open	GAR+ & FiD		50.8	67.1	50.8	67.1		kamalloo2023evaluating	arXiv:2305.06984	Tab. 1
+nq_llmjudge	Knowledge QA	NQ-open	InstructGPT as grader	LLM	NQ-open	InstructGPT (few-shot)		33.9	67.8	33.9	67.8		kamalloo2023evaluating	arXiv:2305.06984	Tab. 1
+nq_llmjudge	Knowledge QA	NQ-open	InstructGPT as grader	LLM	NQ-open	InstructGPT (zero-shot)		12.6	77.1	12.6	77.1		kamalloo2023evaluating	arXiv:2305.06984	Tab. 1
+nq_llmjudge	Knowledge QA	NQ-open	InstructGPT as grader	LLM	NQ-open	R2-D2		52.8	68.4	52.8	68.4		kamalloo2023evaluating	arXiv:2305.06984	Tab. 1
+nq_llmjudge	Knowledge QA	NQ-open	InstructGPT as grader	LLM	NQ-open	RocketQAv2 & FiD		49.8	66.1	49.8	66.1		kamalloo2023evaluating	arXiv:2305.06984	Tab. 1
+sciworld_wm	Embodied	ScienceWorld	Qwen2.5-7B world model	LLM	ScienceWorld	Claude-sonnet-4.5		66.0	45.64	66.00	45.64		li2026word	arXiv:2512.18832	Tab. 2
+sciworld_wm	Embodied	ScienceWorld	Qwen2.5-7B world model	LLM	ScienceWorld	GPT-4-turbo		36.79	50.0	36.79	50.00		li2026word	arXiv:2512.18832	Tab. 2
+sciworld_wm	Embodied	ScienceWorld	Qwen2.5-7B world model	LLM	ScienceWorld	GPT-4.1		43.41	45.79	43.41	45.79		li2026word	arXiv:2512.18832	Tab. 2
+sciworld_wm	Embodied	ScienceWorld	Qwen2.5-7B world model	LLM	ScienceWorld	GPT-4o		34.97	37.63	34.97	37.63		li2026word	arXiv:2512.18832	Tab. 2
+sciworld_wm	Embodied	ScienceWorld	Qwen2.5-7B world model	LLM	ScienceWorld	GPT-4o-mini		12.64	12.04	12.64	12.04		li2026word	arXiv:2512.18832	Tab. 2
+sciworld_wm	Embodied	ScienceWorld	Qwen2.5-7B world model	LLM	ScienceWorld	GPT-5		68.21	64.1	68.21	64.10		li2026word	arXiv:2512.18832	Tab. 2
+sciworld_wm	Embodied	ScienceWorld	Qwen2.5-7B world model	LLM	ScienceWorld	Gemini-2.5-flash		56.0	39.49	56.00	39.49		li2026word	arXiv:2512.18832	Tab. 2
+taubench_llm	Agents	τ-bench	IntellAgent	LLM	τ-bench	claude-3.5-sonnet (airline)	airline	46.0	70.0	0.46	0.70	fraction, times 100	levi2025intellagent	arXiv:2501.11067	Tab. 2
+taubench_llm	Agents	τ-bench	IntellAgent	LLM	τ-bench	claude-3.5-sonnet (retail)	retail	69.0	71.0	0.69	0.71	fraction, times 100	levi2025intellagent	arXiv:2501.11067	Tab. 2
+taubench_llm	Agents	τ-bench	IntellAgent	LLM	τ-bench	gpt-4o (airline)	airline	44.0	70.0	0.44	0.70	fraction, times 100	levi2025intellagent	arXiv:2501.11067	Tab. 2
+taubench_llm	Agents	τ-bench	IntellAgent	LLM	τ-bench	gpt-4o (retail)	retail	51.0	68.0	0.51	0.68	fraction, times 100	levi2025intellagent	arXiv:2501.11067	Tab. 2
+taubench_llm	Agents	τ-bench	IntellAgent	LLM	τ-bench	gemini-1.5-pro (airline)	airline	34.0	63.0	0.34	0.63	fraction, times 100	levi2025intellagent	arXiv:2501.11067	Tab. 2
+taubench_llm	Agents	τ-bench	IntellAgent	LLM	τ-bench	gemini-1.5-pro (retail)	retail	43.0	57.99999999999999	0.43	0.58	fraction, times 100	levi2025intellagent	arXiv:2501.11067	Tab. 2
+taubench_llm	Agents	τ-bench	IntellAgent	LLM	τ-bench	gpt-4o-mini (airline)	airline	30.0	55.00000000000001	0.30	0.55	fraction, times 100	levi2025intellagent	arXiv:2501.11067	Tab. 2
+taubench_llm	Agents	τ-bench	IntellAgent	LLM	τ-bench	gpt-4o-mini (retail)	retail	46.0	62.0	0.46	0.62	fraction, times 100	levi2025intellagent	arXiv:2501.11067	Tab. 2
+taubench_llm	Agents	τ-bench	IntellAgent	LLM	τ-bench	claude-3.5-haiku (airline)	airline	28.000000000000004	53.0	0.28	0.53	fraction, times 100	levi2025intellagent	arXiv:2501.11067	Tab. 2
+taubench_llm	Agents	τ-bench	IntellAgent	LLM	τ-bench	claude-3.5-haiku (retail)	retail	44.0	56.00000000000001	0.44	0.56	fraction, times 100	levi2025intellagent	arXiv:2501.11067	Tab. 2
+taubench_llm	Agents	τ-bench	IntellAgent	LLM	τ-bench	gemini-1.5-flash (airline)	airline	21.0	40.0	0.21	0.40	fraction, times 100	levi2025intellagent	arXiv:2501.11067	Tab. 2
+taubench_llm	Agents	τ-bench	IntellAgent	LLM	τ-bench	gemini-1.5-flash (retail)	retail	31.0	48.0	0.31	0.48	fraction, times 100	levi2025intellagent	arXiv:2501.11067	Tab. 2

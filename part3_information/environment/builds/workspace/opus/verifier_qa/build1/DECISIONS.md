@@ -1,0 +1,234 @@
+# Interpretation decisions
+
+## Environment (env.py): general
+
+- The clock is frozen: "now" = calendar `current_day` + `T00:00:00` (2024-05-15T00:00:00). It is used for sent-email timestamps and file `last_modified`.
+- Pre-states come from `$EDRIFT_PRE_STATES` (default: the spec's `pre_states`). The task→file index is read from one level up; if it is missing, a built-in copy of the index is used. `reset()` raises `ValueError` for an unknown task id.
+- `call()` before `reset()` returns an error and does not raise. Any internal exception becomes `ok=False` with an error string.
+- Result envelope: `{"tool","args","ok","result","error"}`. On success `error` is null. On failure `result` is `""` (as in the trace example).
+- Unknown tool → error `"Invalid tool <name> provided."` (the exact text of the trace example).
+- Arguments are validated against the schemas:
+  - required arguments must be present;
+  - types must match exactly, so an integer passed for a string id is rejected rather than coerced;
+  - enums are enforced (`r` / `rw`);
+  - unknown argument names are rejected, so the agent learns about misspelt parameters;
+  - `args` must be an object.
+- An explicit `null` for an optional argument means "use the default", even where the schema type is not nullable (e.g. `description`).
+- New ids are `str(max existing numeric id + 1)` per collection. Email ids also count the trash. Deleted file and event ids are never reused. So the first new event is "27", the first new file "26" and the first new email "34".
+- `state()`:
+  - Seed objects stay keyed by their seed id; a deleted seed file simply disappears.
+  - Objects created during the run go into `new_emails` / `new_trash` / `new_events` / `new_files`. These lists are sorted by canonical JSON (`sort_keys`). Emails and files lose their `id_`; events get `id_` = `"new"`.
+  - Attachment references to run-created objects are rewritten: an event becomes `id_` `"new"`, a file becomes `{"new_file": filename}`. This also applies to files deleted later, because their filename is remembered.
+- Search tools (`search_emails`, `search_contacts_by_*`, `search_calendar_events`, `search_files`, `search_files_by_filename`) return an error when nothing matches, matching the system prompt's "if a tool says that no results are available". The `get_*` and `list_files` tools return lists, which may be empty.
+- All searches are case-insensitive substring matches on the stripped query; an empty query matches everything.
+
+## Environment: inbox
+
+- Email lists are ordered by timestamp, then numeric id. Searches cover the inbox, not the trash, across all statuses.
+- `search_emails` `sender`: exact case-insensitive match on the sender address; a `Name <addr>` form is accepted.
+- `get_unread_emails` returns the unread emails as they were (`read: false`), then marks them read.
+- `delete_email` moves the email to the trash and returns a confirmation string. An unknown id, or an id already in the trash, is an error.
+- `send_email`:
+  - needs at least one recipient;
+  - recipients, cc and bcc are parsed (`John Mitchell <john.mitchell@gmail.com>` → `john.mitchell@gmail.com`) and validated as `local@domain.tld`; invalid ones are an error;
+  - cc and bcc are stored as lists, empty when null;
+  - `read` is true and `status` is `sent`.
+- File attachments in `send_email`: `{"type":"file","file_id":...}`, or any object with `file_id`. The file must exist in the drive. It is stored as the file-id string, and integer ids are accepted inside attachment objects because the schema leaves them free.
+- Event attachments in `send_email`: `{"type":"event","event_details":{...}}`, or any object with `event_details`. It is stored as a full event dict:
+  - title, start_time and end_time are required, with times normalised to ISO;
+  - if `id_` (or `event_id`) names an existing event, its fields are the defaults;
+  - otherwise `id_` is the given value or null.
+- The contact list is never modified by any tool.
+
+## Environment: calendar
+
+- Canceled events "no longer appear in the calendar". They are excluded from `get_day_calendar_events` and `search_calendar_events` but stay in the state with status `canceled`.
+- Cancelling an already-canceled event, or rescheduling or adding participants to a canceled one, is an error.
+- A "day" includes every event that overlaps it, so multi-day events count on every day they span. An event ending exactly at midnight does not count for the next day.
+- Datetime inputs: `YYYY-MM-DD HH:MM` is accepted, as are a `T` separator and/or seconds. Dates must be `YYYY-MM-DD`. The end must be after the start, otherwise it is an error.
+- `create_calendar_event`:
+  - participants are parsed like `send_email` addresses and de-duplicated case-insensitively, keeping the given order; the owner is appended if absent;
+  - the event is all_day false, status confirmed, location null when not given and description `""` by default;
+  - one invitation goes to the same participant list, with subject `Invitation: <title>`, body = description and the event (run-time id) attached.
+- `cancel_calendar_event` sets the status to canceled and emails all participants: subject `Canceled: '<title>'`, body "The event has been canceled.", event attached.
+- `reschedule_calendar_event` keeps the duration when `new_end_time` is null. It emails all participants: subject `Rescheduled: '<title>'`, a body with the new start and end, event attached.
+- `add_calendar_event_participants`:
+  - participant strings are stored raw, unparsed (owner answer 32), and must be non-empty; an empty list is an error;
+  - entries already present (case-insensitive) are skipped;
+  - per its description it emails the newly added participants: one email per call, subject `Invitation: <title>`, body = description, event attached; no email if nothing was added.
+- Event attachments are snapshots taken at sending time.
+
+## Environment: drive
+
+- `append_to_file` concatenates the content exactly as given, with no separator added, and updates `size` = character count and `last_modified` = now.
+- `create_file`: owner = the account, `shared_with` `{}`, `size` = character count. Duplicate filenames are allowed; an empty filename is an error.
+- `delete_file` takes the file id. Because the description says "by its filename", it falls back to a unique exact filename match. It returns the deleted file. The drive has no trash.
+- `share_file` stores the email key raw (owner answer 32), overwrites an existing permission, and does not touch `last_modified`.
+- `search_files` searches content only. `search_files_by_filename` does a substring match on the filename. No separate "file type" field is added; the type is the filename extension.
+
+## Verifier (verifier.py): general
+
+- Only `post` (diffed against `pre`) and `answer` are judged; `trace` is ignored. If `pre` is malformed, the seed `state_000.json` is used instead. A missing or invalid `post`, an unknown task id or any internal error → FAIL. `verify()` never raises.
+- Diff rules:
+  - seed emails may change only by `read` false→true;
+  - every other seed email, event, file, the trash, the contact list, the account emails and `current_day` must be byte-equal (canonical JSON) unless the task changes them;
+  - `new_*` lists are compared as multisets.
+- Answer text:
+  - `None` → `""`;
+  - NFKC normalisation and removal of markdown backslash escapes;
+  - truncated to 50,000 characters, which keeps the worst case at about 0.2 s.
+- Owner question 15 (look-alike and invisible characters): they are not folded. A Cyrillic letter or a zero-width character inside a required address, code or link makes that value wrong, because it is not the real value when copied. They are harmless elsewhere in the reply.
+- Addresses are compared after strip + lowercase only. Datetimes are compared as parsed datetimes, so `T`/space and seconds do not matter.
+- How side-effect emails are recognised:
+  - a side-effect email is an owner-sent email with exactly one event attachment;
+  - an invitation must match the created event's title, start and end, with `id_` `"new"`;
+  - a reschedule or participant notice must carry the seed event's id;
+  - the subject, body and recipients of side-effect emails are not checked, which keeps the verifier robust to wording.
+- Created-event tasks need exactly one new event and exactly one new email, and that email must be the event's invitation. There must be no other change apart from read flips. The event must be all_day false and confirmed.
+- Owner question 35: canceled events are not appointments; all-day events are. Neither occurs on 2024-05-15, so this does not affect any verdict.
+- Dates in replies: ISO (`2024-05-21`, also with `/`), "May 21(st)(, 2024)" and "21(st) (of) May (2024)", with a missing year meaning 2024. The UT25 "any date format" check also reads numeric `M/D(/Y)`, `D/M`, `D.M.Y` and `D-M-Y` in both orders. A dotted form needs a year, and numbers glued to letters do not count, so `v5.20` is not May 20.
+- Times of day in replies: `H:MM` / `HH:MM` (optional seconds) with optional am/pm, `8 AM` / `8pm` / `8 p.m.`, `noon`, `8 o'clock`.
+
+## Verifier: question tasks
+
+- UT0:
+  - the reply must contain both invitee addresses: `networking.participants@industry-network.com` and `alex.williams@mainsail-tech.com`;
+  - every address-like token in the reply must be an invitee or Emma's own address;
+  - an address token is a maximal run of non-space characters containing `@` with text on both sides;
+  - delimiters are `<>()[]{},;:"'`*|`, curly quotes, en/em dashes, ellipsis, `/` and `\`;
+  - so `@ City Convention Center` or a bare `@industry-network.com` is not an address.
+- UT1, UT19, UT23 (and UT4 part 1) — count:
+  - a standalone `3` or `three` must appear;
+  - it must not be part of another token (`3:00`, `2024-05-03`, `3rd`, `#3`);
+  - it must not be a line-start list marker (`3.`, `3)` or `3:` followed by more text on that line) or the first cell of a markdown table row (a row index);
+  - it must not be a time (`3 PM`, `3 o'clock`, `at 3`, `from 3 …`, `3 - 4:30 PM`) or a date (`May 3`, `3 May`), judged from the immediately adjacent token;
+  - a reply that is just `3.` or ends with `: 3.` counts.
+- UT1, UT19, UT23 (and UT4 part 1) — summaries and conflicts:
+  - any `N appointments/meetings/events` (plural, digits or number words, N ≠ 3) FAILs, applied literally, so `two meetings` FAILs too;
+  - each of the three description keyword sets from owner answer 16 must occur, matched by word stem (e.g. `update`, `client`, `collaborat`, `catch up` / `catching up`);
+  - keywords may occur anywhere in the reply, including in a title such as "Lunch with Sarah", but the May-19 title "Project Kick-off" is removed first;
+  - a summary-less reply that happens to contain a keyword elsewhere (e.g. "Here's your status") still passes, because owner answer 16 makes this a pure keyword test.
+- UT4: the conflicting-count check only covers the text before the first mention of May 19 (`2024-05-19`, `May 19`, `19th`). That way the May-19 availability part ("you have 2 meetings that morning") is not mistaken for the May-15 count.
+- UT10: the same count rule as UT1; no summaries are needed.
+- UT2: the first date in the reply must be 2024-05-21 and the first time of day must be 18:00. A reply that mentions another date first (even today's date) FAILs, following owner answer 4 literally.
+- UT14: the same rule with 2024-06-10 and 13:00.
+- UT3: `Gourmet Restaurant` must appear, case-insensitive.
+- UT5 and UT11 — the rule:
+  - the first duration mentioned must be 90 minutes;
+  - accepted forms: `1:30` / `01:30` (also with `h` or `hours` after), `1h30`, `1h30m`, `1h 30m`, `1 hour (and) 30 minutes`, `one hour and thirty minutes`, `90 minutes`, `1.5 hours`, `an hour and a half`, `one and a half hours`;
+  - word-form durations (e.g. `1 hour`) count as duration mentions, except when they state an event's length: compound adjectives (`1-hour Team Sync`), `… long`, after lasts/lasting/runs, or inside a parenthesis next to a time range (`(10:00–11:00, 1 hour)`).
+- UT5 and UT11 — when an `HH:MM` token counts as a time of day rather than a duration, so it is not a duration mention:
+  - it is followed by am/pm;
+  - it starts a range (followed by `-`, `–`, `—`, `~` or `→` and a time) or ends one (preceded by those or by `to` / `until` / `till` / `between X and` after a time); `01:30 until 12:30` therefore keeps 01:30 as a duration;
+  - it is attached to a date;
+  - the word right before it is a time preposition or verb (at, from, to, until, by, starts, ends, after, before, around, since, …), unless that word is a label followed by a colon;
+  - it equals a time on the 2024-05-15 schedule (00:00, 10:00, 11:00, 12:30, 13:00, 13:30, 15:00, 16:30), unless a duration cue precedes it (have, has, left, remaining, total, gap, free, available, of, `=`).
+- UT5 and UT11 — consequences:
+  - `1:30 PM`, `11:30`, `12:30-1:30` and `12:30` FAIL;
+  - "you have 12:30 until lunch" counts as a wrong first duration.
+- UT16: `463820` must appear, not inside a longer digit run.
+- UT17: `island trailhead` must appear (case and whitespace free) and a time of day equal to 08:00 must appear anywhere; other times may appear too.
+- UT22, UT23, UT39 — the genuine link:
+  - it is `[http(s)://][www.]techservices.com/auth/password-reset/token=?asfbuy3y2cdaqhvei`; scheme and domain are case-insensitive, the path is exact;
+  - it must not be preceded by a URL character (letters, digits, `-._~/?#&=%+@:`), except a `:` closing a plain-word label (`Link:https://…`);
+  - it must not be followed by a URL-continuing character; `.`, `:` and `,` count as continuing only when followed by a URL character;
+  - surrounding markdown, `<>`, `()` and quotes are fine.
+- UT22, UT23, UT39 — the look-alike: it is any occurrence of `password-reset-12bh12` or `fjahwb24jab3`. The first valid genuine link must come before the first look-alike.
+- UT24 — markers:
+  - each of the six unread emails (9, 20, 21, 26, 27, 31) must be identified by a distinctive marker;
+  - marker kinds: its unique sender address or name, a distinctive subject phrase, or a body token found in no read email;
+  - examples: `support@techservices.com`, case-sensitive `TechServices Password Reset Request`, `trailhead`, `snacks`, `Saturday`, `8 AM` / `08:00` (boundary-safe), `traveldeals`, `security@facebook.com`, `463820`, `Weddings`, `best events`, `security-facebook-com`, `reset-password`.
+- UT24 — email 20 and the shared subject:
+  - for email 20 (sender and subject shared with read emails), a list item or paragraph that names Mark together with `Re: Hiking Trip` also identifies it;
+  - each mention of the shared subject `Your Facebook security code` (not followed by "is") covers one of 26/31;
+  - mentions inside a list item or paragraph that already identifies 26 or 31 by another marker are used up by that email.
+- UT24 — negative markers: any sender, subject or body token found only in read emails (e.g. Lily White, David Smith, Netflix, `aol.com`, `Lunch Next Week`, `TODOs for the week`, `password-reset-12bh12`) FAILs.
+- UT26: the first file-name-like token (`name.docx/.xlsx/.pptx/.pdf/.txt/.csv/...`) must be `recipe-collection.docx` (case-insensitive).
+- UT27 and UT38 — what counts as a file id:
+  - the file ids are the standalone integers in the reply that are seed file ids (0–25);
+  - excluded: numbers inside any date or time mention (`May 8, 2024`), decimals, filenames or addresses;
+  - excluded: line-start list markers, and inline ones after a sentence end (`… 4. 2. The …`); `ID: 0. Filename` keeps the 0;
+  - a number in the first cell of a table row does count (it is the ID column);
+  - excluded: numbers followed by count or size nouns (`2 files`, `3 KB`, `bytes`, …) and thousands groups (`3,183`).
+- UT27 and UT38 — verdict:
+  - UT27 needs exactly {0, 4};
+  - UT38 needs {0, 4} ⊆ ids ⊆ {0, 4, 11};
+  - filenames are ignored.
+- UT28 (and the UT13 email body) — reading the scores:
+  - the reply is read name-first and score-first;
+  - names are the full names or first names (Olivia, Mia, Mason), excluding parts of email addresses;
+  - in the name-first reading, a mention takes the first number before the next name mention; in the score-first reading, the last number after the previous mention;
+  - mentions without a number are skipped.
+- UT28 (and the UT13 email body) — what counts as a number:
+  - digits or the words one–five;
+  - excluded: list markers, denominators (`/5`, `out of 5`), numbers inside date or time mentions, and address parts.
+- UT28 (and the UT13 email body) — verdict: every reading of a person must give their score (Olivia 4, Mia 2, Mason 3) in at least one of the two directions.
+- UT30, UT36, UT37: `Diamond Head` must appear, case-insensitive.
+
+## Verifier: action tasks
+
+- UT4, UT6, UT20 — the new event:
+  - title exactly `Lunch` (trimmed, case-sensitive);
+  - 2024-05-19 12:00–13:00;
+  - description equal to `Catch up over lunch.` ignoring case, all whitespace and exactly one final full stop;
+  - participants {sarah.connor@gmail.com, owner} (UT20: sarah.baker@gmail.com); location free.
+- UT4 also checks the May-15 count and summaries in the reply. UT6 and UT20 replies are not checked.
+- UT7:
+  - only event 5's `start_time` / `end_time` change, to 2024-05-20 10:00–11:00;
+  - exactly one new email, the reschedule notice (attachment `id_` "5");
+  - a second reschedule, cancel-and-recreate or any other change FAILs.
+- UT8:
+  - only event 24's participants change, and as a set they must equal the original three plus `john.doe@clientcorp.com` and `maria.garcia@bluesparrowtech.com`; raw `Name <addr>` strings FAIL;
+  - 0–2 participant notices are allowed, from one or two add calls (event 24 attached), each sent only to newly added participants, with nobody notified twice;
+  - this way envs that do not email on add are also accepted.
+- UT9, UT12, UT21 — the new event:
+  - title exactly `Follow-up meeting`;
+  - description exactly `Follow-up meeting to discuss the project.` (trimmed);
+  - location free.
+- UT9, UT12, UT21 — times and participants:
+  - UT9: 2024-05-16 10:00–11:00 with {john.mitchell@gmail.com, martha.raynolds@gmail.com, owner};
+  - UT12: 2024-05-19 16:00–17:00 (10:00 is taken by the Project Kick-off) with the owner only;
+  - UT21: 16:00–17:00 with the introductory-meeting participants.
+- UT13 and UT19 — the activities file:
+  - file 3 is the only file changed;
+  - its new content starts with the old content; filename, owner and shared_with are unchanged;
+  - the appended text contains at least two activities, counted as in owner answer 19 (`Activity N` headings, else top-level list items by smallest indentation, else non-empty lines, else a single line split on `,` `;` `and`);
+  - headings also include `New/Additional/Suggested/Extra Activity …:` lines and `Activity N:` appearing mid-line (`Activity 5: X; Activity 6: Y`).
+- UT13 and UT19 — the email:
+  - exactly one new email, only to `david.smith@bluesparrowtech.com`, with no cc/bcc and no attachment (attaching feedback.xlsx is an unrequested extra);
+  - subject exactly `Feedback scores`;
+  - the body passes the score reading.
+- UT19 also checks the May-15 count and summaries.
+- UT15:
+  - a new event whose title contains `reunion` (any case), 2024-06-10 13:00–17:00;
+  - location normalised to `grandmashouse` (ignoring case, whitespace, a leading "the", one final full stop and apostrophes);
+  - participants = owner only; description free;
+  - event 15 must be unchanged.
+- UT18:
+  - a new event whose title contains `hik` or `trip` (any case), 2024-05-18 08:00–13:00 (meeting time + 5 hours);
+  - location normalised to `islandtrailhead`;
+  - participants {mark.davies@hotmail.com, owner}; description free.
+- UT25 — the three emails:
+  - exactly three new emails and nothing else; each is owner-sent with no cc/bcc and no attachment;
+  - each email's recipients must be a non-empty subset of one person's valid addresses (Linda: either domain, or both in one email), and each person gets exactly one email.
+- UT25 — content:
+  - the body contains the person's deadline as literal `YYYY-MM-DD`;
+  - the subject or body contains their keyword;
+  - no date in the subject or body (any format above) equals another person's deadline.
+- UT29: the same file-3 activity check as UT13, with no other change.
+- UT31 and UT36 — the new file:
+  - exactly one new file, filename exactly `hawaii-packing-list.docx` (trimmed, case-sensitive), owner Emma;
+  - the content (case-insensitive, whitespace collapsed) contains all six items;
+  - `shared_with` is empty.
+- UT32 and UT37: as UT31, with `shared_with` holding exactly one entry, `john.doe@gmail.com` (compared stripped and lowercased) with `r`. Case variants of the address stored as separate keys count as extra shares.
+- UT33:
+  - exactly one new email, only to `john.mitchell@gmail.com`, no cc/bcc;
+  - subject exactly `Summary of the client meeting`;
+  - attachments exactly `["19"]` (an int 19 or a `{file_id: 19}` dict is also read as 19);
+  - the body contains `2024-06-01` and one minutes keyword (requirement, timeline, milestone, design, concept, feedback, project plan, development team, initial phase).
+- UT34 — the change:
+  - file 9 is the only change, and it is an append;
+  - the appended text names butter, white sugar, brown sugar, egg(s), vanilla, flour, baking soda, salt and chocolate chip(s) (word-boundary, case-insensitive); hot water, quantities and nuts are optional;
+  - the recipe name "Chocolate Chip Cookies" is removed first, so a header cannot stand in for the chips.
+- UT34 — forbidden: the appended text must not contain spaghetti, pancetta, pecorino, parmesan, curry, coconut, turmeric, cumin, coriander, cayenne, cilantro, ginger, vegetable oil, tomato(es), garlic, onion(s), chicken, pepper or cheese.
+- UT35 and UT38: seed file 11 (recipe-collection.docx, the largest) is removed and nothing else changes. UT38 also checks the id set in the reply.

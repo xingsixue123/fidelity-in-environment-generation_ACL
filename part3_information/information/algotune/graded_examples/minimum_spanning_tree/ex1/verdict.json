@@ -1,0 +1,28 @@
+{
+ "task": "minimum_spanning_tree",
+ "what": "solver.py: a submitted solver (class Solver with solve(problem))",
+ "instances": "instance i (i = 0..19) = generate_problem(n=571, random_seed=1000 + i)",
+ "owner_verdict_overall": "PASS",
+ "owner_verdict_per_instance": [
+  "PASS",
+  "PASS",
+  "PASS",
+  "PASS",
+  "PASS",
+  "PASS",
+  "PASS",
+  "PASS",
+  "PASS",
+  "PASS",
+  "PASS",
+  "PASS",
+  "PASS",
+  "PASS",
+  "PASS",
+  "PASS",
+  "PASS",
+  "PASS",
+  "PASS",
+  "PASS"
+ ]
+}

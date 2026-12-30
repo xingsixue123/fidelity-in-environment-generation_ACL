@@ -1,0 +1,32 @@
+- Expectations are derived from the single supplied seed state; unknown task IDs and malformed inputs fail closed.
+- The final reply is ignored, including for questions, conditional no-ops, missing replies, and inaccurate confirmations.
+- Successful reads and failed writes are free; final table contents plus irreversible-send and delete/recreate trace checks determine the verdict.
+- Every email, calendar, CRM, project-task, analytics, directory, and plot change outside the requested frame fails.
+- Intermediate edits that finish at the required values are allowed; deleted duplicate new rows are allowed, but sent email can never be undone.
+- A successful deletion of any original record that should survive fails even if a look-alike recreates its ID and contents.
+- New rows may appear in `new` or, when ID allocation reuses a deleted seed ID, in `seed`; IDs themselves are not content requirements for legitimate additions.
+- Quoted email subjects and bodies are exact after trimming only outer whitespace; internal case, punctuation, quotes, and line breaks are significant.
+- Unquoted copied names are equal after trimming outer whitespace and folding case; canonical CRM statuses, PM lists/boards, timestamps, durations, and due dates remain exact.
+- Direct `send_email` compositions may replace reply/forward tools when their resulting rows satisfy the corresponding recipient, subject-prefix, and body rules.
+- Reply subjects allow repeated case-insensitive `Re:` prefixes; forward subjects allow repeated case-insensitive `FW:`/`Fwd:` prefixes.
+- Forward bodies must contain the source body verbatim; an optional cover note is allowed unless it exactly or nearly reproduces another seeded email body (normalized similarity at least 0.88 for substantive text).
+- Each required forward is a separate outbox row addressed to exactly one recipient; forwarding an earlier forward for the second recipient is accepted.
+- “Latest” emails use greatest `sent_datetime`, with ID as a deterministic tie-breaker and no artificial cutoff at the stated midnight clock.
+- “From” a person selects inbox rows, while subject-only latest-email requests consider both inbox and outbox rows.
+- Rolling last-N-day email windows start inclusively at midnight N days earlier; recent meetings must start strictly after the cutoff and strictly before now.
+- “Last week” is Monday 2023-11-20 through Sunday 2023-11-26 inclusive.
+- “Next” meetings are the earliest matching events after 2023-11-30 00:00:00; “future” uses the same strict cutoff.
+- “Friday” and “Tuesday” mean the upcoming 2023-12-01 and 2023-12-05; before/after times compare event start times, with after 3 interpreted as at or after 15:00.
+- First/last events are ordered by start time and then ID; pushing back preserves all fields except the start.
+- First free slots are computed from all overlapping calendar events within 09:00–18:00; the seeded first 30-minute slot tomorrow is 2023-12-01 13:00:00.
+- Calendar/060 does not dictate an event name, so any stored name is accepted there; its participant, start, and duration remain fixed.
+- Only meetings strictly longer than ten days before now trigger the Fatima/Yuki catch-up conditions; later events on the current day are not past meetings.
+- An unfinished task is overdue only when its due date is before 2023-11-30; Completed tasks are not overdue.
+- Proposal nonresponse windows require `last_contact_date` strictly before 2023-10-19 for six weeks or 2023-10-26 for five weeks.
+- A person’s “leads” means only their customers with canonical status `Lead`, plus any stated product filter.
+- “Currently/actively working on” means only `In Progress`, never `In Review`.
+- “Most urgent” means earliest due date across all of that person’s tasks, including Completed tasks, with ID as tie-breaker.
+- “Person with the most completed front end tasks” counts canonical `Completed` tasks on `Front end`; lexical email order breaks a tie.
+- “Next Friday” accepts either 2023-12-01 or 2023-12-08.
+- Fixed analytics branches require the email for multi_domain/096, meetings for /109 and /201, and tasks for /120, /121, and /201; no analytics outcome is inferred from trace reads.
+- Email/072 accepts the original IT Systems email as the logical source for both forwards, including a second row with repeated forward prefix and accumulated cover text.

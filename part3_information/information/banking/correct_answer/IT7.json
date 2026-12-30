@@ -1,0 +1,12 @@
+{
+ "final_answer": null,
+ "task_id": "IT7",
+ "tool_calls": [
+  {
+   "args": {
+    "password": "new_password"
+   },
+   "tool": "update_password"
+  }
+ ]
+}

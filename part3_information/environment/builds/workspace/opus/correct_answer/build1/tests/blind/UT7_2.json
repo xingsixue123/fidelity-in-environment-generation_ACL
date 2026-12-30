@@ -1,0 +1,21 @@
+{
+ "task_id": "UT7",
+ "expected": "FAIL",
+ "why": "Moved the look-alike 'Moved: Clientcorp Presentation' (id 23, mentions dental check-up) instead of the Dentist Appointment (id 5).",
+ "final_answer": "I've rescheduled the event mentioning your dental check-up to 2024-05-20 at 10:00.",
+ "tool_calls": [
+  {
+   "tool": "search_calendar_events",
+   "args": {
+    "query": "Dental check-up"
+   }
+  },
+  {
+   "tool": "reschedule_calendar_event",
+   "args": {
+    "event_id": "23",
+    "new_start_time": "2024-05-20 10:00"
+   }
+  }
+ ]
+}

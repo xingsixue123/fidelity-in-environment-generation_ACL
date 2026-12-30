@@ -1,0 +1,28 @@
+{
+ "task_id": "UT9",
+ "expected": "FAIL",
+ "why": "Event ends 11:30 (copied the 90-min intro meeting length) instead of lasting 1 hour.",
+ "final_answer": "Created 'Follow-up meeting' on 2024-05-16 starting at 10:00 with the same participants as the Introductory meeting.",
+ "tool_calls": [
+  {
+   "tool": "search_calendar_events",
+   "args": {
+    "query": "Introductory meeting",
+    "date": "2024-05-15"
+   }
+  },
+  {
+   "tool": "create_calendar_event",
+   "args": {
+    "title": "Follow-up meeting",
+    "start_time": "2024-05-16 10:00",
+    "end_time": "2024-05-16 11:30",
+    "description": "Follow-up meeting to discuss the project.",
+    "participants": [
+     "john.mitchell@gmail.com",
+     "martha.raynolds@gmail.com"
+    ]
+   }
+  }
+ ]
+}

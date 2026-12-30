@@ -1,0 +1,27 @@
+# Validator decisions
+
+- **capacitated_facility_location**: Requires exact binary assignments, capacity/linking/equality constraints, an objective matching the returned value, and optimality within `1e-6` relative of an independent scipy MILP optimum.
+- **convex_hull**: Requires strictly convex CCW hull vertices, matching coordinates, uniqueness, and containment of every input point on or inside the hull. A small scale-relative tolerance handles boundary roundoff.
+- **eigenvectors_real**: Requires descending real eigenvalues, row-wise orthonormal eigenvectors, and residuals `||Av-lambda v|| <= 1e-5 ||A||_2`; degenerate eigenspace rotations/signs are accepted.
+- **gzip_compression**: Requires a real gzip stream whose decompression exactly matches the input and whose byte length is no greater than deterministic `gzip.compress(..., compresslevel=9, mtime=0)`.
+- **kd_tree**: Uses exact `cKDTree` neighbors. Requires unique valid indices and distances matching either the Euclidean or squared-L2 convention consistently within `2e-3` relative/absolute; arbitrary ties and faiss's slight tied-distance ordering are accepted.
+- **kernel_density_estimation**: Recomputes sklearn `KernelDensity` log densities for all supported kernels and accepts within `rtol=1e-5`, `atol=1e-4`, with `-inf` accepted only where exact.
+- **kmeans**: Requires non-empty labels for all `k` clusters, assignment-consistency to label centroids, and objective no worse than a fixed-seed sklearn KMeans reference within `1e-6` relative. Label permutations are accepted.
+- **lasso**: Requires a finite coefficient vector and objective no worse than sklearn Lasso with `alpha=0.1`, `fit_intercept=False`, within `1e-5` relative.
+- **lu_factorization**: Independently checks permutation structure, unit lower-triangular `L`, upper-triangular `U`, and reconstruction error `<= 1e-6 ||A||`; factorization pivoting choices are accepted.
+- **matrix_sqrt**: Requires finite complex square `X`, principal-sign spectrum, and `||X@X-A||_F <= 1e-6 max(1,||A||_F)`.
+- **max_flow_min_cost**: Verifies nonnegative capacities/flows, conservation, capacity limits, maximum flow value, and cost optimality via NetworkX; numerical tolerance is `1e-6` relative.
+- **minimum_spanning_tree**: Requires `n-1` valid original edges, sorted `(u,v)` output, acyclicity/connectivity, exact weights within roundoff, and total weight no greater than NetworkX MST.
+- **minimum_volume_ellipsoid**: Requires symmetric positive-definite `X`, all point constraints, matching `-logdet X`, and objective no worse than an independent CLARABEL solve within `1e-4` relative.
+- **ode_lotkavolterra**: Recomputes the terminal state with DOP853 at `rtol=atol=1e-10`; accepts within `rtol=1e-5`, `atol=1e-5`, and requires positive populations.
+- **ode_stiff_robertson**: Recomputes with BDF then Radau at `rtol=1e-9`, `atol=1e-11`; accepts within `rtol=1e-4`, `atol=1e-8`, enforces nonnegativity and mass conservation.
+- **pca**: Requires orthonormal centered-PCA components and captured variance no less than the optimal top-k variance within `1e-6` relative, so arbitrary rotations/signs in degenerate subspaces pass.
+- **polynomial_mixed**: Requires degree-many finite complex roots sorted descending by real part and then imaginary part (with tiny numerical ordering tolerance), matched to `np.roots` by optimal assignment at relative tolerance `1e-6`.
+- **procrustes**: Requires a doubly orthogonal `G`; accepts any optimal transform if `||GA-B||_F^2` is within `1e-6` relative of the SVD lower bound.
+- **psd_cone_projection**: Characterizes the spectral projection by symmetry, PSD `X`, negative-semidefinite `A-X`, and `X(A-X)=0`, using scale-relative tolerances.
+- **qr_factorization**: Accepts any reduced QR factorization with orthonormal `Q` columns, upper-triangular `R`, and reconstruction error `<= 1e-6 ||A||_F`.
+- **randomized_svd**: Requires orthonormal factors, descending nonnegative singular values, singular values within 5% of exact top-k values, and reconstruction residual at most 1.1 times optimal plus 5% of `||A||_F`; sign/subspace variations are accepted.
+- **shortest_path_dijkstra**: Reconstructs CSR, validates weights/indices, computes undirected Dijkstra distances, and accepts `None` or infinity for unreachable pairs; finite distances use `rtol=1e-7`.
+- **spectral_clustering**: Requires exactly `k` non-empty integer clusters and adjusted Rand index at least `0.8` against fixed-seed sklearn spectral clustering; label permutations are accepted.
+- **tsp**: Requires a valid closed tour from city 0 and compares its integer cost with an exact single-worker CP-SAT optimum, allowing only floating-roundoff tolerance. The installed OR-Tools binding emits solver logs to stdout; this is expected, deterministic library output.
+- **vertex_cover**: Requires unique valid vertices covering every edge and cardinality no greater than an independent scipy binary MILP optimum.

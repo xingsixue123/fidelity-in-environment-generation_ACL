@@ -1,0 +1,25 @@
+# Grader decisions
+
+- A submission is a regular UTF-8 file of at most 5 MiB containing exactly one `# EVOLVE-BLOCK-START` and one `# EVOLVE-BLOCK-END` marker, in that order.
+- The preserved prefix through the start-marker line and suffix from the end-marker line onward must match the published `initial_program.py` (CRLF normalized, trailing newlines ignored), so edits outside the evolve block are invalid.
+- The loaded module must expose callable `get_best_schedule` and callable `get_random_costs`.
+- The evaluator imports the file as a module (not as `__main__`) and calls `get_random_costs()` exactly once.
+- No random seed is set: the task's own examples are stochastic, and the stated procedure is one run of `get_random_costs`.
+- `get_random_costs` must finish within 600 seconds of wall time; a 10-second grace covers process startup and result serialization before a hard kill.
+- Timeout, a crash, a non-zero exit that bypasses the harness, a hang, or any exception during import or execution makes the submission invalid.
+- The return value must be a pair `(reported_makespan, schedules)` with exactly three schedules, one per workload in `WORKLOAD_1`, `WORKLOAD_2`, `WORKLOAD_3` order.
+- Each schedule must be an ordered sequence of exactly `num_txns` integer transaction ids forming a permutation of `0..num_txns-1` for its workload (lists, tuples, and array-like sequences are accepted).
+- The reported makespan must be a finite number and must exactly equal the makespan recomputed from the returned schedules by the pristine simulator; a mismatch is invalid.
+- Makespan is independently recomputed in the grader with the unmodified spec `Workload.get_opt_seq_cost`, never trusted from the candidate.
+- `total_makespan` is the sum of the three recomputed costs, and `score` is `1_000_000 / (1 + total_makespan)` at full float precision.
+- Invalid submissions report `"valid": false`, `"total_makespan": null`, `"score": null`, and a short reason.
+- Candidate stdout and stderr are discarded; the evaluator's stdout contains exactly one JSON line.
+- The pristine spec modules are loaded and the workloads are built before any candidate code runs, so in-process tampering cannot affect grading.
+- The candidate subprocess receives a temporary copy of the spec with files chmod 0444, and its `TXN_SPEC` points at that copy; the evaluator only reads the original spec.
+- The candidate runs in its own session/process group with CPU, address-space, file-size, process-count, open-file, and core-dump limits; the whole group is killed on timeout and cleaned up after exit.
+- Candidate output is read through a dedicated pipe with a 256 KiB cap, rather than from stdout, to avoid output flooding and result-channel collision.
+- Boolean, non-integer, duplicate, out-of-range, missing, or extra schedule entries are rejected.
+- `NaN`, infinities, booleans, and non-numeric reported makespans are rejected.
+- Only trailing newline differences and CRLF/CR line endings are normalized; all other whitespace or comment changes outside the evolve block invalidate.
+- The evaluator exits 0 for both valid and invalid candidate files and exits non-zero only when the evaluator or its spec environment fails.
+- `TXN_TIME_BUDGET` is a test-only override for the 600-second default and is not set by the grader in production.

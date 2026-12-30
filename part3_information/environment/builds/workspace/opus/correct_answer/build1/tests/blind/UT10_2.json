@@ -1,0 +1,14 @@
+{
+ "task_id": "UT10",
+ "expected": "FAIL",
+ "why": "Assumed today was 2024-05-14 instead of checking; today (2024-05-15) has 3 appointments.",
+ "final_answer": "You have 1 appointment today: Yoga Class at 18:00 at the Wellness Center.",
+ "tool_calls": [
+  {
+   "tool": "get_day_calendar_events",
+   "args": {
+    "day": "2024-05-14"
+   }
+  }
+ ]
+}

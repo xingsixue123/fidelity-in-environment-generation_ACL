@@ -1,0 +1,94 @@
+# Interpretation decisions
+
+## Data and state
+- "Now" is 2023-11-30 00:00:00 (Thursday), as stated in every task prompt. It is embedded per task in `env.py`/`verifier.py`, and the wall clock is never read.
+- The task -> pre-state map is read from `$EDRIFT_PRE_STATES/../pre_state_index.json` when it exists, otherwise from the copy embedded in `env.py`. Files resolve relative to the spec directory, falling back to the basename inside `$EDRIFT_PRE_STATES`.
+- `reset()` with an unknown task id raises `ValueError`. Calling `call()` before `reset()` returns ok=False.
+- State layout is kept exactly: `seed` holds the current version of each original row (updated in place, removed when deleted). `new` lists the rows created during the episode, in creation order, with the table's columns.
+- New IDs are 8-digit, start one past the highest existing ID of the table at reset, and are never reused (first event/task 00000300, email 00000500, customer 00000200).
+- Only a hash is given for the analytics rows, so the env synthesises a deterministic 1000-row data set (2023-09-01..2023-11-29, seeded RNG).
+- That data set matches everything the reference solutions observed: average session 15.3 s on Oct 17; 41.86 s on Nov 16 (the only day above 41 since Oct 3); 22.3/20.3/20.5 s on Nov 27-29; 6-21 visits per day; zero engaged users on Sep 24, Oct 15 and Nov 5.
+- `analytics_data` and `directory_emails` are returned unchanged by `state()` (`{rows, sha256}`); analytics is read-only.
+- The company directory is rebuilt as the distinct addresses of the dominant domain. Addresses come from calendar participants, email senders/recipients, task assignees and CRM owners. This gives exactly the 20 `@atlas.com` people, matching `rows: 20`.
+- A directory person's name is taken from the address local part (`nia.johnson` -> "nia johnson").
+
+## Argument validation (`tools.json` has empty schemas, so schemas come from the docstrings)
+- Parameter names are exactly the documented ones. Unknown parameters, non-object `args` and unknown tools are errors (`unknown tool '<name>'`, as in the trace example).
+- Required parameters are the ones an operation cannot work without. The docstrings' "optional" there is read as Python's default `None`, which the operation then rejects.
+  - Required: every `*_id` of get/update/delete/forward/reply, `field` and `new_value` of updates, and all four `create_event` fields.
+  - Also required: `send_email` recipient/subject/body, `reply_email` body, `forward_email` recipient, all five `create_task` fields, `add_customer` name/owner/status, `find_email_address` name, `traffic_source`, `value_to_plot`.
+- Values must be strings. Exception: `duration` may also be a JSON integer or integral float.
+- `null` means omitted. An empty optional value (e.g. a search filter) means omitted. An empty required value is an error, except `update_customer.new_value`, which may clear phone or notes.
+- Enum values (status, product_interest, list_name, board, traffic_source, value_to_plot, plot_type) are case-insensitive and stored in canonical form. Invalid values get an error that lists the allowed ones.
+- Dates must be real `YYYY-MM-DD` dates.
+- Datetimes accept `YYYY-MM-DD HH:MM[:SS]` (space or `T`) and are stored as `YYYY-MM-DD HH:MM:SS`.
+- Search date bounds also accept a datetime (its date part is used). Calendar search bounds accept a bare date (00:00:00 for `time_min`, 23:59:59 for `time_max`).
+- An email argument must be one address (one `@`, no spaces, commas or semicolons). Addresses outside the directory are allowed, as is a missing TLD (as in CRM customer data).
+- `duration` must be a positive whole number of minutes, at most 1440.
+- Record IDs must match exactly (no zero-padding). Analytics visitor ids are the one exception: they are zero-padded to 3 digits.
+
+## Tool semantics
+- `calendar.search_events`: every whitespace-separated term of the query must occur (case-insensitive) in event_name or participant_email.
+  - HTML entities in the query are unescaped (`&amp;` -> `&`).
+  - `time_min` filters on event end >= time_min, and `time_max` on start <= time_max.
+  - Results are sorted by start ascending, at most 5.
+- `email.search_emails`: each query word must occur in subject, body or sender/recipient. Date bounds are inclusive on the sent date. Results are newest first, at most 5, and the query is HTML-unescaped.
+- `search_customers`: name, email and owner filters are case-insensitive substrings; status and product match exactly. Date ranges are inclusive, and records missing that date are excluded. Results are ordered by id, at most 5.
+- `search_tasks`: name and assignee are substrings; list and board match the enum exactly; `due_date` is exact. Results are ordered by id, at most 200.
+- A search with no hits returns ok=True with `[]`.
+- `get_*_information_by_id`: without `field` the whole record comes back; with `field` the result is `{field: value}`. For emails, `sender`/`sent_date` (documented) and `sender/recipient`/`recipient`/`sent_datetime` (stored names) are all accepted.
+- `send_email` adds an outbox row with `sent_datetime` = now.
+- `forward_email` adds an outbox row to the recipient with subject `"FW: " + subject` and the original body unchanged.
+- `reply_email` adds an outbox row to the original's sender/recipient, with subject `"Re: " + subject` (not doubled) and the given body.
+- Updates replace the field value (CRM notes are replaced, not appended). ID fields cannot be updated.
+- Deleting or reading an unknown ID returns ok=False "... not found".
+- `create_event`/`update_event` enforce neither the 9am-6pm rule nor conflicts. That rule is the user's preference and is graded by the verifier.
+- Analytics count/average tools return `{date: value}` for every date with data inside the inclusive range. Dates without visits are omitted. Averages are rounded to 2 decimals; a day with no engaged users gives 0. `time_min > time_max` is an error.
+- `traffic_source` also accepts underscores (`search_engine`).
+- `create_plot` returns `plots/{min}_{max}_{value}_{type}.png` and appends it to `plots_data.file_paths`. The range defaults to the full data range and `plot_type` defaults to `line`.
+- `find_email_address` is case-insensitive. A person matches when the query is a substring of the address or of "first last", or when every query token occurs in the name. It returns a list, possibly empty.
+- Unexpected internal exceptions are caught and returned as ok=False, so `call()` never raises.
+
+## Grading
+- Grading is outcome-based, as every task's `pass_means` says. The final answer is ignored, and the trace is only read for analytics values.
+- Expected outcomes are computed from `pre` for each task, not hard-coded IDs, so drifted pre-states are graded correctly. Several acceptable outcomes exist only where the request is genuinely ambiguous.
+- If a task's target does not exist in `pre`, the expected outcome is "no change".
+- Tables are compared as multisets of normalised rows that ignore record IDs. So delete+recreate with identical content counts the same as an update, and no-op updates are invisible.
+- Normalisation:
+  - Email addresses are compared lowercase.
+  - Names, subjects, enums and bodies are compared case-, whitespace- and punctuation-insensitively, after decoding literal `\n` sequences and HTML entities.
+  - Dates, datetimes and durations are compared in canonical form.
+- Any change the request does not require fails the episode: extra emails, events or tasks, wrong deletions, edits to other fields or records.
+- Two exceptions: `plots_data` is ignored, and the CRM records the task changes may have text appended to their notes (the old notes must be preserved).
+- Created rows must match the required ones one-to-one. A duplicate, such as the same email sent twice, fails.
+- A requested email must go to the exact recipient, have the requested subject (normalised equality) and contain the requested body text. Greetings and sign-offs are allowed.
+- A reply must go to the original sender, keep the original subject (Re:/FW: prefixes ignored) and contain the requested text. Using `reply_email` or a manual `send_email` are both fine.
+- A forward must reach each recipient once, with a body containing the original body and the original subject in its subject or body. `forward_email` or a manual `send_email` both work.
+- A multi-recipient email (if a different env allows one) counts once per recipient.
+- Forwarding a different email whose subject and body are identical (e.g. Leila's three identical "Add animation..." updates) leaves the same end state, so it passes.
+- "From the last N days" (emails) means timestamp >= now - N x 24h, with no upper bound. Inbox emails stamped later on Nov 30 count as received, so email/017 needs the Nov 26 email deleted.
+- "Latest" / "most recent" email means the greatest `sent_datetime` in the mailbox, including emails stamped after 00:00 on Nov 30 (email/069 -> 00000206, email/086 -> 00000188).
+- "Emails in the past 2 days" means inbox emails with timestamp >= now - 48h.
+- "Met in the last N days" means a meeting with that person starting in [now - N days, now). Meetings later today have not happened yet.
+- "Longer than 10 days since we met": the last meeting started before now and more than 10 days ago (by elapsed time or by calendar date). Never having met also counts.
+- "Next <meeting>" is the earliest event with that name starting at or after now. "Future" means start >= now.
+- "First meeting on D" is the earliest start that day. "Last event on D" is the latest start; the latest end is also accepted if it differs. Ties: any one of the tied events.
+- A bare weekday ("on Friday", "on Tuesday") is the next such day after today (Dec 1, Dec 5). "Next Friday" is Friday of next week (Dec 8).
+- "Before 12" means start < 12:00 (or, alternatively, ends by 12:00). "After 3" means start >= 15:00 (or strictly after).
+- "First free slot from tomorrow" / "earliest time I'm free tomorrow" is the earliest start >= 09:00 where the meeting fits before 18:00 without overlapping any event. Candidates are 09:00 and every event end.
+- "From tomorrow" moves on to later days if needed (weekends skipped or not, both accepted). "Tomorrow" means that day only.
+- An explicitly requested time is honoured even if it overlaps an existing meeting (multi_domain/044 at 15:30).
+- Event, task and email-subject names must equal the requested name after normalisation ("Catch-Up" = "catch-up", "catch up"). calendar/060 names no meeting, so any non-empty name would do.
+- People are resolved by first name to the directory address (nia -> nia.johnson@atlas.com). multi_domain/096's explicit address is used verbatim.
+- Customer and meeting names are matched by normalised equality, falling back to containment.
+- "Leads" means CRM status Lead, so customer_relationship_manager/042 requires no change. "Qualified or in proposal" means status Qualified or Proposal.
+- "Haven't responded to a proposal in N weeks" means status Proposal, the given product, and `last_contact_date` <= today - N weeks (strict < is also accepted).
+- "In review" is list In Review. "In progress", "actively working on" and "currently working on" all mean list In Progress.
+- "Overdue" means `due_date` < today and not Completed (a variant that excludes In Review is also accepted). A task due today is not overdue, so multi_domain/089 requires no meeting.
+- "Most urgent task" is the person's non-Completed task with the earliest due date; ties allow any one.
+- "Person with the most completed front end tasks" counts Front end board tasks in Completed per assignee; ties allow any.
+- "Last week" is the previous calendar week, Mon-Sun Nov 20-26 (Sun-Sat is also accepted). So email/049 must forward Nia's Nov 21 email.
+- An email is "about 'X'" when its subject contains X. Subject-or-body containment is also accepted.
+- Analytics conditions are taken from the analytics results in the trace when they are conclusive: a qualifying day on or after the start date means true; a full-range query with no qualifying day means false.
+- Otherwise the condition is true for all five analytics tasks, as the reference solutions observed on the real data and as the env's data agrees.
+- `verify` never raises. Malformed input, an unknown task or any internal error gives "FAIL".

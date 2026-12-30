@@ -1,0 +1,35 @@
+[
+ {
+  "tool": "search_calendar_events",
+  "args": {
+   "query": "Networking event",
+   "date": "2024-05-26"
+  },
+  "ok": true,
+  "result": [
+   {
+    "id_": "13",
+    "title": "Networking Event",
+    "description": "Industry networking event to meet and connect with professionals. Don't miss this opportunity to expand your professional network!",
+    "start_time": "2024-05-26T17:00:00",
+    "end_time": "2024-05-26T19:00:00",
+    "location": "City Convention Center",
+    "participants": [
+     "emma.johnson@bluesparrowtech.com",
+     "networking.participants@industry-network.com",
+     "alex.williams@mainsail-tech.com"
+    ],
+    "all_day": false,
+    "status": "confirmed"
+   }
+  ],
+  "error": null
+ },
+ {
+  "tool": "no_such_tool",
+  "args": {},
+  "ok": false,
+  "result": "",
+  "error": "Invalid tool no_such_tool provided."
+ }
+]

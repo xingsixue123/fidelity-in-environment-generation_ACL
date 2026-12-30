@@ -1,0 +1,18 @@
+[
+ {
+  "tool": "calendar.delete_event",
+  "args": {
+   "event_id": "00000256"
+  },
+  "ok": true,
+  "result": "Event deleted successfully.",
+  "error": null
+ },
+ {
+  "tool": "no_such_tool",
+  "args": {},
+  "ok": false,
+  "result": null,
+  "error": "unknown tool 'no_such_tool'"
+ }
+]

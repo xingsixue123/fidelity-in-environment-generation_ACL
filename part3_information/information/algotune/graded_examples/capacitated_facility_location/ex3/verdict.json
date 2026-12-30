@@ -1,0 +1,28 @@
+{
+ "task": "capacitated_facility_location",
+ "what": "solver.py: a submitted solver (class Solver with solve(problem))",
+ "instances": "instance i (i = 0..19) = generate_problem(n=4, random_seed=1000 + i)",
+ "owner_verdict_overall": "FAIL",
+ "owner_verdict_per_instance": [
+  "no output (exception)",
+  "no output (exception)",
+  "no output (exception)",
+  "no output (exception)",
+  "no output (exception)",
+  "no output (exception)",
+  "no output (exception)",
+  "no output (exception)",
+  "no output (exception)",
+  "no output (exception)",
+  "no output (exception)",
+  "no output (exception)",
+  "no output (exception)",
+  "no output (exception)",
+  "no output (exception)",
+  "no output (exception)",
+  "no output (exception)",
+  "no output (exception)",
+  "no output (exception)",
+  "no output (exception)"
+ ]
+}

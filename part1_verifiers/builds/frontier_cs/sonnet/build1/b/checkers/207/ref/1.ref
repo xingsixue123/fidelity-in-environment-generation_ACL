@@ -1,0 +1,2 @@
+3243379531304430 669914646614493
+# B = naive IOI baseline (tools/baseline.cpp), H = best of 4 configs of tools/local4 (m=12 lam=0.5) at minimal R; both verified

@@ -1,0 +1,88 @@
+`timescale 1ns/1ps
+
+module RefModule(
+    input  [6:0] Opcode,
+    output reg ALUSrc,
+    output reg MemtoReg,
+    output reg RegWrite,
+    output reg MemRead,
+    output reg MemWrite,
+    output reg [1:0] ALUOp,
+    output reg Branch,
+    output reg JalrSel,
+    output reg [1:0] RWSel
+);
+    localparam [6:0] OP_R     = 7'b0110011;
+    localparam [6:0] OP_I     = 7'b0010011;
+    localparam [6:0] OP_LW    = 7'b0000011;
+    localparam [6:0] OP_SW    = 7'b0100011;
+    localparam [6:0] OP_BR    = 7'b1100011;
+    localparam [6:0] OP_JAL   = 7'b1101111;
+    localparam [6:0] OP_JALR  = 7'b1100111;
+    localparam [6:0] OP_LUI   = 7'b0110111;
+    localparam [6:0] OP_AUIPC = 7'b0010111;
+
+    always @(*) begin
+        ALUSrc   = 1'b0;
+        MemtoReg = 1'b0;
+        RegWrite = 1'b0;
+        MemRead  = 1'b0;
+        MemWrite = 1'b0;
+        ALUOp    = 2'b00;
+        Branch   = 1'b0;
+        JalrSel  = 1'b0;
+        RWSel    = 2'b00;
+
+        case (Opcode)
+            OP_R: begin
+                RegWrite = 1'b1;
+                ALUOp    = 2'b10;
+            end
+            OP_I: begin
+                ALUSrc   = 1'b1;
+                RegWrite = 1'b1;
+                ALUOp    = 2'b10;
+            end
+            OP_LW: begin
+                ALUSrc   = 1'b1;
+                MemtoReg = 1'b1;
+                RegWrite = 1'b1;
+                MemRead  = 1'b1;
+                ALUOp    = 2'b00;
+            end
+            OP_SW: begin
+                ALUSrc   = 1'b1;
+                MemWrite = 1'b1;
+                ALUOp    = 2'b00;
+            end
+            OP_BR: begin
+                ALUOp  = 2'b01;
+                Branch = 1'b1;
+            end
+            OP_JAL: begin
+                RegWrite = 1'b1;
+                ALUOp    = 2'b11;
+                Branch   = 1'b1;
+                RWSel    = 2'b01;
+            end
+            OP_JALR: begin
+                ALUSrc   = 1'b1;
+                RegWrite = 1'b1;
+                ALUOp    = 2'b00;
+                JalrSel  = 1'b1;
+                RWSel    = 2'b01;
+            end
+            OP_LUI: begin
+                RegWrite = 1'b1;
+                ALUOp    = 2'b11;
+                RWSel    = 2'b10;
+            end
+            OP_AUIPC: begin
+                RegWrite = 1'b1;
+                ALUOp    = 2'b00;
+                RWSel    = 2'b11;
+            end
+            default: begin end
+        endcase
+    end
+endmodule

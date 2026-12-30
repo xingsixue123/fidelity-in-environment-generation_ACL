@@ -1,0 +1,27 @@
+# Validator decisions
+
+- `capacitated_facility_location`: Checks binary open/assignment matrices, exactly one facility per customer, linking and capacity constraints, and the reported objective. Re-solves the MIP and allows a relative objective gap of `2e-6`.
+- `convex_hull`: Requires the exact set of extreme input indices, matching coordinates, no closing duplicate, and counter-clockwise cyclic order; rotations are accepted. The independent SciPy hull certifies minimality and containment.
+- `eigenvectors_real`: Accepts any orthonormal eigenbasis (including signs and bases within repeated eigenspaces), with descending eigenvalues. Residual tolerance is `2e-6` relative to matrix scale and Gram tolerance is about `1e-6`.
+- `gzip_compression`: Requires a `bytes` gzip stream that decompresses exactly to the plaintext and is no larger than deterministic level-9 `mtime=0` gzip output.
+- `kd_tree`: Checks `k` distinct, sorted, genuinely nearest indices per query and their distances. Both Euclidean distances (the description) and squared Euclidean distances (the FAISS reference) are accepted consistently, with `2e-5` relative/`5e-7` absolute distance tolerance and `2e-6` nearest-neighbor cutoff slack.
+- `kernel_density_estimation`: Recomputes scikit-learn KDE for the specified kernel and bandwidth; finite values use `2e-6` relative/`2e-7` absolute tolerance, and zero-density queries must report `-inf`.
+- `kmeans`: Checks integral labels using all `k` clusters, Lloyd stationarity (each point is nearest to its assigned mean), and SSE within 20% of a deterministic 10-restart reference. The slack accommodates the reference solver's seed-dependent local optima; better clusterings are accepted.
+- `lasso`: Checks coefficient shape and finiteness, then compares the exact stated objective with the reference fit. Better objectives are accepted, with relative slack `2e-6`.
+- `lu_factorization`: Checks an actual permutation matrix, unit lower-triangular `L`, upper-triangular `U`, and `A = P L U`; any pivot choice is accepted. Tolerances scale with `A` and are about `2e-7`.
+- `matrix_sqrt`: Compares against SciPy's principal root (thus excluding other square roots) and independently checks `X @ X = A`. Uses roughly `2e-5` relative root and `2e-6` relative residual tolerances.
+- `max_flow_min_cost`: Checks capacities, nonnegativity, conservation, maximum value, and minimum cost against NetworkX. Fractional flows are allowed because the output description does not impose integrality; numerical tolerance is `2e-7` scaled.
+- `minimum_spanning_tree`: Checks original undirected edges, acyclicity, normalized `(u,v)` sorting, and minimum weight. Disconnected generated inputs are interpreted as minimum spanning forests, matching the reference.
+- `minimum_volume_ellipsoid`: Checks symmetric positive-definite `X`, containment (`2e-5` slack), reported `-logdet(X)`, and near-optimal volume versus Clarabel (`3e-5` relative slack).
+- `ode_lotkavolterra`: Reintegrates with RK45 at reference accuracy and requires a positive final state within `2e-6` relative/`2e-8` absolute tolerance.
+- `ode_stiff_robertson`: Reintegrates with Radau at reference accuracy and compares all three final values using `2e-5` relative/`1e-9` absolute tolerance.
+- `pca`: Checks row orthonormality and that captured centered variance equals the sum of the leading covariance eigenvalues, allowing arbitrary bases of optimal eigenspaces; relative slack is `2e-6`.
+- `polynomial_mixed`: Compares the full root list with sorted `numpy.roots`, as explicitly requested, using `1e-6` relative/`1e-8` absolute tolerance and enforcing descending `(real, imaginary)` order.
+- `procrustes`: Checks orthogonality and the exact optimum derived from the nuclear norm of `B A.T`; any optimal orthogonal matrix is accepted, with scaled objective slack `2e-7`.
+- `psd_cone_projection`: Checks symmetry, PSD eigenvalues, and closeness to the unique eigenvalue-clipped projection; relative tolerance is `2e-6`, with scale-aware absolute slack.
+- `qr_factorization`: Accepts reduced or complete QR with orthonormal columns, upper-triangular `R`, and `A = Q R`; signs and other valid factorization choices are unrestricted. Scaled tolerance is about `2e-7`.
+- `randomized_svd`: Checks shapes, orthonormal factors, descending singular values within `2e-4` relative tolerance of the exact leading values, and reconstruction error no greater than `max(1e-5 ||A||, 1.25 reference_error + 1e-10 ||A||)`. This accepts exact and comparably accurate randomized SVDs.
+- `shortest_path_dijkstra`: Recomputes undirected Dijkstra distances from CSR and checks every entry at `2e-7` relative/`1e-8` absolute tolerance. Unreachable entries may be `None` or positive infinity.
+- `spectral_clustering`: Since generated problems omit ground truth, uses the deterministic spectral-clustering reference partition and accepts label permutations (ARI exactly 1). `n_clusters` is checked when present but optional for reference-output compatibility.
+- `tsp`: Requires a Hamiltonian tour beginning and ending at city 0 and compares its directed cost with a single-worker CP-SAT optimum; equivalent optimal tours and reversals are accepted.
+- `vertex_cover`: Requires unique valid vertex indices covering every edge and uses SAT cardinality search to certify minimum cardinality; output order is unrestricted.

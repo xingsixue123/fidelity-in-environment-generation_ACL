@@ -1,0 +1,26 @@
+- **General:** Every validator converts solution data defensively and returns `False` on malformed/non-finite input. Numeric comparisons use relative tolerances scaled by problem size; exact combinatorial objectives use a small tolerance.
+- **capacitated_facility_location:** Checks integral open/assignment feasibility and exact assignment/capacity structure; verifies claimed objective against assignment cost and an exact MILP optimum.
+- **convex_hull:** Requires unique valid vertex indices, a positively oriented polygon, matching coordinates, convexity, and containment of every point. Boundary-collinear vertices are allowed.
+- **eigenvectors_real:** Accepts `(values, vectors)` with vectors as rows, requires descending real eigenvalues, row orthonormality, and the symmetric eigen-equation.
+- **gzip_compression:** Requires decompressible gzip-equivalent bytes matching plaintext exactly and no larger than deterministic zlib level-9 reference output.
+- **kd_tree:** Recomputes exact nearest neighbors with `cKDTree`; accepts Euclidean distances or FAISS-squared distances, checks sorted distinct indices and distance consistency.
+- **kernel_density_estimation:** Compares every log-density to scikit-learn `KernelDensity` with the requested kernel/bandwidth; permits `-inf` only where the reference is `-inf`.
+- **kmeans:** Requires integer labels in range covering all `k` clusters and objective no worse than a deterministic high-effort KMeans reference.
+- **lasso:** Uses the convex Lasso KKT conditions (`X^T(y-Xw)/n` versus `alpha`), accepting coordinate-descent numerical stationarity error up to `1e-4`.
+- **lu_factorization:** Checks permutation structure, unit lower triangular `L`, upper triangular `U`, and `P L U = A`.
+- **matrix_sqrt:** Requires complex finite `X` of the same shape, small relative residual `X^2-A`, and eigenvalues of `X` with nonnegative real part.
+- **max_flow_min_cost:** Checks capacities, conservation, maximum source-sink flow value, and minimum cost for that flow value; allows only flow on positive-capacity arcs.
+- **minimum_spanning_tree:** Allows either endpoint orientation and any edge order, but requires actual graph edges, acyclicity, connectivity, and optimal Kruskal cost.
+- **minimum_volume_ellipsoid:** Checks symmetric positive definite `X`, containment constraints, and objective no worse than a CLARABEL reference within convex-solver tolerance.
+- **ode_lotkavolterra:** Recomputes the final state with DOP853 at tight tolerance; requires finite positive populations and close agreement.
+- **ode_stiff_robertson:** Recomputes with Radau at tight tolerance; requires finite nonnegative populations and close agreement, with a strict absolute tolerance for tiny species.
+- **pca:** Requires orthonormal rows and captured centered-data variance equal to the optimal top-`k` variance within numerical tolerance.
+- **polynomial_mixed:** Matches roots as a multiset with relative tolerance using optimal assignment. Accepts either ascending or descending monotone root order because the supplied reference is ascending despite the description's descending wording.
+- **procrustes:** Requires orthogonality and objective equal to the SVD lower bound, which permits every optimum when singular values are tied.
+- **psd_cone_projection:** Requires symmetric PSD output and close agreement with the unique eigenvalue-clipping projection.
+- **qr_factorization:** Checks reduced-shape orthonormal `Q`, upper-triangular `R`, and `Q R = A`; signs/bases may differ.
+- **randomized_svd:** Checks shapes, orthonormal columns, nonnegative singular values, and reconstruction error near the exact rank-`k` truncation error.
+- **shortest_path_dijkstra:** Recomputes all-pairs distances on the undirected CSR graph and accepts `None` or positive infinity for unreachable pairs.
+- **spectral_clustering:** Requires valid integer labels and reported cluster count; if `true_labels` are present it compares to them by adjusted Rand index (threshold 0.95), otherwise to deterministic scikit-learn spectral clustering.
+- **tsp:** Requires a closed tour starting/ending at city 0 and visits every other city once; compares cost with an exact CP-SAT optimum.
+- **vertex_cover:** Requires unique valid vertices covering every edge and size equal to an exact CP-SAT optimum.

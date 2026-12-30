@@ -1,0 +1,45 @@
+- aime_1994_p3: Formalized the requested remainder as an integral quotient, `f 94 = q * 1000 + 561` with `q : ℤ` and `0 ≤ q`, since `f` has real type.
+- algebra_cubrtrp1oncubrtreq3_rcubp1onrcubeq5778: Kept `r : ℝ`, used real fractional powers, and added `0 < r` so the real-valued cube root and reciprocal are meaningful.
+- algebra_ineq_nto1onlt2m1on: Interpreted `n^(1/n)` in `ℝ` by coercing `n` while retaining positivity of `n`.
+- amc12a_2019_p12: Expressed each logarithm in a nonstandard base as a quotient of natural logarithms and kept the stated positivity and exclusions.
+- amc12a_2020_p10: Stated uniqueness of the positive logarithmic solution and then required its decimal digit sum to be 13, using `Nat.digits`.
+- amc12a_2020_p7: Reduced the tower’s exposed surface area to four side faces of cubes with side lengths `1` through `7`, plus the bottom face of side length `1` and top face of side length `7`.
+- amc12a_2021_p18: Used a function `ℚ → ℚ` with multiplicativity restricted to positive rational inputs; prime inputs are coerced from `ℕ` to `ℚ`.
+- amc12a_2021_p25: Represented `d(n)` by `(Nat.divisors n).card`, used real cube roots, and encoded both the strict maximum and uniqueness before the digit-sum conclusion.
+- amc12b_2002_p4: Formalized the selected answer as the negation of option E, `¬ n > 84`, not as the false assertion `n > 84`.
+- imo_1982_p1: Used `f : ℕ → ℤ` so the recurrence difference can take the values `0` or `1` without natural truncation.
+- induction_pord1p1on2powklt5on2: Evaluated the finite product over real summands for positive `n`.
+- induction_prod1p1onk3le3m1onn: Evaluated the finite product over real summands and coerced `n` in the real bound `3 - 1/n`.
+- mathd_algebra_158: Modeled five consecutive even integers as `x, x+2, ..., x+8` and the first eight positive odd integers as `1,3,...,15`.
+- mathd_algebra_275: Used `Real.rpow` for fourth roots and real exponents.
+- mathd_algebra_342: Indexed an arithmetic series’s first term with `k = 0`, so the sums run over `0,...,4` and `0,...,9`.
+- mathd_numbertheory_343: Represented the odd integers between `0` and `12` as `1,3,5,7,9,11` and took the natural-number remainder modulo `10`.
+- mathd_numbertheory_618: Encoded “smallest” as both the fact that `41` has the stated common-factor property and a universal lower bound `41 ≤ n` for every positive solution.
+- algebra_apbon2pownleqapownpbpowon2: Used `n : ℕ` and real bases with the stated positivity hypotheses.
+- algebra_sum1onsqrt2to1onsqrt10000lt198: Evaluated the finite real sum over square roots from `k = 2` through `10000`.
+- amc12_2000_p6: Formalized “could be obtained” by the existence of two distinct primes in the stated interval whose product minus their sum equals `119`.
+- amc12a_2008_p25: Used `a, b : ℕ → ℝ` with the recurrence imposed for positive indices, matching `n = 1,2,3,...`.
+- amc12a_2020_p15: Used the Euclidean norm of the complex difference, expressed through real and imaginary parts, and took the supremum over all pairs from the two root sets.
+- amc12a_2021_p14: Expressed all nonstandard-base logarithms as ratios of real logarithms.
+- amc12a_2021_p22: Required the given three cosine values to be precisely the real roots of the monic cubic via an iff condition.
+- amc12b_2020_p21: Counted positive natural solutions using the real equation with `Int.floor (Real.sqrt n)`.
+- amc12b_2020_p22: Represented the requested maximum over real `t` by the supremum of the corresponding real-valued set.
+- imo_1962_p2: Stated the solution set exactly as the half-open interval `[-1, 1 - sqrt(127)/32)`.
+- imo_1974_p3: Summed binomial terms for `k = 0,...,n` in `ℕ` and negated divisibility by `5`.
+- mathd_algebra_113: Encoded “the value giving the minimum” by the global inequality comparing the quadratic at `7` with its value at every real `x`.
+- mathd_algebra_139: Substituted `a = 3` and `b = 11` directly into the stated binary operation in `ℝ`.
+- mathd_algebra_170: Counted integer solutions using `ℤ` and the exact rational threshold `28/5` for `5.6`.
+- mathd_algebra_263: Treated the square root as the real square root and solved under that equation.
+- mathd_algebra_289: Required the two roots to be exactly `k` and `t` by an iff condition over real `x`, while keeping integer arithmetic in the conclusion.
+- mathd_algebra_313: Used complex multiplication and division, with `Complex.I` for the imaginary unit.
+- mathd_algebra_332: Defined the arithmetic and geometric means as `(x+y)/2 = 7` and `sqrt(x*y) = sqrt(19)` for positive reals.
+- mathd_algebra_354: Indexed sequence terms as `a + k*d`, so the 7th, 11th, and 21st terms use `k = 6,10,20`.
+- mathd_algebra_412: Used `max x y` for the larger number and `|x - y|` to avoid choosing an orientation for “their difference.”
+- mathd_numbertheory_227: Modeled the family’s cups by positive coffee and milk functions on `Fin r`, each totaling `8` ounces, and imposed Angela’s fractions of the total milk and coffee.
+- mathd_numbertheory_233: Required `b` to lie in the stated residue range and expressed the congruence in `ℤ` modulo `121`.
+- mathd_numbertheory_451: Defined niceness by existence of `m > 0` with four positive divisors whose sum is `n`, then summed `n` on the stated interval.
+- mathd_numbertheory_457: Encoded “least” as `80325 | 17!` together with a universal lower bound `17 ≤ n` for every positive factorial divisible by `80325`.
+- mathd_numbertheory_5: Characterized the least integer above `10` by being both a square and a cube and by a universal lower bound over all such integers.
+- mathd_numbertheory_711: Encoded the least possible sum as both an attainable pair with `m + n = 72` and a lower bound for every valid positive pair.
+- numbertheory_2pownm1prime_nprime: Kept `n : ℕ` and added positivity so `2^n - 1` is the intended Mersenne number.
+- numbertheory_fxeq4powxp6powxp9powx_f2powmdvdf2pown: Relied on Lean’s right-associative `^`, so `4^2^m` means `4^(2^m)`.

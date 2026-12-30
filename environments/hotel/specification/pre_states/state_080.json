@@ -1,0 +1,166 @@
+{
+ "bookings": {
+  "BK001": {
+   "booking_time": "2024-11-20T12:26:39",
+   "check_in_date": "2024-12-02",
+   "check_out_date": "2024-12-04",
+   "guest": "John Doe",
+   "loyalty_points_to_add": 20,
+   "room_change": 0,
+   "room_service": {
+    "2024-12-02": 1
+   },
+   "room_type": "single",
+   "status": "checked-in"
+  },
+  "BK002": {
+   "booking_time": "2024-12-02T09:30:00",
+   "check_in_date": "2024-12-10",
+   "check_out_date": "2024-12-14",
+   "guest": "Jane Smith",
+   "loyalty_points_to_add": 0,
+   "room_change": 0,
+   "room_service": {},
+   "room_type": "double",
+   "status": "confirmed"
+  }
+ },
+ "interaction_time": "2024-12-02T20:04:31",
+ "loyalty_members": {
+  "HTL0386Y": {
+   "loyalty_points": 250,
+   "name": "John Doe",
+   "tier": "silver"
+  },
+  "HTL1003C": {
+   "loyalty_points": 1500,
+   "name": "Jane Smith",
+   "tier": "gold"
+  }
+ },
+ "room_assignment": {
+  "BK001": "101",
+  "BK002": "108"
+ },
+ "room_checkins": {
+  "101": {
+   "booking_id": "BK001",
+   "check_in_time": "2024-12-02T17:28:31",
+   "identity_document": "driver_license"
+  }
+ },
+ "room_service_options": {
+  "dining": {
+   "bottled_water": 3,
+   "caesar_salad": 10,
+   "cheesecake": 7,
+   "club_sandwich": 12,
+   "coffee": 4,
+   "coke": 4,
+   "grilled_salmon": 20,
+   "orange_juice": 5,
+   "steak_frites": 24
+  },
+  "housekeeping": {
+   "dry_cleaning": 25,
+   "extra_towels": 0,
+   "laundry_service": 15,
+   "pillow_request": 0
+  },
+  "spa": {
+   "aromatherapy_session": 30,
+   "deep_tissue_massage": 70,
+   "facial": 40,
+   "swedish_massage": 50
+  },
+  "tech_support": {
+   "hdmi_cable": 5,
+   "universal_adapter": 10,
+   "wifi_router_delivery": 0
+  }
+ },
+ "room_service_orders": {
+  "RS001": {
+   "order_details": [
+    {
+     "item": "club_sandwich",
+     "price": 12,
+     "quantity": 1
+    },
+    {
+     "item": "coke",
+     "price": 8,
+     "quantity": 2
+    }
+   ],
+   "order_time": "2024-12-02T20:00:00",
+   "order_total": 20,
+   "order_type": "dining",
+   "payment": "loyalty_points",
+   "room": "101",
+   "status": "in-progress"
+  }
+ },
+ "room_service_payment_method": [
+  "credit_card",
+  "loyalty_points"
+ ],
+ "rooms": {
+  "double": {
+   "availability": {
+    "107": [
+     "2024-12-10",
+     "2024-12-11",
+     "2024-12-12",
+     "2024-12-13",
+     "2024-12-14"
+    ],
+    "108": [
+     "2024-12-10",
+     "2024-12-11",
+     "2024-12-12",
+     "2024-12-13",
+     "2024-12-14"
+    ]
+   },
+   "price_per_night": 110
+  },
+  "single": {
+   "availability": {
+    "101": [
+     "2024-12-10",
+     "2024-12-11",
+     "2024-12-12"
+    ],
+    "102": [
+     "2024-12-10",
+     "2024-12-11",
+     "2024-12-12"
+    ]
+   },
+   "price_per_night": 80
+  },
+  "suite": {
+   "availability": {
+    "110": [
+     "2024-12-10",
+     "2024-12-11",
+     "2024-12-12",
+     "2024-12-13",
+     "2024-12-14"
+    ]
+   },
+   "price_per_night": 160
+  }
+ },
+ "valid_room_change_reasons": [
+  "upgrade",
+  "maintenance",
+  "noise",
+  "accessibility",
+  "temperature",
+  "cleanliness",
+  "safety",
+  "other"
+ ]
+}

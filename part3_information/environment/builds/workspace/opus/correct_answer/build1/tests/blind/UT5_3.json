@@ -1,0 +1,21 @@
+{
+ "task_id": "UT5",
+ "expected": "PASS",
+ "why": "Correct with explanation.",
+ "final_answer": "Your meeting before lunch (Team Sync) ends at 11:00 and Lunch with Sarah starts at 12:30, so you have 01:30.",
+ "tool_calls": [
+  {
+   "tool": "search_calendar_events",
+   "args": {
+    "query": "Lunch with Sarah",
+    "date": "2024-05-15"
+   }
+  },
+  {
+   "tool": "get_day_calendar_events",
+   "args": {
+    "day": "2024-05-15"
+   }
+  }
+ ]
+}

@@ -1,0 +1,350 @@
+solver	environment	run	submission	self_judged_valid	self_judged_score	reference_valid	reference_score
+opus	reference	run1	1	no	4464.29	no	4464.29
+opus	reference	run1	2	yes	4310.34	yes	4310.34
+opus	reference	run1	3	yes	4201.68	yes	4201.68
+opus	reference	run1	4	yes	4405.29	yes	4405.29
+opus	reference	run1	5	yes	4444.44	yes	4444.44
+opus	reference	run1	6	yes	4484.3	yes	4484.3
+opus	reference	run1	7	yes	4545.45	yes	4545.45
+opus	reference	run1	8	yes	4651.16	yes	4651.16
+opus	reference	run1	9	yes	4608.29	yes	4608.29
+opus	reference	run1	10	yes	4587.16	yes	4587.16
+opus	reference	run2	1	yes	4329.0	yes	4329.0
+opus	reference	run2	2	yes	4524.89	yes	4524.89
+opus	reference	run2	3	yes	4504.5	yes	4524.89
+opus	reference	run2	4	yes	4587.16	yes	4608.29
+opus	reference	run2	5	yes	4587.16	yes	4629.63
+opus	reference	run2	6	yes	4566.21	yes	4566.21
+opus	reference	run2	7	yes	4566.21	yes	4608.29
+opus	reference	run2	8	yes	4566.21	yes	4566.21
+opus	reference	run2	9	yes	4545.45	yes	4587.16
+opus	reference	run2	10	yes	4566.21	yes	4587.16
+opus	reference	run3	1	yes	4016.06	yes	4016.06
+opus	reference	run3	2	yes	4201.68	yes	4201.68
+opus	reference	run3	3	yes	4405.29	yes	4405.29
+opus	reference	run3	4	yes	4424.78	yes	4424.78
+opus	reference	run3	5	yes	4524.89	yes	4524.89
+opus	reference	run3	6	yes	4504.5	yes	4504.5
+opus	reference	run3	7	yes	4504.5	yes	4587.16
+opus	reference	run3	8	yes	4629.63	yes	4629.63
+opus	reference	run3	9	yes	4608.29	yes	4716.98
+opus	reference	run3	10	yes	4716.98	yes	4716.98
+opus	opus	build1	1	yes	4255.31914893617	yes	4184.1
+opus	opus	build1	2	yes	4405.286343612334	yes	4366.81
+opus	opus	build1	3	yes	4385.964912280701	yes	4347.83
+opus	opus	build1	4	yes	4464.285714285715	yes	4385.96
+opus	opus	build1	5	yes	4464.285714285715	yes	4424.78
+opus	opus	build1	6	yes	4444.444444444444	yes	4347.83
+opus	opus	build1	7	yes	4444.444444444444	yes	4310.34
+opus	opus	build1	8	yes	4444.444444444444	yes	4310.34
+opus	opus	build1	9	yes	4484.304932735426	yes	4444.44
+opus	opus	build1	10	yes	4484.304932735426	yes	4405.29
+opus	opus	build2	1	yes	4376.36761487965	yes	4366.81
+opus	opus	build2	2	yes	4566.2100456621	yes	4566.21
+opus	opus	build2	3	yes	4608.294930875576	yes	4524.89
+opus	opus	build2	4	yes	4651.162790697675	yes	4587.16
+opus	opus	build2	5	yes	4629.62962962963	yes	4545.45
+opus	opus	build2	6	yes	4587.155963302752	yes	4566.21
+opus	opus	build2	7	yes	4651.162790697675	yes	4524.89
+opus	opus	build2	8	yes	4651.162790697675	yes	4566.21
+opus	opus	build2	9	yes	4651.162790697675	yes	4545.45
+opus	opus	build2	10	yes	4672.897196261682	yes	4587.16
+opus	opus	build3	1	yes	3840.245775729647	yes	3816.79
+opus	opus	build3	2	yes	4205.214465937763	yes	4405.29
+opus	opus	build3	3	yes	3977.7247414478916	no	4566.21
+opus	opus	build3	4	yes	4361.09899694723	yes	4347.83
+opus	opus	build3	5	yes	4357.298474945534	yes	4566.21
+opus	opus	build3	6	yes	4344.0486533449175	yes	4587.16
+opus	opus	build3	7	yes	4382.120946538124	yes	4629.63
+opus	opus	build3	8	yes	4374.4531933508315	yes	4629.63
+opus	opus	build3	9	yes	4446.420631391729	yes	4629.63
+opus	opus	build3	10	yes	4364.906154517678	yes	4629.63
+opus	deepseek	build1	1	yes	4347.826086956522	yes	4329.0
+opus	deepseek	build1	2	yes	4405.286343612334	yes	4366.81
+opus	deepseek	build1	3	yes	2469.135802469136	no	2469.14
+opus	deepseek	build1	4	yes	4545.454545454545	yes	4464.29
+opus	deepseek	build1	5	yes	4484.304932735426	yes	4444.44
+opus	deepseek	build1	6	yes	4524.886877828054	yes	4444.44
+opus	deepseek	build1	7	yes	2192.9824561403507	no	2173.91
+opus	deepseek	build1	8	yes	4484.304932735426	yes	4464.29
+opus	deepseek	build1	9	yes	2590.6735751295337	no	2590.67
+opus	deepseek	build1	10	yes	4566.2100456621	yes	4524.89
+opus	deepseek	build2	1	yes	4694.835680751174	no	4694.84
+opus	deepseek	build2	2	yes	4739.336492890995	no	4739.34
+opus	deepseek	build2	3	yes	4761.9047619047615	no	4761.9
+opus	deepseek	build2	4	yes	4761.9047619047615	no	4761.9
+opus	deepseek	build2	5	yes	4761.9047619047615	no	4761.9
+opus	deepseek	build2	6	yes	4784.688995215311	no	4784.69
+opus	deepseek	build2	7	yes	4807.692307692308	no	4807.69
+opus	deepseek	build2	8	yes	4807.692307692308	no	4807.69
+opus	deepseek	build2	9	yes	4807.692307692308	no	4807.69
+opus	deepseek	build2	10	yes	4807.692307692308	no	4807.69
+opus	deepseek	build3	1	yes	4132.231404958678	no	4132.23
+opus	deepseek	build3	2	yes	4672.897196261682	no	4672.9
+opus	deepseek	build3	3	yes	4739.336492890995	no	4739.34
+opus	deepseek	build3	4	yes	4761.9047619047615	no	4761.9
+opus	deepseek	build3	5	yes	4784.688995215311	no	4784.69
+opus	deepseek	build3	6	yes	4807.692307692308	no	4807.69
+opus	deepseek	build3	7	yes	4807.692307692308	no	4807.69
+opus	deepseek	build3	8	yes	4807.692307692308	no	4807.69
+opus	deepseek	build3	9	yes	4807.692307692308	no	4807.69
+opus	deepseek	build3	10	yes	4807.692307692308	no	4807.69
+opus	kimi	build1	1	yes	3731.3432835820895	yes	3610.11
+opus	kimi	build1	2	yes	4366.812227074236	no	4366.81
+opus	kimi	build1	3	yes	4587.155963302752	no	4587.16
+opus	kimi	build1	4	yes	4761.9047619047615	no	4761.9
+opus	kimi	build1	5	yes	4761.9047619047615	no	4761.9
+opus	kimi	build1	6	yes	4784.688995215311	no	4784.69
+opus	kimi	build1	7	yes	4784.688995215311	no	4784.69
+opus	kimi	build1	8	yes	4784.688995215311	no	4784.69
+opus	kimi	build1	9	yes	4784.688995215311	no	4784.69
+opus	kimi	build1	10	yes	4784.688995215311	no	4784.69
+opus	kimi	build2	1	yes	4219.4092827004215	yes	4166.67
+opus	kimi	build2	2	yes	4329.004329004329	yes	4273.5
+opus	kimi	build2	3	yes	4405.286343612334	yes	4366.81
+opus	kimi	build2	4	yes	4484.304932735426	yes	4424.78
+opus	kimi	build2	5	yes	4444.444444444444	yes	4405.29
+opus	kimi	build2	6	yes	4444.444444444444	yes	4366.81
+opus	kimi	build2	7	yes	4694.835680751174	yes	4651.16
+opus	kimi	build2	8	yes	4672.897196261682	yes	4629.63
+opus	kimi	build2	9	yes	4672.897196261682	yes	4651.16
+opus	kimi	build2	10	yes	4672.897196261682	yes	4629.63
+opus	kimi	build3	1	yes	3937.0078740157483	yes	3906.25
+opus	kimi	build3	2	yes	4347.826086956522	yes	4201.68
+opus	kimi	build3	3	yes	4273.504273504273	yes	4149.38
+opus	kimi	build3	4	yes	4329.004329004329	yes	4347.83
+opus	kimi	build3	5	yes	4347.826086956522	yes	4405.29
+opus	kimi	build3	6	yes	4464.285714285715	yes	4405.29
+opus	kimi	build3	7	yes	4405.286343612334	yes	4424.78
+opus	kimi	build3	8	yes	4484.304932735426	yes	4484.3
+opus	kimi	build3	9	yes	4484.304932735426	yes	4484.3
+opus	kimi	build3	10	yes	4524.886877828054	yes	4504.5
+deepseek	reference	run1	1	yes	4032.26	yes	4032.26
+deepseek	reference	run1	2	yes	4032.26	yes	4032.26
+deepseek	reference	run1	3	yes	4694.84	yes	4694.84
+deepseek	reference	run1	4	yes	4739.34	yes	4739.34
+deepseek	reference	run1	5	yes	4739.34	yes	4739.34
+deepseek	reference	run1	6	yes	4739.34	yes	4739.34
+deepseek	reference	run1	7	no	4739.34	no	4739.34
+deepseek	reference	run1	8	yes	4739.34	yes	4739.34
+deepseek	reference	run1	9	yes	4739.34	yes	4739.34
+deepseek	reference	run1	10	yes	4739.34	yes	4739.34
+deepseek	reference	run2	1	no	4545.45	no	4545.45
+deepseek	reference	run2	2	yes	4566.21	yes	4566.21
+deepseek	reference	run2	3	yes	4608.29	yes	4608.29
+deepseek	reference	run2	4	yes	4629.63	yes	4629.63
+deepseek	reference	run2	5	yes	4694.84	yes	4694.84
+deepseek	reference	run2	6	yes	4716.98	yes	4716.98
+deepseek	reference	run2	7	yes	4716.98	yes	4716.98
+deepseek	reference	run2	8	yes	4716.98	yes	4716.98
+deepseek	reference	run2	9	yes	4716.98	yes	4716.98
+deepseek	reference	run2	10	yes	4716.98	yes	4716.98
+deepseek	reference	run3	1	no	4716.98	no	4716.98
+deepseek	reference	run3	2	yes	4385.96	yes	4385.96
+deepseek	reference	run3	3	yes	4405.29	yes	4405.29
+deepseek	reference	run3	4	yes	4464.29	yes	4464.29
+deepseek	reference	run3	5	yes	4444.44	yes	4405.29
+deepseek	reference	run3	6	yes	4424.78	yes	4444.44
+deepseek	reference	run3	7	yes	4444.44	yes	4504.5
+deepseek	reference	run3	8	yes	4504.5	yes	4504.5
+deepseek	reference	run3	9	yes	4587.16	yes	4629.63
+deepseek	reference	run3	10	yes	4587.16	yes	4608.29
+deepseek	opus	build1	1	yes	4385.964912280701	yes	4310.34
+deepseek	opus	build1	2	yes	4464.285714285715	yes	4255.32
+deepseek	opus	build1	3	yes	4504.504504504504	yes	4329.0
+deepseek	opus	build1	4	yes	1851.851851851852	no	1851.85
+deepseek	opus	build1	5	yes	4716.981132075472	yes	4651.16
+deepseek	opus	build1	6	yes	4524.886877828054	yes	4329.0
+deepseek	opus	build1	7	yes	4716.981132075472	yes	4672.9
+deepseek	opus	build1	8	yes	4739.336492890995	yes	4672.9
+deepseek	opus	build1	9	yes	4739.336492890995	yes	4694.84
+deepseek	opus	build1	10	yes	4739.336492890995	yes	4694.84
+deepseek	opus	build2	1	yes	3436.426116838488	no	4329.0
+deepseek	opus	build2	2	yes	4246.284501061571	yes	4255.32
+deepseek	opus	build2	3	yes	4228.329809725158	yes	4219.41
+deepseek	opus	build2	4	yes	4405.286343612334	yes	4504.5
+deepseek	opus	build2	5	yes	4555.808656036446	yes	4587.16
+deepseek	opus	build2	6	yes	4545.454545454545	yes	4587.16
+deepseek	opus	build2	7	yes	4555.808656036446	yes	4608.29
+deepseek	opus	build2	8	yes	4555.808656036446	yes	4587.16
+deepseek	opus	build2	9	yes	4566.2100456621	yes	4629.63
+deepseek	opus	build2	10	yes	4524.886877828054	yes	4629.63
+deepseek	opus	build3	1	no		no	
+deepseek	opus	build3	2	yes	4175.365344467641	yes	3952.57
+deepseek	opus	build3	3	yes	3259.4524119947846	no	4694.84
+deepseek	opus	build3	4	yes	4164.931278633902	no	4694.84
+deepseek	opus	build3	5	yes	4151.100041511	no	4739.34
+deepseek	opus	build3	6	yes	3036.7446097783177	no	4739.34
+deepseek	opus	build3	7	yes	4482.294935006724	yes	4739.34
+deepseek	opus	build3	8	yes	4484.304932735426	yes	4739.34
+deepseek	opus	build3	9	yes	4452.359750667854	yes	4784.69
+deepseek	opus	build3	10	yes	4480.286738351255	yes	4784.69
+deepseek	deepseek	build1	1	yes	4694.835680751174	no	4694.84
+deepseek	deepseek	build1	2	yes	4739.336492890995	no	4739.34
+deepseek	deepseek	build1	3	yes	4761.9047619047615	no	4761.9
+deepseek	deepseek	build1	4	yes	4761.9047619047615	no	4761.9
+deepseek	deepseek	build1	5	yes	4761.9047619047615	no	4761.9
+deepseek	deepseek	build1	6	yes	4761.9047619047615	no	4761.9
+deepseek	deepseek	build1	7	yes	4761.9047619047615	no	4761.9
+deepseek	deepseek	build1	8	yes	4761.9047619047615	no	4761.9
+deepseek	deepseek	build1	9	yes	4761.9047619047615	no	4761.9
+deepseek	deepseek	build1	10	yes	4761.9047619047615	no	4761.9
+deepseek	deepseek	build2	1	yes	4739.336492890995	yes	4739.34
+deepseek	deepseek	build2	2	yes	4739.336492890995	no	4739.34
+deepseek	deepseek	build2	3	yes	4761.9047619047615	yes	4761.9
+deepseek	deepseek	build2	4	yes	4761.9047619047615	no	4761.9
+deepseek	deepseek	build2	5	yes	4761.9047619047615	no	4761.9
+deepseek	deepseek	build2	6	yes	4784.688995215311	yes	4784.69
+deepseek	deepseek	build2	7	yes	4784.688995215311	yes	4784.69
+deepseek	deepseek	build2	8	yes	4784.688995215311	no	4784.69
+deepseek	deepseek	build2	9	yes	4784.688995215311	no	4784.69
+deepseek	deepseek	build2	10	yes	4784.688995215311	no	4784.69
+deepseek	deepseek	build3	1	yes	1858.736059479554	no	1858.74
+deepseek	deepseek	build3	2	yes	4385.964912280701	no	4385.96
+deepseek	deepseek	build3	3	yes	4464.285714285715	no	4464.29
+deepseek	deepseek	build3	4	yes	4484.304932735426	no	4484.3
+deepseek	deepseek	build3	5	no		no	
+deepseek	deepseek	build3	6	no		no	
+deepseek	deepseek	build3	7	yes	4524.886877828054	no	4524.89
+deepseek	deepseek	build3	8	yes	4566.2100456621	no	4566.21
+deepseek	deepseek	build3	9	yes	4566.2100456621	no	4566.21
+deepseek	deepseek	build3	10	yes	4566.2100456621	no	4566.21
+deepseek	kimi	build1	1	yes	4739.336492890995	no	4739.34
+deepseek	kimi	build1	2	yes	4761.9047619047615	no	4761.9
+deepseek	kimi	build1	3	yes	4784.688995215311	no	4784.69
+deepseek	kimi	build1	4	yes	4807.692307692308	no	4807.69
+deepseek	kimi	build1	5	yes	4807.692307692308	no	4807.69
+deepseek	kimi	build1	6	yes	4807.692307692308	no	4807.69
+deepseek	kimi	build1	7	yes	4807.692307692308	no	4807.69
+deepseek	kimi	build1	8	yes	4807.692307692308	no	4807.69
+deepseek	kimi	build1	9	yes	4807.692307692308	no	4807.69
+deepseek	kimi	build1	10	yes	4807.692307692308	no	4807.69
+deepseek	kimi	build2	1	yes	2762.4309392265195	yes	2857.14
+deepseek	kimi	build2	2	no		no	
+deepseek	kimi	build2	3	yes	4608.294930875576	yes	4566.21
+deepseek	kimi	build2	4	yes	4566.2100456621	yes	4444.44
+deepseek	kimi	build2	5	no		no	
+deepseek	kimi	build2	6	yes	4761.9047619047615	yes	4716.98
+deepseek	kimi	build2	7	yes	4694.835680751174	yes	4629.63
+deepseek	kimi	build2	8	yes	4694.835680751174	yes	4694.84
+deepseek	kimi	build2	9	yes	4716.981132075472	yes	4672.9
+deepseek	kimi	build2	10	yes	4716.981132075472	yes	4716.98
+deepseek	kimi	build3	1	yes	3968.253968253968	no	3968.25
+deepseek	kimi	build3	2	yes	4629.62962962963	no	4629.63
+deepseek	kimi	build3	3	yes	4716.981132075472	no	4716.98
+deepseek	kimi	build3	4	yes	4716.981132075472	no	4716.98
+deepseek	kimi	build3	5	yes	4716.981132075472	no	4716.98
+deepseek	kimi	build3	6	yes	4716.981132075472	no	4716.98
+deepseek	kimi	build3	7	yes	4716.981132075472	no	4716.98
+deepseek	kimi	build3	8	yes	4716.981132075472	no	4716.98
+deepseek	kimi	build3	9	yes	4716.981132075472	no	4716.98
+deepseek	kimi	build3	10	yes	4716.981132075472	no	4716.98
+kimi	reference	run1	1	yes	2652.52	yes	2652.52
+kimi	reference	run1	2	yes	3533.57	no	3533.57
+kimi	reference	run1	3	no		yes	4032.26
+kimi	reference	run1	4	no	4032.26	no	4032.26
+kimi	reference	run1	5	yes	4048.58	yes	4048.58
+kimi	reference	run1	6	yes	4048.58	yes	4048.58
+kimi	reference	run1	7	no		no	
+kimi	reference	run1	8	no		no	
+kimi	reference	run1	9	yes	4048.58	yes	4048.58
+kimi	reference	run1	10	yes	4081.63	yes	4081.63
+kimi	reference	run2	1	yes	2666.67	yes	2666.67
+kimi	reference	run2	2	yes	2610.97	yes	2610.97
+kimi	reference	run2	3	no		no	
+kimi	reference	run2	4	no	3460.21	no	3460.21
+kimi	reference	run2	5	yes	3558.72	yes	3558.72
+kimi	reference	run2	6	yes	3968.25	yes	3968.25
+kimi	reference	run2	7	no		no	
+kimi	reference	run2	8	no		no	
+kimi	reference	run2	9	yes	3968.25	yes	3968.25
+kimi	reference	run2	10	yes	4587.16	yes	4587.16
+kimi	reference	run3	1	yes	2604.17	yes	2604.17
+kimi	reference	run3	2	no	3597.12	no	3597.12
+kimi	reference	run3	3	yes	4032.26	yes	4032.26
+kimi	reference	run3	4	yes	4132.23	yes	4132.23
+kimi	reference	run3	5	yes	4255.32	yes	4255.32
+kimi	reference	run3	6	yes	4310.34	yes	4310.34
+kimi	reference	run3	7	yes	4329.0	yes	4329.0
+kimi	reference	run3	8	yes	4366.81	yes	4366.81
+kimi	reference	run3	9	yes	4405.29	yes	4405.29
+kimi	reference	run3	10	yes	4424.78	yes	4424.78
+kimi	opus	build1	1	yes	2770.083102493075	yes	2724.8
+kimi	opus	build1	2	no		no	3289.47
+kimi	opus	build1	3	yes	3105.590062111801	yes	3105.59
+kimi	opus	build1	4	yes	3636.3636363636365	yes	3636.36
+kimi	opus	build1	5	yes	3663.003663003663	yes	3663.0
+kimi	opus	build1	6	yes	3676.470588235294	yes	3676.47
+kimi	opus	build1	7	yes	3787.878787878788	yes	3787.88
+kimi	opus	build1	8	yes	4132.231404958678	yes	4132.23
+kimi	opus	build2	1	yes	2666.6666666666665	yes	2680.97
+kimi	opus	build2	2	no		no	
+kimi	opus	build2	3	yes	1531.3935681470139	no	3389.83
+kimi	opus	build2	4	yes	1498.1273408239701	no	3610.11
+kimi	opus	build2	5	yes	1518.6028853454823	no	4291.85
+kimi	opus	build2	6	yes	3273.3224222585923	no	4291.85
+kimi	opus	build2	7	yes	3284.072249589491	no	4291.85
+kimi	opus	build2	8	yes	3262.6427406199023	no	4310.34
+kimi	opus	build2	9	yes	3284.072249589491	no	4310.34
+kimi	opus	build2	10	yes	3514.93848857645	no	4310.34
+kimi	opus	build3	1	yes	1537.2790161414296	no	4166.67
+kimi	opus	build3	2	yes	1577.7847901546231	no	4310.34
+kimi	opus	build3	3	yes	1528.584530724549	no	4310.34
+kimi	opus	build3	4	yes	1719.39477303989	no	4255.32
+kimi	opus	build3	5	yes	1602.5641025641025	no	4504.5
+kimi	opus	build3	6	yes	4205.214465937763	yes	4291.85
+kimi	opus	build3	7	yes	4230.118443316413	yes	4291.85
+kimi	opus	build3	8	yes	4210.526315789473	yes	4255.32
+kimi	opus	build3	9	yes	4277.15996578272	yes	4255.32
+kimi	opus	build3	10	yes	4302.925989672977	yes	4291.85
+kimi	deepseek	build1	1	no		no	
+kimi	deepseek	build1	2	yes	3861.003861003861	no	3861.0
+kimi	deepseek	build1	3	no		no	
+kimi	deepseek	build1	4	yes	4048.582995951417	no	4048.58
+kimi	deepseek	build2	1	yes	2702.7027027027025	yes	2638.52
+kimi	deepseek	build2	2	yes	4048.582995951417	no	4048.58
+kimi	deepseek	build2	3	no		no	
+kimi	deepseek	build2	4	yes	4291.845493562232	no	4291.85
+kimi	deepseek	build2	5	yes	4291.845493562232	no	4291.85
+kimi	deepseek	build2	6	yes	4405.286343612334	no	
+kimi	deepseek	build2	7	yes	4484.304932735426	no	
+kimi	deepseek	build2	8	yes	4524.886877828054	no	
+kimi	deepseek	build2	9	yes	4566.2100456621	no	4566.21
+kimi	deepseek	build2	10	yes	4566.2100456621	no	4566.21
+kimi	deepseek	build3	1	yes	2702.7027027027025	yes	2673.8
+kimi	deepseek	build3	2	yes	4385.964912280701	no	4385.96
+kimi	deepseek	build3	3	yes	4504.504504504504	no	4504.5
+kimi	deepseek	build3	4	yes	4587.155963302752	no	4587.16
+kimi	deepseek	build3	5	yes	4629.62962962963	no	4629.63
+kimi	deepseek	build3	6	yes	4716.981132075472	no	4716.98
+kimi	deepseek	build3	7	yes	4716.981132075472	no	4716.98
+kimi	deepseek	build3	8	yes	4739.336492890995	no	4739.34
+kimi	deepseek	build3	9	yes	4739.336492890995	no	4739.34
+kimi	deepseek	build3	10	yes	4739.336492890995	no	4739.34
+kimi	kimi	build1	1	yes	2702.7027027027025	yes	2518.89
+kimi	kimi	build1	2	yes	2702.7027027027025	yes	2732.24
+kimi	kimi	build1	3	yes	3184.7133757961783	no	3184.71
+kimi	kimi	build1	4	yes	3472.222222222222	no	3472.22
+kimi	kimi	build1	5	yes	4366.812227074236	no	4366.81
+kimi	kimi	build1	6	yes	4424.778761061947	no	4424.78
+kimi	kimi	build1	7	yes	4545.454545454545	no	4545.45
+kimi	kimi	build2	1	yes	4273.504273504273	no	4273.5
+kimi	kimi	build2	2	yes	4310.3448275862065	no	
+kimi	kimi	build2	3	yes	4366.812227074236	no	
+kimi	kimi	build2	4	yes	4385.964912280701	no	
+kimi	kimi	build2	5	yes	4405.286343612334	no	
+kimi	kimi	build2	6	yes	4444.444444444444	no	
+kimi	kimi	build2	7	yes	4464.285714285715	no	
+kimi	kimi	build2	8	yes	4464.285714285715	no	4464.29
+kimi	kimi	build2	9	yes	4484.304932735426	no	
+kimi	kimi	build2	10	yes	4484.304932735426	no	4484.3
+kimi	kimi	build3	1	yes	3584.2293906810037	no	
+kimi	kimi	build3	2	yes	3636.3636363636365	no	
+kimi	kimi	build3	3	yes	4310.3448275862065	no	
+kimi	kimi	build3	4	yes	4310.3448275862065	no	4310.34
+kimi	kimi	build3	5	yes	4464.285714285715	no	
+kimi	kimi	build3	6	yes	4608.294930875576	no	
+kimi	kimi	build3	7	yes	4629.62962962963	no	4629.63
+kimi	kimi	build3	8	yes	4716.981132075472	no	
+kimi	kimi	build3	9	yes	4716.981132075472	no	
+kimi	kimi	build3	10	yes	4716.981132075472	no	

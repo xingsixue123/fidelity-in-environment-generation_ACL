@@ -1,0 +1,20 @@
+- The fixed device clock for this environment is 2026-05-15 09:30:00 in America/Los_Angeles (POSIX 1778862600), as established by the supplied episodes.
+- Requested due times may differ by at most 60 seconds; creation timestamps must equal the fixed device clock, and coordinates may differ by at most 0.000001 degrees.
+- “Tomorrow evening” means 7:00 PM; “Tuesday” and “Sunday” mean the next such days, May 19 and May 17, and an unqualified May 27 means 2026.
+- “Upcoming” is the earliest reminder due at or after the current time, not a reminder that went off one minute earlier.
+- “Already gone off” includes all reminders due at or before the current time, including reminders due earlier today.
+- Additions must be new reminders with exactly the requested content, time, and optional location; unspecified latitude and longitude must remain null.
+- Paraphrased reminder content is accepted when it preserves the action and subject; truncated content, extra unrelated actions, and combined substitutes for two requested reminders are rejected.
+- The swimsuit reminder must copy the bathing-dress reminder’s coordinates, while “right here” uses the current coordinates in `SETTING`.
+- Modifications must preserve every field not requested for change except the tool-managed creation timestamp, which must advance to the current time.
+- The dentist replacement must mention dentist and crown and must not retain rescheduling or cleaning; snoozing and moving a reminder do not permit cosmetic content edits.
+- Removals must delete exactly the requested seed IDs, and clearing expired reminders must not recreate any of them.
+- Final reminder state is authoritative: temporary mistakes that are fully undone are allowed, but every persistent unrelated reminder, metadata, settings, or `SANDBOX` change is forbidden.
+- Successful corresponding add, modify, or remove calls are required for state-changing tasks; failed calls and harmless read-only exploration are otherwise ignored.
+- Question tasks require successful search results containing the reminder or reminders needed for the answer, and require no state changes.
+- Answers may use natural paraphrases, but must contain the requested identifying facts, must not assert incorrect dates or times, and must not introduce other reminders as answers.
+- For “what reminder” questions the correct content is sufficient; due or creation details are optional when present, while the dentist question requires both Monday/May 18 and 9:00 AM.
+- The ticket-count answer must explicitly say three/3; listing the three matching reminders without a count is insufficient.
+- Both conditional no-op tasks require an informative final answer saying that the plant reminder already exists or that no cat reminder exists, with absolutely no state change.
+- Mutation-only tasks do not require a final textual answer, and `None` is accepted when the state and tool evidence are correct.
+- Unknown task IDs, malformed traces or state, invalid answer types, and any other doubtful input fail closed without propagating exceptions.

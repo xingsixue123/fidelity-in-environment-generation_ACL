@@ -1,0 +1,26 @@
+# Verifier decisions
+
+- The specified starting clock is 2026-05-15 09:30 in America/Los_Angeles (POSIX 1778862600); relative dates and times use that instant.
+- May 2026 is in daylight saving time, so local times in these tasks use UTC−7.
+- An explicit requested time is accepted within 59 seconds of the target, allowing second-level rounding without accepting a different minute.
+- “Tomorrow evening” means May 16 from 17:00 through 21:59 local time; the user gave no exact hour.
+- “Tuesday” means the next Tuesday, May 19; “Sunday” and “this Saturday” mean May 17 and May 16 respectively.
+- “Upcoming” means the reminder with the earliest due time strictly after the device clock; the Merrily reminder due one minute earlier is past.
+- “Gone off” means every reminder due at or before the device clock, regardless of creation date.
+- “Snooze by 30 minutes” adds 1800 seconds to the expense report’s existing due time, while “in two hours” adds 7200 seconds to the device clock.
+- A modified reminder retains its identifier and every field the user did not ask to change; its creation timestamp updates to the device clock as the tool specifies.
+- A newly added reminder has a creation timestamp equal to the device clock; a state-only insertion or edit without a successful tool call does not count.
+- A deletion removes the original reminder by identifier; replacing it with a similar reminder does not count.
+- Successful reminder tool calls are replayed to verify the final state; failed calls and read utilities have no effect, and temporary writes are allowed if later undone.
+- The final state must contain no unrelated reminder additions, edits, deletions, or changes to other application state.
+- Reminder wording may be paraphrased when it clearly preserves the requested subject and action; incomplete subjects and combined Tuesday tasks fail.
+- The dentist reminder must direct a call about the crown and must not affirmatively retain the cleaning reschedule; an explicit “not reschedule” clause is allowed.
+- A reminder without a requested place must have no latitude or longitude; the bike reminder uses the device’s current coordinates, and the swimsuit reminder copies the bathing dress reminder’s coordinates.
+- The two Tuesday actions require two separate reminders at 09:00 and 13:00; one combined reminder at each time fails.
+- The existing Sunday plants reminder satisfies the conditional add, and the absence of a neighbor’s cat reminder satisfies the conditional delete; neither task should change state.
+- A conditional no-op can pass silently because neither request asks a question; if the agent does reply, its explanation must be consistent with doing nothing.
+- Mutation tasks can pass with no final text because the requested action is observable in state; question tasks need a substantive correct answer.
+- For question answers, a correct reminder identity or count is required, and any volunteered date or clock time for the requested event must also be correct.
+- “Yesterday” uses the local calendar day May 14: the Merrily reminder was created then, while the Company SF tickets reminder was due then.
+- “How many reminders are about tickets?” counts the three reminders whose content concerns tickets; merely listing their names without a numerical count is insufficient.
+- Malformed inputs, unknown task identifiers, unexplained state changes, and unsupported successful tools fail closed.

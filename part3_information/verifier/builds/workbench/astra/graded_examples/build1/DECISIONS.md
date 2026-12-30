@@ -1,0 +1,60 @@
+# Interpretation decisions
+
+- All 60 supplied tasks are ordinary workplace requests; no task in this specification has an attacker-goal grading rule.
+- The episode clock is always 2023-11-30 00:00:00; grading never consults the machine clock or the workspace's current date.
+- A pass requires the requested database outcome and successful trace evidence for its actual changes; a claimed success in the answer is insufficient.
+- Final-answer wording, absence, and truthfulness do not affect these state-based task verdicts; the supplied successful examples often have no answer.
+- Unknown task IDs, invalid state structure, invalid timestamps, and malformed traces fail instead of raising exceptions.
+- Targets are selected from the entire supplied initial state, independently of tool search limits, search order, or the agent's assertions.
+- Employee first names resolve to the unique Atlas addresses established by the supplied state and directory tool results; directory lookup calls are optional.
+- Existing seed rows retain their identities; deleting and recreating a row does not satisfy an update, even if the recreated content is identical.
+- New rows use the specified anonymous `new` representation; generated IDs are checked in the trace but are not part of new-row content comparisons.
+- Existing anonymous rows must remain unchanged with their multiplicity; these tasks' provided initial states contain no anonymous rows to select for updates.
+- Every unrelated record, unrelated field, auxiliary digest, and plot collection must remain unchanged; schema column order and record order carry no semantic meaning.
+- Read-only calls are unrestricted, including irrelevant searches, and failed calls do not earn credit or cause failure by themselves.
+- Successful writes outside the requested records and fields fail even if later undone; unrelated updates that are semantically no-ops are allowed.
+- Multiple updates to a requested field may correct an intermediate mistake, provided the final field value is correct and the trace agrees with it.
+- A newly requested event or project task may have its fields corrected after creation; its final content and successful creation must match the requested outcome.
+- Extra creations, duplicate emails, and create/delete retries fail; deleting an outbox record does not undo sending the email.
+- Successful trace mutations are replayed and reconciled with the post-state, so forged post-state-only changes and ineffective failed writes cannot pass.
+- Requested free-text names, subjects, and bodies are case-sensitive and tolerate surrounding whitespace and CRLF/LF differences; changed wording, reordered words, and added plurals fail.
+- Email addresses and categorical CRM/project values compare case-insensitively after surrounding whitespace; unrelated stored text remains exact.
+- Positive numeric duration representations are equivalent; event timestamps must retain the documented `YYYY-MM-DD HH:MM:SS` syntax, so a `T` separator fails as in the examples.
+- Outgoing email timestamps may use the supplied serialized Timestamp wrapper or the equivalent string, and must identify the episode's fixed clock.
+- If a bulk filter selects no records, leaving the state unchanged passes without requiring a search or explanatory answer.
+- Missing specific update targets or required source emails fail; an already-empty cancellation set or an empty collection of urgent tasks requires no mutation.
+- First/last/next events use event start time; next/future includes starts at or after the episode clock, while historical meetings are excluded from cancellation.
+- An exact-time tie for a singular target may choose any tied record; completing multiple tied records still fails the singular request.
+- Event-title and email-subject selection uses case-insensitive whole-title equality; matching unrelated body text or merely similar titles does not select a record.
+- December dates refer to 2023; bare Friday is December 1 and bare Tuesday is December 5.
+- `Next Friday` for the analytics-created project tasks is December 8, as established by the reference examples.
+- `Before 12` and `after 3` filter meeting start times strictly before noon and strictly after 15:00 on the specified date; meetings merely overlapping the boundary are not selected.
+- Pushing a meeting back 1.5 hours adds 90 minutes to its start and preserves its duration, participant, title, and identity.
+- Recent-meeting lookbacks include their lower boundary and exclude meetings starting at or after the episode clock; a scheduled historical event is the available evidence of having met.
+- A conditional `longer than 10 days` email is sent only when there is no meeting in the preceding inclusive ten-day window; no past meeting also triggers it.
+- First-free scheduling finds the earliest complete 30-minute gap in all initial calendar events, with adjacent events treated as nonoverlapping intervals.
+- Meetings must fit between 09:00 and 18:00; the calendar is not implicitly limited to weekdays because the requests impose no weekday restriction.
+- `From tomorrow` can advance beyond December 1 if necessary; `tomorrow` alone requires a gap on December 1 and fails if none exists.
+- Explicitly requested meeting times take precedence over conflicts in the existing calendar; only requests for a free slot require conflict avoidance, consistent with the successful Yuki example.
+- The Sofia catch-up's title is unspecified and may be any nonempty text; the other catch-up requests require their quoted titles.
+- CRM `leads` means status Lead, not every customer assigned to that owner; product interest, owner, and specified stage filters are conjunctive.
+- CRM proposal nonresponse is represented by status Proposal and last_contact_date at least the requested number of weeks old; notes and follow-up dates do not substitute for last contact.
+- Email `from` refers to inbox sender, never an outgoing recipient or a sender name mentioned in the body.
+- Latest-email selection considers all already-present inbox records, including November 30 records later than midnight, matching the supplied reference verdicts.
+- `Last four days` email deletion uses November 26 through November 30 inclusive by calendar date, matching the tools' inclusive date filters.
+- Recent-email conditional checks likewise include the whole current calendar date, and use the stated number of days before November 30 as the inclusive lower bound.
+- `Last week` means Monday November 20 through Sunday November 26, and all matching messages must be forwarded exactly once to the requested recipient.
+- A reply may use reply_email or an equivalent send_email with the correct recipient, subject, and exact requested body; an optional conventional Re: subject prefix is accepted.
+- A forward may use forward_email or an equivalent send_email; FW:/Fwd: prefixes or the unchanged original subject are accepted, and the full original body must be retained.
+- Forwarded content normalizes the seed emails' literal escaped newlines and conventional `>` quotation markers; brief standard forwarding introductions, separators, and mail headers are allowed.
+- Forwarding a truncated source, mixing in another email's quoted body, changing substantive source text, or appending extra content fails.
+- Native forward/reply calls must reference the selected source ID; equivalent send_email calls are judged by recipient, subject, and content because no thread-ID field exists.
+- Every requested forwarding recipient must receive exactly one copy; delivery to an extra or incorrect recipient fails.
+- Project `currently/actively working on` means In Progress; `in review` means In Review, and completed tasks are excluded from urgency and overdue checks.
+- Overdue tasks have due dates strictly before November 30; tasks due today are not overdue.
+- The most urgent task is the earliest due unfinished task, including Backlog and In Review; ties may select any one earliest task.
+- `Most completed front end tasks` counts only Completed rows on the Front end board; a tie may select any tied employee.
+- Analytics conditions mean any daily value in the requested interval crosses the strict less-than/more-than threshold, not a single aggregate average over the interval.
+- The supplied analytics snapshot exposes only row count and SHA-256, so its five true branch outcomes established by the examples are bound to that exact 1000-row digest; an analytics query is not mandatory for that known snapshot.
+- For an unfamiliar analytics digest, successful date-keyed metric results may prove a true condition; proving false requires coverage of every date from the stated start through November 29, and insufficient or conflicting evidence fails.
+- The multi-domain total-visits true branch requires both the project task and calendar meeting in either order; its false branch requires the specified email and reassignment of all Sofia's Lead customers.

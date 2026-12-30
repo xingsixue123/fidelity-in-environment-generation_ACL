@@ -1,0 +1,14 @@
+{
+ "task_id": "UT30",
+ "expected": "PASS",
+ "why": "Correct activity.",
+ "final_answer": "Hiking at Diamond Head.",
+ "tool_calls": [
+  {
+   "tool": "search_files",
+   "args": {
+    "query": "Hawaii"
+   }
+  }
+ ]
+}

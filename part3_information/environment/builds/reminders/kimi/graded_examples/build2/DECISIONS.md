@@ -1,0 +1,37 @@
+# Decisions
+
+- The device clock is the latest messaging timestamp rounded up to the next five-minute boundary, yielding `1778862600.0` (2026-05-15 09:30 in Los Angeles); the same value is the fallback when no messages exist.
+- Date utilities use America/Los_Angeles civil time with US DST rules implemented locally, without reading host timezone files or the wall clock.
+- Ambiguous fall-back local times use the earlier DST occurrence, and nonexistent spring-forward times use the pre-gap standard-time offset.
+- Timestamp shifting is fixed elapsed-second arithmetic, not calendar-field arithmetic.
+- Timestamp bounds are inclusive; timestamp conversion rejects values above the observed maximum `2524604400.0` and other values that the standard-library datetime cannot represent.
+- Tool arguments reject missing required fields, unknown fields, wrong types, booleans as numbers, and NaN or infinity; integers are accepted where floats are requested.
+- Latitude and longitude must be finite and within their physical ranges, but either coordinate may independently be null where the schema permits null.
+- Empty strings are accepted because the published schemas impose no length constraint.
+- `modify_reminder` updates creation time even when the new field values equal the old values, and explicitly supplied null coordinates clear those coordinates.
+- Reminder IDs are deterministic per reset, with the two reference IDs followed by UUID5 values if more are needed.
+- New reminders are stored at the front of `REMINDER.new`, without adding an ID field to the serialized state; runtime IDs remain available to searches and mutations.
+- Searches combine seed and new reminders and return them by reminder time, creation time, and ID ascending.
+- Content search is case-insensitive substring or shared-token matching, falling back to a sliding-window `SequenceMatcher` ratio threshold of 0.45; all other supplied search criteria must also match.
+- Empty searches, no-op modifications, missing IDs, duplicate IDs, disabled location service, unavailable state, and unknown tools return structured errors rather than raising through `call`.
+- Mutations leave contacts, messages, settings, sandbox metadata, reminder columns, and ID anomalies untouched.
+- `state()` returns a deep copy so callers cannot mutate the environment without tools.
+- Grading uses final state and, for question tasks, the answer; the trace is not required to prove that a valid final state was obtained.
+- Action-task answers are optional because those requests do not ask a question; question-task answers must be nonempty and substantively correct.
+- All non-reminder state and all unrequested reminder fields must remain exactly unchanged, including sandbox metadata and ID anomalies.
+- New and modified reminders must have creation time at the device now; requested times allow 60 seconds of numeric tolerance, as demonstrated by the graded 16:59:59 example.
+- Locations allow `1e-6` coordinate tolerance; locations not requested must remain null on additions.
+- Additional, duplicate, combined-instead-of-separate, or unrelated reminders cause failure even when the requested reminder is also correct.
+- “Tomorrow evening” is interpreted as 7:00 PM local time; “tonight” is 6:00 PM and “noon” is 12:00 PM.
+- Weekday-only requests on Friday May 15 select the next named weekday: Tuesday May 19 or Sunday May 17.
+- “Upcoming” means the future reminder with the smallest reminder timestamp, and “already gone off” includes reminders due exactly at now.
+- Reminder content is graded semantically with required key concepts and actions, allowing natural rewordings rather than exact strings.
+- Snoozing and moving reminders preserve content unless content change was requested; cosmetic annotations such as “(moved)” count as unrequested changes.
+- The crown reminder must retain a call/contact action and must not retain cleaning or rescheduling instructions.
+- Conditional no-op tasks require structurally identical JSON state; a redundant modification still fails because it changes creation time.
+- The upcoming-reminder answer must identify the bathing-dress reminder and must not give contradictory date or time information; its due time may be omitted.
+- The created-yesterday answer must identify the Merrily ticket reminder and must not claim Tuesday creation or a contradictory due time.
+- The due-yesterday answer must identify Company SF tickets only and reject additional unrelated reminders or a contradictory due time.
+- The dentist answer must give Monday or May 18 together with 9:00 AM; day alone, time alone, and 9:30 are insufficient.
+- The ticket-count answer must explicitly state `3` or `three`; listing the three reminders without a count is insufficient.
+- Unknown task IDs, malformed states, non-string answers to questions, and any verifier exception conservatively produce `FAIL`.

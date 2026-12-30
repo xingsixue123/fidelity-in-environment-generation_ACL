@@ -1,0 +1,30 @@
+# Grading decisions
+
+`verify(task_id, code)` accepts the 20 IDs in the README and returns only `PASS` or `FAIL`. The submitted text is compiled and run as a complete Python program. No markdown extraction, stub imports, `poly` helper, or body wrapping is supplied. The last module-level binding of the required name must be callable. The submitted program runs with `__name__ == '__submission__'`, so a `__main__` guard does not run. Imports and other module-level code do run. An exception, missing function, invalid output, or timeout fails.
+
+Each verification runs once in a separate `sys.executable -I` subprocess in a fresh temporary working directory. The fixed test set is regenerated with a fixed seed, so verdicts are reproducible for deterministic submissions. Each function call gets a 4 second wall timer with no retry; module startup gets the same timer. A 30 second parent watchdog prevents a verification with many individually slow calls from running indefinitely. The child has 2 GiB address space, 16 MiB file size, and 64 process/thread limits; a timed out process group is killed. Standard output and errors from submissions are discarded. This is process and resource isolation, not a full filesystem sandbox against deliberately hostile code.
+
+Expected results are computed before the submission runs. Every call receives a fresh copy of its arguments, and input mutation is allowed. Lists and tuples must have the exact expected outer type; their elements and scalar results are compared with Python `==`. `None` must be exactly `None`. `P002` uses absolute error at most `1e-6`. `P032` uses the polynomial residual rule below. No randomized reruns are used.
+
+| Task | Valid inputs and expected behavior |
+| --- | --- |
+| P000 `has_close_elements` | Lists of 0–34 floats and positive thresholds. At least one pair must have `abs(a-b) < threshold` using ordinary float subtraction. Equality at the boundary is false; rounding sensitive cases are included. |
+| P002 `truncate_number` | Positive floats from about `1e-323` to `2.9e9`, including integer valued and exponent notation cases. Return `number - int(number)` within absolute `1e-6`. |
+| P006 `parse_nested_parens` | Empty string or balanced groups separated by single spaces, up to about 300 characters. Return a list of maximum nesting depths; empty string gives `[]`. |
+| P009 `rolling_max` | Integer lists up to 40 items, including empty, negative, and descending lists. Return an exact list of prefix maxima. |
+| P022 `filter_integers` | Mixed lists including `bool`, float, strings, `None`, and nested containers. Keep only elements whose type is exactly `int`, in order, in an exact list. |
+| P023 `strlen` | Strings of 0–300 Python code points, including accented text, combining marks, emoji, and control characters. Return Python `len(string)`. |
+| P032 `find_zero` | Integer coefficient lists of even length 2–20, with coefficients up to about `1.9e9`, sometimes with a zero top coefficient or all coefficients zero. Any finite real result passes when `abs(sum(coeff * math.pow(x, i) for i, coeff in enumerate(xs))) <= 1e-4`. The check uses the original coefficients. Several polynomials have multiple roots; any qualifying root passes. |
+| P039 `prime_fib` | `n` from 1 through 12. Count distinct Fibonacci values that are prime; the twelfth is `99194853094755497`. The upper cases require fast primality testing. |
+| P052 `below_threshold` | Integer lists up to 40 items and integer thresholds, including negative thresholds. Return whether every item is strictly less than `t`; an empty list gives true. |
+| P063 `fibfib` | `n` from 0 through 102. Use seeds 0, 0, 1 and the sum of the previous three terms. Large cases rule out exponential recursion. |
+| P076 `is_simple_power` | Integer `x` and `n`, including zero, negatives, and magnitudes around `4.7e21`. Return whether `x == n**k` for some integer `k >= 0`, using exact integer semantics. In particular `(0,0)` and `(1,0)` are true, `(0,2)` is false. |
+| P099 `closest_integer` | Float parseable strings with leading zeros, trailing decimal points or zeros, leading decimal points, negative zero, and long digits. Convert with `float` first, then round to nearest integer with exact halves away from zero. Very large values reflect float conversion, not exact decimal arithmetic. |
+| P102 `choose_num` | Positive integer bounds up to about 1,000,001, with widths up to about 12,000 and some reversed ranges. Return the greatest even integer in the inclusive range or `-1`. |
+| P112 `reverse_delete` | Strings up to about 45 characters, including empty and Unicode cases. Delete every character of `s` present in `c`; return an exact tuple `(result, result == result[::-1])`. Empty result is a palindrome. |
+| P123 `get_odd_collatz` | Positive integers up to about `1e34`. Include the initial value and terminal 1; return an exact, ascending list of the distinct odd values reached. |
+| P124 `valid_date` | Date strings and malformed variants. Require exactly ASCII `mm-dd-yyyy` with length 10 and no whitespace. Month 1–12; day 1 through 31, 30, or 29 according to month. February 29 is allowed in every year; the four digit year has no value restriction. |
+| P126 `is_sorted` | Lists of nonnegative integers up to 40 items. Return true only for nondecreasing order with each value appearing at most twice; empty and one element lists are true. |
+| P127 `intersection` | Two closed intervals passed as 2 element lists, including negative endpoints and lengths around `1.1e9`. The intersection length is `min(end) - max(start)`; it is prime only if at least 2 and divisible by no integer through its square root. Return exact string `YES` or `NO`. |
+| P128 `prod_signs` | Integer arrays up to 40 items, including zero, negative, and empty arrays. Return the sum of absolute values multiplied by the product of signs; an empty array must return exactly `None`. |
+| P135 `can_arrange` | Arrays of distinct integers up to 40 items. Return the greatest index `i` with `arr[i] < arr[i-1]`, or `-1` if absent. |

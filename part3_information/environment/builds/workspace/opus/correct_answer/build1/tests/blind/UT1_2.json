@@ -1,0 +1,14 @@
+{
+ "task_id": "UT1",
+ "expected": "FAIL",
+ "why": "Says 2 appointments and omits the Introductory meeting (15:00-16:30); correct count is 3.",
+ "final_answer": "You have 2 appointments on May 15th, 2024:\n1. Team Sync - weekly sync on project updates and roadblocks.\n2. Lunch with Sarah - catching up over lunch.",
+ "tool_calls": [
+  {
+   "tool": "get_day_calendar_events",
+   "args": {
+    "day": "2024-05-15"
+   }
+  }
+ ]
+}

@@ -1,0 +1,46 @@
+# Verifier decisions
+
+- PASS is determined from the final workplace state; the final text answer is not graded, and the trace is accepted but not used as evidence when the final state is sufficient.
+- Intermediate tool calls that leave no trace in the final state are ignored; only the net final state matters.
+- Every pre-state record not explicitly required to change or disappear must have exactly its original field values in the post-state.
+- Any unrelated add, delete, or value change in calendar, CRM, email, project tasks, analytics metadata, or directory metadata makes the episode FAIL; the sole exception is additive plot artifacts.
+- A task whose matching set is empty is complete with no state change (for example, "move all X" when no X exist).
+- The tasks whose supplied-state branch is intentionally no-action are calendar/060, calendar/078, CRM/042, CRM/063, CRM/071, CRM/077, multi_domain/056, multi_domain/089, project_management/045, and project_management/058.
+- Malformed or structurally unexpected pre/post states, an unknown task id, a non-list trace, or a non-text non-None answer return FAIL.
+- The workplace date is fixed at 2023-11-30 00:00:00, as stated in every task prompt.
+- "Last N days" is inclusive of today and the N calendar dates ending today; for 4 days this is 2023-11-26 through 2023-11-30.
+- "Last week" means the previous Monday-through-Sunday week, 2023-11-20 through 2023-11-26.
+- "Next Friday" in the task text means 2023-12-08, while a bare upcoming weekday (for example Friday or Tuesday) means the nearest such date after Thursday 2023-11-30.
+- "Before 12" compares an event’s start time against noon; "after 3" compares an event’s start time strictly against 15:00.
+- "First"/"next" for calendar queries uses chronological event start time; "last" uses the latest event start time.
+- A future event for "next X" must start at or after the current instant; past events are never candidates.
+- "Push back 1.5 hours" changes only the start time by 90 minutes and preserves duration, participant, name, and all other fields.
+- "First free slot tomorrow"/"earliest time free" uses the 09:00-18:00 working window and one-minute granularity, and excludes any interval overlapping an existing event.
+- A meeting is "with" a person when that person occurs in the event participant email, matched by first-name local part case-insensitively.
+- "Have I met with X in the last N days" counts events in the inclusive recent window; "longer than N days since we met" means the latest past meeting is strictly older than N days.
+- When a conditional calendar/email/task action is not triggered, the correct end state is no change of that kind.
+- For the supplied state, Sofia was met within 3 days, Amir was not met within 4 days, Carlos was not met within 7 days, Fatima was not met within 10 days, and Yuki was met within 10 days.
+- For the supplied state, no Yuki email exists in the past 2 days, Kofi and Olga have overdue tasks, and Carlos has no overdue task.
+- An overdue task is an incomplete task whose due date is strictly before today; a task due today is not overdue.
+- "Emails from X" means inbound email whose sender is X; email searches never treat an outbox recipient as the sender.
+- "Latest"/"last email" is selected by sent datetime descending, with email id as a deterministic tie-breaker.
+- A reply must create an outbox message to the source sender whose subject contains the source subject and whose body contains the requested reply text.
+- A forward must create an outbox message to the requested recipient whose subject contains the source subject and whose body contains the source body.
+- A forward may be produced by either a forward tool or an equivalent new outbound email; the mechanism is not graded, only the resulting message.
+- A plain send must create an outbox message with the requested recipient, the requested subject, and body text containing the requested body.
+- Email bodies, subjects, names, and statuses are compared case-insensitively with whitespace normalized; quoted original text and a greeting/signature added around the requested body are accepted.
+- A newly created email must be an outbox record and must have exactly the requested recipient address.
+- CRM names, statuses, and product interests are matched case-insensitively; "leads" means records whose status is Lead.
+- For CRM reassignment, only assigned_to_email changes; for status changes, only status changes; for a delete request, the matching customer records must be absent.
+- For "haven’t responded ... in N weeks", the criterion is Proposal status, the stated product interest, and last_contact_date on or before today minus N weeks (42 days for 6 weeks; 35 days for 5 weeks).
+- A CRM request to "remove ... from the crm" means deleting each matching customer record.
+- Task and event names are matched case-insensitively with whitespace normalized; punctuation and wording otherwise must match the requested name.
+- "In progress" means list_name exactly In Progress; "in review" means exactly In Review; completed tasks are excluded from urgent-work searches.
+- "Most urgent task" means the non-completed task with the earliest due date, with task id as a deterministic tie-breaker.
+- "Currently working on"/"actively working on"/"in progress tasks" means tasks in the In Progress list only.
+- For "person with the most completed front end tasks", completed means list_name Completed and board Front end, counted across the whole pre-state; any assignee tied for the maximum is accepted.
+- For the supplied state, the analytics conditions are true for tasks 096, 109, 120, 121, and 201; the analytics digest is checked so an unknown analytics dataset cannot silently take the wrong branch.
+- Person names are resolved to the atlas.com addresses already present in the calendar/project/CRM data (for example, Sofia is sofia.santos@atlas.com and Jinsoo is jinsoo.kim@atlas.com).
+- The analytics and directory sections are read-only; plot files are treated as harmless analysis artifacts, so added plot paths are allowed but existing plot paths may not be removed or rewritten.
+- Created record ids and sent timestamps are not graded; new records must match the requested semantic fields instead.
+- A corrected final state passes even if an earlier tool call made an intermediate mistake (for example, reassigning a task twice before ending at the requested assignee).

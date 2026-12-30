@@ -1,0 +1,31 @@
+- Pre is treated as the fixed seed; unknown task IDs, malformed state/trace structures, missing required rows, or inconsistent expected-source data fail.
+- The frame is exact: every state key, table column, surviving seed row, seed cell, new row and analytics/directory/plot value must match the task's expected replay.
+- A successful email send/reply/forward may never later be deleted, even if the end state would otherwise look correct.
+- Email-writing calls are counted in the trace: tasks with no requested email send/reply/forward reject any such call, and tasks with requested sends reject a second write even if one row is deleted.
+- A successful delete of an original calendar/CRM/PM row is allowed only on tasks whose requested outcome is that deletion; deleting an agent-created duplicate is allowed.
+- Delete-and-recreate of an original calendar/CRM/PM record fails, while an in-place update is accepted even after wrong intermediate values.
+- Successful write calls other than create/delete are not individually checked; the final exact state determines whether their effect was allowed.
+- Reads, failed tool calls, unknown tool calls, and the final answer do not affect the verdict.
+- Unquoted names and copied/derived text are compared after lowering and trimming but otherwise exactly; quoted dictated text must match exactly apart from leading/trailing whitespace.
+- Canonical calendar/CRM/PM values, `YYYY-MM-DD HH:MM:SS`, whole-minute duration text, and `YYYY-MM-DD` due dates are required.
+- Calendar, CRM, PM and email searches are not trusted; selection choices are resolved from the fixed seed (first/last/earliest/latest, inclusive lower bounds and exclusive past-meeting upper bound as noted below).
+- Emails from the last N days start at or after now minus N days; meetings in the last N days must start after that bound and before now.
+- The most recent email is the greatest `sent_datetime`, including later times on 2023-11-30; source IDs are: email/037 `00000001`, 049 `00000308`, 054 `00000349`, 056 `00000415`, 068 `00000429`, 069 `00000206`, 072 `00000412`, 082 `00000211`, 086 `00000188`, and multi_domain/020 `00000452`.
+- Calendar target IDs are: delete Dec. 13 first `00000256`, rename Dec. 8 last `00000185`, push Yuki on Dec. 4 `00000062`, next Year-End `00000091`, next Quarterly Sales `00000121`, next team evaluation `00000047`, Friday-before-noon `00000165` and `00000091`, and future Health & Wellness `00000082`.
+- The first free 30-minute slot tomorrow is 12:00; a scheduled meeting's participant is the named person's email and all other event fields are exact.
+- Sofia was already met in the last 3 days, while Amir and Carlos were not met in their requested windows; calendar/078 has no meetings after 3:00 PM on the next Tuesday and therefore requires no change.
+- CRM assignments use `nadia.moreau@atlas.com`, `lena.schmidt@atlas.com`, `sofia.santos@atlas.com` and `raj.patel@atlas.com`; only Lead rows count for possessive-leads requests.
+- Nadia has no Training leads, Lena has no Qualified Hardware customers, and no Software Proposal customer has a last-contact date at or before 2023-10-19, so those tasks require no change.
+- “No response in 5/6 weeks” means `last_contact_date` at or before 2023-10-26/2023-10-19; the Hardware 5-week task moves `00000058`, `00000088`, `00000132` and `00000195` to Lost.
+- Replies may be sent to the original sender with the original subject and any repeated case-insensitive `Re:` prefix; a newly composed row meeting those semantics is accepted.
+- Forwards may have any repeated case-insensitive `FW:`/`Fwd:` prefix, the exact original subject remainder, the original recipient, and a body containing the original body verbatim; email/072 requires one row per recipient.
+- Email body/subject dictated in quotes is matched exactly after trimming; reply bodies are exact, while forward bodies may contain a cover note around the verbatim original body.
+- Email deletion tasks remove exactly email/014 `00000066` and email/017 `00000070` and `00000479`; no other email deletions are accepted.
+- Analytics conditions are fixed true for multi_domain/096, 109, 120, 121 and 201, so the requested if-branch actions are required and no else-branch action is accepted.
+- For multi_domain/120 and 121, Nia has the most Completed Front end tasks; the new backlog task may be due 2023-12-01 or 2023-12-08.
+- For multi_domain/201, Kofi gets the new backlog task with either allowed next-Friday date and gets the 12:00 meeting; the else branch is not allowed.
+- Fatima/Yuki had not met in the last 10 days, Yuki had not emailed in the last 2 days, and Kofi/Olga have overdue tasks while Carlos does not; Carlos's same-day unfinished task is not overdue.
+- The email from Oct. 19 about the Supply Chain Enhancement Workshop is Chenwei's `00000452`, so the meeting is with Chenwei on Dec. 11 at 12:00 for 90 minutes.
+- PM targets are: Fatima review `00000035`; Luis review `00000249`, `00000272`, `00000296`, `00000280`; Santiago-to-Leila `00000074`, `00000075`, `00000002`; Chenwei-to-Yuki `00000137`; Jinsoo-to-Backlog `00000214`, `00000267`; and most-urgent tasks Nia `00000162`, Anaya `00000133`, Fatima `00000066`.
+- “Most urgent” means the non-Completed task with the earliest due date, with lowest ID used only as a deterministic tie-breaker; no such tie occurs in the seed.
+- “Currently/actively working on” means only `In Progress`; tasks already in the requested list are still accepted with that final value.

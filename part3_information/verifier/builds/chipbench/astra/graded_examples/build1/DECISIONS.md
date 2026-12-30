@@ -1,0 +1,44 @@
+- `cpu_ip__Prob001_controller`: All 128 opcodes; standard specified RISC-V classes, unsupported opcodes all controls zero; exact combinational outputs.
+- `cpu_ip__Prob002_alu`: All specified operations; omit unspecified operation 11; 32-bit modular arithmetic, shifts masked to five bits, signed/unsigned extremes and equality.
+- `cpu_ip__Prob004_Branch_Unit`: Zero-extend 9-bit PC before 32-bit addition, preserve low JALR bit, JALR priority, branch tests only result bit zero; all PC and selection combinations.
+- `cpu_ip__Prob005_ALU_Controller`: Exhaustive ALUOp/Funct7/Funct3 table, including full seven-bit Funct7 equality and reserved shift encodings.
+- `cpu_ip__Prob006_PC_REG`: Synchronous ce=!rst; old ce clears PC one edge later, priority old-ce > flush > stall[0] > branch > increment; other stall bits ignored.
+- `cpu_ip__Prob007_div`: Exact ready delay 34 edges (2 for divisor zero), hold until start drops, busy cancellation/reset; keep operands stable and avoid dividend magnitude bit31 because supplied PASS designs conflict there; annul tested during calculation, not DONE.
+- `cpu_ip__Prob008_chapter12_ctrl`: Combinational reset > exception > mem > ex > id/if priority; only specified exceptions tested, since vectors for other nonzero types are unspecified.
+- `cpu_ip__Prob009_cp0_reg`: Synchronous reset; cause writes bits 9:8 and 23:22, IP=15:10; exception updates override overlapping writes using old EXL; timer compares old count and latches until compare write; omit unspecified read addresses and overflow delay-slot EPC where PASS examples disagree (+4/-4).
+- `not_self_contain__Prob001_submodules_to_implement_comparison_of_three_input_numbers`: Unsigned minimum sampled through two stages; consecutive changing inputs, ties, high-bit values and reset flushing. test.sv supplies slave_mod required but omitted by graded PASS example_1; this name is reserved by that compatibility dependency.
+- `not_self_contain__Prob002_implement_full_subtractor_using_three_to_eight_decoder`: Exhaustive full-subtractor truth table, independent of hierarchy or gate style.
+- `not_self_contain__Prob003_asynchronous_FIFO`: Power-of-two default depth 16; binary behavioral pointers delayed one source edge plus two destination edges (equivalent to registered Gray CDC); exact local full/empty; held unreset RAM output checked once defined; staggered reset release and unrelated clock edges. Also check WIDTH/DEPTH 5/4 and 13/8.
+- `not_self_contain__Prob004_synchronous_FIFO`: Default WIDTH=8 DEPTH=16; reject writes when full and reads when empty using pre-edge flags, including simultaneous requests; registered old-data read holds, uninitialized rdata ignored until first valid read; reset only pointers. Also check WIDTH/DEPTH 5/4 and 13/8 and 8/3 (non-power-of-two depth).
+- `not_self_contain__Prob005_8_bit_alu`: Exhaustive 262144 combinations, operation 3 is A+~B without carry-in; modulo 256.
+- `not_self_contain__Prob006_cpu_top`: Exact fetch/one-execute-cycle timing, asynchronous reset, WWD bus high-Z outside EXEC, signed immediates and observable arithmetic/branches/jumps/halt/stores; loads allow acknowledgement-edge or next-edge writeback (both graded PASS); omit RWD and negative BGZ/BLZ cases where supplied code/prose/PASS examples conflict.
+- `self_contain__Prob000_Four-to-one_multiplexer`: All 1024 binary input combinations; combinational settling only, no structural/style restrictions.
+- `self_contain__Prob001_continuous_input_sequence_detect`: Asynchronous low reset; match compares the previous 8-bit history (one edge after the completing bit); exhaustive byte streams and random overlaps.
+- `self_contain__Prob002_extraneous_items_sequence_detect`: History register then registered checks ANDed combinationally: match at the edge following the completing sample, consistent with passing example; exhaustive 9-bit windows.
+- `self_contain__Prob003_non-overlapping_sequence_detect`: Disjoint six-sample groups start immediately after reset; exactly one match/not_match pulse after sample six, independent of first mismatch.
+- `self_contain__Prob004_continuous_input_sequence_detect2`: Moore accept immediately after final valid bit; invalid cycles pause partial prefixes, but always leave accept after one cycle; nonoverlapping.
+- `self_contain__Prob005_signal_generator`: Modes 0..2 only; mode change retains wave but restarts square half-period and triangle direction downward unless at zero; exact endpoint and period tests.
+- `self_contain__Prob006_data_serial-to-parallel_circuit`: Receive only valid_a&&ready_a; ready rises first released edge, first bit is LSB; sixth accepted bit commits data and one-cycle valid; data holds otherwise.
+- `self_contain__Prob007_data_accumulation_output`: Running sum changes on each accepted input; fourth asserts valid, held under backpressure; ready=!valid||ready_b even during reset; no bubbles.
+- `self_contain__Prob008_non-integer_data_width_conversion_24to128`: MSB-first continuous packing, output on accepting valid inputs 6/11/16 modulo 16, no extra pipeline; data holds in gaps; resets at every partial phase.
+- `self_contain__Prob009_non-integer_data_width_conversion_8to12`: Three input bytes produce two 12-bit words at accepted inputs 2 and 3; continuous valid allowed; held output and reset discard.
+- `self_contain__Prob010_integer_multiple_data_bit_width_conversion_8to16`: One register stage: commit {first,second} on edge accepting second byte; valid pulses once, no extra delayed stage; held data and reset discard.
+- `self_contain__Prob011_4-bit_carry_look-ahead_adder_circuit`: All 512 adder inputs; carry and sum exact; implementation style unobservable.
+- `self_contain__Prob012_state_machine_overlapping_sequence_detection`: Overlapping 1011, registered accept followed by registered flag; asynchronous low reset.
+- `self_contain__Prob013_least_common_multiple`: Subtractive Euclid, ignore input while busy, equality-detection edge then Finish edge; gcd(0,b)=b and lcm=0; outputs hold except Finish, one-cycle valid.
+- `self_contain__Prob014_sequence_generator`: Registered MSB of rotating 001011; first post-reset bits 0,0,1,0,1,1.
+- `self_contain__Prob015_vending_machine2`: Half-yuan units; d1 priority over d2, level sampled; combinational vend/change from old credit and current selection; vend edge clears and ignores coins.
+- `self_contain__Prob016_odd-number_division_with_a_duty_cycle_of_half`: Mod-seven positive-edge counter shared by positive/negative phase registers; compare both edges for exact 50% waveform and reset phase.
+- `self_contain__Prob017_arbitrary_fractional_frequency_division`: Use clarified 87-input-cycle schedule (three periods of 8 then seven of 9), high four cycles, first rise first released edge; check both clock phases.
+- `self_contain__Prob020_write_state_machine_two_stage`: Exact five-state Moore table; asynchronous low reset sampled between edges, including while flag is high.
+- `self_contain__Prob023_gray_code_counter`: Binary-reflected Gray sequence advances every second edge, wrap at 16; asynchronous reset restarts phase.
+- `self_contain__Prob024_multiplication_and_bitwise_operations`: All unsigned 8-bit inputs, full 16-bit product by 251.
+- `self_contain__Prob025_pulse_synchronization_circuit`: Fast level toggles on every high sampling edge; three slow registers produce XOR of second/third stages; exact second-to-third-edge pulse, 10:1 clocks, widely spaced events and asynchronous reset.
+- `self_contain__Prob026_simple_stopwatch`: Seconds 1..60, minutes 0..60; freeze both at minute 60 (second=1); run beyond terminal stop and reset.
+- `self_contain__Prob027_settable_counter`: Internal increment/set counter, number and zero both derived from its old value; zero=0 during reset, 1 on first released edge.
+- `self_contain__Prob028_up_and_down_counter`: Decimal modulo-ten counting; zero registers previous number, including at mode changes; asynchronous low reset.
+- `self_contain__Prob030_simple_implementation_RAM`: Addresses restricted to specified depth 0..7; synchronous read holds when disabled, same-address read/write returns old data; reset clears RAM and read register; enables held low across reset release because a graded PASS writes on that edge.
+- `self_contain__Prob031_johnson_counter`: Exact eight-state right-shifting Johnson sequence with inverted LSB feedback; reset 0000.
+- `self_contain__Prob032_pipeline_multiplier`: Two-register pipeline, exact unsigned products; all 256 operand pairs and reset with work in flight.
+- `self_contain__Prob033_traffic_lights`: Observable light/count sequence: off 9,8 then red 10; red/green/yellow periods 10/60/5 with request truncation to 10; exact cycle comparison, no extra output skew.
+- `self_contain__Prob034_gaming_machine_billing_program`: Charge priority, 10-bit modulo addition; deductions saturate by holding insufficient balance; warning registers use old balance and current boost; reset warnings zero.

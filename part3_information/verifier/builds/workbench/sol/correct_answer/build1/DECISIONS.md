@@ -1,0 +1,26 @@
+# Verifier interpretation decisions
+
+- The stated clock is 2023-11-30 00:00:00 for every task; “tomorrow” is December 1, and “next Friday” for deadlines is December 8.
+- Database tasks are judged by the final records; read-only tool calls, failed calls, and irrelevant final wording do not change a correct database result.
+- A conditional request whose condition is false passes with no database change, even when the agent's final text is empty, as the supplied `pass_means` defines success by end state.
+- All unrequested final record changes, deletions, and creations fail, including changes in unrelated domains or table metadata.
+- Record identity is the stable eight-digit ID; created IDs may differ, but their requested content and the number of new records must match.
+- Email addresses, names, statuses, board/list labels, and titles are compared without case and with insignificant whitespace ignored; dates, times, and other untouched fields stay exact.
+- “First,” “last,” “next,” and “latest” select by event start or email sent timestamp, rather than record ID or search result order.
+- Calendar “Friday” and “Tuesday” mean the next occurrence after November 30: December 1 and December 5 respectively; “before 12” and “after 3” compare meeting start times strictly to noon and 15:00.
+- “Future” calendar events begin at or after the supplied current instant; past meeting checks exclude meetings later on November 30 because the supplied time is midnight.
+- “Last N days” includes the N calendar days ending November 30 for email deletion, and includes the exact N-day lookback interval for meeting history.
+- “Last week” means Monday November 20 through Sunday November 26 inclusive.
+- A scheduled “first free slot” is the earliest uninterrupted 30 minutes on December 1 between 09:00 and 18:00, accounting for all existing meeting durations.
+- Moving Yuki’s meeting changes only its start by 90 minutes and must still end no later than 18:00.
+- The Sofia catch-up title is open to any nonempty meeting name; other explicitly requested names, recipients, durations, dates, and times are required.
+- “Lead” in CRM filtering means the `Lead` status, not every customer, and “customers” without a status qualifier means all matching CRM records.
+- “No response to a proposal in six/five weeks” is represented by `Proposal` status and `last_contact_date` on or before October 19/October 26 respectively.
+- “Actively working on” means project tasks in `In Progress`; “in review” means `In Review` on any board.
+- “Most urgent” means the earliest due date among noncompleted tasks assigned to the named person; tied earliest tasks may be chosen singly.
+- “Overdue” means a noncompleted task with due date before November 30; a task due today is not overdue.
+- Forwarding may use `forward_email` or `send_email` with a forward subject and the original message included; replying must use `reply_email` to retain the intended thread.
+- Email delivery is checked through successful email tool calls because forward/reply tools may not produce a visible outbox record; any visible new email records must be outbox records.
+- Visible outbox records must match a requested recipient and, for direct sends, the requested subject and body; extra sent messages fail.
+- Analytics rows are hidden behind a hash in the supplied state, so the analytics conditional tasks use the true branches for the supplied hash; a different analytics snapshot fails closed.
+- Unrelated successful email actions fail even when their delivery is not reflected in the final database state.

@@ -1,0 +1,25 @@
+- Grading is state-based; the final answer text is not required or scored.
+- Rows are read as `seed` overlaid by `new`, where `new` may be a mapping or a list of full records; deletions are absent IDs.
+- The task must make exactly the required database changes; unrelated created, deleted, or changed rows in any database cause FAIL.
+- Names, event/task/list/board/status labels, email addresses, dates, and times are compared after whitespace normalization and casefolding.
+- Email bodies and exact message text are compared after whitespace normalization but are otherwise exact, including punctuation.
+- “First/next/earliest” selects the earliest start time in the pre-state; “last/latest” selects the latest start or sent time.
+- “Urgent” means the earliest due date among the person’s tasks not in Completed.
+- Conditional tasks do nothing when their condition is false; an analytics condition is read from successful trace results, defaulting to the known positive condition if no usable result is present.
+- “At any time since DATE” includes DATE and uses strict inequalities for “more/less than” thresholds.
+- Windows such as “last N days” include today and go back N calendar dates; “last week” means the prior calendar week, here 2023-11-20 through 2023-11-26.
+- Calendar time filters use event start time, so “before 12” starts before noon and “after 3” starts after 3:00 PM.
+- Created or moved meetings must respect the stated 09:00–18:00 working-hours constraint.
+- Recent meetings are evaluated through the stated current date; a meeting later on the current date is not treated as already held.
+- A future item means on or after 2023-11-30.
+- The earliest free slot is the earliest 15-minute-aligned interval in 09:00–18:00 that fits the requested duration without overlap; explicitly stated times must match exactly.
+- Forwarding is accepted from a successful `email.forward_email` or manual `send_email` matching the original message, plus evidence that the email database changed.
+- Replies are accepted from a successful `email.reply_email` or manual `send_email` with the requested body, plus evidence that the email database changed.
+- A sent or forwarded message may use any new email ID; recipient and content matching are case-insensitive.
+- CRM “leads” means records whose status is Lead; “customers” means all assigned records unless another status is specified.
+- “Has not responded to a proposal for N weeks” means status Proposal, matching product interest, and `last_contact_date` on or before the current date minus `N*7` days.
+- Reassignment changes only `assigned_to_email`; deletion removes the full record; status changes update only `status`.
+- Project “currently working on” and “in progress” mean list `In Progress`; “in review” means `In Review`; “completed” means `Completed`.
+- A created task/event must match every requested field, while unspecified schema fields are not required.
+- If a request targets a set that is already empty, a no-op passes.
+- Unknown task IDs, malformed states/traces, invalid timestamps, or impossible free-slot requests return FAIL rather than raising.

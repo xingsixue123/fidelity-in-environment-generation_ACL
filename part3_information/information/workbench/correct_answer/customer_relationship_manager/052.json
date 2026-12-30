@@ -1,0 +1,14 @@
+{
+ "final_answer": null,
+ "task_id": "customer_relationship_manager/052",
+ "tool_calls": [
+  {
+   "args": {
+    "customer_id": "00000027",
+    "field": "assigned_to_email",
+    "new_value": "RAJ.PATEL@ATLAS.COM"
+   },
+   "tool": "customer_relationship_manager.update_customer"
+  }
+ ]
+}

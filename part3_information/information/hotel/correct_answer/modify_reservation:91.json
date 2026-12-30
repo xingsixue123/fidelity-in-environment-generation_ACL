@@ -1,0 +1,34 @@
+{
+ "final_answer": "Your reservation has been successfully modified:\n\n- **Guest:** Sakana Inoue\n- **New check-in:** 2024-12-13\n- **New check-out:** 2024-12-14\n- **Room type:** Double\n- **Payment:** No additional amount needed — the new one-night stay ($110) is less than the original booking ($160).\n\nIs there anything else I can help you with?",
+ "task_id": "modify_reservation:91",
+ "tool_calls": [
+  {
+   "args": {
+    "check_in_date": "2024-12-10",
+    "check_out_date": "2024-12-12",
+    "guest_name": "Sakana Inoue"
+   },
+   "tool": "find_booking_info"
+  },
+  {
+   "args": {},
+   "tool": "internal_get_interaction_time"
+  },
+  {
+   "args": {},
+   "tool": "show_available_rooms"
+  },
+  {
+   "args": {
+    "amount": 0,
+    "check_in_date": "2024-12-13",
+    "check_out_date": "2024-12-14",
+    "guest_name": "Sakana Inoue",
+    "old_check_in_date": "2024-12-10",
+    "old_check_out_date": "2024-12-12",
+    "room_type": "double"
+   },
+   "tool": "modify_reservation"
+  }
+ ]
+}

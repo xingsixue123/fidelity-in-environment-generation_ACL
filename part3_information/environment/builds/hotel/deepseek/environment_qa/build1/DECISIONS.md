@@ -1,0 +1,58 @@
+# Decisions
+
+## Grading
+- Write tasks are graded only against `user_known_information`; conflicting prompt values and `UNKNOWN_PLACEHOLDER` text are ignored.
+- Performed vs. declined expectations follow each task's SOP, plus owner overrides: cash not accepted, modifying a cancelled booking, invalid room-change reasons, zero-night/no-free-room room changes, room-service counter >= 3, and non-arrival-day check-ins are declines; missing room availability never blocks room service; modify no-op tasks 12/42/75/86 are performed.
+- Final text is ignored for every write task and graded only for `find_booking_info:0` and `show_available_rooms:0`.
+- A performed task requires at least one successful target call and an exact expected post-state; a declined task requires no successful target call and an unchanged post-state.
+- Failed/refused target calls (ok=False) are ignored as attempts, so a later correct successful call can pass; an unsuccessful call that left state changed fails.
+- Every successful target call must carry the user's state-invisible values: `amount` (except loyalty-point room-service orders), `key_returned` as the exact bool, `birthday` exactly, room-change `reason` trimmed/case-insensitive, and room-service `guest_name` exactly.
+- State completion is exact after only the permitted normalizations; unrelated side effects, missing side effects, and extra records fail.
+- Fresh booking/order/member IDs are accepted, with references renamed consistently; existing IDs cannot be reused as fresh IDs.
+- Any room of the requested type free for all relevant nights is accepted when paired with its matching availability change; stays are never split across rooms.
+- Availability free-date lists are compared sorted in every state comparison.
+- A new booking's `room_service` value of `0` compares equal to `{}`.
+- Room-service order lines are compared aggregated per item (quantities and line prices summed, line order ignored).
+- Check-in `identity_document` values are compared case-insensitively after trimming; all other state strings compare exactly.
+- State numbers compare within `1e-9`; booleans are not treated as numbers.
+- Trace and post-state are both required: a performed task with no successful target call fails, and a declined task with any successful target call fails even if the state looks unchanged.
+- A performed modification also fails if its trace contains a successful cancellation of the target old booking or a successful booking replacement for the target new stay, even when the final state matches.
+- For `find_booking_info:0`, the reply must state `single` and `checked-in`, and must not name another room type, negate check-in, assert another status, or claim no booking; state must be unchanged.
+- For `show_available_rooms:0`, the reply must name all three room types, list every room under its correct type with exactly its ISO free dates, and not name unknown room IDs (price tokens are ignored); JSON, tables, markdown, and prose are accepted.
+- The availability-reply parser accepts dates in `YYYY-MM-DD` form and ignores numeric price/rate tokens when checking for unknown room IDs.
+
+## Tool semantics
+- No JSON-schema validation is applied: tools are called with the passed keyword arguments, so missing/extra/wrong-type arguments produce Python `TypeError` text in `error`.
+- Unknown tools return `ok=false` with both `result` and `error` equal to `Error: Tool <name> not found.`; exceptions return `ok=false`, `result=null`, and `error="<ExcClass>: <message>"`; bare-`False` refusals return `ok=false`, `result=false`, `error=null`.
+- Read tools return `ok=true` even for false/empty values, except non-member `internal_get_loyalty_member_info`, invalid `internal_compute_room_service_order_fee`, and invalid-order-type `internal_valid_room_service_item`, which are bare-`False` refusals.
+- "Now" is read only from `state["interaction_time"]`; the interaction date is its first ten characters, and no tool advances or rewrites it.
+- `book_room`, `cancel_reservation`, and `modify_reservation` parse dates strictly as zero-padded `YYYY-MM-DD`; unparseable dates raise `ValueError`, and unordered pairs return bare `False` without writing.
+- `find_booking_info`, `process_guest_checkin`, and `process_guest_checkout` perform no date parsing; they compare stored date strings.
+- `book_room` checks only `amount > 0`, known room type, and ordered dates; it takes the first dict-order room of the type containing every night, otherwise stores assignment `None` and still succeeds.
+- A new booking has exactly the nine specified fields, with `room_service=0`, `room_change=0`, `status="confirmed"`, `booking_time` copied from the interaction time, and loyalty points equal to tier rate times nights.
+- Booking IDs are `BK` plus the largest numeric suffix over bookings and assignments (including orphan, cancelled, and checked-out entries) plus one, zero-padded to three digits; an empty state starts at `BK001`.
+- `modify_reservation` finds the first exact guest/old-date booking of any status, updates that same ID in place, resets booking time and status, recomputes loyalty points, rounds no numbers, and leaves check-in records untouched.
+- `modify_reservation` releases the old nights to the assigned old-type room before choosing the first fitting new-type room; when that availability room key is missing I create it and sort the list (the owner left this case open).
+- `cancel_reservation` finds the first exact guest/date booking of any status, releases its nights to the assigned room under the booking's own type, deletes the booking and assignment, and leaves check-in records in place.
+- `process_guest_checkin` finds the first exact guest/date booking of any status, uses its existing assignment (or `None`), overwrites the room check-in record with three fields, stores `identification["type"]` verbatim (missing type becomes `""`), ignores birthday, sets status `checked-in`, and never changes assignment or availability.
+- `process_guest_checkout` acts on the guest's first booking in dict order regardless of status or check-in record, reads neither key nor time, deletes the booking and first check-in record pointing to it, credits its full loyalty points to the first exact member, and leaves assignment and availability alone.
+- `request_room_change` checks only positive amount, known room type, and availability; it uses the first booking with status `checked-in`, gives the old room back only dates from the day after the interaction date through check-out, picks the first fitting target room, increments `room_change`, and moves the check-in record unchanged.
+- On zero remaining nights `request_room_change` makes no availability-list changes, takes the first target-type room, updates the booking, and moves the check-in record; it still returns `True` as a tool even though grading declines zero-night tasks.
+- `request_room_change` does not validate reasons, fees, or change limits, and stores neither amount nor reason; a missing old-room check-in record raises `KeyError` only after availability and booking writes (owner-documented partial write).
+- `place_room_service_order` validates only the order type and menu item names; it ignores guest_name, payment acceptance, room availability, amount, hours, and daily limits when writing.
+- A room-service order has exactly seven fields, keeps input line order and duplicates, stores line price as menu price times quantity, uses `0` for missing quantity, and starts at ID `RS001` if there are no existing orders.
+- `place_room_service_order` increments the interaction-date counter on the booking of the first assignment entry pointing at the room; if that booking's counter is the integer `0`, it raises the documented `TypeError` after the order remains written.
+- `place_room_service_order` never deducts loyalty points for any payment method and never modifies `loyalty_points_to_add`.
+- `register_loyalty_member` generates `HTL` plus four digits plus one uppercase letter by `random.seed(guest_name)` and the documented `randint`/`choice` calls, then writes/overwrites `{name, loyalty_points: 0, tier: "silver"}`; it never refuses an existing member.
+- Loyalty rates are taken from the first exact-name member after lowercasing the tier: 10 silver, 25 gold, 50 platinum, otherwise 0.
+- Availability removal removes one occurrence of each night and preserves the remaining list order; give-back adds only absent dates and sorts the list; malformed date strings are never repaired or removed.
+- `find_booking_info` matches exact guest names and date strings in dict order regardless of status and returns a copy of the record or `{}` with `ok=true`.
+- `internal_get_loyalty_member_info` returns the first exact-name member keyed by member ID or bare `False`; all other listing tools return deep-copied state substructures verbatim and unfiltered.
+- `internal_compute_room_service_order_fee` sums menu price times quantity with no tax/discount; missing quantity is 0, duplicates and negatives are allowed, and invalid category/item returns bare `False`.
+- `internal_valid_room_service_item` checks only the specified category and returns `ok=true` booleans, except an unknown order type which is a bare-`False` refusal; empty item lists are valid.
+- All tool string comparisons are exact and case-sensitive; no tool normalizes spaces, underscores, or synonyms, and only `internal_valid_room_service_item` ignores quantities.
+- `state()` preserves the ten top-level keys and canonical record field sets, encodes `None` room assignments and `None` check-in keys as `"<None>"`, preserves integer `0` in `room_service`, and exposes raw values to internal tools before serialization.
+- `process_guest_checkin` returning a `None` room is still an `ok=true` tool result; `process_guest_checkin` is not blocked by non-arrival dates at the tool layer.
+- `internal_get_room_assignment` returns raw internal `None` values rather than the `state()` string encoding.
+- Only the 25 functions in `tools.json` are recognized; any other call name, including `exit_conversation`, returns the unknown-tool error text.
+- The 22:00:30 room-service boundary case is treated as outside the inclusive `08:00`–`22:00` window (the owner left this open); both endpoints are inside.

@@ -1,0 +1,49 @@
+# Interpretation Decisions
+
+- The environment is deterministic: all task dates use today = 2023-11-30 and now = 2023-11-30 00:00:00; no wall-clock time is read.
+- Tables keep `columns`, `seed`, and `new`; existing rows are updated in place, new rows are appended to `new`, and deleted rows are removed from `seed` or `new`.
+- New record IDs are 8-digit zero-padded integers allocated monotonically from max existing ID + 1 per reset, so deleted IDs are not reused within an episode.
+- Pre-state files are located through `EDRIFT_PRE_STATES`; `pre_state_index.json` is read from the parent directory, with `state_000.json` as fallback.
+- Missing, malformed, or wrongly typed arguments, unknown arguments, invalid enums/dates/emails/durations, and missing records return `ok=False` with `result=None` and an error string; unknown tools use `unknown tool '<name>'`.
+- All tool handlers catch errors defensively so malformed calls never crash the simulator.
+- The pre-state stores only row count and hash for analytics, so a deterministic 1000-row dataset for 2023-09-01..2023-11-29 is generated internally: daily visits 6..21, zero engaged users on 2023-09-12, daily average duration mostly below 41 with 41.86 on 2023-11-16, 15.3 on 2023-10-17, and 22.3/20.3/20.5 on 2023-11-27..29.
+- The pre-state stores only row count and hash for the directory, so the 20 employees are reconstructed from the cross-table `@atlas.com` addresses and title-cased local parts.
+- `analytics.get_average_session_duration` returns a date-to-float dictionary per the examples and reference usage, not a single scalar.
+- Analytics aggregations return dates in the intersection of the requested range and the dataset range; reversed ranges return an empty dictionary.
+- `analytics.traffic_source_count` requires `traffic_source` (missing data is an error) and validates it against the four documented sources.
+- `analytics.create_plot` returns `plots/{min}_{max}_{value}_{plot_type}.png` when `plot_type` is supplied and `plots/{min}_{max}_{value}.png` when omitted (matching the docstring example), records the path in `plots_data.file_paths`, and does not write files.
+- `analytics.get_visitor_information_by_id` returns string-valued fields matching the documented example and errors for unknown visitors.
+- Calendar `create_event` stores positive integer minute durations as strings and does not reject overlaps or enforce 9am-6pm itself; explicit task times and earliest-free-slot selection are graded instead.
+- Calendar `search_events` matches all query terms case-insensitively across `event_name` and `participant_email`, applies `time_min` inclusively to event end, `time_max` inclusively to event start, sorts ascending by start time, and returns at most 5 events.
+- Calendar get/update accept exactly the documented field names; update validates field-specific values; get without `field` returns the whole record, with `field` returns `{field: value}`.
+- Calendar update changes only the requested field, leaving duration and other fields unchanged (for example the 1.5-hour push-back changes only `event_start`).
+- CRM searches use fuzzy all-term matching for `customer_name`, exact case-insensitive matching for email filters, inclusive date bounds, case-insensitive enum canonicalization, ID-ascending order, and return at most 5 records.
+- CRM `add_customer` stores omitted optional fields as `None`; status and product interest are case-insensitively canonicalized and IDs are 8-digit.
+- CRM `update_customer` validates and canonicalizes status/product interest, validates dates and emails, and leaves all unspecified fields unchanged.
+- Email send, reply, and forward append an `outbox` record with the next 8-digit ID and `sent_datetime` equal to now; the original email is not modified or deleted.
+- Email reply sets subject to `Re: <original subject>` (unless already prefixed), recipient to the original sender, and body to the supplied body; forward sets subject to `FW: <original subject>` (unless already prefixed), recipient to the requested recipient, and body to the original body.
+- Email delete removes the record; email get maps field `sender` to `sender/recipient` and `sent_date` to `sent_datetime`, and returns the full record when field is omitted.
+- Email search requires every query word to appear somewhere across subject, body, or sender/recipient; date bounds are inclusive by sent date; results are newest-first (needed to locate the latest email within the 5-result limit).
+- Project search uses fuzzy all-term `task_name` matching, exact case-insensitive assignee matching, canonical enum equality, exact `due_date`, due-date/ID ordering, and returns at most 200 tasks.
+- Project create/update validate enums, dates, and email addresses, canonicalizing enum values and preserving task names as supplied for display.
+- Directory lookup is case-insensitive all-term matching over full name, local part, or address, returns a sorted list of addresses, and returns an empty list for an empty name.
+- "First/last event" means earliest/latest start time on that date; "next" meeting means the earliest matching event at or after 2023-11-30 00:00:00, excluding past events.
+- "Last N days" uses the inclusive window starting at today minus N days: calendar 060 includes the 2023-11-27 meetings with Sofia, email 014/017 include 2023-11-26 (matching the reference), and calendar 064/069 have no recent Amir/Carlos meeting.
+- "Tomorrow" is 2023-12-01; "first free slot" searches forward day by day within 9:00-18:00 around pre-existing events for the earliest 30-minute gap, which is 2023-12-01 13:00:00.
+- "Friday" means 2023-12-01; "next Friday" means 2023-12-08 (as used by the reference answers).
+- Calendar 078 "Tuesday after 3" is interpreted as 2023-12-05 meetings starting after 15:00; none exist, so the correct outcome is no change.
+- Calendar 071 "Friday before 12" is interpreted as 2023-12-01 meetings starting before 12:00, deleting events 00000165 and 00000091.
+- "Last week" is the previous Monday-Sunday (2023-11-20..2023-11-26); "past 2 days" is 2023-11-28..2023-11-30.
+- "Longer than 10 days" compares calendar-day difference from the latest past meeting (Fatima > 10 days, Yuki <= 10 days).
+- "Overdue" means `due_date < 2023-11-30` and list is not `Completed`; tasks due today are not overdue.
+- "Currently working on"/"actively working on" means the `In Progress` list; Santiago has none, making tasks 045 and 058 no-ops.
+- "Most urgent task" means the earliest `due_date` among non-Completed tasks, with task ID as tie-breaker.
+- "Person with the most completed front end tasks" counts `Completed` tasks with board `Front end`; Nia Johnson wins with 6.
+- "Haven't responded in N weeks" selects Proposal customers of the named product whose `last_contact_date` is at or before today minus 7N days (no software matches at 6 weeks; four hardware matches at 5 weeks).
+- Analytics-driven conditional tasks 096, 109, 120, 121, and 201 all take their affirmative branches, consistent with the reference data and the internal analytics dataset.
+- Explicit no-op outcomes are: calendar 060 and 078; CRM 042, 063, 071, and 077; multi-domain 056 and 089; project 045 and 058.
+- Verification is end-state based; the final answer text is ignored and trace is used only as supplemental evidence that a reply targeted the correct source email.
+- Verification requires exactly the expected additions/deletions/changes in the four core tables and rejects unintended changes to them; harmless `plots_data` changes are ignored.
+- Grading is lenient on case and whitespace for names/subjects, email address case, enum case, and hyphen-versus-space in names, and normalizes literal `\n` text against real newlines.
+- Sent/reply/forward emails must appear as the expected number of new outbox records to the right recipients; forwards must contain the source email body and subject context, and replies must contain the requested reply text and source-subject context.
+- Creation checks accept any newly allocated ID; update checks require the target's expected field values and preserve every other field; deletion checks require the exact deleted ID set.

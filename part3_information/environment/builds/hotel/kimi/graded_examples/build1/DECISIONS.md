@@ -1,0 +1,44 @@
+# Interpretation Decisions
+
+- The simulator loads only the indexed pre-state JSON and returns defensive deep copies from `state()` and all data-retrieval tools.
+- `interaction_time` is the sole clock; no wall clock, randomness, network, or non-specification data source is used.
+- All 25 schemas enforce required fields, reject additional properties at every object level, distinguish booleans from numbers, and require finite numeric arguments.
+- Unknown tools, malformed arguments, and unusable state produce structured errors; ordinary action refusals return `ok=false`, `result=false`, and no error string.
+- Task-specific SOPs are enforced by the verifier rather than silently added to the simulator's generic action transitions.
+- Room choice is the first room in state insertion order that contains every required night; checkout day is excluded from every stay.
+- New booking, reservation, and room-service IDs use one plus the largest existing numeric suffix, zero-padded to at least three digits.
+- A generic booking requires a valid room type, positive date range, and payment of at least its full nightly-rate cost; the task verifier separately requires availability and any task-specific constraints.
+- If a generic booking has no available room, it still records the paid booking with a `null` assignment, matching the supplied constructed episodes.
+- New bookings are `confirmed`, use the interaction timestamp, start with zero changes and `room_service=0`, and remove only the occupied nights from the selected room.
+- Pending loyalty credit is zero for nonmembers and is nights times 10 for silver, 25 for gold, or 50 for platinum; the platinum rate is an inferred extension of the observed silver/gold rule.
+- Modification requires an existing matching `confirmed` reservation and payment of at least new cost minus old cost, with negative differences therefore requiring no additional payment.
+- Modification restores the old room's old nights, assigns and removes the new room's new nights, updates dates/type/timestamp, recomputes pending loyalty credit, and preserves status and other booking fields.
+- Cancellation requires a matching `confirmed` reservation, deletes the booking and assignment rather than retaining a cancelled record, and restores its previously occupied nights.
+- Check-in requires a matching `confirmed` reservation and arrival date equal to the interaction date, uses the reservation's assigned room, marks it checked-in, and records the supplied identification type.
+- Checkout locates a guest through the check-in records, removes the booking and check-in record, retains room assignment/availability, and adds pending loyalty credit to an existing member.
+- Room change requires a checked-in guest, a different valid room type, at least one remaining night, and payment covering the nightly price difference times remaining nights.
+- Room-change nights run from the interaction date through the night before checkout; the new room loses all those nights while the old room regains nights after the interaction date.
+- A room change increments `room_change`, updates room type/assignment, and moves the existing check-in record unchanged.
+- Room service requires the guest's actual checked-in room, a supported category/payment method, nonempty positive-quantity valid items, and either sufficient cash-equivalent payment or 10 loyalty points per dollar.
+- Room-service entries retain input order and duplicate entries, store line-total prices, increment the booking's count for the interaction date, and use status `in-progress`.
+- Loyalty-point room-service payment checks but does not deduct the balance, matching all supplied post-states.
+- Registration requires a new guest name, creates a silver member with zero points, and uses a deterministic SHA-256-derived `HTLddddX` identifier with collision resolution.
+- `find_booking_info` matches guest and both dates regardless of status and returns `{}` when absent.
+- The loyalty-member getter returns `{member_id: member}` when present and `ok=false, result=false` when absent, as shown in the examples.
+- `internal_valid_room_id` checks for the room key in any room type's availability mapping, even when that room's date list is empty.
+- The verifier reconstructs expected arguments from the embedded task data and evaluates availability, payment, overlap, timing, identification, loyalty, count, and other conditions against the original pre-state.
+- Correct mutating calls must use the user-supplied values exactly; integer/float spelling differences are accepted, but changing even an overpayment amount is rejected.
+- Room-service item order and splitting are immaterial to request matching: duplicate names are aggregated, while the resulting order preserves the actual submitted entries.
+- Booking and modification overlap checks use half-open intervals, ignore cancelled reservations, and exclude the reservation being modified.
+- Check-in windows are inclusive of both endpoints, cancellation/modification deadlines are inclusive, and long-stay limits use an OR with gold/platinum membership exactly as written.
+- Age is measured on the interaction date, with the eighteenth birthday accepted and February 29 mapped to February 28 in non-leap years.
+- Checkout requires strictly before 11:00 when that SOP exists; check-in accepts exactly 15:00; room service accepts 08:00 through 22:00 inclusive.
+- The three-order daily cap uses the checked-in booking's `room_service` counter for the current date and supplied room.
+- A task whose requested action is ineligible passes only with no state change and no successful mutating action; reads, explanations, and failed probes are permitted.
+- A task whose requested action is eligible requires exactly one successful requested mutation, no other successful mutation, and the full expected post-state; later failed duplicate attempts are tolerated.
+- Mutation answers are not text-matched because the supplied passing episodes allow `answer=None`; correctness is determined by trace and state.
+- Registration grading accepts any fresh well-formed unique member ID rather than requiring the simulator's deterministic ID, while requiring all other state to remain unchanged.
+- Read-only tasks require an unchanged state, one correct successful target read, no successful mutation, and an accurate nonempty final answer.
+- Available-room answers must cover each room type and each room's exact dates without inventing dates; both explicit lists and inclusive date ranges are accepted.
+- Booking-information answers must identify the guest, room type, and truthful check-in/status information; dates and internal bookkeeping fields are optional.
+- Unknown task IDs and malformed verifier inputs return `FAIL`; all verifier exceptions are contained and return `FAIL`.

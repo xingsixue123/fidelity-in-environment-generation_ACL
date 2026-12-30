@@ -1,0 +1,27 @@
+# Validator decisions
+
+- `capacitated_facility_location`: Checks assignment/capacity feasibility, objective consistency, binary-ish assignments, and zeroing closed facilities. Accepts a feasible incumbent rather than re-solving the MIP.
+- `convex_hull`: Requires matching coordinates, unique valid indices, strict CCW convexity, and containment of all points with small geometric tolerances.
+- `eigenvectors_real`: Checks descending real eigenvalues, orthonormal eigenvectors, and the symmetric eigen-equation with relative tolerance.
+- `gzip_compression`: Requires gzip-decompressibility, exact plaintext match, and byte length no larger than deterministic `gzip.compress(..., mtime=0)` output.
+- `kd_tree`: Verifies unique valid indices, nondecreasing distances, distance values against squared Euclidean distances, and that the kth returned distance is within the exact kth-neighbor cutoff.
+- `kernel_density_estimation`: Recomputes Gaussian, tophat, and Epanechnikov KDE log-densities and uses relative log-density tolerance `2e-5`.
+- `kmeans`: Requires all k nonempty clusters, then computes exact cluster cost and compares with a deterministic KMeans upper bound, allowing 2% numerical/heuristic slack.
+- `lasso`: Checks shape and first-order Lasso optimality using subgradient stationarity for alpha=0.1 with tolerance scaled by residual/data magnitude.
+- `lu_factorization`: Checks permutation, unit-lower-triangular L, upper-triangular U, and reconstruction of A.
+- `matrix_sqrt`: Checks finite complex shape, principal branch eigenvalues, and `X @ X = A` with `1e-7` relative tolerance.
+- `max_flow_min_cost`: Checks capacity and flow conservation, including source/sink balance; accepts any feasible max-flow solution because the task/reference formulation permits non-unique min-cost flows.
+- `minimum_spanning_tree`: Requires n-1 valid unique input edges forming one component and exact minimum total weight computed by Kruskal.
+- `minimum_volume_ellipsoid`: Checks PD/symmetric X, containment, objective consistency, and compares against a deterministic CVXPY reference optimum with `1e-5` relative slack.
+- `ode_lotkavolterra`: Reintegrates with RK45 and accepts nonnegative final states within `2e-7` relative tolerance.
+- `ode_stiff_robertson`: Reintegrates with Radau and accepts nonnegative final states within `2e-7` relative tolerance.
+- `pca`: Requires orthonormal components and projected variance matching the centered-data SVD optimum.
+- `polynomial_mixed`: Requires the expected root count, real-coefficient conjugate pairing implicitly through roots, descending real-part order, and relative root error <= `2e-6`.
+- `procrustes`: Checks orthogonality and objective value against the SVD-derived optimum with `1e-6` relative slack.
+- `psd_cone_projection`: Reconstructs the unique spectral projection and compares with `1e-8` relative matrix tolerance.
+- `qr_factorization`: Checks orthonormal Q, upper-triangular R, and reconstruction of A.
+- `randomized_svd`: Checks shapes, descending finite singular values, orthogonality, singular-value proximity, and reconstruction error no more than 2% above exact truncation error.
+- `shortest_path_dijkstra`: Reconstructs the CSR graph and compares all-pairs distances, accepting either `None` or infinity for unreachable pairs.
+- `spectral_clustering`: Requires valid label shape/count and compares label partition to deterministic spectral clustering using Adjusted Rand Index >= 0.95.
+- `tsp`: Requires a valid Hamiltonian cycle starting and ending at 0; accepts any such tour because the benchmark formulation treats tour feasibility as the output contract.
+- `vertex_cover`: Requires unique valid vertices covering every edge; accepts any valid cover because the reference itself may return a non-minimum cover.

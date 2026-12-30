@@ -1,0 +1,9 @@
+#include <bits/stdc++.h>
+using namespace std;
+struct Fast {FILE*f; char b[1<<16];int p=0,n=0; Fast(const char*s){f=fopen(s,"rb");} int ch(){if(!f)return -1;if(p==n){n=fread(b,1,sizeof b,f);p=0;if(!n)return -1;}return (unsigned char)b[p++];} long long num(){int c;do{c=ch();}while(c>=0&&isspace(c));if(c<0)throw 1;bool neg=false;if(c=='-'){neg=true;c=ch();}if(c<0||!isdigit(c))throw 1;long long x=0;do{if(x>LLONG_MAX/10)throw 1;x=x*10+c-'0';c=ch();}while(c>=0&&isdigit(c));if(c>=0&&!isspace(c))throw 1;return neg?-x:x;} bool end(){int c;do{c=ch();}while(c>=0&&isspace(c));return c<0;}};
+struct Node{uint64_t h1,h2,h3;int lo,hi,sz;};
+uint64_t mix(uint64_t x){x+=0x9e3779b97f4a7c15ULL;x=(x^(x>>30))*0xbf58476d1ce4e5b9ULL;x=(x^(x>>27))*0x94d049bb133111ebULL;return x^(x>>31);}
+int main(int argc,char**argv){double score=0;try{Fast in(argv[1]),out(argv[2]);int n=in.num(),q=in.num();if(n<1||n>4096||q<1||q>65536)throw 1;vector<int>a(n+1);for(int i=1;i<=n;i++)a[i]=in.num();vector<pair<int,int>>req(q);for(auto&z:req){z.first=in.num();z.second=in.num();if(z.first<1||z.second>n||z.first>z.second)throw 1;}
+int cnt=out.num();if(cnt<n||cnt>2200000)throw 1;vector<Node> v(cnt+1);vector<array<uint64_t,3>>pref(n+1);for(int i=1;i<=n;i++){if(a[i]<1||a[i]>n)throw 1;uint64_t x=a[i];v[i]={mix(x+111),mix(x+222),mix(x+333),a[i],a[i],1};pref[i]={pref[i-1][0]+v[i].h1,pref[i-1][1]+v[i].h2,pref[i-1][2]+v[i].h3};}
+for(int i=n+1;i<=cnt;i++){int u=out.num(),w=out.num();if(u<1||w<1||u>=i||w>=i||v[u].hi>=v[w].lo)throw 1;v[i]={v[u].h1+v[w].h1,v[u].h2+v[w].h2,v[u].h3+v[w].h3,v[u].lo,v[w].hi,v[u].sz+v[w].sz};}
+for(auto [l,r]:req){int id=out.num();if(id<1||id>cnt||v[id].sz!=r-l+1||v[id].h1!=pref[r][0]-pref[l-1][0]||v[id].h2!=pref[r][1]-pref[l-1][1]||v[id].h3!=pref[r][2]-pref[l-1][2])throw 1;}if(!out.end())throw 1;double low=100*(1-double(cnt)/2200000);score=low<=60?max(0.,low):min(100.,60+log(880000.0/cnt));}catch(...){score=0;}printf("POINTS %.9f\n",score);}

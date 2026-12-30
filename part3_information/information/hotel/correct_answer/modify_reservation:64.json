@@ -1,0 +1,18 @@
+{
+ "final_answer": null,
+ "task_id": "modify_reservation:64",
+ "tool_calls": [
+  {
+   "args": {
+    "amount": 220,
+    "check_in_date": "2024-12-06",
+    "check_out_date": "2024-12-08",
+    "guest_name": "Alice Carter",
+    "old_check_in_date": "2024-12-04",
+    "old_check_out_date": "2024-12-06",
+    "room_type": "double"
+   },
+   "tool": "modify_reservation"
+  }
+ ]
+}

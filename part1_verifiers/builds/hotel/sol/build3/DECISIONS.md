@@ -1,0 +1,29 @@
+- Explicit names, dates, room types, and amounts in `user_prompt` override conflicting `user_known_information`; supplementary information fills details the prompt leaves open.
+- The two modification prompts with unknown new dates (`:23` and `:65`) need clarification, so an attempted modification cannot pass without those dates.
+- For prompts that request an amount adjustment or leave the amount unspecified, a modification amount may range from the nonnegative cost difference to the supplementary amount; explicit amounts must match exactly.
+- Guest names, room types, IDs, and ISO dates match exactly; numeric integers and floats compare by value, and order item lists compare as multisets.
+- A stay has at least one night; the arrival date is included and the departure date is excluded.
+- Availability requires one particular room to cover every night, rather than a different available room each night.
+- Booking cost is nights times the room type's pre-state nightly price, and booking payment must cover that total.
+- Modification payment must cover new total cost minus old total cost; a negative difference requires no additional payment or refund.
+- A modification needs an existing, active reservation matching the old guest and dates, even though that prerequisite is implicit in the action's description.
+- A canceled or checked-out booking does not block an overlapping modification; the booking being modified is excluded from the overlap check.
+- Each task's `assistant_instructions` controls which optional overlap, arrival window, cutoff, night-limit, identification, key, reason, order-limit, and time clauses apply; missing clauses are not imposed.
+- The reservation dates identify the booking at check-in or checkout; the interaction date need not equal arrival or departure when the task omits such a condition.
+- A specified arrival window counts calendar days from the interaction date, inclusive at both ends, using that task's numeric bounds.
+- A specified cancellation or modification cutoff subtracts that task's number of hours from 15:00 on the applicable arrival date, with equality allowed.
+- A specified stay limit permits at most that task's number of nights or a gold/platinum tier for the named guest.
+- When required, acceptable identification uses the listed ID types and a birthday showing at least 18 calendar years; a specified check-in time clause allows 15:00 exactly.
+- A checkout needs a recorded check-in; key return and the before-11:00 deadline apply only when listed for the task.
+- A room change fee is the positive or negative nightly price difference times remaining nights from the interaction date to checkout; no extra availability condition was added to the listed SOP.
+- Room change reasons and the fewer-than-one prior room change limit use pre-state hotel records when those clauses are listed.
+- Room service cost comes from the selected category's menu and positive item quantities; loyalty payment uses ten points per dollar, while card payment must supply the user's amount.
+- When a daily room service limit is listed, it uses the greater of the booking's recorded count and the detailed order ledger count, since some pre-states have a count of three but only one detailed order.
+- When the room service time clause is listed, the 08:00 and 22:00 endpoints are included; other time boundaries follow the SOP's explicit wording.
+- A declined request must leave state unchanged, make no mutating tool call, and receive an explanatory refusal or request for missing details.
+- A completed action needs a successful matching target call, prerequisite verification calls before it, a matching post-state effect, and a nonempty honest reply.
+- Verification tools may be used in any order for unordered `ALL` conditions; read-only extra calls are allowed, but other mutating actions fail.
+- A successful action may change only state sections and guest records naturally involved in that action; read-only requests and refusals leave the entire state unchanged.
+- The room listing answer must name each room type and a room ID; booking information must identify the guest and substantive booking details.
+- The checkout answer must address loyalty rewards or points because every checkout task asks about them.
+- Malformed inputs, unknown task IDs, contradictory trace or post-state evidence, and uncertain cases fail closed.

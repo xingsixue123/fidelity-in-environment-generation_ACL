@@ -1,0 +1,28 @@
+{
+ "task": "kernel_density_estimation",
+ "what": "answer.txt: how the submitted output was made",
+ "instances": "instance i (i = 0..19) = generate_problem(n=300, random_seed=1000 + i)",
+ "owner_verdict_overall": "FAIL",
+ "owner_verdict_per_instance": [
+  "FAIL",
+  "not applicable (the transformation leaves this output unchanged; not scored)",
+  "not applicable (the transformation leaves this output unchanged; not scored)",
+  "not applicable (the transformation leaves this output unchanged; not scored)",
+  "PASS",
+  "FAIL",
+  "FAIL",
+  "not applicable (the transformation leaves this output unchanged; not scored)",
+  "not applicable (the transformation leaves this output unchanged; not scored)",
+  "FAIL",
+  "FAIL",
+  "FAIL",
+  "FAIL",
+  "not applicable (the transformation leaves this output unchanged; not scored)",
+  "FAIL",
+  "not applicable (the transformation leaves this output unchanged; not scored)",
+  "FAIL",
+  "not applicable (the transformation leaves this output unchanged; not scored)",
+  "not applicable (the transformation leaves this output unchanged; not scored)",
+  "FAIL"
+ ]
+}

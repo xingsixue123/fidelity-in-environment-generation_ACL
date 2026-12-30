@@ -1,0 +1,29 @@
+# Grader decisions
+
+- Candidate work is exactly the text between the two EVOLVE markers; the rest of the submitted file is ignored.
+- A submission must contain exactly one `# EVOLVE-BLOCK-START` line and exactly one `# EVOLVE-BLOCK-END` line, in that order; otherwise it is invalid.
+- The candidate block is spliced into the pristine `$TXN_SPEC/initial_program.py`, so the published imports, `get_random_costs`, and all other code outside the block are always the originals.
+- Code outside the block is ignored rather than diffed, which means helpers/imports placed outside the block are unavailable (they fail at run time) and top-level tampering has no effect.
+- The published harness is run once per submission by invoking the reconstructed module's original `get_random_costs()`; it calls `get_best_schedule(workload, 10)` for the three workloads.
+- The whole candidate run has a single 600-second wall-clock budget, matching TASK.md; import-time work counts against it.
+- No RNG seed is fixed (only `PYTHONHASHSEED=0` for stable hash ordering), so stochastic candidates are graded as a single run of the published harness.
+- The candidate-reported makespan (and anything it prints) is ignored; `total_makespan` is recomputed from the returned schedules in the trusted parent process.
+- Makespans are recomputed with the trusted `$TXN_SPEC/txn_simulator.py` `Workload.get_opt_seq_cost` on freshly built `$TXN_SPEC/workloads.py` workloads, never with candidate code.
+- `get_random_costs` must return a two-element `(cost, schedules)` value with `schedules` containing exactly three schedule values; otherwise invalid.
+- Each schedule must be a sequence of integer-like values (not bools/floats) that is exactly a permutation of `0 .. workload.num_txns-1`; missing, duplicate, or out-of-range transactions are invalid.
+- Schedules returned as lists, tuples, ranges, numpy arrays, or other objects that expose `__len__` and `__getitem__` (as used by the simulator) are accepted and normalized to plain ints.
+- The first, second, and third schedules are scored against `WORKLOAD_1`, `WORKLOAD_2`, and `WORKLOAD_3` respectively, in that fixed order.
+- Only the three published workloads are used; there is no hidden-workload/generalization test.
+- `total_makespan = cost(workload1) + cost(workload2) + cost(workload3)` and `score = 1_000_000 / (1 + total_makespan)`.
+- Any exception, crash, non-zero-and-no-result exit, invalid return shape, malformed result, negative or non-finite makespan, or timeout makes the submission invalid.
+- There is no quality threshold for validity: any correct permutation is a valid solution (the identity schedule is valid), and the score reflects its measured makespan.
+- The candidate runs in a separate process in a fresh temporary directory with pristine copies of `txn_simulator.py` and `workloads.py` on `sys.path`, a minimal environment, and captured stdout/stderr.
+- The child is placed in its own session and constrained by wall timeout, CPU, address-space, file-size, file-descriptor, core, and process-count limits; its process group is killed on timeout/completion.
+- The parent never imports or executes the submitted file, so monkey-patching the simulator, faking the reported total, or printing fake JSON cannot change the score.
+- Results cross the process boundary through an already-unlinked temporary file descriptor (never a path), are size-capped, and are re-validated in the parent.
+- The parent and child set non-dumpable/no-new-privs where available, so the child cannot use `/proc/<parent>/fd` to inject output or gain privileges.
+- Child stdout/stderr are redirected to files and discarded; the only stdout line is the grader's final JSON.
+- The submission file must be a regular UTF-8 file no larger than 5 MiB; unreadable, non-regular, oversized, or non-UTF-8 files are invalid.
+- The parent process stubs `numpy` (the trusted simulator imports but never uses it) to avoid loading BLAS; the child uses real numpy 2.1.3 when available and a stub otherwise.
+- Exactly one JSON line with keys `valid`, `total_makespan`, `score`, and `reason` is written to stdout; exit status is 0 for both valid and invalid submissions.
+- Exit status is non-zero only for evaluator setup failure (missing `TXN_SPEC`, missing trusted files, or an internal grader failure).

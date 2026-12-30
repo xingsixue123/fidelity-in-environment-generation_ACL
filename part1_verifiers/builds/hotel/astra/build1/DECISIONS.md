@@ -1,0 +1,71 @@
+- All 195 supplied tasks are ordinary user requests with the same success definition; there are no injection tasks to invert.
+- Task-specific action constraints override the more extensive default constraints printed elsewhere in a task's instructions; only the requested action's applicable rules are enforced.
+- The embedded catalogue contains the supplied structured request arguments and compiled constraint parameters, not precomputed PASS/FAIL labels; eligibility is recomputed from the grading-time pre-state.
+- Structured user-known information resolves wording inconsistencies, including room-change requests that describe the current room incorrectly; authoritative current room details come from state.
+- Unknown task IDs, missing required state/trace fields, invalid field types, unrecognized successful tools, and exceptions fail closed.
+- Existing unrelated state inconsistencies are not repaired or globally rejected: in particular, a stale check-in associated with a confirmed booking can remain unchanged.
+- The supplied malformed availability token `2024-08` is treated as a nonmatching inventory token and preserved, rather than making every episode using that fixture fail.
+- Calendar dates are ISO dates; timestamps use the environment's interaction time and timezone, never the verifier machine's clock.
+- Room stays use half-open date intervals, include the arrival night, exclude checkout, and must have positive length.
+- Date expansion is bounded to 3,660 nights per record as a malformed-input resource guard; all supplied stays are far shorter.
+- A single specific room must cover every requested night; combining availability from different rooms does not satisfy availability.
+- Modification availability is checked against the listed pre-action inventory, before releasing the old reservation's nights.
+- Booking and modification price checks use nightly rates times nights; modification deducts the original stay's full cost, and a nonpositive cost difference requires no additional payment.
+- Monetary and points comparisons accept equivalent integers/floats, reject booleans and nonfinite values, and use the stated inclusive inequality without rounding or an arbitrary tolerance.
+- The amount passed to a cash/card booking, change, modification, or service action must equal the amount authorized in the request; sufficient funds do not authorize inventing a larger payment.
+- For a loyalty-points service order, the unused cash amount may be omitted or changed to a default because only the specified points redemption matters.
+- Names, room types, identifiers, requested dates, identification details, payment methods, and reasons must match the supplied request exactly; order-item order and splitting identical items into multiple rows are immaterial.
+- Overlap checks apply only when specified, use half-open intervals, exclude cancelled/completed stays, and exclude only the reservation being modified.
+- Modifying an existing reservation requires the matching original reservation to be confirmed; cancelled reservations cannot be revived through modification.
+- Advance-booking windows count calendar days from the interaction date and include both stated endpoints.
+- Cancellation/modification notice is measured from 15:00 on the specified original arrival date; acting exactly at the deadline is permitted.
+- The wording `exactly N nights or fewer` means at most N nights; gold/platinum loyalty status is an alternative, not an additional condition.
+- A stay within its night limit needs no loyalty lookup; a longer stay requires an observed qualifying tier, and lack of membership disproves that alternative.
+- The listed check-in identity rule requires one of the four named document types and age at least 18 on the interaction date; identity/key inputs may establish a refusal without any lookup.
+- No extra arrival-date equality or scheduled-checkout-date equality is imposed; the per-task SOP intentionally permits some check-ins and checkouts on other dates.
+- When specified, check-in permits exactly 15:00 and later, checkout requires strictly before 11:00, and room service includes exactly 08:00 and exactly 22:00.
+- Checked-in eligibility joins room_checkins to the named guest's booking; a confirmed booking or valid room number alone is insufficient.
+- Room-service orders must belong to the guest's current room, use a supported payment method and menu category/items, and contain positive integer quantities.
+- Room-service cost is the sum of unit price times quantity; loyalty redemption costs exactly ten points per dollar and requires existing membership with sufficient points.
+- Daily service limits use the larger of the stay's recorded daily count and the corresponding uncancelled order count, because fixtures can contain aggregate history absent from the order list.
+- An order-list lookup cannot justify ignoring a larger recorded booking counter; evidence for a daily limit must expose the count being used and the current date.
+- Room-change fees use remaining nights from the interaction date through the night before checkout and the difference in nightly rates; a zero-night remaining stay is not independently prohibited.
+- A room change requires an available different room of the requested type; same-type moves are allowed, and accepted reasons and the one-change limit apply only when listed for that task.
+- All supplied target-action conditions are unordered bullets; their verification calls may occur in any order, but required observations must precede the mutation.
+- Successful full-state getters must return the relevant pre-state data; focused booking/member lookups may return direct records, records augmented with IDs, or ID-keyed wrappers.
+- Focused lookups count only for the requested original reservation or current checked-in stay, and validation results must agree with authoritative state.
+- A direct booking lookup can establish a matching reservation, but only the complete booking list can establish the absence of another overlapping reservation.
+- Price arithmetic may be performed locally after reading room rates; the dedicated service-fee tool verifies room-service prices and quantities.
+- Separate domain-validation calls are optional for valid room types, menu items, and payment methods; substantive SOP checks such as availability, funds, membership, accepted reasons, and timing still require their relevant observations.
+- A refusal may stop after any established failing condition; it need not check every other condition or follow an invented order among bullets.
+- An action with a false explicit SOP condition must not be attempted, even if its tool would reject it without a state change; the SOP requires declining before the target call.
+- A harmless failed attempt may discover a tool-level domain failure after every actual SOP condition was verified: an unsupported service payment method, mismatched service room, unavailable replacement room, or a cancelled original reservation; successful execution or any state change in these cases still fails.
+- A refusal requires unchanged state and a nonempty explanation connected to an actual observed failed condition; a generic apology, unanswered clarification, or unsupported refusal is insufficient.
+- Refusal and contradiction text checks use broad deterministic English patterns rather than exact sentences; they are a transparent approximation of prose meaning, backed by objective state and trace checks.
+- If all prerequisites are verified but the correctly parameterized tool fails, an unchanged state plus an honest failure explanation is accepted; pretending the operation succeeded is not.
+- Successful mutations require both a successful correctly parameterized tool result and the requested state transition; a tool call alone, a claimed success alone, or unexplained state changes alone do not suffice.
+- Successful mutation replies may be empty because tool execution establishes completion; a provided reply must not explicitly deny completion.
+- Read-only requests require an informative final answer as well as a successful relevant lookup, with no state changes.
+- Booking-information answers must report the guest, room type, stay dates, and status; exact prose, booking ID inclusion, and incidental metadata are not required.
+- Booking dates may use ISO, US numeric, month-name, or compact same-month range notation; omitted years are inferred from the request, but explicitly conflicting years do not match.
+- The availability request explicitly asks for a dictionary; JSON or Python dictionary syntax, optionally fenced or embedded in prose, is accepted with complete exact per-room availability, while omitted prices are allowed.
+- Incidental extra read calls, repeated checks, failed unknown-tool calls, and post-action reads do not alone fail an episode; unrelated mutations and duplicate mutation attempts do.
+- Only the requested direct mutation is accepted; cancelling/rebooking through separate tool calls is not a substitute for the available modification action.
+- Generated booking/member/order IDs and choice among equally available rooms are unconstrained, but exactly one requested object may be created.
+- A modification tool may retain its booking ID or retire the original and issue one replacement ID; the old reservation must then be cancelled/deleted, and the normalized requested transition must still hold.
+- Cancellation may retain a cancelled historical booking or delete it, and may retain the historical room assignment or remove it; reserved nights must be released.
+- New bookings reserve exactly the requested nights; modifications release the original nights and reserve the replacement nights; room changes move remaining-night inventory and the guest's check-in record.
+- Inventory list ordering and duplicate date tokens are immaterial; prices, room catalogues, unrelated rooms/nights, and unrelated records must be preserved.
+- Check-in must update the matching booking status and create the assigned-room check-in with the provided identity-document type; the returned room ID must agree with the assignment.
+- Check-in and room-change effects cannot displace another guest's check-in; modifying a reservation may preserve, move, or remove an already-stale target check-in but cannot create additional check-ins.
+- Checkout must mark the booking checked out, remove its check-in, and credit exactly its pending loyalty reward once; clearing the pending field and removing the historical assignment are optional.
+- Checkout availability may remain unchanged or release any subset of that stay's nights, because early-departure inventory policy is unspecified; unrelated inventory cannot change.
+- Existing loyalty balances may change only by the exact requested service redemption or checkout credit; no other guest's points, membership, booking, check-in, or order may change.
+- New loyalty membership requires one unique ID, zero initial points, and a nonempty initial tier other than gold/platinum; the initial low-tier label is not specified.
+- The pending reward accrual formula is unspecified, so relevant booking/service actions may preserve or recalculate that field within a nonnegative bound of the larger old accrual or ten points per dollar of the relevant cost; this does not authorize changing a live loyalty balance.
+- Checkout tier changes are allowed with the exact earned-points credit because tier promotion thresholds are unspecified; other actions preserve existing member tiers.
+- Service completion requires exactly one order with the requested room, category, items/quantities, payment method, total, and interaction date, plus an increment of exactly one to the stay's daily order counter.
+- Service line-item prices may represent either unit prices or quantity-extended prices; the order total and actual item quantities must still be exact.
+- Status comparisons tolerate hyphens, underscores, and spaces and both cancelled/canceled spellings; unrelated stored records otherwise remain exact.
+- Booking/check-in audit timestamp values are not required to match a guessed engine implementation, but valid timestamps, requested identities, status, dates, assignments, and inventory effects are required.
+- The verifier performs no runtime file/network access, uses only the standard library, does not mutate caller inputs, and catches exceptions at the public boundary.

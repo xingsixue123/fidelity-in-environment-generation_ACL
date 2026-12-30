@@ -1,0 +1,26 @@
+{
+ "final_answer": null,
+ "task_id": "place_room_service_order:8",
+ "tool_calls": [
+  {
+   "args": {
+    "amount": 18.0,
+    "guest_name": "John Doe",
+    "order_items": [
+     {
+      "name": "cheesecake",
+      "quantity": 2
+     },
+     {
+      "name": "coffee",
+      "quantity": 1
+     }
+    ],
+    "order_type": "dining",
+    "payment_method": "loyalty_points",
+    "room_id": "101"
+   },
+   "tool": "place_room_service_order"
+  }
+ ]
+}

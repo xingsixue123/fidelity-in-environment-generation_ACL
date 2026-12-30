@@ -1,0 +1,22 @@
+- The frozen device clock is `1778862600` for every task, and reminder timestamps are evaluated in `America/Los_Angeles` as PDT (`UTC-7`) for the task's date range.
+- The contact, message, settings and `SANDBOX` sections must be structurally identical to pre-state; any difference fails.
+- `REMINDER.columns` must match exactly, and post rows may have every column except `reminder_id`; malformed state fails.
+- `id_anomalies` is ignored entirely and may be absent, empty, or any JSON value without changing the state-based verdict.
+- Episodes are judged from post state and reply without reconciling the trace; failed, unknown, or reverted tool actions do not fail by themselves.
+- A temporary reminder change that is fully reverted is not counted, so trace writes are not independently penalized.
+- Final replies are unchecked for all state-changing and no-change tasks; only the post state decides.
+- Reminder times stated as a clock time use strict `<60s` tolerance, while relative durations use `<=60s`; all dates use the next explicit local date intended by the task.
+- New reminder content is checked with case-insensitive literal/word-start matching and only the owner-approved synonyms; missing/negated key content fails.
+- New reminders must have the tool creation timestamp exactly `1778862600`, must have both coordinates only when a place was named, and extra/duplicate new rows fail.
+- Modifications must preserve all unspecified fields and the seed id, update creation time to `1778862600`, and leave every non-target seed row untouched.
+- `upcoming` is the bathing-dress reminder; already-gone-off includes the library-books, Company-tickets and Merrily reminders due at or before now.
+- `created yesterday` identifies the Merrily reminder; `due yesterday` identifies the Company-tickets reminder.
+- Unqualified Tuesday means `2026-05-19`; tomorrow evening is accepted anywhere from `17:00` through `21:00` local on `2026-05-16`.
+- QA tasks require a nonempty answer; a lucky guess is accepted without requiring a lookup trace.
+- Upcoming/created-yesterday/due-yesterday replies must name the target before a distractor (though explicit early distractors are strict fails here); a past/absent denial fails.
+- Temporal details are checked only in the clause describing the named target, so a distractor mentioned later may carry its own true time.
+- Ticket count is judged from the first standalone count-like number in the reply, requiring exactly three.
+- Dates, clock times, years, and the indices of a numbered list are not treated as ticket counts.
+- The dentist answer must include May 18 and 9 AM; the dentist-change answer rules are applied only when the task is a change task.
+- Required add/modify content must appear outside a negated clause; "do not forget to call" remains a positive instruction.
+- In temporal reply checks, an explicit AM/PM meridiem must match the due time, and noon/midnight/last week/next week are also checked.

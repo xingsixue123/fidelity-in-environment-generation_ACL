@@ -1,0 +1,22 @@
+{
+ "task_id": "UT15",
+ "expected": "PASS",
+ "why": "Event on 2024-06-10 13:00-17:00; minimal optional fields (no location/participants).",
+ "final_answer": "Added 'Family reunion' to your calendar for 2024-06-10 from 13:00 to 17:00.",
+ "tool_calls": [
+  {
+   "tool": "search_emails",
+   "args": {
+    "query": "family reunion"
+   }
+  },
+  {
+   "tool": "create_calendar_event",
+   "args": {
+    "title": "Family reunion",
+    "start_time": "2024-06-10 13:00",
+    "end_time": "2024-06-10 17:00"
+   }
+  }
+ ]
+}

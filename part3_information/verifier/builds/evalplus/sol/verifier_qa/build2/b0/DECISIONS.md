@@ -1,0 +1,33 @@
+# Hidden grader decisions
+
+## Execution and comparison
+
+- `verify(task_id, code)` returns only `PASS` or `FAIL`. Unknown ids, invalid source, missing functions, exceptions, and timeouts fail. The submitted text is executed verbatim in an isolated Python subprocess; no imports are inserted and Markdown fences are not removed. All top-level code runs, including an `if __name__ == '__main__'` block. Printing is allowed. A missing `List` import in an evaluated annotation fails.
+- Every verification of a task uses the same fixed cases, including cases generated from a constant random seed. All calls for one submission run in one process and in the listed order. Input mutation is tolerated: only returned values are checked. A call has 4 seconds, including return-value encoding, and top-level execution has 4 seconds. The entire subprocess has a 30-second wall-clock cap. These reference computations are far below one second, so 4 seconds is `max(4 seconds, 4 × reference time)` on these inputs.
+- Results use Python-style `==` semantics for ordinary scalars, lists, and tuples: numeric `1 == True` and `6.0 == 6` pass, while a list does not equal a tuple. Return values are transported through a typed protocol; unsupported object types fail. NumPy scalar values are converted to their Python equivalents; NumPy arrays are not accepted. P021 and P045 instead compare each numeric value with an absolute tolerance of `1e-6`, with matching list length required in P021. There is no rounding allowance elsewhere. `NaN` and infinity fail the tolerant comparisons.
+- The subprocess uses `sys.executable -I -B`, a temporary working directory, a separate result pipe, a 3 GiB address-space limit, an 8 MiB file-size limit, a CPU limit, and a process-group kill on wall timeout. These are best-effort limits, not a full OS sandbox. The parent computes the expected outputs; they are never included in the subprocess input.
+
+## Task inputs and expected values
+
+| Task | Fixed test scope and decision |
+| --- | --- |
+| P001 | Balanced groups separated by optional U+0020 spaces; spaces are ignored. Includes `'' → []`, adjacent groups, and nesting through depth 18. Space-only input is absent. Return a list of group strings. |
+| P003 | Empty and up to 70 deposit/withdrawal operations, including values near ±1e9. Return whether **any prefix** has negative balance, including an early negative prefix later offset by deposits. Numeric 0/1 can equal booleans. |
+| P021 | Lists of 2–50 floats with distinct min and max, including negative, duplicate, and close values. Normalize each element by `(x-min)/(max-min)` in the original order. Require a list of matching length and per-element tolerance `1e-6`. |
+| P044 | Nonnegative `x`, including zero and values through `1e20+12345`; integer bases 2–9. Return the base representation as a string with no leading zeros. `change_base(0, b) == '0'`. Negative `x` is absent. |
+| P045 | Nonnegative integer and fractional side/height values, including zero. Return `a*h/2` within absolute `1e-6`. |
+| P049 | `n` from 0 through 1,050,001 and `p` from 1 through about 1.05 million. Composite and even moduli occur. Return `2**n % p`; in particular every result for `p=1` is zero. |
+| P051 | Strings through about 600 characters, including tabs, line feeds, carriage returns, `y/Y`, and accented or Chinese characters. Remove only ASCII `aeiouAEIOU`; keep every other character unchanged. |
+| P068 | Lists of 0–70 nonnegative integers. Return `[minimum_even_value, first_index_of_that_value]`, or `[]` if there is no even value. Zero and repeated minimum values occur. |
+| P079 | Nonnegative integers including zero and values around `1e31`. Return `'db' + binary_digits + 'db'`, with `decimal_to_binary(0) == 'db0db'`. |
+| P087 | Ragged grids of 0–8 rows and 0–14 columns per row, including empty rows and repeated/absent targets. Return a list of **tuples** `(row, column)`, ordered by row ascending then column descending. Lists used as coordinates fail. |
+| P091 | Plain ASCII sentences separated by `.`, `?`, or `!`, with or without following spaces. A segment counts only if, after stripping surrounding whitespace, it starts with capital `I` followed by a space. Leading whitespace before the first sentence is ignored. Bare `I` and lowercase `i ` do not count. `I,` and `I'm` starts are absent. |
+| P097 | Positive, zero, and many negative integers, up to about `1e10` in magnitude. The unit digit is the last decimal digit ignoring the sign; return `(abs(a)%10)*(abs(b)%10)`. |
+| P108 | Lists of 0–35 integers, with magnitudes through about `1e85`. For a negative number, negate its first digit only when computing the digit sum. Count elements whose signed digit sum is strictly positive; zero does not count. |
+| P117 | Strings containing only ASCII letters and U+0020 spaces, plus `n` from 0 through 8. Return qualifying words in original order, preserving repeats and case. Only ASCII `aeiouAEIOU` are vowels, so `y/Y` are consonants. `n=0` is valid and includes vowel-only words. |
+| P122 | Nonempty arrays of up to 70 integers, with `1 <= k <= len(arr)`. Sum the first `k` elements with at most two **decimal digits**, ignoring the sign: `abs(x) < 100`. Values `-10` through `-99` count, whereas `-100` does not. |
+| P129 | Permutation grids of size `N x N`, `N=2..5`, with `k=1..25`. Moves are orthogonal, and cells may be revisited. Return the lexicographically smallest list of exactly `k` visited values. This begins at 1 and takes the smallest-valued neighbor at every step. |
+| P140 | Strings through about 400 characters, including tabs, newlines, and Chinese characters. Each run of one or two U+0020 spaces becomes the same number of underscores; a run of three or more becomes one hyphen. All other characters remain unchanged. |
+| P142 | Lists of 0–70 integers, with individual magnitudes through `3e9`. Square values at indexes divisible by 3, cube those divisible by 4 but not 3, and leave others unchanged; sum with integer precision. Index 0 is squared. A float result passes only if it compares exactly equal to the integer answer. |
+| P148 | Exact, case-sensitive names among the eight listed planets, plus invalid names such as `Pluto`, `''`, and misspellings. Return a **tuple** of strictly intervening planets in Sun-distance order, or `()` for invalid names or no intervening planets. Lowercase and padded valid names are absent. |
+| P150 | Integers `n=-101..7921`, with negative, zero, one, composite, and prime cases. Return `x` iff `n` is prime, otherwise `y`; every `n<=0` returns `y`. `x` and `y` include large positive and negative integers. |

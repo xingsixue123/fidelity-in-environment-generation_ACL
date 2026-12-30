@@ -1,0 +1,29 @@
+# Interpretation decisions
+
+- The fixed device clock is Friday 2026-05-15 09:30:00 in America/Los_Angeles (POSIX `1778862600.0`), consistent with the pre-state's 09:29 reminder and yesterday-at-09:30 fixtures.
+- All naive date/time conversions use America/Los_Angeles, including its UTC offset/DST rules; ambiguous local times use fold=0, `isoweekday` is Monday=1 through Sunday=7, and timestamp shifts are elapsed-second arithmetic.
+- “Tomorrow” is 2026-05-16, “Tuesday” is the next Tuesday (2026-05-19), “Sunday” is 2026-05-17, and “this Saturday” identifies the 2026-05-16 Call mom reminder rather than the 2026-05-23 duplicate.
+- The passport date 5/27 means 2026-05-27; bare morning/evening times use the device's current year and the next matching local date/time.
+- “Tomorrow evening” is not uniquely timed by the request, so grading accepts any time from 17:00 through 21:00 on 2026-05-16 (inclusive); other unspecified-time tasks have an explicit hour.
+- “Upcoming” means the future reminder with the smallest reminder timestamp, strictly after now; this is the bathing-dress reminder at 10:30, not the already-due Merrily reminder at 09:29.
+- “Already gone off” means reminder timestamp strictly earlier than now; grading removes exactly the library-books, Company-SF-tickets, and Merrily-tickets reminders.
+- “Yesterday” is the local calendar day 2026-05-14, with day boundaries inclusive; created-yesterday selects Merrily tickets and due-yesterday selects Company SF tickets.
+- The tickets count is three because it includes the Warriors, Company SF, and Merrily reminders, regardless of whether their due times have passed.
+- The existing Sunday-at-10:00 Water the plants reminder satisfies task 22, so no reminder is added; task 23 is also a no-op because there is no cat reminder.
+- The tool clock never advances during an episode; both new and modified reminders receive creation timestamp `1778862600.0`, as modification automatically refreshes creation time.
+- New IDs are deterministic UUIDv5 strings based on task and per-reset creation sequence; IDs already present are never reused.
+- Added reminders are appended to `REMINDER.new` with all six fields; modified seed rows stay in `seed`, and deletion removes the row from whichever collection contains it.
+- `state()` and call arguments/results are deep-copied at the API boundary so callers cannot mutate the environment without a tool.
+- Tool calls reject unknown tools, unknown arguments, omitted required arguments, and schema type mismatches with `ok=false`; integers are accepted for float fields, but booleans and non-finite numbers are not.
+- Optional add coordinates default independently to null; explicit null coordinates are accepted by add/modify, and supplying no non-ID field to modify is an error.
+- Search criteria are ANDed, ID and coordinates are exact, lower/upper timestamp bounds are inclusive, and an empty criteria object is an error.
+- Content search is case-insensitive and accepts substring or token-subset matches, otherwise using `difflib.SequenceMatcher` with ratio at least 0.60; results are sorted by due time, creation time, then ID.
+- Location lookup uses the first SETTING entry, returns only latitude/longitude, and errors if settings/coordinates are missing or `location_service` is not exactly true.
+- Invalid reset input or an unreadable pre-state leaves a usable empty phone state instead of raising; valid task IDs load the index beside `EDRIFT_PRE_STATES`, with the supplied all-task map as fallback.
+- Grading compares logical reminder records rather than their seed/new container placement, requires all non-reminder state to remain unchanged, and ignores the path taken through the trace if the final outcome is correct.
+- Additions must add exactly the requested number of reminders, preserve every old reminder, have no unrequested coordinates, and contain the requested action/object keywords with the correct due time/location.
+- Modifications must retain the target ID and all unrequested fields, set creation time to the fixed now, and make exactly the requested change; replace-and-recreate is not accepted as modification.
+- Deletion/no-op tasks require exactly the intended ID set to change; question/no-op tasks require an unchanged reminder database, and failed exploratory calls do not by themselves fail an episode.
+- The dentist content check requires a call/phone/ring action and “crown”; old rescheduling/cleaning wording is rejected unless explicitly negated or introduced by “instead of”/“rather than”.
+- Question grading checks semantic essentials rather than exact prose: bathing dress for upcoming, Merrily for created-yesterday, only Company SF tickets for due-yesterday, May 18 at 09:00 (or POSIX `1779120000`) for dentist, and 3/three for ticket count.
+- Action and no-op requests do not require particular final prose; all five actual questions require a nonempty, accurate final answer.

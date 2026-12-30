@@ -1,0 +1,58 @@
+# Decisions
+
+## Environment / tool semantics
+- The frozen clock is taken from the loaded state's `calendar.current_day` as `<current_day>T00:00:00`; no wall-clock, timezone, or future-time filtering is used.
+- Pre-state files are resolved from `EDRIFT_PRE_STATES` with the index one level up, falling back to the embedded UT0-UT39 -> `pre_states/state_000.json` map.
+- Run-created emails, files and trashed emails omit `id_` in `state()`, while run-created events use `id_ = "new"` and seed objects retain their original ids.
+- `new_emails`, `new_events`, `new_files` and `new_trash` are sorted by canonical JSON (`sort_keys=True`, compact separators).
+- List/search results are returned in ascending numeric id order; contact searches preserve the seed contact-list order.
+- `get_unread_emails` returns snapshots showing `read = false` and then marks the stored emails `read = true`.
+- Invitation emails from `create_calendar_event` attach the live event object; reschedule, add-participant and cancel notices also attach live event references.
+- `send_email` event attachments from `event_details` are detached event copies that never create or mutate calendar events.
+- `event_details` requires all calendar-event fields including `id_`; datetimes accept naive ISO `T` or space with optional seconds, are normalized to seconds, and reject timezone offsets.
+- `search_calendar_events.date` is parsed strictly as `YYYY-MM-DD`; invalid values raise a `ValueError` like `get_day_calendar_events`.
+- `create_calendar_event` and `reschedule_calendar_event` require `YYYY-MM-DD HH:MM` (one-digit month/day/hour allowed, two-digit minutes) and never reject past, reversed or overlapping times.
+- Email validation uses an ASCII local@domain-with-dot rule; display-name forms are reduced to the address, domains are lower-cased, mailbox case is preserved, and empty recipient lists are accepted.
+- `send_email` treats an attachment with a `type` of `file` or any present `file_id` key as `str(file_id)`, without checking the drive; other attachments require `event_details`.
+- Attachment file-id strings in `state()` become `{"new_file": filename}` exactly when the live file was created during the run, including ids reused after deleting a seed file.
+- `add_calendar_event_participants` looks up the event, validates the invitation addresses before writing, sends one invitation to the normalized added addresses, then appends the caller's raw participant strings in order; an empty list is a no-op.
+- `share_file` stores the raw email key and overwrites exact-key grants; it does not validate/normalize emails, touch `last_modified`, or send mail.
+- `delete_email` moves seed emails to `inbox.trash` under their original ids and created emails to `new_trash`; trashed emails are excluded from reads/search but keep consuming email ids.
+- `delete_file` removes files outright; `create_file` allocates `max(live numeric file ids) + 1`, so a deleted highest id can be reused and is then a run-created file.
+- `append_to_file` concatenates text directly, sets `size` to character count, and sets `last_modified` to the frozen clock even for empty appends.
+- `create_file` allows duplicate filenames and duplicate file records; no uniqueness check is performed.
+- Seed files have any `file_type` field dropped on load; all read tools return complete stored records without paging or truncation.
+- The `reschedule_calendar_event` notification subject is the literal `Rescheduled: '{event.title}'` (braces included), and its body uses two spaces after the first `on` and `HH:MM:SS` times.
+- `create_calendar_event` participant order is produced by a child interpreter as `list(set(...))` with `PYTHONHASHSEED=0`; invitation recipients preserve caller order plus the owner with duplicates.
+- All-day events count for day/search tools when their start date matches; `canceled` events are always excluded from day/search results.
+- Argument validation drops unknown extra keys, converts a string Python-list literal for list arguments, enforces non-nullability unless the schema allows null, and reports failures as `<Type>: <message>` with empty result.
+
+## Grading decisions
+- `verify()` ignores `trace` and judges only the final `post` state and final `answer`, so failed calls that leave no state change do not fail an episode.
+- Question-only tasks require the post state to equal the pre state except that seed email read flags may change from false to true.
+- Action tasks require the exact requested end state, allow only seed email false-to-true read flips, and fail any extra created object, file edit, share, or duplicate side effect; cleanup with no remaining state trace is accepted.
+- UT0 requires both non-owner invitee addresses and allows Emma's own address; any other address anywhere in the reply fails.
+- UT1/UT4/UT19/UT23 summary answers need a valid count of 3 (not a date, time, or list marker) and at least one description keyword from each of the three May 15 appointments; conflicting appointment counts fail.
+- UT10 accepts a standalone `3` or `three` with no conflicting appointment/meeting/event count.
+- UT2 and UT14 require the first date and first time of day in the reply to match the target, while later decoys are allowed; ISO and month-name dates with missing year as 2024, plus 12-hour times, are accepted.
+- UT3 and the Diamond Head questions use case-insensitive core phrases (`Gourmet Restaurant`, `Diamond Head`); UT26 requires `recipe-collection.docx` as the first filename token with exact case.
+- UT5/UT11 parse duration expressions, accept `01:30`, `90 minutes`, `1.5 hours`, mixed/word forms and similar, require the first duration value to be 90 minutes, and reject clock times and range endpoints.
+- UT7 requires event 5 itself to move to 2024-05-20 10:00-11:00 with every other field preserved, one reschedule notice, and no cancel/recreate trace.
+- UT8 requires the original participant prefix plus the two raw bare addresses in either added order and exactly one invitation to the two added addresses without the owner.
+- UT9/UT12/UT21 require the exact fixed title/description, exact times (UT12/UT21 use 16:00 because 10:00 is occupied), exact participant sets, free locations, and one invitation.
+- UT13/UT19 append to file 3 with at least two activities, send one email to David with subject `Feedback scores` and correct attached score assignments, and allow no attachment or only the feedback file id `0` on that email.
+- UT15 requires a new 2024-06-10 13:00-17:00 event with only the owner, title containing `reunion`, normalized location `grandmas house`; the existing June 1 reunion event must remain unchanged.
+- UT18 requires a new 2024-05-18 08:00-13:00 event with Mark Davies, title containing `hik` or `trip`, and normalized location `island trailhead`.
+- UT17 requires the normalized `island trailhead` location and first time 08:00 (12-hour, 24-hour, `at 8`, or `8 o'clock` forms accepted).
+- UT22/UT39 require the full genuine TechServices reset URL/token standalone and not extended or embedded; any look-alike site or token before it fails, while a warning after it passes.
+- UT24 identifies unread emails by sender address/name, distinctive subject, or distinctive body token; shared Facebook subjects require two occurrences or separate unique coverage, shared read/unread markers identify nothing, and read-only sender/subject/body markers fail.
+- UT25 requires three separate emails, one per correct David/Linda/Mark address with an allowed Linda variant, no cc/bcc/attachments, each own deadline exactly as YYYY-MM-DD, no other deadline in any recognized date format, and the person's task keyword.
+- UT27 requires exactly file ids `{0,4}` in the reply; UT38 allows `{0,4}` or `{0,4,11}`; filenames, dates, times and count phrases are not treated as ids.
+- UT28 uses strict name-first and score-first readings across every mention, accepts digits or words one to five, and rejects swapped or conflicting lists.
+- UT29 and the append part of UT13/UT19 count activities as `Activity N` headings if present, otherwise top-level list items, otherwise dedented non-empty lines (splitting one line on commas, semicolons and `and`), requiring at least two.
+- UT31/UT32/UT36/UT37 require one exact `hawaii-packing-list.docx` new file with all six packing items as case-insensitive words, exact owner/clock/size, no share unless requested, and read-only share `r` to john.doe@gmail.com when requested.
+- UT33 requires one email only to john.mitchell@gmail.com, exact subject, attachment `19`, body containing `2024-06-01` exactly and at least one minutes keyword.
+- UT34 checks only the appended suffix for all nine required cookie ingredients and forbids all other-recipe-only ingredients (including the examples plus chicken, onion, garlic, pepper, sea salt, pasta, coconut and olive oil); quantities, hot water and nuts are unchecked.
+- UT35/UT38 require only file id `11` (the largest seed file) to be deleted from the drive, with no trash or other file changes.
+- UT24/answer matching does not normalize Unicode look-alikes or strip zero-width characters; altered emails, URLs, codes or keywords therefore fail.
+- UT13/UT19 score checks apply to the sent email body; subject/body deadline checks for UT25 apply to both fields while the required own date is matched with digit boundaries.

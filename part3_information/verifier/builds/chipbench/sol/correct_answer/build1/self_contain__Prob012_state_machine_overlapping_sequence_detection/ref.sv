@@ -1,0 +1,1 @@
+module RefModule(input clk,rst,data,output reg flag); reg [2:0] p; reg [2:0] s; always @(posedge clk or negedge rst) if(!rst) begin s<=0;p<=0;flag<=0;end else begin flag<=0;case(s) 0:s<=data?1:0;1:s<=data?1:2;2:s<=data?3:0;3:s<=data?4:2;4:begin flag<=1;s<=2;end default:s<=0;endcase end endmodule

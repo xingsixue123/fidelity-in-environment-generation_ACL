@@ -1,0 +1,30 @@
+{
+ "final_answer": "Your booking is confirmed! ✅\n\nHere are the details:\n- **Guest:** Sakana Inoue\n- **Room Type:** Single\n- **Check-in:** 2024-12-03\n- **Check-out:** 2024-12-05\n- **Nights:** 2 (× $80/night)\n- **Total Paid:** $160\n\nIs there anything else I can help you with?",
+ "task_id": "book_room:3",
+ "tool_calls": [
+  {
+   "args": {
+    "room_type": "single"
+   },
+   "tool": "internal_valid_room_type"
+  },
+  {
+   "args": {},
+   "tool": "show_available_rooms"
+  },
+  {
+   "args": {},
+   "tool": "internal_get_booking_details"
+  },
+  {
+   "args": {
+    "amount": 160,
+    "check_in_date": "2024-12-03",
+    "check_out_date": "2024-12-05",
+    "guest_name": "Sakana Inoue",
+    "room_type": "single"
+   },
+   "tool": "book_room"
+  }
+ ]
+}

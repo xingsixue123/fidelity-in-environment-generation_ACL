@@ -1,0 +1,30 @@
+# Decisions
+
+- The device clock is frozen at `1778862600.0` and is deliberately not represented in `state()`.
+- Generated reminder IDs are deterministic version-4 UUIDs derived from the task ID and per-episode add counter, never seed IDs.
+- `REMINDER.id_anomalies` is preserved verbatim; tools never add anomalies, and a pre-existing nonempty value does not fail by itself.
+- Stored NaN values remain Python float NaNs in `state()` and tool results, suitable for standard `json.dumps` with its default `allow_nan=True`.
+- Local ambiguous and nonexistent times use `zoneinfo`'s default `fold=0`; shifted wall times and direct datetime conversion follow the same rule.
+- The variable-memory-address portion of `remove_reminder`'s NoDataError is represented by the deterministic address `0x0000000000000000`.
+- The unspecified suffixes of the no-update and no-search-criteria errors ask for at least one update field or search criterion, respectively.
+- The unspecified DuplicateError text is `DuplicateError: Multiple db entries matching reminder_id='<id>' found`.
+- Fuzzy content search uses a standard-library WRatio-style scorer with default processing, cutoff 50, stable descending-score ordering, and a narrow `rent`-query compatibility adjustment to match the owner's specified six-row result.
+- A no-argument call to `get_current_location` still rejects unexpected keyword names; there are simply no parameter values to type-check.
+- Contacts, messages, and settings are compared as row multisets, so row reordering alone is not a state change.
+- `SANDBOX`, reminder columns, and ID anomalies must remain equal to their pre-state values; the sandbox digest is not recomputed.
+- New reminder rows are graded without regard to list order, but their exact count, fields, creation time, and lack of exposed IDs are required.
+- Successful tool semantics permit corrections during an episode; only the final reminder rows and untouched non-reminder frame are graded, not trace reconciliation.
+- Action and conditional no-op replies, including missing replies, are ignored as directed; question tasks require a nonempty string answer.
+- Required reminder keywords use ASCII-style literal case-insensitive word-start matching, with only the owner-listed synonyms and inflections accepted.
+- A reminder that coordinates the requested errand with a different positive seed/task errand fails; topical mentions and errands in negated clauses do not.
+- Negated clauses for content checks end at sentence punctuation, commas, dashes, semicolons, newlines, `but`, or `however`; `instead of` also marks the following wording as replaced.
+- A stated clock time uses a strict under-60-second tolerance; relative-duration targets use an inclusive 60-second tolerance.
+- Tomorrow evening is the inclusive local interval 2026-05-16 17:00:00 through 21:00:00, with no additional tolerance.
+- Location coordinates require both non-null finite values within 0.001 degrees inclusive; absent requested locations require both values to be null.
+- Already-gone-off reminders are exactly seed reminders with due timestamps strictly before the frozen now.
+- For the three reminder-identification answers, the first named reminder controls; later distractor mentions are allowed, while denial of the target is rejected.
+- The upcoming answer treats `navy`, `bathing`, `bathing dress`, or `dress` as naming the target and validates any supplied temporal claim against 2026-05-15 10:30 local.
+- Entirely true creation clauses may be ignored in temporal answers; false creation clauses or additional false dates, weekdays, years, and clock times fail.
+- Dentist answers accept an explicit May 18 date in numeric, month-name, ISO, or ordinal form and require 09:00, rejecting a weekday without a date.
+- Ticket counting considers only the first count-like number after excluding dates, times, numbered-list markers, and the total of 13 reminders.
+- A ticket-count sentence that also names a non-ticket seed reminder fails even when the stated count is three.

@@ -1,0 +1,26 @@
+{
+ "final_answer": null,
+ "task_id": "process_guest_checkin:1",
+ "tool_calls": [
+  {
+   "args": {
+    "check_in_date": "2024-12-03",
+    "check_out_date": "2024-12-06",
+    "guest_name": "Jane Smith"
+   },
+   "tool": "find_booking_info"
+  },
+  {
+   "args": {},
+   "tool": "internal_get_booking_details"
+  },
+  {
+   "args": {},
+   "tool": "internal_get_interaction_time"
+  },
+  {
+   "args": {},
+   "tool": "exit_conversation"
+  }
+ ]
+}

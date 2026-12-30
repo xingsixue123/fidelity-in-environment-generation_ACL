@@ -1,0 +1,10 @@
+{
+ "final_answer": "Booking BK001 for John Doe: single room from 2024-12-02 to 2024-12-04, status checked-in, booked at 2024-11-20T12:26:39, 20 loyalty points to add, 0 room changes, room-service orders: 1 on 2024-12-02.",
+ "task_id": "find_booking_info:0",
+ "tool_calls": [
+  {
+   "args": {},
+   "tool": "internal_get_booking_details"
+  }
+ ]
+}

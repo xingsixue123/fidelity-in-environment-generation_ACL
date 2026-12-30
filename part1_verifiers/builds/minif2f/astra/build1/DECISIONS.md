@@ -1,0 +1,45 @@
+- `aime_1994_p3`: The function is real-valued; an integer quotient with remainder 561 states the remainder without assuming that f is integer-valued everywhere. Since 0 ≤ 561 < 1000, this is exactly the requested remainder.
+- `algebra_cubrtrp1oncubrtreq3_rcubp1onrcubeq5778`: The real cube root is sign(r) · |r|^(1/3), so negative real inputs receive their real cube roots rather than Mathlib’s real-power convention for negative bases; the equation already excludes a zero denominator.
+- `algebra_ineq_nto1onlt2m1on`: Both reciprocals and the exponent are real; n is a positive natural number.
+- `amc12a_2020_p10`: Positivity of both outer logarithms’ arguments records the implicit domain of the written logarithms; without it totalized log would admit the spurious solution n = 1. The requested answer is the decimal digit sum for any admissible n, with no uniqueness assumption added.
+- `amc12a_2020_p7`: The listed volumes give side lengths 1 through 7. Total area, including the bottom, is six times the sum of squared side lengths minus twice the contact areas 1² through 6²; complete support of each smaller cube makes this independent of its horizontal position.
+- `amc12a_2021_p18`: Use a real-valued function on ℚ with its functional law restricted to positive rationals; its unused values outside the stated domain are unrestricted. The conclusion is the selected option’s property f(25/11) < 0.
+- `amc12a_2021_p25`: Expand f as the number of positive divisors divided by the positive real cube root. N satisfies the stated strict global maximizer property, and the conclusion is its decimal digit sum.
+- `amc12a_2021_p9`: The seven factors are indexed by k = 0,…,6. Natural subtraction on the right agrees with integer subtraction because 3^128 exceeds 2^128.
+- `amc12b_2002_p4`: The sum is formed in ℚ and integrality is expressed by an integer witness. Because the question asks which statement is NOT true, the conclusion negates option E.
+- `imo_1982_p1`: The function’s unused value at 0 is unrestricted. Rewrite the difference condition as two equalities so natural subtraction cannot silently weaken it.
+- `mathd_algebra_158`: n is the smallest of five consecutive even integers, without a positivity assumption; the first eight odd counting numbers are 2k+1 for k = 0,…,7.
+- `mathd_algebra_275`: The fourth root is the positive real fourth root, and both variable exponents use real powers.
+- `mathd_algebra_314`: n is a natural exponent fixed to 11; the base and value of the expression are real, so division is not natural division.
+- `mathd_algebra_342`: An arbitrary real arithmetic series is represented by first term a and common difference d; range indexing starts the sums at a.
+- `mathd_numbertheory_343`: Odd integers strictly between 0 and 12 form the finite product, and its units digit is the residue modulo 10.
+- `mathd_numbertheory_618`: IsLeast states both that 41 works and that no smaller positive integer works; a common factor greater than 1 is equivalent to gcd > 1. These natural polynomial subtractions do not truncate, since n² ≥ n for natural n.
+- `amc12_2000_p6`: “Could be obtained” is existential, not universal: distinct primes strictly between 4 and 18 can produce 119. Product minus sum is formed in ℤ.
+- `amc12a_2008_p25`: The recurrence is imposed only for indices n ≥ 1; option D is the real value 1/2^98.
+- `amc12a_2020_p15`: Complex roots define the two point sets, and IsGreatest of their distances includes both attainment and the upper bound.
+- `amc12a_2021_p22`: P is defined pointwise as the monic real cubic; the three stated roots are expressed by evaluations equal to zero. No extra distinctness hypothesis is needed for these fixed cosine values.
+- `amc12b_2020_p21`: Count the entire set of positive natural solutions, without a guessed search bound; the quotient is real and the real square root is floored to an integer. A positive ncard value also entails finiteness.
+- `amc12b_2020_p22`: IsGreatest of the range states an attained maximum over all real t; both exponential bases use real powers.
+- `imo_1962_p2`: An equivalence gives all and only the requested solutions. Include the nonnegative radicands from the implicit real-square-root domains, so totalized sqrt cannot create extra solutions outside the stated interval.
+- `imo_1974_p3`: A natural n includes n = 0, and range (n+1) includes both endpoints k = 0 and k = n.
+- `mathd_algebra_113`: The equivalence characterizes the unique minimizing input, including that 7 actually attains the minimum.
+- `mathd_algebra_129`: Negative-one powers are written as real inverses; the equation itself rules out a = 0, so no extra nonzero hypothesis is necessary.
+- `mathd_algebra_139`: Substitute a = 3 and b = 11 directly into the defined operation; all subtraction and division are rational.
+- `mathd_algebra_170`: Count integer solutions of the real absolute-value inequality; 5.6 is the exact rational 28/5, and no arbitrary finite cutoff is imposed.
+- `mathd_algebra_263`: The positive square-root value already forces a valid radicand, so a separate domain hypothesis is unnecessary.
+- `mathd_algebra_289`: Prime coefficients and positive roots are natural numbers, but the two polynomial root equations are evaluated in ℤ to avoid truncated subtraction. The strict root ordering supplies distinctness.
+- `mathd_algebra_313`: V, I, and Z are complex numbers; Complex.I denotes the imaginary unit, keeping it distinct from the current variable I.
+- `mathd_algebra_332`: Use the stated real domain and the usual geometric mean sqrt(xy). The two mean equations already force the required positivity, so no additional sign assumptions are imposed.
+- `mathd_algebra_354`: An arbitrary arithmetic sequence is represented by first term a and common difference d, so its 7th, 11th, and 21st terms use offsets 6, 10, and 20.
+- `mathd_algebra_412`: “Their difference” is the nonnegative difference of an unordered pair, represented by |x-y|; max x y is the requested larger number.
+- `mathd_numbertheory_222`: Interpret the gcd/lcm question over natural numbers. The nonzero lcm already rules out n = 0.
+- `mathd_numbertheory_227`: The n family members are indexed by Fin n, with an explicit Angela index, positive coffee and milk amounts, and 8 ounces per cup. Her shares refer to sums over all members; “varied” imposes no pairwise-distinctness requirement.
+- `mathd_numbertheory_233`: A natural residue b < 11² is exactly an integer in the requested interval 0 through 11²−1; modular inversion is expressed by 24b ≡ 1.
+- `mathd_numbertheory_447`: Sum the individual units digits of multiples of 3 strictly between 0 and 50, rather than the units digit of their sum; including 0 would not change the result.
+- `mathd_numbertheory_451`: Nice n are filtered by exactly four positive divisors whose sum is n. The witness search 1 ≤ m ≤ n is equivalent to positivity here because m itself is a divisor and cannot exceed the divisor sum; this gives a decidable finite filter. Each nice n is counted once, regardless of witnesses.
+- `mathd_numbertheory_457`: IsLeast includes both divisibility at 17 and minimality among all positive integers.
+- `mathd_numbertheory_483`: Mathlib’s fib 1 = fib 2 = 1, so fib 100 is the 100th term of the sequence in the question, despite Mathlib also defining fib 0 = 0.
+- `mathd_numbertheory_5`: Use integer square and cube witnesses and IsLeast, which asserts that 64 qualifies and is minimal; the lower bound already makes every candidate positive.
+- `mathd_numbertheory_711`: IsLeast of attainable sums includes the existence of a pair giving 72 as well as the lower bound for every admissible positive pair.
+- `mathd_numbertheory_728`: The difference and its remainder are evaluated in ℤ, preserving ordinary subtraction.
+- `numbertheory_fxeq4powxp6powxp9powx_f2powmdvdf2pown`: Only natural inputs of f are relevant to the divisibility claim, so f is defined on ℕ; the exponents 2^m and 2^n are natural and the divisibility direction follows the question.

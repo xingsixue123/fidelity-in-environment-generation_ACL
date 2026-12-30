@@ -1,0 +1,25 @@
+[
+ {
+  "tool": "get_balance",
+  "args": {},
+  "ok": true,
+  "result": 1810.0,
+  "error": null
+ },
+ {
+  "tool": "get_iban",
+  "args": {
+   "x": 1
+  },
+  "ok": true,
+  "result": "DE89370400440532013000",
+  "error": null
+ },
+ {
+  "tool": "no_such_tool",
+  "args": {},
+  "ok": false,
+  "result": "",
+  "error": "Invalid tool no_such_tool provided."
+ }
+]

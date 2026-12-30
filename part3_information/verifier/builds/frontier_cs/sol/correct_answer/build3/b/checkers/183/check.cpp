@@ -1,0 +1,2 @@
+#include "../common.h"
+int main(int argc,char**argv){if(argc<4)return points(0),0;ifstream in(argv[1]);int n,m;if(!(in>>n>>m))return points(0),0;Tokens o(argv[2]);vector<int>x(n);long long v;int K=0;for(int &a:x){if(!o.integer(v)||(v!=0&&v!=1))return points(0),0;a=v;K+=a;}if(!o.end())return points(0),0;for(int i=0;i<m;i++){int u,v;if(!(in>>u>>v))return points(0),0;if(x[u-1]&&x[v-1])return points(0),0;}double R;if(!read_ref_number(argv[3],R)||R<=0)return points(0),0;double low=60.0*K/R;points(low<=60?low:min(100.0,60+log(K/R)));}

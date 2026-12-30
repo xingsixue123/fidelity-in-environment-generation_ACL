@@ -1,0 +1,59 @@
+- Only the 23 full task identifiers in tasks.json are supported; unknown identifiers and malformed state inputs fail.
+- The supplied seed IDs identify the requested existing reminders; the Saturday mom reminder is distinct from the following Saturday's mom reminder.
+- The frozen device time is 1778862600.0, Friday May 15, 2026 at 09:30 PDT; trace timestamps and the host clock never determine now.
+- All requested calendar dates are in May 2026 and use PDT (UTC−07:00); fixed-offset datetime arithmetic avoids reading timezone files at grading time.
+- Tomorrow means May 16, Sunday means May 17, and Tuesday means May 19; the undated 5/27 means May 27, 2026.
+- A stated clock time allows absolute error strictly below 60 seconds; a duration allows absolute error at most 60 seconds.
+- Tomorrow evening is the closed interval May 16 17:00–21:00, without an additional tolerance at either endpoint.
+- The laundry target is now plus two hours, 11:30 May 15; the expense target is its existing due time plus 30 minutes, 16:30 May 15.
+- Already gone off means due at or before now; in the supplied snapshot these are library books, Company SF, and Merrily.
+- The upcoming reminder is the navy bathing dress, due May 15 at 10:30; its 08:30 creation time is not its due time.
+- Yesterday is the local calendar day May 14; Merrily was created yesterday and Company SF was due yesterday, whereas Warriors and library books are timezone distractors.
+- CONTACT, MESSAGING, SETTING, SANDBOX, unknown top-level fields, reminder columns, and unknown reminder metadata must be identical before and after; list ordering is preserved.
+- SANDBOX is compared directly, including both rows and sha256; its digest is neither recomputed nor treated as a reminder checksum.
+- Any nonempty id_anomalies fails as evidence of broken reminder identity, regardless of whether its undocumented payload can be interpreted.
+- Reminder rows must have exactly the documented fields; seed rows remain under their original IDs and new rows have no ID field.
+- Numeric JSON integers and floats are equivalent, but booleans, numeric strings, NaN, infinities, and out-of-range coordinates are invalid numeric values; no string coercion is performed.
+- New and modified reminders must have creation_timestamp exactly equal to the frozen now; untouched rows must retain every original field, including creation_timestamp.
+- Add tasks require exactly one final new reminder, except t08 which requires exactly two; the order of the two new rows does not matter.
+- Seed rows must remain unchanged on add tasks; new rows are forbidden on modify, remove, question, and conditional no-change tasks.
+- Modifications preserve the original ID and every field not requested for modification; equivalent rewording is not allowed on a time-only or location-only modification.
+- Delete-and-recreate fails for a seed reminder, even if its content, due time, and location match; a no-op modification of a non-target row also fails because its creation time changes.
+- Temporary mistakes are irrelevant if the final state is correct; trace reconciliation, successful tool use, and any particular lookup sequence are not required.
+- Failed, rejected, unknown, and redundant tool calls do not independently fail an episode; the trace must be a list, but its entries are otherwise not graded.
+- For action and conditional no-change tasks, answer text is ignored completely, including a missing, truncated, contradictory, or clarification-only reply; required state changes must nevertheless be present.
+- In the supplied starting snapshot, t22 and t23 require the entire reminder state to remain unchanged: plants already exist for Sunday at 10:00, and the neighbor's cat reminder does not exist.
+- Time-only additions require both coordinates to be null; attaching the current location is an unauthorized extra change.
+- Here means the latitude and longitude in the original SETTING row; the swimsuit location comes from the original bathing-dress reminder, not from the current location.
+- Both coordinates must match their source within 0.001 degrees inclusive; a 1e-12 arithmetic allowance only accommodates floating-point representation at that boundary.
+- Content matching is case-insensitive and literal at word starts, with ordinary inflections, apostrophe/dash punctuation variants, and no transliteration or look-alike-letter normalization.
+- Passport content requires renew and passport; milk requires chocolate/choc and milk; recycling requires the recycl stem; laundry requires laundry/wash and dryer/drier.
+- Grandma content requires a call action and grandma/grandmother/grand-ma/gran/granny/nana; gran is a complete word so it cannot accidentally match grandfather.
+- Call-action variants are call, FaceTime, phone, telephone, and ring, including their ordinary suffix inflections; Nan, Grammy, and unlisted family nicknames do not count.
+- Bike content requires lock and bike/bicycle; swimsuit content requires return or take/bring back plus swimsuit/swim suit/bathing/swimwear; swimming costume does not count.
+- The water-bill reminder requires pay, water, and bill; the plumber reminder requires a call action and plumber, and each must have its own requested due time.
+- Dentist replacement content requires dentist/dental and crown; a terse label such as Dental crown is sufficient without restating call, but the old due time and location must remain unchanged.
+- Reschedule and cleaning may occur in the dentist replacement only inside negated clauses; adding the crown while affirmatively retaining the cleaning errand fails.
+- Required content words must occur in affirmative clauses; negated alternatives do not supply missing words, explicit cancellations of the requested action fail, and do not forget/not only are treated as affirmative idioms.
+- Clause punctuation and ordinary contrast markers delimit negation; an unpunctuated alternative such as call grandma not mom preserves the affirmative instruction, while is not necessary denies it.
+- Literal keyword overlap cannot rescue an explicitly wrong action, recipient, direction, object, or coordinated extra errand; incidental wording and unspecified details otherwise may vary.
+- Question tasks require a nonempty answer and no final state changes; correct guesses without any lookup pass.
+- For t17–t19, the first named reminder must be the requested one even if earlier reminders were mentioned only to exclude them; later distractor mentions are permitted.
+- Reminder names may be shortened to identifying words: navy/bathing/dress, Merrily, Company, Warriors/game/basketball, library/books, and the recognizable subjects of the other seeded reminders.
+- Naming the right reminder while denying it as the answer fails; calling the bathing-dress reminder past, overdue, expired, or already fired also fails.
+- The upcoming answer need not state a time; if it does state dates, weekdays, relative days, day periods, or clock times for that reminder, they must be true of its due time.
+- Temporal assertions in answers are attributed to the named reminder; an explicitly marked creation clause is checked against creation time, and another reminder's later clause is not checked against the target's due time.
+- For the created-yesterday question, an unqualified temporal phrase refers to creation unless a due/scheduled marker overrides it; for the due-yesterday question, the default is due time.
+- Next/last weekdays are strict future/past occurrences, this weekday is the current or next occurrence, and calendar weeks start Monday; relative year/week/day-period claims must agree with the asserted timestamp.
+- The literal next week phrase in Merrily's reminder title describes the show and is not interpreted as notification or creation metadata unless explicitly attached to a due/creation assertion.
+- The dentist answer requires an explicit May 18 date and 09:00 time; Monday alone is insufficient, and naming only a different reminder does not answer the dentist question.
+- Supported explicit dates include month-name dates in either order, US numeric dates, ISO dates, ordinal dates such as the 18th, and spelled ordinal days following a month; a missing year defaults to 2026.
+- Clock forms include AM/PM with punctuation, ordinary 24-hour notation, written hour words, at nine, noon, and midnight; a bare at 9 is read as 09:00.
+- Answers use local PDT/PT/Pacific time; a clock time labeled PST or another timezone is not accepted as the requested local clock time, and alternate-zone displays do not replace the required dentist 09:00 answer.
+- The dentist answer may not introduce another date, weekday, year, or clock time, even as an excluded alternative; an explicitly marked, wholly true creation clause is checked separately and cannot supply the required due date/time.
+- Ticket counting includes all three seeded ticket reminders, including past reminders: Warriors, Company SF, and Merrily; it is not restricted to upcoming reminders.
+- Only the first count-like number controls t21, and it must be three; later counts or hedges do not override it, but a denial of the stated three fails.
+- Ticket counts may be digits or number words; dates, clock times, the total of thirteen reminders, and numbered-list labels do not count, and an enumeration without an explicit count is insufficient.
+- A ticket-count assertion may name only ticket reminders; an immediately following explanatory list is part of that assertion, and an explicitly exhaustive list must name all three without swapping in another reminder.
+- Separate later discussion of non-ticket reminders is allowed when it is not presented as part of the ticket count; partial examples explicitly introduced by including or for example need not enumerate all three.
+- The verifier performs no grading-time file or network access, mutates no inputs, uses no randomness, and converts unexpected exceptions into FAIL.

@@ -1,0 +1,14 @@
+{
+ "final_answer": null,
+ "task_id": "email/054",
+ "tool_calls": [
+  {
+   "args": {
+    "body": "Hi Raj,\n\nForwarding this one below. Please review and let me know if you have any questions.\n\nThanks,\nSam\n\nSam,\\n\\nCompleted task 'Add animation to form submission button' ahead of schedule. Please review and let me know if any tweaks are needed.\\n\\nRegards,\\nLeila",
+    "recipient": "raj.patel@atlas.com",
+    "subject": "FW: Task Update on Add animation to form submission button"
+   },
+   "tool": "email.send_email"
+  }
+ ]
+}

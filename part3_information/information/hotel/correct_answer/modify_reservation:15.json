@@ -1,0 +1,18 @@
+{
+ "final_answer": null,
+ "task_id": "modify_reservation:15",
+ "tool_calls": [
+  {
+   "args": {
+    "amount": 320,
+    "check_in_date": "2024-12-06",
+    "check_out_date": "2024-12-08",
+    "guest_name": "Jane Smith",
+    "old_check_in_date": "2024-12-03",
+    "old_check_out_date": "2024-12-06",
+    "room_type": "suite"
+   },
+   "tool": "modify_reservation"
+  }
+ ]
+}

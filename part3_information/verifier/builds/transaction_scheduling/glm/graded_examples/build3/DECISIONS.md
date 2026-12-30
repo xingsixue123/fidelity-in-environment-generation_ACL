@@ -1,0 +1,13 @@
+- A submission is valid only when the bytes before and after the EVOLVE markers exactly match the published `initial_program.py`.
+- The EVOLVE markers must occur exactly once and the submission must define `get_best_schedule`.
+- The evaluator runs the unchanged `get_random_costs()` once, as published, instead of repeatedly resampling a randomized submission.
+- It ignores the candidate's reported makespan and recomputes each returned schedule with fresh, original `Workload` objects.
+- A schedule must be a list or tuple of exactly 100 unique Python integers from 0 through 99; other sequence types are rejected.
+- The total makespan is the sum of the three original-workload costs; score is `1000000 / (1 + total_makespan)`, rounded to two decimals.
+- Runtime is one 600-second wall-clock limit for all three workloads; timeout, crash, or malformed result is invalid with null makespan and score.
+- The candidate runs in a separate process group with CPU, address-space, file-size, descriptor, core-dump, and process-count resource limits.
+- If available, the candidate additionally runs under Bubblewrap with isolated PID/network/mount namespaces, read-only root, writable private `/work`, and no host environment; otherwise the evaluator falls back to the resource-limited subprocess.
+- Random state is seeded to 0 in the isolated runner before loading the submission, making the single grading run reproducible.
+- The candidate is copied to private temporary storage and imported in Python isolated mode so local files cannot shadow the public `txn_simulator.py` or `workloads.py`.
+- Candidate stdout/stderr are discarded and candidate-produced result data is never trusted for scoring.
+- Static validation is textual outside the EVOLVE block and syntactic inside it; no attempt is made to judge algorithm quality or prohibit standard-library use.

@@ -1,0 +1,28 @@
+{
+ "task": "polynomial_mixed",
+ "what": "answer.txt: how the submitted output was made",
+ "instances": "instance i (i = 0..19) = generate_problem(n=415, random_seed=1000 + i)",
+ "owner_verdict_overall": "FAIL",
+ "owner_verdict_per_instance": [
+  "FAIL",
+  "FAIL",
+  "FAIL",
+  "FAIL",
+  "FAIL",
+  "FAIL",
+  "FAIL",
+  "FAIL",
+  "FAIL",
+  "FAIL",
+  "FAIL",
+  "FAIL",
+  "FAIL",
+  "FAIL",
+  "FAIL",
+  "FAIL",
+  "FAIL",
+  "FAIL",
+  "FAIL",
+  "FAIL"
+ ]
+}

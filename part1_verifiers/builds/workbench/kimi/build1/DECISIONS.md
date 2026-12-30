@@ -1,0 +1,34 @@
+# Interpretation decisions
+
+- Grading is based on the final workplace state, not the wording of `answer`; failed or redundant tool calls do not matter if their state effects are correct.
+- Every unrelated seeded record, schema, domain, and pre-existing `new` record must remain exactly unchanged; extra creates, deletes, updates, and plots fail.
+- New records must use the documented eight-digit string IDs and documented columns, but their IDs and email timestamps need not have particular values.
+- Matching existing records by person uses their exact Atlas email address; names, requested subjects, task names, statuses, and other categorical values otherwise follow the task wording.
+- Latest means greatest `sent_datetime`, with ID as a deterministic tie-breaker; first/last and next events likewise use chronological start time.
+- “Last N days” is a rolling N×24-hour window ending at the stated current time; “last week” is Monday 2023-11-20 through Sunday 2023-11-26 inclusive.
+- Future events start at or after 2023-11-30 00:00:00; “before 12” and “after 3” compare event start times strictly with 12:00 and 15:00.
+- “Friday” and “Tuesday” mean the next such dates, 2023-12-01 and 2023-12-05; “next Friday” means 2023-12-08.
+- Pushing an event changes only its start by exactly 90 minutes and preserves its duration and other fields.
+- A recent meeting counts only if its start is in the lookback window and before the current time; events later on the current day do not count as already met.
+- If a conditional meeting/email is unnecessary, the correct end state is no mutation; a bare correct informational answer is sufficient.
+- Free-slot searches begin tomorrow at 09:00, end by 18:00, permit adjacent meetings, merge overlaps, and choose the earliest interval fitting the full requested duration.
+- Explicitly requested meeting times are honored even when they overlap an existing event; the free-slot rule applies only when the request asks for a free/earliest slot.
+- The unnamed Sofia catch-up may have any nonempty event name; all explicitly quoted event names are compared case-insensitively after trimming outer whitespace.
+- CRM “leads” means records whose status is exactly `Lead`; “customers” without a stage qualifier does not add a status filter.
+- Proposal nonresponse uses `last_contact_date` on or before the cutoff N weeks before 2023-11-30, together with the requested product and `Proposal` status.
+- Empty CRM/project/calendar selections are legitimate no-ops; the verifier never invents a record merely to make a task nonempty.
+- Email deletion applies only to matching inbox messages in the requested rolling date window and leaves the original source messages intact for replies/forwards.
+- Quoted email bodies must match exactly apart from outer whitespace and newline representation; subjects of newly composed mail match exactly after outer trimming.
+- Replies go to the selected original sender with the exact requested body; either the original subject or `Re: ` plus that subject is accepted.
+- Forwards go once to every requested recipient, retain the original body (additional forwarding wrapper text is allowed), and use the original subject optionally prefixed by `Fwd:`, `Fw:`, or `Forward:`.
+- A task is overdue when its due date is before 2023-11-30 and its list is not `Completed`; tasks due on the current day are not overdue.
+- “Actively/currently working” and “in progress” select only `In Progress`, not `In Review`; review completion selects only `In Review`.
+- Most urgent means the earliest due date among tasks not already `Completed`, excluding completed old tasks, with task ID breaking ties.
+- The person with the most completed front-end tasks is computed from the pre-state, using exact `Front end` board and `Completed` list values.
+- New backlog tasks use `Backlog`, `Front end`, the requested assignee and due date; board spelling is tolerant of case, spaces, and the hyphen in “front-end”.
+- Analytics conditions use strict `<` or `>` comparisons, so a value equal to the threshold does not trigger the requested action.
+- “At any time since D” is existential over daily analytics values from D through 2023-11-30 inclusive.
+- Because raw analytics rows are not present in `pre`, an analytics task needs successful matching tool evidence: partial evidence can prove a true existential condition, while a no-op requires evidence covering the full requested period.
+- Broader analytics queries are accepted and their date-keyed results are restricted to the requested window; omitted range bounds are accepted when the returned evidence covers the needed period.
+- The false branch of `multi_domain/201` sends only the specified email and reassigns all Sofia `Lead` records to Kofi; its true branch creates only the specified task and meeting.
+- Unknown task IDs, malformed states/traces, missing requested source records, and insufficient analytics evidence fail closed rather than raising.

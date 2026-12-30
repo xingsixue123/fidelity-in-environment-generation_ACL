@@ -1,0 +1,3922 @@
+fuel 0 40
+missile 0 6
+OK
+move 0 0
+OK
+move 0 0
+OK
+move 0 0
+OK
+move 0 2
+OK
+move 0 0
+OK
+move 0 2
+OK
+move 0 0
+OK
+move 0 0
+OK
+move 0 0
+OK
+move 0 0
+OK
+move 0 0
+OK
+move 0 0
+OK
+move 0 0
+OK
+move 0 3
+OK
+move 0 0
+OK
+move 0 3
+OK
+move 0 3
+OK
+move 0 3
+OK
+move 0 0
+OK
+move 0 0
+OK
+attack 0 3 6
+OK
+move 0 1
+OK
+move 0 1
+OK
+move 0 2
+OK
+move 0 2
+OK
+move 0 2
+OK
+move 0 1
+OK
+move 0 2
+OK
+move 0 1
+OK
+move 0 1
+OK
+move 0 1
+OK
+move 0 1
+OK
+move 0 1
+OK
+move 0 1
+OK
+move 0 1
+OK
+move 0 3
+OK
+move 0 1
+OK
+move 0 3
+OK
+move 0 1
+OK
+move 0 1
+OK
+move 0 1
+OK
+fuel 1 98
+missile 1 5
+OK
+move 1 0
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 0
+OK
+move 1 0
+OK
+move 1 0
+OK
+move 1 0
+OK
+move 1 0
+OK
+move 1 0
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 0
+OK
+move 1 3
+OK
+move 1 0
+OK
+move 1 0
+OK
+move 1 0
+OK
+move 1 0
+OK
+move 1 3
+OK
+move 1 0
+OK
+move 1 0
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 0
+OK
+move 1 0
+OK
+move 1 0
+OK
+move 1 0
+OK
+move 1 0
+OK
+move 1 0
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 0
+OK
+move 1 0
+OK
+move 1 0
+OK
+move 1 0
+OK
+move 1 0
+OK
+move 1 0
+OK
+move 1 3
+OK
+move 1 0
+OK
+move 1 3
+OK
+move 1 0
+OK
+move 1 0
+OK
+move 1 0
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 0
+OK
+move 1 3
+OK
+attack 1 3 5
+OK
+move 1 2
+OK
+move 1 1
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 1
+OK
+move 1 1
+OK
+move 1 1
+OK
+move 1 2
+OK
+move 1 1
+OK
+move 1 2
+OK
+move 1 1
+OK
+move 1 1
+OK
+move 1 1
+OK
+move 1 1
+OK
+move 1 1
+OK
+move 1 1
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 1
+OK
+move 1 1
+OK
+move 1 1
+OK
+move 1 1
+OK
+move 1 1
+OK
+move 1 1
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 1
+OK
+move 1 1
+OK
+move 1 2
+OK
+move 1 1
+OK
+move 1 1
+OK
+move 1 1
+OK
+move 1 1
+OK
+move 1 2
+OK
+move 1 1
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 1
+OK
+move 1 1
+OK
+move 1 1
+OK
+move 1 1
+OK
+move 1 1
+OK
+move 1 1
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 1
+OK
+fuel 1 118
+missile 1 1
+OK
+move 1 0
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 0
+OK
+move 1 0
+OK
+move 1 0
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 0
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 0
+OK
+move 1 0
+OK
+move 1 0
+OK
+move 1 0
+OK
+move 1 3
+OK
+move 1 0
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 0
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 0
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 0
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 0
+OK
+move 1 0
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 0
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+attack 1 3 1
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 1
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 1
+OK
+move 1 1
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 1
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 1
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 1
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 1
+OK
+move 1 2
+OK
+move 1 1
+OK
+move 1 1
+OK
+move 1 1
+OK
+move 1 1
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 1
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 1
+OK
+move 1 1
+OK
+move 1 1
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 1
+OK
+fuel 1 122
+missile 1 10
+OK
+move 1 0
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 0
+OK
+move 1 0
+OK
+move 1 0
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 0
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 0
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 1
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 0
+OK
+move 1 0
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 0
+OK
+move 1 0
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+attack 1 3 10
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 1
+OK
+move 1 1
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 1
+OK
+move 1 1
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 0
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 1
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 1
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 1
+OK
+move 1 1
+OK
+move 1 1
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 1
+OK
+fuel 1 200
+missile 1 9
+OK
+move 1 0
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 0
+OK
+move 1 0
+OK
+move 1 0
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 0
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 0
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 1
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 0
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 1
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 1
+OK
+move 1 3
+OK
+move 1 1
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 1
+OK
+move 1 3
+OK
+move 1 1
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 0
+OK
+move 1 0
+OK
+move 1 3
+OK
+move 1 0
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 1
+OK
+move 1 3
+OK
+move 1 1
+OK
+move 1 3
+OK
+move 1 3
+OK
+attack 1 3 9
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 0
+OK
+move 1 2
+OK
+move 1 0
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 1
+OK
+move 1 2
+OK
+move 1 1
+OK
+move 1 1
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 0
+OK
+move 1 2
+OK
+move 1 0
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 0
+OK
+move 1 2
+OK
+move 1 0
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 0
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 1
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 0
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 1
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 1
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 1
+OK
+move 1 1
+OK
+move 1 1
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 1
+OK
+fuel 1 34
+missile 1 2
+OK
+move 1 0
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 1
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 1
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 1
+OK
+move 1 1
+OK
+attack 1 1 2
+OK
+move 1 0
+OK
+move 1 0
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 0
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 0
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 1
+OK
+fuel 3 74
+missile 3 6
+OK
+move 3 0
+OK
+move 3 3
+OK
+move 3 3
+OK
+move 3 3
+OK
+move 3 3
+OK
+move 3 3
+OK
+move 3 3
+OK
+move 3 3
+OK
+move 3 1
+OK
+move 3 3
+OK
+move 3 3
+OK
+move 3 3
+OK
+move 3 3
+OK
+move 3 3
+OK
+move 3 1
+OK
+move 3 3
+OK
+move 3 1
+OK
+move 3 1
+OK
+move 3 3
+OK
+move 3 3
+OK
+move 3 3
+OK
+move 3 3
+OK
+move 3 3
+OK
+move 3 3
+OK
+move 3 1
+OK
+move 3 1
+OK
+move 3 3
+OK
+move 3 3
+OK
+move 3 3
+OK
+move 3 3
+OK
+move 3 3
+OK
+move 3 3
+OK
+move 3 1
+OK
+move 3 3
+OK
+move 3 3
+OK
+move 3 3
+OK
+move 3 3
+OK
+attack 3 0 6
+OK
+move 3 2
+OK
+move 3 2
+OK
+move 3 2
+OK
+move 3 2
+OK
+move 3 0
+OK
+move 3 2
+OK
+move 3 2
+OK
+move 3 2
+OK
+move 3 2
+OK
+move 3 2
+OK
+move 3 2
+OK
+move 3 0
+OK
+move 3 0
+OK
+move 3 2
+OK
+move 3 2
+OK
+move 3 2
+OK
+move 3 2
+OK
+move 3 2
+OK
+move 3 2
+OK
+move 3 0
+OK
+move 3 0
+OK
+move 3 2
+OK
+move 3 0
+OK
+move 3 2
+OK
+move 3 2
+OK
+move 3 2
+OK
+move 3 2
+OK
+move 3 2
+OK
+move 3 0
+OK
+move 3 2
+OK
+move 3 2
+OK
+move 3 2
+OK
+move 3 2
+OK
+move 3 2
+OK
+move 3 2
+OK
+move 3 2
+OK
+move 3 1
+OK
+fuel 3 84
+missile 3 4
+OK
+move 3 1
+OK
+move 3 3
+OK
+move 3 1
+OK
+move 3 1
+OK
+move 3 1
+OK
+move 3 3
+OK
+move 3 1
+OK
+move 3 1
+OK
+move 3 1
+OK
+move 3 1
+OK
+move 3 1
+OK
+move 3 3
+OK
+move 3 1
+OK
+move 3 1
+OK
+move 3 1
+OK
+move 3 1
+OK
+move 3 1
+OK
+move 3 3
+OK
+move 3 1
+OK
+move 3 1
+OK
+move 3 1
+OK
+move 3 3
+OK
+move 3 1
+OK
+move 3 3
+OK
+move 3 3
+OK
+move 3 3
+OK
+move 3 1
+OK
+move 3 1
+OK
+move 3 1
+OK
+move 3 1
+OK
+move 3 1
+OK
+move 3 1
+OK
+move 3 1
+OK
+move 3 3
+OK
+move 3 1
+OK
+move 3 1
+OK
+move 3 2
+OK
+move 3 1
+OK
+move 3 1
+OK
+move 3 1
+OK
+move 3 1
+OK
+move 3 1
+OK
+attack 3 3 4
+OK
+move 3 0
+OK
+move 3 0
+OK
+move 3 0
+OK
+move 3 0
+OK
+move 3 0
+OK
+move 3 3
+OK
+move 3 0
+OK
+move 3 0
+OK
+move 3 2
+OK
+move 3 0
+OK
+move 3 0
+OK
+move 3 0
+OK
+move 3 0
+OK
+move 3 0
+OK
+move 3 0
+OK
+move 3 0
+OK
+move 3 2
+OK
+move 3 2
+OK
+move 3 2
+OK
+move 3 0
+OK
+move 3 2
+OK
+move 3 0
+OK
+move 3 0
+OK
+move 3 0
+OK
+move 3 2
+OK
+move 3 0
+OK
+move 3 0
+OK
+move 3 0
+OK
+move 3 0
+OK
+move 3 0
+OK
+move 3 2
+OK
+move 3 0
+OK
+move 3 0
+OK
+move 3 0
+OK
+move 3 0
+OK
+move 3 0
+OK
+move 3 2
+OK
+move 3 0
+OK
+move 3 0
+OK
+move 3 0
+OK
+move 3 2
+OK
+move 3 0
+OK
+fuel 6 180
+missile 6 4
+OK
+move 6 1
+OK
+move 6 1
+OK
+move 6 3
+OK
+move 6 1
+OK
+move 6 3
+OK
+move 6 1
+OK
+move 6 1
+OK
+move 6 1
+OK
+move 6 1
+OK
+move 6 1
+OK
+move 6 1
+OK
+move 6 3
+OK
+move 6 3
+OK
+move 6 3
+OK
+move 6 3
+OK
+move 6 3
+OK
+move 6 3
+OK
+move 6 3
+OK
+move 6 3
+OK
+move 6 3
+OK
+move 6 3
+OK
+move 6 3
+OK
+move 6 3
+OK
+move 6 3
+OK
+move 6 3
+OK
+move 6 3
+OK
+move 6 3
+OK
+move 6 1
+OK
+move 6 3
+OK
+move 6 3
+OK
+move 6 3
+OK
+move 6 3
+OK
+move 6 3
+OK
+move 6 1
+OK
+move 6 3
+OK
+move 6 3
+OK
+move 6 1
+OK
+move 6 1
+OK
+move 6 3
+OK
+move 6 3
+OK
+move 6 3
+OK
+move 6 3
+OK
+move 6 3
+OK
+move 6 3
+OK
+move 6 3
+OK
+move 6 3
+OK
+move 6 3
+OK
+move 6 3
+OK
+move 6 3
+OK
+move 6 1
+OK
+move 6 3
+OK
+move 6 3
+OK
+move 6 3
+OK
+move 6 3
+OK
+move 6 3
+OK
+move 6 3
+OK
+move 6 3
+OK
+move 6 3
+OK
+move 6 3
+OK
+move 6 3
+OK
+move 6 3
+OK
+move 6 3
+OK
+move 6 3
+OK
+move 6 1
+OK
+move 6 3
+OK
+move 6 3
+OK
+move 6 3
+OK
+move 6 3
+OK
+move 6 3
+OK
+move 6 3
+OK
+move 6 3
+OK
+move 6 3
+OK
+move 6 3
+OK
+move 6 3
+OK
+move 6 3
+OK
+move 6 3
+OK
+move 6 1
+OK
+move 6 1
+OK
+move 6 1
+OK
+move 6 3
+OK
+move 6 3
+OK
+move 6 3
+OK
+move 6 3
+OK
+move 6 3
+OK
+move 6 3
+OK
+move 6 3
+OK
+move 6 3
+OK
+move 6 1
+OK
+move 6 3
+OK
+move 6 3
+OK
+attack 6 3 4
+OK
+move 6 2
+OK
+move 6 2
+OK
+move 6 0
+OK
+move 6 2
+OK
+move 6 2
+OK
+move 6 2
+OK
+move 6 2
+OK
+move 6 2
+OK
+move 6 2
+OK
+move 6 2
+OK
+move 6 2
+OK
+move 6 0
+OK
+move 6 0
+OK
+move 6 0
+OK
+move 6 2
+OK
+move 6 2
+OK
+move 6 2
+OK
+move 6 2
+OK
+move 6 2
+OK
+move 6 2
+OK
+move 6 2
+OK
+move 6 2
+OK
+move 6 2
+OK
+move 6 2
+OK
+move 6 2
+OK
+move 6 2
+OK
+move 6 0
+OK
+move 6 2
+OK
+move 6 2
+OK
+move 6 2
+OK
+move 6 2
+OK
+move 6 2
+OK
+move 6 2
+OK
+move 6 2
+OK
+move 6 2
+OK
+move 6 2
+OK
+move 6 2
+OK
+move 6 2
+OK
+move 6 2
+OK
+move 6 2
+OK
+move 6 0
+OK
+move 6 2
+OK
+move 6 2
+OK
+move 6 2
+OK
+move 6 2
+OK
+move 6 2
+OK
+move 6 2
+OK
+move 6 2
+OK
+move 6 2
+OK
+move 6 2
+OK
+move 6 2
+OK
+move 6 2
+OK
+move 6 0
+OK
+move 6 0
+OK
+move 6 2
+OK
+move 6 2
+OK
+move 6 0
+OK
+move 6 2
+OK
+move 6 2
+OK
+move 6 2
+OK
+move 6 2
+OK
+move 6 2
+OK
+move 6 0
+OK
+move 6 2
+OK
+move 6 2
+OK
+move 6 2
+OK
+move 6 2
+OK
+move 6 2
+OK
+move 6 2
+OK
+move 6 2
+OK
+move 6 2
+OK
+move 6 2
+OK
+move 6 2
+OK
+move 6 2
+OK
+move 6 2
+OK
+move 6 2
+OK
+move 6 2
+OK
+move 6 2
+OK
+move 6 2
+OK
+move 6 0
+OK
+move 6 0
+OK
+move 6 0
+OK
+move 6 0
+OK
+move 6 0
+OK
+move 6 0
+OK
+move 6 2
+OK
+move 6 0
+OK
+move 6 2
+OK
+move 6 0
+OK
+move 6 0
+OK
+fuel 6 178
+missile 6 3
+OK
+move 6 1
+OK
+move 6 1
+OK
+move 6 3
+OK
+move 6 1
+OK
+move 6 3
+OK
+move 6 1
+OK
+move 6 1
+OK
+move 6 1
+OK
+move 6 1
+OK
+move 6 1
+OK
+move 6 1
+OK
+move 6 3
+OK
+move 6 1
+OK
+move 6 1
+OK
+move 6 1
+OK
+move 6 1
+OK
+move 6 1
+OK
+move 6 1
+OK
+move 6 1
+OK
+move 6 1
+OK
+move 6 1
+OK
+move 6 1
+OK
+move 6 1
+OK
+move 6 1
+OK
+move 6 1
+OK
+move 6 1
+OK
+move 6 1
+OK
+move 6 1
+OK
+move 6 1
+OK
+move 6 1
+OK
+move 6 1
+OK
+move 6 1
+OK
+move 6 1
+OK
+move 6 1
+OK
+move 6 1
+OK
+move 6 1
+OK
+move 6 1
+OK
+move 6 1
+OK
+move 6 1
+OK
+move 6 3
+OK
+move 6 3
+OK
+move 6 1
+OK
+move 6 3
+OK
+move 6 3
+OK
+move 6 3
+OK
+move 6 1
+OK
+move 6 1
+OK
+move 6 3
+OK
+move 6 3
+OK
+move 6 1
+OK
+move 6 3
+OK
+move 6 3
+OK
+move 6 3
+OK
+move 6 3
+OK
+move 6 3
+OK
+move 6 1
+OK
+move 6 3
+OK
+move 6 3
+OK
+move 6 1
+OK
+move 6 3
+OK
+move 6 3
+OK
+move 6 1
+OK
+move 6 1
+OK
+move 6 3
+OK
+move 6 1
+OK
+move 6 3
+OK
+move 6 3
+OK
+move 6 3
+OK
+move 6 1
+OK
+move 6 3
+OK
+move 6 3
+OK
+move 6 3
+OK
+move 6 3
+OK
+move 6 1
+OK
+move 6 3
+OK
+move 6 3
+OK
+move 6 3
+OK
+move 6 3
+OK
+move 6 3
+OK
+move 6 3
+OK
+move 6 3
+OK
+move 6 3
+OK
+move 6 3
+OK
+move 6 3
+OK
+move 6 3
+OK
+move 6 3
+OK
+move 6 3
+OK
+move 6 1
+OK
+move 6 1
+OK
+attack 6 3 3
+OK
+move 6 0
+OK
+move 6 0
+OK
+move 6 2
+OK
+move 6 2
+OK
+move 6 2
+OK
+move 6 2
+OK
+move 6 2
+OK
+move 6 2
+OK
+move 6 2
+OK
+move 6 2
+OK
+move 6 2
+OK
+move 6 2
+OK
+move 6 2
+OK
+move 6 2
+OK
+move 6 2
+OK
+move 6 0
+OK
+move 6 2
+OK
+move 6 2
+OK
+move 6 2
+OK
+move 6 2
+OK
+move 6 0
+OK
+move 6 2
+OK
+move 6 2
+OK
+move 6 2
+OK
+move 6 0
+OK
+move 6 2
+OK
+move 6 0
+OK
+move 6 0
+OK
+move 6 2
+OK
+move 6 2
+OK
+move 6 0
+OK
+move 6 2
+OK
+move 6 2
+OK
+move 6 0
+OK
+move 6 2
+OK
+move 6 2
+OK
+move 6 2
+OK
+move 6 2
+OK
+move 6 2
+OK
+move 6 0
+OK
+move 6 2
+OK
+move 6 2
+OK
+move 6 0
+OK
+move 6 0
+OK
+move 6 2
+OK
+move 6 2
+OK
+move 6 2
+OK
+move 6 0
+OK
+move 6 2
+OK
+move 6 2
+OK
+move 6 0
+OK
+move 6 0
+OK
+move 6 0
+OK
+move 6 0
+OK
+move 6 0
+OK
+move 6 0
+OK
+move 6 0
+OK
+move 6 0
+OK
+move 6 0
+OK
+move 6 0
+OK
+move 6 0
+OK
+move 6 0
+OK
+move 6 0
+OK
+move 6 0
+OK
+move 6 0
+OK
+move 6 0
+OK
+move 6 0
+OK
+move 6 0
+OK
+move 6 0
+OK
+move 6 0
+OK
+move 6 0
+OK
+move 6 0
+OK
+move 6 0
+OK
+move 6 0
+OK
+move 6 0
+OK
+move 6 0
+OK
+move 6 0
+OK
+move 6 2
+OK
+move 6 0
+OK
+move 6 0
+OK
+move 6 0
+OK
+move 6 0
+OK
+move 6 0
+OK
+move 6 0
+OK
+move 6 2
+OK
+move 6 0
+OK
+move 6 2
+OK
+move 6 0
+OK
+move 6 0
+OK
+fuel 1 22
+missile 1 2
+OK
+move 1 0
+OK
+move 1 2
+OK
+move 1 0
+OK
+move 1 0
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 0
+OK
+move 1 0
+OK
+move 1 2
+OK
+move 1 2
+OK
+attack 1 2 2
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 1
+OK
+move 1 1
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 1
+OK
+move 1 1
+OK
+move 1 3
+OK
+move 1 1
+OK
+fuel 2 70
+missile 2 8
+OK
+move 2 1
+OK
+move 2 1
+OK
+move 2 2
+OK
+move 2 1
+OK
+move 2 1
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 1
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 1
+OK
+move 2 1
+OK
+move 2 1
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 1
+OK
+move 2 1
+OK
+move 2 1
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 2
+OK
+attack 2 1 8
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 0
+OK
+move 2 0
+OK
+move 2 0
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 0
+OK
+move 2 0
+OK
+move 2 0
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 0
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 0
+OK
+move 2 0
+OK
+move 2 3
+OK
+move 2 0
+OK
+move 2 0
+OK
+fuel 2 58
+missile 2 7
+OK
+move 2 1
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 1
+OK
+move 2 1
+OK
+move 2 1
+OK
+move 2 1
+OK
+move 2 1
+OK
+move 2 1
+OK
+move 2 3
+OK
+move 2 1
+OK
+move 2 1
+OK
+move 2 1
+OK
+move 2 1
+OK
+move 2 1
+OK
+move 2 3
+OK
+move 2 1
+OK
+move 2 1
+OK
+move 2 3
+OK
+move 2 1
+OK
+move 2 1
+OK
+move 2 1
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 3
+OK
+attack 2 1 7
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 0
+OK
+move 2 0
+OK
+move 2 0
+OK
+move 2 2
+OK
+move 2 0
+OK
+move 2 0
+OK
+move 2 2
+OK
+move 2 0
+OK
+move 2 0
+OK
+move 2 0
+OK
+move 2 0
+OK
+move 2 0
+OK
+move 2 2
+OK
+move 2 0
+OK
+move 2 0
+OK
+move 2 0
+OK
+move 2 0
+OK
+move 2 0
+OK
+move 2 0
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 0
+OK
+fuel 3 54
+missile 3 8
+OK
+move 3 0
+OK
+move 3 0
+OK
+move 3 0
+OK
+move 3 0
+OK
+move 3 0
+OK
+move 3 0
+OK
+move 3 0
+OK
+move 3 0
+OK
+move 3 2
+OK
+move 3 0
+OK
+move 3 0
+OK
+move 3 0
+OK
+move 3 2
+OK
+move 3 0
+OK
+move 3 0
+OK
+move 3 0
+OK
+move 3 0
+OK
+move 3 0
+OK
+move 3 3
+OK
+move 3 0
+OK
+move 3 0
+OK
+move 3 2
+OK
+move 3 0
+OK
+move 3 0
+OK
+move 3 3
+OK
+move 3 3
+OK
+move 3 1
+OK
+attack 3 3 8
+OK
+move 3 0
+OK
+move 3 2
+OK
+move 3 2
+OK
+move 3 1
+OK
+move 3 1
+OK
+move 3 3
+OK
+move 3 1
+OK
+move 3 1
+OK
+move 3 2
+OK
+move 3 1
+OK
+move 3 1
+OK
+move 3 1
+OK
+move 3 1
+OK
+move 3 1
+OK
+move 3 3
+OK
+move 3 1
+OK
+move 3 1
+OK
+move 3 1
+OK
+move 3 3
+OK
+move 3 1
+OK
+move 3 1
+OK
+move 3 1
+OK
+move 3 1
+OK
+move 3 1
+OK
+move 3 1
+OK
+move 3 1
+OK
+move 3 1
+OK
+fuel 5 34
+missile 5 10
+OK
+move 5 1
+OK
+move 5 3
+OK
+move 5 1
+OK
+move 5 3
+OK
+move 5 1
+OK
+move 5 1
+OK
+move 5 1
+OK
+move 5 1
+OK
+move 5 1
+OK
+move 5 3
+OK
+move 5 3
+OK
+move 5 3
+OK
+move 5 3
+OK
+move 5 3
+OK
+move 5 3
+OK
+move 5 1
+OK
+move 5 3
+OK
+attack 5 3 10
+OK
+move 5 2
+OK
+move 5 0
+OK
+move 5 2
+OK
+move 5 2
+OK
+move 5 2
+OK
+move 5 2
+OK
+move 5 2
+OK
+move 5 2
+OK
+move 5 0
+OK
+move 5 0
+OK
+move 5 0
+OK
+move 5 0
+OK
+move 5 0
+OK
+move 5 2
+OK
+move 5 0
+OK
+move 5 2
+OK
+move 5 0
+OK
+fuel 5 40
+missile 5 3
+OK
+move 5 1
+OK
+move 5 3
+OK
+move 5 1
+OK
+move 5 3
+OK
+move 5 1
+OK
+move 5 1
+OK
+move 5 1
+OK
+move 5 1
+OK
+move 5 1
+OK
+move 5 1
+OK
+move 5 2
+OK
+move 5 1
+OK
+move 5 1
+OK
+move 5 1
+OK
+move 5 1
+OK
+move 5 1
+OK
+move 5 1
+OK
+move 5 2
+OK
+move 5 2
+OK
+move 5 2
+OK
+attack 5 2 3
+OK
+move 5 3
+OK
+move 5 3
+OK
+move 5 3
+OK
+move 5 0
+OK
+move 5 0
+OK
+move 5 0
+OK
+move 5 0
+OK
+move 5 0
+OK
+move 5 0
+OK
+move 5 3
+OK
+move 5 0
+OK
+move 5 0
+OK
+move 5 0
+OK
+move 5 0
+OK
+move 5 0
+OK
+move 5 0
+OK
+move 5 2
+OK
+move 5 0
+OK
+move 5 2
+OK
+move 5 0
+OK
+fuel 6 22
+missile 6 10
+OK
+move 6 1
+OK
+move 6 1
+OK
+move 6 2
+OK
+move 6 1
+OK
+move 6 1
+OK
+move 6 1
+OK
+move 6 2
+OK
+move 6 2
+OK
+move 6 2
+OK
+move 6 2
+OK
+move 6 2
+OK
+attack 6 2 10
+OK
+move 6 3
+OK
+move 6 3
+OK
+move 6 3
+OK
+move 6 3
+OK
+move 6 3
+OK
+move 6 0
+OK
+move 6 0
+OK
+move 6 0
+OK
+move 6 3
+OK
+move 6 0
+OK
+move 6 0
+OK
+fuel 4 44
+missile 4 7
+OK
+move 4 0
+OK
+move 4 2
+OK
+move 4 2
+OK
+move 4 2
+OK
+move 4 2
+OK
+move 4 2
+OK
+move 4 0
+OK
+move 4 0
+OK
+move 4 0
+OK
+move 4 0
+OK
+move 4 0
+OK
+move 4 0
+OK
+move 4 2
+OK
+move 4 0
+OK
+move 4 0
+OK
+move 4 2
+OK
+move 4 2
+OK
+move 4 2
+OK
+move 4 2
+OK
+move 4 2
+OK
+move 4 2
+OK
+move 4 2
+OK
+attack 4 2 7
+OK
+move 4 3
+OK
+move 4 3
+OK
+move 4 3
+OK
+move 4 3
+OK
+move 4 3
+OK
+move 4 3
+OK
+move 4 3
+OK
+move 4 1
+OK
+move 4 1
+OK
+move 4 3
+OK
+move 4 1
+OK
+move 4 1
+OK
+move 4 1
+OK
+move 4 1
+OK
+move 4 1
+OK
+move 4 1
+OK
+move 4 3
+OK
+move 4 3
+OK
+move 4 3
+OK
+move 4 3
+OK
+move 4 3
+OK
+move 4 1
+OK
+fuel 2 52
+missile 2 6
+OK
+move 2 0
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 1
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 1
+OK
+move 2 2
+OK
+move 2 1
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 2
+OK
+attack 2 2 6
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 0
+OK
+move 2 3
+OK
+move 2 0
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 0
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 1
+OK
+fuel 2 64
+missile 2 1
+OK
+move 2 1
+OK
+move 2 1
+OK
+move 2 2
+OK
+move 2 1
+OK
+move 2 1
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 1
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 1
+OK
+move 2 1
+OK
+move 2 1
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 1
+OK
+move 2 1
+OK
+move 2 2
+OK
+move 2 2
+OK
+attack 2 2 1
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 0
+OK
+move 2 0
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 0
+OK
+move 2 0
+OK
+move 2 0
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 0
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 0
+OK
+move 2 0
+OK
+move 2 3
+OK
+move 2 0
+OK
+move 2 0
+OK
+fuel 2 56
+missile 2 3
+OK
+move 2 1
+OK
+move 2 1
+OK
+move 2 2
+OK
+move 2 1
+OK
+move 2 1
+OK
+move 2 1
+OK
+move 2 1
+OK
+move 2 2
+OK
+move 2 1
+OK
+move 2 1
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 1
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 1
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 2
+OK
+attack 2 2 3
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 0
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 0
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 0
+OK
+move 2 0
+OK
+move 2 3
+OK
+move 2 0
+OK
+move 2 0
+OK
+move 2 0
+OK
+move 2 0
+OK
+move 2 3
+OK
+move 2 0
+OK
+move 2 0
+OK
+fuel 5 28
+missile 5 2
+OK
+move 5 0
+OK
+move 5 0
+OK
+move 5 0
+OK
+move 5 2
+OK
+move 5 0
+OK
+move 5 0
+OK
+move 5 0
+OK
+move 5 0
+OK
+move 5 0
+OK
+move 5 0
+OK
+move 5 0
+OK
+move 5 0
+OK
+move 5 2
+OK
+move 5 2
+OK
+attack 5 2 2
+OK
+move 5 3
+OK
+move 5 3
+OK
+move 5 1
+OK
+move 5 1
+OK
+move 5 1
+OK
+move 5 1
+OK
+move 5 1
+OK
+move 5 1
+OK
+move 5 1
+OK
+move 5 1
+OK
+move 5 3
+OK
+move 5 1
+OK
+move 5 1
+OK
+move 5 1
+OK
+missile 1 5
+OK
+attack 1 3 5
+OK
+fuel 2 48
+missile 2 2
+OK
+move 2 0
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 1
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 0
+OK
+move 2 2
+OK
+move 2 0
+OK
+move 2 0
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 0
+OK
+move 2 0
+OK
+move 2 2
+OK
+move 2 2
+OK
+attack 2 2 2
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 1
+OK
+move 2 1
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 1
+OK
+move 2 1
+OK
+move 2 3
+OK
+move 2 1
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 0
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 1
+OK
+fuel 2 68
+missile 2 4
+OK
+move 2 0
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 0
+OK
+move 2 0
+OK
+move 2 0
+OK
+move 2 0
+OK
+move 2 0
+OK
+move 2 0
+OK
+move 2 0
+OK
+move 2 0
+OK
+move 2 0
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 0
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 0
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 2
+OK
+attack 2 2 4
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 1
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 1
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 1
+OK
+move 2 1
+OK
+move 2 1
+OK
+move 2 1
+OK
+move 2 1
+OK
+move 2 1
+OK
+move 2 1
+OK
+move 2 1
+OK
+move 2 1
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 1
+OK
+fuel 2 12
+missile 2 1
+OK
+move 2 0
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 1
+OK
+attack 2 2 1
+OK
+move 2 0
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 1
+OK
+fuel 1 24
+missile 1 4
+OK
+move 1 0
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 1
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+move 1 1
+OK
+move 1 1
+OK
+attack 1 3 4
+OK
+move 1 0
+OK
+move 1 0
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 0
+OK
+move 1 2
+OK
+move 1 2
+OK
+move 1 1
+OK
+fuel 1 4
+missile 1 4
+OK
+move 1 0
+OK
+move 1 2
+OK
+attack 1 2 4
+OK
+move 1 3
+OK
+move 1 1
+OK
+fuel 1 4
+missile 1 3
+OK
+move 1 2
+OK
+move 1 2
+OK
+attack 1 2 3
+OK
+move 1 3
+OK
+move 1 3
+OK
+fuel 3 2
+missile 3 10
+OK
+move 3 1
+OK
+attack 3 1 10
+OK
+move 3 0
+OK
+fuel 2 16
+missile 2 2
+OK
+move 2 0
+OK
+move 2 3
+OK
+move 2 0
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 3
+OK
+move 2 3
+OK
+attack 2 3 2
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 2
+OK
+move 2 1
+OK
+move 2 2
+OK
+move 2 1
+OK
+missile 3 7
+OK
+attack 3 2 7
+OK
+fuel 0 6
+missile 0 2
+OK
+move 0 0
+OK
+move 0 0
+OK
+move 0 0
+OK
+attack 0 0 2
+OK
+move 0 1
+OK
+move 0 1
+OK
+move 0 1
+OK
+fuel 4 8
+missile 4 8
+OK
+move 4 1
+OK
+move 4 3
+OK
+move 4 3
+OK
+move 4 3
+OK
+attack 4 3 8
+OK
+move 4 2
+OK
+move 4 2
+OK
+move 4 2
+OK
+move 4 0
+OK
+fuel 3 4
+missile 3 7
+OK
+move 3 0
+OK
+move 3 0
+OK
+attack 3 3 7
+OK
+move 3 1
+OK
+move 3 1
+OK
+missile 5 1
+OK
+attack 5 3 1
+OK
+fuel 0 2
+missile 0 9
+OK
+move 0 1
+OK
+attack 0 2 9
+OK
+move 0 0
+OK

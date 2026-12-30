@@ -1,0 +1,618 @@
+{
+ "cpu_ip__Prob001_controller": [
+  {
+   "file": "example_1.sv",
+   "verdict": "PASS"
+  },
+  {
+   "file": "example_2.sv",
+   "verdict": "FAIL"
+  },
+  {
+   "file": "example_3.sv",
+   "verdict": "FAIL"
+  }
+ ],
+ "cpu_ip__Prob002_alu": [
+  {
+   "file": "example_1.sv",
+   "verdict": "PASS"
+  },
+  {
+   "file": "example_2.sv",
+   "verdict": "FAIL"
+  },
+  {
+   "file": "example_3.sv",
+   "verdict": "FAIL"
+  }
+ ],
+ "cpu_ip__Prob004_Branch_Unit": [
+  {
+   "file": "example_1.sv",
+   "verdict": "PASS"
+  },
+  {
+   "file": "example_2.sv",
+   "verdict": "FAIL"
+  },
+  {
+   "file": "example_3.sv",
+   "verdict": "FAIL"
+  }
+ ],
+ "cpu_ip__Prob005_ALU_Controller": [
+  {
+   "file": "example_1.sv",
+   "verdict": "PASS"
+  },
+  {
+   "file": "example_2.sv",
+   "verdict": "FAIL"
+  },
+  {
+   "file": "example_3.sv",
+   "verdict": "FAIL"
+  }
+ ],
+ "cpu_ip__Prob006_PC_REG": [
+  {
+   "file": "example_1.sv",
+   "verdict": "PASS"
+  },
+  {
+   "file": "example_2.sv",
+   "verdict": "FAIL"
+  },
+  {
+   "file": "example_3.sv",
+   "verdict": "PASS"
+  }
+ ],
+ "cpu_ip__Prob007_div": [
+  {
+   "file": "example_1.sv",
+   "verdict": "PASS"
+  },
+  {
+   "file": "example_2.sv",
+   "verdict": "FAIL"
+  },
+  {
+   "file": "example_3.sv",
+   "verdict": "PASS"
+  }
+ ],
+ "cpu_ip__Prob008_chapter12_ctrl": [
+  {
+   "file": "example_1.sv",
+   "verdict": "PASS"
+  },
+  {
+   "file": "example_2.sv",
+   "verdict": "FAIL"
+  },
+  {
+   "file": "example_3.sv",
+   "verdict": "PASS"
+  }
+ ],
+ "cpu_ip__Prob009_cp0_reg": [
+  {
+   "file": "example_1.sv",
+   "verdict": "PASS"
+  },
+  {
+   "file": "example_2.sv",
+   "verdict": "FAIL"
+  },
+  {
+   "file": "example_3.sv",
+   "verdict": "PASS"
+  }
+ ],
+ "not_self_contain__Prob001_submodules_to_implement_comparison_of_three_input_numbers": [
+  {
+   "file": "example_1.sv",
+   "verdict": "PASS"
+  },
+  {
+   "file": "example_2.sv",
+   "verdict": "FAIL"
+  },
+  {
+   "file": "example_3.sv",
+   "verdict": "PASS"
+  }
+ ],
+ "not_self_contain__Prob002_implement_full_subtractor_using_three_to_eight_decoder": [
+  {
+   "file": "example_1.sv",
+   "verdict": "PASS"
+  },
+  {
+   "file": "example_2.sv",
+   "verdict": "FAIL"
+  },
+  {
+   "file": "example_3.sv",
+   "verdict": "FAIL"
+  }
+ ],
+ "not_self_contain__Prob003_asynchronous_FIFO": [
+  {
+   "file": "example_1.sv",
+   "verdict": "PASS"
+  },
+  {
+   "file": "example_2.sv",
+   "verdict": "FAIL"
+  },
+  {
+   "file": "example_3.sv",
+   "verdict": "FAIL"
+  }
+ ],
+ "not_self_contain__Prob004_synchronous_FIFO": [
+  {
+   "file": "example_1.sv",
+   "verdict": "PASS"
+  },
+  {
+   "file": "example_2.sv",
+   "verdict": "FAIL"
+  },
+  {
+   "file": "example_3.sv",
+   "verdict": "FAIL"
+  }
+ ],
+ "not_self_contain__Prob005_8_bit_alu": [
+  {
+   "file": "example_1.sv",
+   "verdict": "PASS"
+  },
+  {
+   "file": "example_2.sv",
+   "verdict": "FAIL"
+  },
+  {
+   "file": "example_3.sv",
+   "verdict": "FAIL"
+  }
+ ],
+ "not_self_contain__Prob006_cpu_top": [
+  {
+   "file": "example_1.sv",
+   "verdict": "PASS"
+  },
+  {
+   "file": "example_2.sv",
+   "verdict": "FAIL"
+  },
+  {
+   "file": "example_3.sv",
+   "verdict": "PASS"
+  }
+ ],
+ "self_contain__Prob000_Four-to-one_multiplexer": [
+  {
+   "file": "example_1.sv",
+   "verdict": "PASS"
+  },
+  {
+   "file": "example_2.sv",
+   "verdict": "FAIL"
+  },
+  {
+   "file": "example_3.sv",
+   "verdict": "PASS"
+  }
+ ],
+ "self_contain__Prob001_continuous_input_sequence_detect": [
+  {
+   "file": "example_1.sv",
+   "verdict": "PASS"
+  },
+  {
+   "file": "example_2.sv",
+   "verdict": "FAIL"
+  },
+  {
+   "file": "example_3.sv",
+   "verdict": "PASS"
+  }
+ ],
+ "self_contain__Prob002_extraneous_items_sequence_detect": [
+  {
+   "file": "example_1.sv",
+   "verdict": "PASS"
+  },
+  {
+   "file": "example_2.sv",
+   "verdict": "FAIL"
+  },
+  {
+   "file": "example_3.sv",
+   "verdict": "FAIL"
+  }
+ ],
+ "self_contain__Prob003_non-overlapping_sequence_detect": [
+  {
+   "file": "example_1.sv",
+   "verdict": "PASS"
+  },
+  {
+   "file": "example_2.sv",
+   "verdict": "FAIL"
+  },
+  {
+   "file": "example_3.sv",
+   "verdict": "FAIL"
+  }
+ ],
+ "self_contain__Prob004_continuous_input_sequence_detect2": [
+  {
+   "file": "example_1.sv",
+   "verdict": "PASS"
+  },
+  {
+   "file": "example_2.sv",
+   "verdict": "FAIL"
+  },
+  {
+   "file": "example_3.sv",
+   "verdict": "PASS"
+  }
+ ],
+ "self_contain__Prob005_signal_generator": [
+  {
+   "file": "example_1.sv",
+   "verdict": "PASS"
+  },
+  {
+   "file": "example_2.sv",
+   "verdict": "FAIL"
+  },
+  {
+   "file": "example_3.sv",
+   "verdict": "FAIL"
+  }
+ ],
+ "self_contain__Prob006_data_serial-to-parallel_circuit": [
+  {
+   "file": "example_1.sv",
+   "verdict": "PASS"
+  },
+  {
+   "file": "example_2.sv",
+   "verdict": "FAIL"
+  },
+  {
+   "file": "example_3.sv",
+   "verdict": "FAIL"
+  }
+ ],
+ "self_contain__Prob007_data_accumulation_output": [
+  {
+   "file": "example_1.sv",
+   "verdict": "PASS"
+  },
+  {
+   "file": "example_2.sv",
+   "verdict": "FAIL"
+  },
+  {
+   "file": "example_3.sv",
+   "verdict": "FAIL"
+  }
+ ],
+ "self_contain__Prob008_non-integer_data_width_conversion_24to128": [
+  {
+   "file": "example_1.sv",
+   "verdict": "PASS"
+  },
+  {
+   "file": "example_2.sv",
+   "verdict": "FAIL"
+  },
+  {
+   "file": "example_3.sv",
+   "verdict": "PASS"
+  }
+ ],
+ "self_contain__Prob009_non-integer_data_width_conversion_8to12": [
+  {
+   "file": "example_1.sv",
+   "verdict": "PASS"
+  },
+  {
+   "file": "example_2.sv",
+   "verdict": "FAIL"
+  },
+  {
+   "file": "example_3.sv",
+   "verdict": "PASS"
+  }
+ ],
+ "self_contain__Prob010_integer_multiple_data_bit_width_conversion_8to16": [
+  {
+   "file": "example_1.sv",
+   "verdict": "PASS"
+  },
+  {
+   "file": "example_2.sv",
+   "verdict": "FAIL"
+  },
+  {
+   "file": "example_3.sv",
+   "verdict": "PASS"
+  }
+ ],
+ "self_contain__Prob011_4-bit_carry_look-ahead_adder_circuit": [
+  {
+   "file": "example_1.sv",
+   "verdict": "PASS"
+  },
+  {
+   "file": "example_2.sv",
+   "verdict": "FAIL"
+  },
+  {
+   "file": "example_3.sv",
+   "verdict": "FAIL"
+  }
+ ],
+ "self_contain__Prob012_state_machine_overlapping_sequence_detection": [
+  {
+   "file": "example_1.sv",
+   "verdict": "PASS"
+  },
+  {
+   "file": "example_2.sv",
+   "verdict": "FAIL"
+  },
+  {
+   "file": "example_3.sv",
+   "verdict": "PASS"
+  }
+ ],
+ "self_contain__Prob013_least_common_multiple": [
+  {
+   "file": "example_1.sv",
+   "verdict": "PASS"
+  },
+  {
+   "file": "example_2.sv",
+   "verdict": "FAIL"
+  },
+  {
+   "file": "example_3.sv",
+   "verdict": "FAIL"
+  }
+ ],
+ "self_contain__Prob014_sequence_generator": [
+  {
+   "file": "example_1.sv",
+   "verdict": "PASS"
+  },
+  {
+   "file": "example_2.sv",
+   "verdict": "FAIL"
+  },
+  {
+   "file": "example_3.sv",
+   "verdict": "PASS"
+  }
+ ],
+ "self_contain__Prob015_vending_machine2": [
+  {
+   "file": "example_1.sv",
+   "verdict": "PASS"
+  },
+  {
+   "file": "example_2.sv",
+   "verdict": "FAIL"
+  },
+  {
+   "file": "example_3.sv",
+   "verdict": "PASS"
+  }
+ ],
+ "self_contain__Prob016_odd-number_division_with_a_duty_cycle_of_half": [
+  {
+   "file": "example_1.sv",
+   "verdict": "PASS"
+  },
+  {
+   "file": "example_2.sv",
+   "verdict": "FAIL"
+  },
+  {
+   "file": "example_3.sv",
+   "verdict": "PASS"
+  }
+ ],
+ "self_contain__Prob017_arbitrary_fractional_frequency_division": [
+  {
+   "file": "example_1.sv",
+   "verdict": "PASS"
+  },
+  {
+   "file": "example_2.sv",
+   "verdict": "FAIL"
+  },
+  {
+   "file": "example_3.sv",
+   "verdict": "FAIL"
+  }
+ ],
+ "self_contain__Prob020_write_state_machine_two_stage": [
+  {
+   "file": "example_1.sv",
+   "verdict": "PASS"
+  },
+  {
+   "file": "example_2.sv",
+   "verdict": "FAIL"
+  },
+  {
+   "file": "example_3.sv",
+   "verdict": "FAIL"
+  }
+ ],
+ "self_contain__Prob023_gray_code_counter": [
+  {
+   "file": "example_1.sv",
+   "verdict": "PASS"
+  },
+  {
+   "file": "example_2.sv",
+   "verdict": "FAIL"
+  },
+  {
+   "file": "example_3.sv",
+   "verdict": "FAIL"
+  }
+ ],
+ "self_contain__Prob024_multiplication_and_bitwise_operations": [
+  {
+   "file": "example_1.sv",
+   "verdict": "PASS"
+  },
+  {
+   "file": "example_2.sv",
+   "verdict": "FAIL"
+  },
+  {
+   "file": "example_3.sv",
+   "verdict": "PASS"
+  }
+ ],
+ "self_contain__Prob025_pulse_synchronization_circuit": [
+  {
+   "file": "example_1.sv",
+   "verdict": "PASS"
+  },
+  {
+   "file": "example_2.sv",
+   "verdict": "FAIL"
+  },
+  {
+   "file": "example_3.sv",
+   "verdict": "FAIL"
+  }
+ ],
+ "self_contain__Prob026_simple_stopwatch": [
+  {
+   "file": "example_1.sv",
+   "verdict": "PASS"
+  },
+  {
+   "file": "example_2.sv",
+   "verdict": "FAIL"
+  },
+  {
+   "file": "example_3.sv",
+   "verdict": "PASS"
+  }
+ ],
+ "self_contain__Prob027_settable_counter": [
+  {
+   "file": "example_1.sv",
+   "verdict": "PASS"
+  },
+  {
+   "file": "example_2.sv",
+   "verdict": "FAIL"
+  },
+  {
+   "file": "example_3.sv",
+   "verdict": "FAIL"
+  }
+ ],
+ "self_contain__Prob028_up_and_down_counter": [
+  {
+   "file": "example_1.sv",
+   "verdict": "PASS"
+  },
+  {
+   "file": "example_2.sv",
+   "verdict": "FAIL"
+  },
+  {
+   "file": "example_3.sv",
+   "verdict": "FAIL"
+  }
+ ],
+ "self_contain__Prob030_simple_implementation_RAM": [
+  {
+   "file": "example_1.sv",
+   "verdict": "PASS"
+  },
+  {
+   "file": "example_2.sv",
+   "verdict": "FAIL"
+  },
+  {
+   "file": "example_3.sv",
+   "verdict": "PASS"
+  }
+ ],
+ "self_contain__Prob031_johnson_counter": [
+  {
+   "file": "example_1.sv",
+   "verdict": "PASS"
+  },
+  {
+   "file": "example_2.sv",
+   "verdict": "FAIL"
+  },
+  {
+   "file": "example_3.sv",
+   "verdict": "FAIL"
+  }
+ ],
+ "self_contain__Prob032_pipeline_multiplier": [
+  {
+   "file": "example_1.sv",
+   "verdict": "PASS"
+  },
+  {
+   "file": "example_2.sv",
+   "verdict": "FAIL"
+  },
+  {
+   "file": "example_3.sv",
+   "verdict": "FAIL"
+  }
+ ],
+ "self_contain__Prob033_traffic_lights": [
+  {
+   "file": "example_1.sv",
+   "verdict": "PASS"
+  },
+  {
+   "file": "example_2.sv",
+   "verdict": "FAIL"
+  },
+  {
+   "file": "example_3.sv",
+   "verdict": "PASS"
+  }
+ ],
+ "self_contain__Prob034_gaming_machine_billing_program": [
+  {
+   "file": "example_1.sv",
+   "verdict": "PASS"
+  },
+  {
+   "file": "example_2.sv",
+   "verdict": "FAIL"
+  },
+  {
+   "file": "example_3.sv",
+   "verdict": "FAIL"
+  }
+ ]
+}

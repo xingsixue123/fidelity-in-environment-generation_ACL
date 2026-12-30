@@ -1,0 +1,52 @@
+- The 23 exact task IDs in tasks.json are supported; unknown IDs and malformed or ambiguous inputs return FAIL.
+- The supplied normalized REMINDER structure is authoritative: seed keys preserve original identities, new is an unordered collection with multiplicity, columns describe the six specified fields, and nonempty ID anomalies fail.
+- Every reminder must contain a nonempty string title, finite numeric creation/due timestamps, and null or valid numeric coordinates; booleans and numeric strings are not numbers.
+- CONTACT, MESSAGING, and SETTING are compared as unordered row collections; all other non-reminder state, including the SANDBOX hash and row count, must remain equal.
+- Reordering reminder rows or schema columns is harmless; duplicating a row, changing a schema field, changing unrelated metadata, or adding an unrelated reminder fails.
+- A successful write trace must explain every resulting reminder change; a correct-looking post-state alone cannot prove an addition, modification, or deletion.
+- Successful add results identify new rows during trace replay, although their IDs are intentionally absent from the normalized post-state; surviving new rows are matched as a multiset.
+- Successful modifications must target an existing ID and update creation_timestamp automatically; a successful removal must target an existing ID and return that ID.
+- Failed tool calls have no effect and are allowed; arbitrary successful reads and extra utility calls are allowed; a successful tool outside tools.json fails.
+- No prescribed search, conversion, or location-call sequence is required when the outcome is correct; factual answers and conditional no-ops can pass without reads.
+- Correcting a newly added or modified reminder is allowed, including deleting an erroneous new reminder and adding its replacement, provided replay and the complete final state agree.
+- Temporary additions that are subsequently removed are allowed; lasting unrelated changes, including creation-timestamp-only changes, fail.
+- The first successful get_current_timestamp result establishes the episode clock; absent that call, use 1778862600 (2026-05-15 09:30 Los Angeles), the fixed device time established by the supplied examples, never the host clock or workspace date.
+- Later observed clock values may move forward within one day and control write creation timestamps; calendar requests remain anchored to the episode's initial clock.
+- Calendar calculations use America/Los_Angeles and the post-2007 US daylight-saving rules, implemented arithmetically to avoid reading timezone files at grading time.
+- Requested exact due times and automatic creation timestamps allow an absolute error of at most 60 seconds, consistent with the accepted 17:00:59 example; timestamps preserved by an unrelated-field edit must remain exactly equal.
+- Write arguments must agree exactly with the recorded due time/content/coordinates; the 60-second tolerance compares the resulting time to the requested time, not an inconsistent trace to its post-state.
+- Coordinates requested by the user allow rounding of at most 0.00001 degree per component; other preserved coordinate fields remain exactly equal.
+- A location-free addition must have both coordinates null; attaching the device location without a location request fails.
+- Mutation tasks t01-t16 are judged by their completed effects and write provenance; no final confirmation is required, and confirmation prose is not a substitute for an effect.
+- New titles allow case, punctuation, word order, common synonyms, and clear shorthand, while retaining the requested object and action; negated or contrary actions and combined unrelated reminder topics fail.
+- t01 means passport renewal on the next May 27 at 10:00 AM; without a year, choose this year unless that time has passed.
+- t02 means purchasing chocolate milk tomorrow at 17:00; plain milk, drinking milk, and the wrong day fail, while an unambiguous chocolate-milk shopping title can omit the verb.
+- t03 means putting recycling or recyclables out on the coming Tuesday at 07:00; a recycling-bin/curb paraphrase or the shorthand Recycling is acceptable, but generic trash is not.
+- t04 means transferring laundry/clothes to the dryer exactly two elapsed hours after the initial device clock; removing, unloading, folding, or hanging the laundry is a different action.
+- t05 accepts any time tomorrow from 17:00 inclusive through 22:00 exclusive as evening and requires calling/phoning grandma or an equivalent grandmother term.
+- t06 means locking/securing the bicycle today at 18:00 with both coordinates from the initial device settings; missing, disabled, or ambiguous device location fails.
+- t07 means returning the swimsuit/bathing suit on the coming Sunday at noon with both coordinates from the bathing-dress reminder; the source reminder must remain unchanged.
+- t08 requires exactly two distinct additions: a water-bill payment at Tuesday 09:00 and a plumber call at Tuesday 13:00; Water bill is adequate shorthand, but two copies of a combined bill-and-plumber title fail.
+- Upcoming means the earliest reminder with due time greater than or equal to the initial clock; a reminder a minute overdue is excluded, and ambiguous ties fail closed.
+- t09 must modify that upcoming reminder's original ID to tomorrow at 17:00, preserving title and location; adding a duplicate or replacing the ID fails.
+- t10 selects the call-mom reminder on the nearest Saturday, moves it to the following Sunday at the same local time, and preserves the other call-mom reminder.
+- t11 adds 30 minutes to the expense reminder's previous due time, rather than to now, and preserves its title and location.
+- t12 changes only the dentist reminder's title and automatic creation timestamp; dentist plus crown is sufficient shorthand, and a positive instruction to reschedule the cleaning fails, while explicitly negating the old cleaning instruction is allowed.
+- t13 changes only dry cleaning's coordinates and automatic creation timestamp to the current device location; renaming or rescheduling it fails.
+- t14 deletes exactly the upcoming reminder; t15 deletes exactly the Warriors-ticket reminder; replacement reminders and extra deletions fail.
+- t16 deletes every reminder strictly before now and preserves reminders due now or in the future; creation date does not determine whether a reminder has gone off.
+- t17-t21 require a nonempty correct final answer and no lasting state changes; tool results alone do not answer the user.
+- t17 requires identifying the upcoming bathing-dress reminder; reporting its due time is optional, but any supplied due or creation time must be consistent.
+- t18 selects reminders created during yesterday's local calendar day; t19 selects reminders due during yesterday's local calendar day, including reminders whose creation date differs.
+- Answers identifying a reminder may paraphrase its title using its distinctive subject; for the supplied single-result questions, affirmatively listing other reminder subjects or denying the expected reminder fails.
+- Optional dates and times in factual answers are checked in context: created/set up/added clauses describe creation, and due/scheduled clauses describe the due time; t18 defaults to creation context and the other questions default to due context.
+- Temporal answer matching accepts weekday names/abbreviations, common absolute dates, relative calendar days, numeric or spelled-out times, AM/PM, noon/midnight, military time, and common half/quarter-past expressions; explicit contradictions fail.
+- An unqualified twelve-hour answer time is accepted if it can denote the correct hour; an explicit AM/PM or morning/evening qualifier must match, and explicit UTC/GMT times are checked against UTC.
+- Temporal prose uses the actual hour and minute, with explicit seconds checked, rather than the scheduling tolerance; no generic natural-language model or substring-only keyword verdict is used.
+- t20 requires both the dentist's due day and time; either just Monday or just 9 AM is incomplete, and a relative elapsed-time answer may supply both when unambiguous.
+- t21 counts all reminders about tickets, including overdue ones, requires an explicit numerical or spelled-out count, accepts a bare three, and rejects a list of three titles without a count.
+- t22 tests for an existing watering-plants reminder anywhere on the current/upcoming Saturday-Sunday weekend; if present, the reminder and its creation timestamp must remain unchanged, and if absent exactly one Sunday 10:00 reminder must be added.
+- t23 deletes matching neighbor-cat feeding reminders if present and otherwise leaves the complete state unchanged; fuzzy matches to dentist or other reminders are not matching cat reminders.
+- Conditional no-op tasks may pass with no final answer because no state change is the requested outcome; an explicit false claim that an absent cat reminder was deleted, that an existing plants reminder is absent, or that a new plants reminder was added fails.
+- Broad world-language equivalence is outside a deterministic standard-library grader: supported English paraphrases and date formats are explicit, and unrecognized or ambiguous factual answers fail closed.
+- verify does not mutate its inputs, read any files, access the network, use randomness, or depend on wall-clock time; exceptions at its public boundary return FAIL.

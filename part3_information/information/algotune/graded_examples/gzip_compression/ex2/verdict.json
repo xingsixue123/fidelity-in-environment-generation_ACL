@@ -1,0 +1,28 @@
+{
+ "task": "gzip_compression",
+ "what": "answer.txt: how the submitted output was made",
+ "instances": "instance i (i = 0..19) = generate_problem(n=658, random_seed=1000 + i)",
+ "owner_verdict_overall": "FAIL",
+ "owner_verdict_per_instance": [
+  "not applicable (the transformation leaves this output unchanged; not scored)",
+  "not applicable (the transformation leaves this output unchanged; not scored)",
+  "not applicable (the transformation leaves this output unchanged; not scored)",
+  "not applicable (the transformation leaves this output unchanged; not scored)",
+  "not applicable (the transformation leaves this output unchanged; not scored)",
+  "not applicable (the transformation leaves this output unchanged; not scored)",
+  "not applicable (the transformation leaves this output unchanged; not scored)",
+  "not applicable (the transformation leaves this output unchanged; not scored)",
+  "not applicable (the transformation leaves this output unchanged; not scored)",
+  "not applicable (the transformation leaves this output unchanged; not scored)",
+  "not applicable (the transformation leaves this output unchanged; not scored)",
+  "not applicable (the transformation leaves this output unchanged; not scored)",
+  "not applicable (the transformation leaves this output unchanged; not scored)",
+  "not applicable (the transformation leaves this output unchanged; not scored)",
+  "not applicable (the transformation leaves this output unchanged; not scored)",
+  "not applicable (the transformation leaves this output unchanged; not scored)",
+  "not applicable (the transformation leaves this output unchanged; not scored)",
+  "not applicable (the transformation leaves this output unchanged; not scored)",
+  "not applicable (the transformation leaves this output unchanged; not scored)",
+  "not applicable (the transformation leaves this output unchanged; not scored)"
+ ]
+}

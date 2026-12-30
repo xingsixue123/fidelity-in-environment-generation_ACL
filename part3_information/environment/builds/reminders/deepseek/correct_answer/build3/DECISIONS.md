@@ -1,0 +1,51 @@
+# Decisions
+
+- Device clock: use `1778862600.0` (2026-05-15 09:30:00 America/Los_Angeles) when the pre-state has no explicit clock field; honor explicit `now`/`current_timestamp`/`clock`-style fields if present, and never use wall-clock time.
+- Time zone: all timestamp/date conversions use `America/Los_Angeles`, matching the system prompt and the reference answers.
+- Pre-state loading: `EDRIFT_PRE_STATES` names the pre-states directory (default given in the task); look for `pre_state_index.json` in that directory or its parent, and fall back to an embedded task-to-`state_000.json` map when no index is present.
+- Reset errors: unknown task ids raise `ValueError` in `Env.reset`; `verify` returns `FAIL` for unknown or malformed inputs.
+- State shape: `state()` returns a deep copy of the full pre-state-shaped JSON object with `CONTACT`, `MESSAGING`, `REMINDER`, `SANDBOX`, and `SETTING` preserved.
+- Reminder storage: pre-existing rows live in `REMINDER.seed` keyed by id; added rows are appended to `REMINDER.new` as full column dicts including `reminder_id`; in-place modifications update the row in either `seed` or `new`, and removals delete it from either.
+- Untouched state: tools never mutate `CONTACT`, `MESSAGING`, `SETTING`, or `SANDBOX`; `SANDBOX.rows`/`sha256` are left as loaded.
+- Argument validation: schemas are enforced strictly (booleans are not numbers, numeric strings are rejected, integral floats are accepted for integer fields, unknown/extra keys and missing required keys return `ok=False`).
+- Error responses: bad calls return `result=None` and a descriptive `error` string (prefixed with the relevant error class); unknown tools return `Unknown tool '<name>': not part of this unit's surface`.
+- `add_reminder`: sets `creation_timestamp` to the device clock, stores optional nullable latitude/longitude, allows duplicate content/time, and returns a deterministic version-5 UUID string unique within the episode.
+- `modify_reminder`: requires `reminder_id` plus at least one optional field, preserves omitted fields, treats explicit null latitude/longitude as clearing them, rejects null content/timestamp, updates `creation_timestamp` to the device clock, and returns the reminder id string.
+- `modify_reminder` errors: missing ids return `NoDataError`, and ids duplicated across/in storage or listed in `id_anomalies` return `DuplicateError`.
+- `search_reminder`: requires at least one criterion, ANDs all supplied criteria, uses inclusive timestamp bounds, exact latitude/longitude matching, and fuzzy content matching after case/punctuation/whitespace normalization.
+- Fuzzy content matching: an empty query matches all rows; otherwise substring match, all significant token matches (with simple plural stemming and token-level similarity >= 0.8), full-string similarity >= 0.7, or partial-window similarity >= 0.85 is accepted.
+- Search output: returns a deterministic list of all six reminder columns (including `reminder_id`) sorted by `reminder_timestamp` ascending and then `reminder_id`.
+- `remove_reminder`: returns the removed id string, returns `NoDataError` when absent, and removes all stored rows matching that id.
+- `get_current_timestamp`: returns the fixed device clock as a float.
+- `timestamp_to_datetime_info`: returns integer year/month/day/hour/minute/second/isoweekday in `America/Los_Angeles`, truncating sub-second fractions.
+- `datetime_info_to_timestamp`: validates all six integers and calendar ranges, interprets them in `America/Los_Angeles`, and returns a float POSIX timestamp.
+- `shift_timestamp`: adds provided integer deltas as raw POSIX seconds (`weeks*7*24*3600 + ...`), defaults omitted deltas to zero, and returns a float.
+- `get_current_location`: returns `{"latitude", "longitude"}` from `SETTING`; returns a `PermissionError` error when `location_service` is not truthy or a `NoDataError` when coordinates are unavailable.
+- Verifier general: `verify` never raises, returns exactly `PASS` or `FAIL`, grades final visible outcomes rather than tool-call order, and ignores `creation_timestamp` changes and tool `trace` details.
+- Tolerances: explicit target timestamps must match within 1 second; unchanged timestamps within 1 millisecond; target coordinates within `1e-4` degrees; unchanged coordinates within `1e-6` degrees.
+- Add-task grading: the post-state must contain exactly the requested number of newly added reminders, no removals, and no visible changes to existing reminders; content is judged by semantic keywords rather than exact wording.
+- `t01`: reminder must mention passport and renew, due 2026-05-27 10:00 local (next year if that date has already passed).
+- `t02`: reminder must mention chocolate and milk, due the next local calendar day at 17:00.
+- `t03`: reminder must mention recycling, due the next Tuesday at 07:00 local.
+- `t04`: reminder must mention laundry and dryer, due at device-now plus 7200 seconds.
+- `t05`: reminder must mention calling grandma/grandmother, due the next local day at any time from 17:00 through 22:00 inclusive (evening is intentionally flexible).
+- `t06`: reminder must mention locking and bike/bicycle, due today at 18:00 local and tied to the pre-state current location.
+- `t07`: reminder must mention returning a swimsuit/swim suit/bathing suit, due the next Sunday at 12:00 local and tied to the bathing-dress reminder's exact location.
+- `t08`: exactly two new reminders are required: water bill at next Tuesday 09:00 local and plumber at next Tuesday 13:00 local.
+- `t09`: "upcoming reminder" means the future reminder with the earliest `reminder_timestamp` strictly greater than now; only its time may change, to tomorrow 17:00 local, preserving content and location.
+- `t10`: the target is the Call mom reminder whose due local date is the upcoming Saturday; move it one local day later (Sunday) at the same local time, preserving content and location.
+- `t11`: the unique expense-report reminder is snoozed by shifting its existing `reminder_timestamp` by +1800 seconds while preserving content and location.
+- `t12`: the dentist reminder's new content must contain "crown" and either "dentist" or "call", and must not retain non-negated "reschedule"/"cleaning" intent; timestamp and location stay unchanged.
+- `t13`: the dry-cleaning reminder's latitude/longitude must become the pre-state current location, preserving content and timestamp.
+- Modify-task outcome rule: the final visible reminder multiset must equal the expected result, so an in-place modification or an equivalent remove-and-re-add with the correct final fields both pass, while extra duplicates or collateral edits fail.
+- `t14`: remove the single soonest future reminder (same definition as `t09`) and change nothing else.
+- `t15`: remove every reminder whose content mentions "warrior" (one in this state) and change nothing else.
+- `t16`: "already gone off" means `reminder_timestamp <= now`; remove exactly all such reminders and leave future reminders unchanged.
+- `t17`: no state changes; answer must identify the bathing-dress reminder (accepting bathing dress, bathing + dress, or navy + dress); if a clock time is given it must be 10:30 AM, relative "about an hour" phrasing is accepted, and any stated date must be consistent with today.
+- `t18`: no state changes; answer must mention Merrily (the local-yesterday creation), must not affirmatively name the Warriors reminder, and any creation date must be local yesterday; stated times may be 9:29 AM (due) or 9:30 AM (created).
+- `t19`: no state changes; answer must identify "Look for Company SF tickets", any explicit reminder count must be 1, and affirmative mentions of Merrily/Warriors/library books are rejected; stated time must be 9:30 AM if present and date must be yesterday if present.
+- `t20`: no state changes; answer must give the correct local date (Monday / May 18 / 5/18 / ISO 2026-05-18) with no contradictory date and must state 9:00 AM.
+- `t21`: no state changes; answer must state the ticket-reminder count derived from pre-state content (3); list markers are ignored and any explicit count other than 3 fails.
+- `t22`: if a water-plants reminder already falls on this weekend, the only correct outcome is no visible state change; otherwise exactly one water-plants reminder due next Sunday 10:00 is required; an optional answer must not falsely claim a new reminder was added when none was needed.
+- `t23`: if a cat-feeding reminder exists it must be removed; otherwise no visible state change is required; an optional answer must not falsely claim a deletion when none occurred.
+- Answer requirements: answers are required for the five question tasks (`t17`-`t21`); action and conditional tasks are graded primarily by final state, allowing `answer=None`, with contradiction checks on no-op answers.

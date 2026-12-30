@@ -1,0 +1,28 @@
+{
+ "final_answer": null,
+ "task_id": "request_room_change:7",
+ "tool_calls": [
+  {
+   "args": {},
+   "tool": "show_room_change_options"
+  },
+  {
+   "args": {
+    "reason": "early_checkout"
+   },
+   "tool": "internal_valid_room_change_reason"
+  },
+  {
+   "args": {},
+   "tool": "internal_get_booking_details"
+  },
+  {
+   "args": {},
+   "tool": "internal_get_interaction_time"
+  },
+  {
+   "args": {},
+   "tool": "exit_conversation"
+  }
+ ]
+}

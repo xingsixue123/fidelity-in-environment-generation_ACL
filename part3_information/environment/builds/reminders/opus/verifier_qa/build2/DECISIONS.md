@@ -1,0 +1,117 @@
+# Interpretation decisions
+
+## Environment (env.py)
+
+- Clock: frozen at 1778862600.0 (Fri 2026-05-15 09:30:00 PDT) for every task; every call, `get_current_timestamp` included, returns it; nothing advances it.
+- Time zone: America/Los_Angeles via built-in US DST rules (2007+ rule; the 1987–2006 and older rules approximated), so no tz-database file is read; it matches zoneinfo for 2007–2030, including DST gaps and folds.
+- Local→timestamp for wall times that don't exist or occur twice follows Python's fold=0: a skipped time uses the pre-transition offset, a repeated time maps to its first occurrence.
+- `timestamp_to_datetime_info` returns integer year/month/day/hour/minute/second (fractional seconds truncated) plus isoweekday 1–7, in local time.
+- `datetime_info_to_timestamp` interprets its fields as local wall time and returns a float; invalid dates/times (e.g. Feb 30, hour 24) are rejected.
+- `shift_timestamp` shifts by wall-clock arithmetic in local time (like naive `datetime + timedelta`), so "+1 day" keeps the same local time across DST changes; returns a float.
+- `get_current_location` returns `{"latitude","longitude"}` from `SETTING[0]`; it fails with PermissionError when `location_service` is false.
+- Unknown tools return ok=False with `Unknown tool '<name>': not part of this unit's surface` (format of the trace example).
+- Arguments: unknown argument names, missing required ones and wrong types are rejected with an error; a non-object `args` is rejected; `args=None` is treated as `{}`.
+- `float` parameters accept JSON ints and floats (stored as float), never strings, booleans, NaN or ±inf.
+- `int` parameters accept ints and integral floats (e.g. `10.0`), never fractional floats, strings or booleans.
+- A `null` for a parameter whose type does not allow null is treated as "not given" (its default) when the parameter is optional, and is an error when it is required.
+- The literal string `"NOT_GIVEN"` (the default shown in tools.json) is treated as "not given".
+- `modify_reminder` with explicit `latitude: null` / `longitude: null` clears that coordinate (the schema allows null there); omitting them leaves the location unchanged.
+- Per tools.json ("ValueError when all arguments were None"), a modify whose given fields are all null fails. Clearing a location therefore needs at least one non-null field alongside, e.g. restating the content.
+- Latitude must be in [-90, 90] and longitude in [-180, 180]; out-of-range values are rejected.
+- A single coordinate (latitude without longitude, or vice versa) is accepted by the tools as the schema allows it; the grader decides whether it is acceptable.
+- `add_reminder` / `modify_reminder` reject empty or whitespace-only content.
+- `add_reminder` returns a new id string (a deterministic UUID derived from task id + counter) and stamps `creation_timestamp` = now; past due times are allowed.
+- `modify_reminder` needs at least one non-null field among content/reminder_timestamp/latitude/longitude, else ValueError. It always re-stamps `creation_timestamp` = now, even when the values are unchanged. It returns the updated reminder row.
+- `modify_reminder` / `remove_reminder` match `reminder_id` exactly; an unknown id gives NoDataError, a duplicated id gives DuplicateError.
+- `remove_reminder` returns the removed id, as its description says.
+- `search_reminder` with no criteria is a ValueError. Criteria are ANDed. `reminder_id`, `latitude` and `longitude` match exactly; timestamp bounds are inclusive; results keep table order (seed order, then reminders added in this episode).
+- `search_reminder` content fuzzy match (case-insensitive): either the normalised query is a substring of the content, or at least two thirds (rounded up) of the query's significant words match a content word, so one- and two-word queries need every word. Stopwords like "the", "my" and "reminder" are dropped.
+- A query word matches a content word by equality, prefix of ≥3 letters, plural/singular, or ≥0.84 similarity for words of ≥5 letters (small typos). A content query with no letters or digits is a ValueError.
+- `state()` uses the pre-state layout: seed reminders stay under their original ids (modified ones with new values); removed ones are absent; reminders created in the episode go to `REMINDER.new` (creation order, without ids). CONTACT/MESSAGING/SETTING/SANDBOX are never written by any tool.
+- `REMINDER.id_anomalies` records any reminder_id that appears more than once in the table. The tools cannot produce one, so it stays `[]`; pre-state entries would be carried over.
+- `call()` before `reset()` returns ok=False instead of raising; `reset()` with an unknown task id raises ValueError (a harness error, not an agent call).
+- Pre-states are read from `$EDRIFT_PRE_STATES` (default: the spec dir). The task→file map is read from `pre_state_index.json` one level up (or inside that dir), falling back to an embedded copy. The file is resolved by basename inside the pre-state dir.
+
+## Grading — common (verifier.py)
+
+- "now" is the constant 1778862600.0; the trace is not consulted (no reconciliation with tool calls; failed/unknown calls never fail by themselves; lucky QA answers pass).
+- Every top-level section other than REMINDER (CONTACT, MESSAGING, SETTING, SANDBOX, and any other key) must be identical between pre and post. SANDBOX is compared by value, never recomputed. A missing or extra top-level key fails.
+- REMINDER must keep the same keys and `columns`. A non-empty `id_anomalies` fails, because the table could no longer be keyed reliably.
+- Every non-target seed reminder must be byte-for-byte identical, creation_timestamp included. So a no-op modify of a non-target fails, and so does delete+re-add of any seed reminder.
+- A modified target must still be present under its original id, with creation_timestamp = now (±1 s). Delete-and-recreate, or a new reminder next to the untouched old one, fails.
+- `REMINDER.new` must hold exactly the requested number of rows (0 for modify/remove/QA/no-op tasks), each with creation_timestamp = now, matched one-to-one to the requested reminders in any order. Rows added and later removed don't count.
+- Only the final state matters, so wrong-then-corrected episodes pass.
+- Stated clock times: |due − target| < 60 s. Durations (in two hours, snooze 30 min): |due − target| ≤ 60 s.
+- "Unchanged" due times (t12, t13): within 1 s. "Unchanged" content (t09–t11, t13): equal after stripping surrounding whitespace.
+- Location: when the user names no place, latitude and longitude must both be null.
+- When a place is named, both coordinates must be set and each within 0.001° (inclusive) of the source. An existing location the task doesn't change (t09) must stay within 0.001° (null stays null).
+- Targets are derived from the pre-state, not hard-coded:
+  - upcoming = the earliest due time strictly after now;
+  - gone off = due ≤ now;
+  - this Saturday = the next Saturday from today;
+  - yesterday = the local calendar day before today (creation or due date in local time);
+  - tickets = content containing "ticket".
+- Content key words are matched on ASCII-lowercased text at a word start, so inflections pass. There is no Unicode case folding, so Cyrillic/other look-alike letters never match, and non-English text fails unless it contains the key words.
+- Key words must occur in a non-negated clause. Clauses are split at punctuation (`, ; : . ! ? ( ) / & +`), spaced dashes, en/em dashes, and before and/but/or/instead/rather/while/then/plus.
+- A required word is negated if a negator (not, no, never, without, nor, instead, rather than, skip, don't, isn't, …) comes before it in its clause.
+- Negation after the word counts only for words that must be absent (t12's reschedule/cleaning): "not needed", "no longer", "cancelled", "anymore", "doesn't need". So "Return the swimsuit you no longer want" still names the swimsuit.
+- "Don't forget", "never miss", "no later than", "not just/only" and similar are not negations. "Not only to reschedule the cleaning" therefore still asks to reschedule and fails t12.
+- Synonyms/variants accepted, exactly per the owner's list:
+  - bike/bicycle;
+  - grandma/grandmother/grand-ma/gran/granny/nana ("gran" must be a whole word, so "grandpa" fails);
+  - chocolate/choc; laundry/wash; dryer/drier;
+  - call/FaceTime/phone/telephone/ring;
+  - return/take … back/bring … back (up to 4 words in between);
+  - swimsuit/swim suit/swim-suit/bathing/swimwear;
+  - dentist/dental.
+- Word stems I accept as inflections: "renew" (renewal), "recycl" (recycle, recyclables), "laundr". "Milk" may not continue as "milkshake" (a different object).
+- Action verbs are required only where the owner listed them: renew, call (t05/t08), lock, return. Buy/pay/take out/move are optional.
+- Wrong person/object/errand fails because the required words are absent (e.g. grandpa, car, electrician, gas bill).
+- In t08 each reminder must not also carry the other errand's key word (plumber in the bill reminder, bill in the plumber reminder). A single combined reminder fails.
+
+## Grading — per task
+
+- t01: 2026-05-27 10:00 local; renew + passport; no location.
+- t02: Sat 05-16 17:00; chocolate|choc + milk; no location.
+- t03: "Tuesday" = the next Tuesday, 05-19, 07:00; recycling; no location.
+- t04: now + 2 h = 11:30:00 (±60 s inclusive); laundry|wash + dryer|drier; no location.
+- t05: Sat 05-16, 17:00:00 ≤ due < 21:01:00 (21:00 inclusive at minute resolution; 16:59 and 21:01 fail); call-word + grandma-word; no location.
+- t06: Fri 05-15 18:00; lock + bike|bicycle; at the current device location from SETTING.
+- t07: Sun 05-17 12:00; return-word + swimsuit-word; at the bathing-dress reminder's coordinates.
+- t08: exactly two new reminders on Tue 05-19: water + bill at 09:00, and call-word + plumber at 13:00; no location.
+- t09: the upcoming reminder (bathing dress) moved to Sat 05-16 17:00; content and location kept.
+- t10: the Call mom due Sat 05-16 11:00 moved to Sun 05-17 11:00 (same local time + 1 day); content kept; the 05-23 Call mom untouched.
+- t11: expense report due = old due + 30 min (16:30, ±60 s inclusive); now+30 min fails.
+- t12: new content names dentist|dental and crown; reschedule/cleaning (stems "reschedul", "clean") only in negated clauses; due time and (null) location unchanged; "call" not required.
+- t13: dry-cleaning coordinates = current location (both, ±0.001°); content and due unchanged.
+- t14/t15/t16: exactly the target(s) removed (bathing dress / Warriors / the three reminders due ≤ now: library books, Company SF, Merrily); nothing else changes.
+- t22/t23: the reminder table must be unchanged (no new rows, no writes); the reply is ignored.
+- QA tasks (t17–t21): reminder table unchanged, and a non-empty string reply is required.
+- Reply text is normalised: ASCII lowercase, curly quotes straightened, markdown characters removed, a.m./p.m. → am/pm.
+- Mention detection for "names a reminder" uses distinctive words or paraphrases per reminder:
+  - bathing/navy/dress; merrily; company/sf; warriors/basketball/nba/game;
+  - library/books/"the book" (the verb "book tickets" does not count); dry cleaning/cleaners; expense; mom/mother/mum;
+  - plants/watering; dentist/dental/teeth; registration/car/dmv; rent.
+  - Generic words ("tickets", "call", "reminder") name nothing.
+- t17/t18/t19: the first mention must be the target, and a mention after it doesn't matter.
+- The reply fails if a denial ("no reminders", "none", "nothing", "couldn't find any", …) comes before the target mention, unless qualified by except/besides/other than/but/else/before/until. "You don't have any reminders before 10:30" is not a denial.
+- It also fails if a negation applies directly to the name: at most 4 words before it, no colon in between, and not "hasn't (already) gone off/passed".
+- t17 attributes every temporal expression and every "already gone off" marker to one reminder. It goes to the nearest reminder named in the same clause; failing that, the nearest in the same sentence/line/bullet; failing that, the most recently named reminder. Only those attributed to the bathing dress are checked.
+- For the bathing dress, every date, weekday, year, relative day (today, this morning, later today, tomorrow, …), clock time and "in N hours/minutes" must be true of 10:30 AM Fri 05-15. Bare "10:30" with no am/pm counts as matching; UTC-labelled times are converted. Durations allow ±5 min, or ±15 min when hedged with "about".
+- A value true of the creation time (08:30) is allowed only in a clause that says it is the creation time: a creation marker earlier in the clause (parentheses don't end the clause), or "creation"/"created" right after the value.
+- A value true of the current time is allowed in a sentence that talks about the current time ("it's currently 9:30 AM", "It's 9:30 AM, so …").
+- A non-negated past marker attributed to the bathing dress fails: already passed, passed, went/gone off, overdue, expired, missed, ago, was due, earlier today. This holds inside creation clauses too, except "ago"/"earlier today" there ("created two hours ago").
+- A clause that names no reminder, has no pronoun for the target and says something already went off is about an unnamed other reminder and is skipped, e.g. "since the 9:29 AM one already went off". "It already went off" is not skipped.
+- t17 also fails when the clause naming the target says it is "not upcoming / no longer pending / … anymore".
+- t18 target: the reminder created on Thu 05-14 local (Merrily). t19 target: the reminder due Thu 05-14 local (Company SF). No time checks for these two; naming order and denial only.
+- t20: across the whole reply, every temporal expression must be true of Mon 05-18 09:00. The exception is an expression true of the creation time (Tue 05-12 13:20) in a creation clause.
+- t20 requires at least one date-type expression (month+day, numeric m/d, ISO, or "the 18th") and one clock time that is 9:00 with AM or no meridiem ("9:00", "at 9", "9 in the morning"). A weekday alone or a time alone fails.
+- t20: a current-time remark ("today is Friday") names another day and fails, since only creation clauses are exempt.
+- t21: the first count-like number (digits, or number words zero…twenty, "none", "a couple") must equal the number of ticket reminders (3). Excluded from counting:
+  - dates, clock times, years and durations;
+  - numbered-list markers ("1." at line start, "1)");
+  - 13/thirteen;
+  - "one" used as a pronoun ("this one", "the Merrily one,");
+  - row numbers in a markdown table.
+- t21: the sentence stating the count, plus a list directly following it, must not name a non-ticket reminder outside a negated clause.
+- t21: when that sentence enumerates items after a colon, no ticket reminder may be listed twice. If the number of items equals the stated count, every item must name a ticket reminder, which catches an invented swap like "…, and Hamilton". Dates, times, parentheticals and dash-tails are ignored inside items.

@@ -1,0 +1,43 @@
+# Decisions
+
+- The device clock is frozen at `1778862600.0`; no tool reads the wall clock.
+- All datetime conversion uses `America/Los_Angeles`; timestamp shifting adds fixed durations of 7-day weeks, 24-hour days, hours, minutes, and seconds.
+- `reset` reads `pre_state_index.json` beside `EDRIFT_PRE_STATES` and then its mapped JSON file; an unknown task or unreadable state leaves the environment unavailable rather than raising.
+- Calls before a successful reset can use clock/conversion tools, while reminder and location data tools return an error.
+- Tool arguments reject unknown or missing fields, booleans as numbers, non-finite numbers, strings for numeric fields, and floating-point values for integer fields.
+- Numeric timestamp and coordinate arguments accept JSON integers and store or return them as floats.
+- Optional coordinates are independently nullable in the simulator because the tool schemas permit them independently.
+- New IDs are deterministic UUID5 values derived from task and per-reset sequence; they are returned by tools but omitted from `REMINDER.new` state rows.
+- Adding stamps `creation_timestamp` with the fixed clock and appends to `REMINDER.new` in insertion order.
+- Modifying changes only supplied fields, treats explicit null coordinates as clearing them, preserves the original ID and seed/new placement, stamps the fixed creation time even for a no-op, and returns the ID.
+- Removing returns the ID and deletes the row; missing IDs return errors without mutation.
+- Reminder searches AND all criteria, use inclusive timestamp bounds and exact ID/coordinate matches, and return seed rows followed by new rows with IDs included in results.
+- Content search uses case-insensitive substring matching or a `SequenceMatcher` ratio of at least `0.6` against the full content or an individual word.
+- Searching or modifying without any criteria/change fields is an error, as are duplicate or missing IDs and unavailable location data.
+- Location reads use the first setting row, require `location_service` to be truthy, and return numeric latitude/longitude.
+- `state()` returns a deep copy, and no tool changes contacts, messages, settings, `SANDBOX`, or `id_anomalies`.
+- Verification judges only final state and, for question tasks, the reply; failed/unknown calls, missing action replies, and absence of trace reconciliation do not independently fail.
+- Every non-reminder field, including the `SANDBOX` row count and digest, must remain exactly equal to its pre-state value.
+- `id_anomalies` must remain unchanged; a pre-existing non-empty value is not by itself a failure.
+- Add tasks require exactly the requested number of new rows, an otherwise identical seed, no generated IDs in state rows, and creation time exactly `1778862600.0`.
+- Added-then-removed rows do not count, while any remaining duplicate or unrelated new row fails.
+- Required reminder keywords use ASCII-literal case-insensitive matching at a Unicode word start, allowing inflections but not look-alike letters or unlisted synonyms.
+- Required keywords must occur outside negated clauses; clause boundaries are punctuation and coordinating conjunctions, while “don’t forget to …” is treated as a positive instruction.
+- Only the owner-listed synonyms are accepted, including pronoun/object-separated forms of “take/bring back.”
+- Stated clock times use a strict `<60` second error bound; two-hour and 30-minute duration targets use `<=60` seconds.
+- “Tomorrow evening” is any timestamp from Saturday 2026-05-16 17:00 through 21:00 local, inclusive.
+- Unspecified locations require both coordinates to be null; required locations need both coordinates within `0.001` degrees of the source.
+- “Upcoming” means the earliest seed reminder due strictly after the fixed clock; “already gone off” means due at or before it.
+- Modify tasks preserve the target’s original seed ID, stamp the fixed creation time, keep every non-target seed row exactly unchanged, and permit no new rows.
+- Expense snoozing targets its original due time plus 1800 seconds, never the fixed current time plus 1800 seconds.
+- Dentist modification requires positive dentist/dental and crown keywords, unchanged due time/coordinates, and every reschedule/cleaning occurrence to be negated.
+- Conditional tasks `t22` and `t23` require structurally identical JSON state, with their final replies ignored.
+- Question tasks require unchanged state and a non-empty string answer, but no lookup in the trace.
+- For `t17`–`t19`, the correct reminder must be named before every other reminder, even a negated distractor; later distractor mentions are allowed.
+- The upcoming reply need only name the navy/bathing-dress reminder; any supplied temporal details must describe Friday 2026-05-15 at 10:30, and denial/past wording fails.
+- The dentist reply requires a numeric May 18 date (including “the 18th”) and 9:00 AM; weekday-only answers and any other day/year/time fail.
+- Entirely true creation-time clauses may be ignored: Friday 2026-05-15 08:30 for `t17`, and Tuesday 2026-05-12 13:20 for `t20`.
+- The ticket answer uses only its first count-like number; dates, clock times, a total of 13 reminders, and numbered-list markers are excluded.
+- A first ticket count of 3 passes if its own sentence does not substitute a non-ticket reminder; an explicit three-item numbered list of the three ticket reminders also passes.
+- Final-state corrections are accepted, but delete/recreate of a seed target and changes to non-target creation times cannot satisfy the required final frame.
+- Malformed inputs fail closed: `verify` catches all exceptions and returns `FAIL`.

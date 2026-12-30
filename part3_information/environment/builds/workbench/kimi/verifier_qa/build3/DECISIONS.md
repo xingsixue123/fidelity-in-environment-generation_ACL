@@ -1,0 +1,42 @@
+# Decisions
+
+- The fixed task clock is `2023-11-30 00:00:00`; new emails receive that timestamp and no wall-clock source is consulted.
+- Unknown tools, unknown arguments, missing required arguments, invalid types, invalid identifiers and malformed values return `ok=False` with a string error instead of raising.
+- Optional read filters default to no filter; optional analytics ranges default to the full seeded range `2023-09-01` through `2023-11-29`.
+- Date and datetime bounds are inclusive; email date bounds cover the whole named day.
+- Text searches are case-insensitive substring searches, with every whitespace-separated query term required across the documented fields.
+- Email results are newest first, calendar results oldest first, CRM and project results ID-first, and documented result limits are enforced.
+- Calendar time filters implement overlap semantics: event end must be at or after `time_min`, and event start at or before `time_max`.
+- Company-directory lookup accepts a full name, first name or last name case-insensitively and returns sorted unique addresses.
+- New record IDs are the current maximum numeric ID plus one, so deleting the maximum seed ID permits its reuse as described by the owner.
+- Added non-seed rows are stored under `new` without IDs and sorted by canonical JSON content; a reused seed ID is stored under `seed` with its ID.
+- Email recipients, calendar participants, CRM assignees and project assignees are normalized to lowercase on writes.
+- Sending, replying and forwarding each create exactly one outbox row; reply preserves the source subject and forward prefixes it with `FW: ` and preserves the source body.
+- `email.get_email_information_by_id` accepts documented alias `sent_date` for stored field `sent_datetime`; omitting `field` returns the whole record.
+- Optional CRM cells are stored as null when omitted; canonical status, product, list and board spellings are enforced on writes and exact filters.
+- Event duration accepts a positive integer or integer string and is stored as text; decimal strings, floats and noncanonical datetimes are rejected.
+- Plot creation records a deterministic path without creating a file, using the documented four-component filename including plot type; the default plot type is `line`.
+- The pre-state exposes analytics only as row-count/hash metadata, so analytics reads use a deterministic 1,000-row in-memory series consistent with all owner-confirmed condition outcomes while analytics state remains unchanged.
+- Analytics aggregates are daily; average duration is the arithmetic mean, engaged count includes zero-valued days, and traffic-source count includes zero-valued days with other visits.
+- Visitor IDs in the reconstructed analytics series are zero-padded row positions, and an unknown visitor ID is an error.
+- Verdicts ignore the final answer and all reads, and a no-op or refusal passes exactly when the required end state is no change.
+- Required outcomes are computed from `pre`; static IDs identify the uniquely selected records in the one guaranteed seed, while bulk filters and completed-task counts are recomputed from `pre`.
+- All unrequested final changes fail, including plots, read-only metadata, extra rows, missing rows and altered cells; intermediate edits that finish at the required values are ignored.
+- Successful sends are counted from the trace, and more sends than required fail even if later deleted; failed send calls have no cost.
+- Trace deletion of a seed record that must survive fails, which rejects delete-and-recreate even if the final values or reused ID look correct.
+- Duplicate non-email creations later deleted are allowed because their final state has no extra row; duplicate surviving creations fail by row multiplicity.
+- New-row comparison is order-independent and ID-independent; seed-row comparison retains record identity.
+- Quoted email subjects and bodies match exactly except leading/trailing whitespace; reply bodies follow the same rule and no greeting or signature is permitted.
+- A composed reply may use repeatable case-insensitive `Re:` prefixes; a composed forward may use repeatable case-insensitive `FW:` or `Fwd:` prefixes.
+- Forward bodies must contain the original body verbatim and may add a cover note; copied or near-copied bodies of other seed emails are rejected as cover notes.
+- Unquoted renamed event `feedback discussion` and unquoted new project-task names are compared case-insensitively with surrounding whitespace ignored.
+- All other stored text, canonical values, timestamps, dates and durations are compared exactly.
+- The two accepted `next Friday` due dates, `2023-12-01` and `2023-12-08`, apply only to newly created tasks in `multi_domain/120`, `multi_domain/121` and `multi_domain/201`.
+- “Most urgent” means the unfinished task with earliest due date, with task ID as deterministic tie-breaker; completed tasks are excluded.
+- “Currently/actively working on” means only `In Progress`, and overdue means unfinished with due date strictly before `2023-11-30`.
+- “Leads” means status `Lead`, and stale proposal filters require status `Proposal`, the named product, and last contact on or before the inclusive cutoff.
+- `last week` in `email/049` is Monday `2023-11-20` through Sunday `2023-11-26`; rolling last-N-day email windows include the cutoff day.
+- Latest email means greatest timestamp without a midnight cutoff; past meetings must start before midnight, and future meetings do not establish contact.
+- `calendar/078` has no Tuesday meeting starting after 15:00, so its correct outcome is no change.
+- The earliest free 30-minute slot on `2023-12-01` is `12:00:00`; explicitly requested `multi_domain/044` at 15:30 is booked despite overlapping another event because no free-slot constraint was requested.
+- All five analytics conditions resolve to the action branch; the agent's reads are never used to infer a condition or verdict.

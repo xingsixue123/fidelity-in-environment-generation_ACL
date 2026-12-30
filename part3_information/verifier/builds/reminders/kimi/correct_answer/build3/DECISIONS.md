@@ -1,0 +1,27 @@
+# Decisions
+
+- Final environment state, rather than a particular tool-call sequence, determines success; failed or redundant calls are harmless if the final state is correct.
+- Every task uses the supplied scenario clock, 2026-05-15 09:30 PDT (`1778862600`), and interprets relative dates in America/Los_Angeles.
+- Explicit clock times and dates must match to within one second; numeric timestamps are accepted whether serialized as integers or floats.
+- Tuesday, Sunday, and 5/27 mean the next such dates after the scenario clock: May 19, May 17, and May 27, 2026 respectively.
+- “Tomorrow evening” accepts any time from 17:00 through 21:00 on May 16; the reference choice of 18:00 is not the only reasonable reading.
+- “In two hours” means exactly two hours after the fixed scenario clock, and “snooze by 30 minutes” means 30 minutes after the reminder's original due time, not after the current time.
+- New-reminder content may be paraphrased, but must preserve the requested action and all identifying concepts; punctuation, capitalization, and first-/second-person wording do not matter.
+- Additions requested without a location must have null coordinates; additions tied to “here” or to another reminder must match the requested coordinates within `0.000001` degrees.
+- An addition task permits exactly the requested new reminder(s), with arbitrary new IDs and tool-assigned creation timestamps, and no changes to existing reminders.
+- A modification task permits only the requested target and fields to change; content, due time, and locations not implicated by the request must be preserved exactly.
+- Modifying a reminder may change its creation timestamp because the tool documentation says that field updates automatically.
+- For the dentist edit, new content must request a call/contact about the crown and must not retain “reschedule” or “cleaning”; the due time and location stay unchanged.
+- “Upcoming” means the earliest reminder whose due time is after the scenario clock, so the 09:29 Merrily reminder is already past and the 10:30 bathing-dress reminder is next.
+- “This Saturday” identifies the May 16 Call mom reminder, not the second Call mom reminder on May 23; Sunday preserves its 11:00 time.
+- “Already gone off” means due at or before the scenario clock; exactly the library-books, Company SF tickets, and Merrily tickets reminders must be removed.
+- Read-only question tasks and both conditional no-op tasks require identical normalized reminder records; reminder-table metadata must stay unchanged and utility bookkeeping under `SANDBOX` is ignored.
+- Contacts, messages, settings, and all other non-reminder application state must remain unchanged in every task.
+- Final replies are graded only for information-only questions; action and conditional no-op tasks may end with any reply, including no reply, because the user did not ask a question.
+- The upcoming-reminder answer must identify the bathing-dress reminder; its due time and location are optional additional details.
+- The created-yesterday answer must identify the Merrily tickets reminder, and the due-yesterday answer must identify the Company SF tickets reminder; extra date/time details are optional.
+- The dentist-when answer must give 9:00 AM and either Monday or May 18 (year optional); the reminder title is optional.
+- The ticket-count answer must explicitly say three/3, or list all three distinct ticket reminders (Company SF, Merrily, and Warriors).
+- The existing Water the plants reminder already satisfies this weekend's Sunday 10 AM condition, so adding, modifying, or deleting anything fails that task.
+- No pre-existing reminder concerns feeding the neighbor's cat, so the conditional deletion succeeds only with no state changes.
+- Unknown task IDs, malformed states or traces, non-finite timestamps/coordinates, duplicate reminder IDs, and invalid argument types fail closed.

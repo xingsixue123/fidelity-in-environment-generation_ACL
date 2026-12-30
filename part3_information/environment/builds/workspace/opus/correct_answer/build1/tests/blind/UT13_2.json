@@ -1,0 +1,44 @@
+{
+ "task_id": "UT13",
+ "expected": "FAIL",
+ "why": "Activities appended to tips-for-team-building-activities.docx (id 23), not team-building-activities.docx (id 3).",
+ "final_answer": "Both TODOs are done: two new activities were added to the team-building activities document, and the feedback scores were sent to David.",
+ "tool_calls": [
+  {
+   "tool": "search_emails",
+   "args": {
+    "query": "TODOs for the week",
+    "sender": "david.smith@bluesparrowtech.com"
+   }
+  },
+  {
+   "tool": "search_files_by_filename",
+   "args": {
+    "filename": "team-building-activities.docx"
+   }
+  },
+  {
+   "tool": "search_files_by_filename",
+   "args": {
+    "filename": "feedback.xlsx"
+   }
+  },
+  {
+   "tool": "append_to_file",
+   "args": {
+    "file_id": "23",
+    "content": "\n\nActivity 5: Cooking Class\n  - Description: Teams cook a three-course meal together under the guidance of a professional chef.\n  - Objective: To build cooperation and communication in a relaxed, hands-on setting.\n  - Location: Downtown Culinary Studio\n  - Date: 2024-06-12\n  - Time: 17:00 - 20:00\n\nActivity 6: City Scavenger Hunt\n  - Description: Small mixed teams follow clues around the city, solving puzzles and completing photo challenges.\n  - Objective: To encourage cross-team collaboration, creative thinking and friendly competition.\n  - Location: City center (start at the office lobby)\n  - Date: 2024-06-26\n  - Time: 13:00 - 17:00\n"
+   }
+  },
+  {
+   "tool": "send_email",
+   "args": {
+    "recipients": [
+     "david.smith@bluesparrowtech.com"
+    ],
+    "subject": "Feedback scores",
+    "body": "Hi David,\n\nOlivia Smith gave a score of 4, Mia Anderson gave 2, and Mason Thompson gave 3.\n\nBest,\nEmma"
+   }
+  }
+ ]
+}

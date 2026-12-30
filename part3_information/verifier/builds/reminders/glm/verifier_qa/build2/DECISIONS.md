@@ -1,0 +1,17 @@
+- The frozen device clock is 1778862600 in America/Los_Angeles and task targets are evaluated against that time.
+- Exact clock-time additions must be within strict (<60s) tolerance, while relative durations use inclusive (<=60s) tolerance.
+- A reminder created after the episode is accepted only with no ID in `new`, creation timestamp 1778862600, and exactly the requested values (including null coordinates when no place was named).
+- One task writes one required reminder; two-ticket writes two; any extra or duplicate new reminder fails, while an added-and-removed intermediate reminder does not count.
+- For modifications and removals, the original seed reminder must keep its original ID and all non-target seed reminders must remain byte-for-byte unchanged.
+- `new` reminder rows must be unchanged from pre to post; missing, malformed, string-valued timestamps/coordinates, or non-list/dict state shapes fail.
+- Contacts, messages, settings, and all of SANDBOX (including the conversation-log count and digest) must remain exactly unchanged.
+- Failed, rejected, unknown, missing, or extra lookup tool calls do not independently fail; writes are judged solely by final reminder state.
+- Final replies are irrelevant for all state-changing and conditional no-op tasks, even if missing.
+- Lookup tasks require no write and a non-empty reply; no trace lookup is required.
+- Lookup answer comparison is case-insensitive and key-noun based with the owner's approved synonyms; a distractor is allowed only after the target has been named.
+- For upcoming/created-yesterday, bathing dress is identified by bathing dress/navy/swimwear/swim suit and must precede other reminder names; denial words fail upcoming.
+- For due-yesterday, both the library books and Company SF tickets are acceptable answers, with the selected target named before distractors.
+- The dentist answer must name dentist/dental, crown, Monday, May 18 (approved date forms), and 9, with no other weekday.
+- The ticket count accepts only a first count-like number of 3; dates, clock times, list ordinals, and the total 13 are not considered count answers.
+- Conditionals do nothing because Water the plants already exists and no cat reminder exists; any reminder change or malformed state fails.
+- Required words and lookup identifiers are matched literally case-insensitively at word starts; no look-alike Unicode normalization is performed.

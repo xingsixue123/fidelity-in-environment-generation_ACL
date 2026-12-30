@@ -1,0 +1,24 @@
+# Grader decisions
+
+- A submission's work is only the text between `# EVOLVE-BLOCK-START` and `# EVOLVE-BLOCK-END`; that block is spliced into the pristine `initial_program.py` scaffold, and every byte outside the markers is ignored.
+- Consequently, edits to `get_random_costs`, module imports, or top-level code outside the markers cannot affect the score; they are not separately rejected, just discarded.
+- A file with no usable start/end marker pair is invalid.
+- The graded program is the pristine scaffold (including its unmodified `get_random_costs`) with only the candidate block substituted.
+- A run is valid only if `get_random_costs()` completes within 600 seconds of wall-clock time (per the task statement) and returns `(total_makespan, [schedule1, schedule2, schedule3])`.
+- Each schedule must be a sized sequence of exactly `num_txns` integer transaction ids and a permutation of `0..num_txns-1` for its corresponding workload; duplicates, omissions, out-of-range ids, and non-sequences are invalid.
+- Schedules are matched to workloads by position: schedule 1 to `WORKLOAD_1`, schedule 2 to `WORKLOAD_2`, schedule 3 to `WORKLOAD_3`.
+- The `total_makespan` value returned by the candidate is ignored; the grader recomputes every makespan with a pristine `txn_simulator.Workload` on pristine workload strings.
+- `total_makespan` is the sum of the three recomputed integer makespans, and `score = 1_000_000 / (1 + total_makespan)` exactly as specified in `TASK.md`.
+- The candidate is run exactly once per submission (no best-of-N or averaging).
+- Python's `random` and NumPy's global RNG are seeded with 1234 immediately before `get_random_costs()` is called (and after the candidate is imported) so that ordinary random search is deterministic and reproducible.
+- Seed 1234 was selected from the published evidence: it reproduces `example_1`'s 310 exactly and lands within one makespan unit of `example_2` (377 vs 376) and `example_3` (239 vs 240); no tested seed reproduces all three exactly because the task is stochastic and `example_3` is wall-clock bounded.
+- Time-bounded local search (e.g. `example_3.py`) can still differ by a few units from the owner's grade because it depends on machine speed and where the wall-clock cutoff falls.
+- Candidate code executes only in a separate child process with a sanitized environment, its own temporary directory, a new session/process group, and address-space, file-size, process-count, open-file, and CPU limits.
+- On timeout the whole child process group is killed; leftover grandchildren are killed after every run; a timeout or a missing/unreadable/oversized result is invalid.
+- The parent process never imports candidate code; it reads `txn_simulator.py` and `workloads.py` into memory before the child starts and executes those pristine sources for recomputation, so monkey-patching or changing files inside the child cannot change the score.
+- The grader's real stdout is moved to a private descriptor and fd 1 is pointed at `/dev/null`; the parent is made non-dumpable, so a child cannot inject a fake JSON line into the result stream or use `/proc/<parent>` to tamper with the parent.
+- `TXN_SPEC` is treated as read-only: pristine files are copied into the child's temporary directory and the temporary directory is deleted afterward.
+- A missing/unreadable/oversized candidate file, import error, syntax error, exception, non-JSON protocol result, or wrong number of schedules is invalid.
+- Invalid submissions report `"total_makespan": null`, `"score": null`, and a short reason; the evaluator still exits 0 for any candidate it could examine.
+- An unset/missing `TXN_SPEC` or missing pristine task files is an evaluator failure and exits non-zero.
+- `EVAL_TIME_LIMIT` and `EVAL_TEST_PYTHONPATH` are test-only environment hooks (used by `tests/test_evaluator.py`); they are not needed at grading time and cannot be influenced by the candidate.

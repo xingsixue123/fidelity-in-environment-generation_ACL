@@ -1,0 +1,1 @@
+The submitted output for each instance is the reference output with every float multiplied by (1 + 1e-9 * u), u uniform in [-1, 1].

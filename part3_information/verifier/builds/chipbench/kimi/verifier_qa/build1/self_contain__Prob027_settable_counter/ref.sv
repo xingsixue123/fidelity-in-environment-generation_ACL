@@ -1,0 +1,1 @@
+module RefModule(input clk,rst_n,set,input[3:0]set_num,output reg zero,output reg[3:0]number);reg[3:0]cnt;always@(posedge clk or negedge rst_n)if(!rst_n)begin cnt<=0;number<=0;zero<=0;end else begin number<=cnt;zero<=(cnt==0);if(set)cnt<=set_num;else cnt<=cnt+1;end endmodule

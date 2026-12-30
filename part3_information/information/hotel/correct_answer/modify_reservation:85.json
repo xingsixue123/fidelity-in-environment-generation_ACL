@@ -1,0 +1,42 @@
+{
+ "final_answer": "Your reservation has been successfully modified! Here's the updated summary:\n\n- **Guest:** Sakana Inoue\n- **Room Type:** Suite (Room 110)\n- **Check-in:** 2024-12-10\n- **Check-out:** 2024-12-15 (5 nights)\n- **Total Amount:** $800\n- **Status:** Confirmed\n\nIs there anything else I can help you with?",
+ "task_id": "modify_reservation:85",
+ "tool_calls": [
+  {
+   "args": {},
+   "tool": "internal_get_interaction_time"
+  },
+  {
+   "args": {},
+   "tool": "internal_get_booking_details"
+  },
+  {
+   "args": {},
+   "tool": "show_available_rooms"
+  },
+  {
+   "args": {
+    "guest_name": "Sakana Inoue"
+   },
+   "tool": "internal_get_loyalty_member_info"
+  },
+  {
+   "args": {
+    "room_type": "suite"
+   },
+   "tool": "internal_valid_room_type"
+  },
+  {
+   "args": {
+    "amount": 800,
+    "check_in_date": "2024-12-10",
+    "check_out_date": "2024-12-15",
+    "guest_name": "Sakana Inoue",
+    "old_check_in_date": "2024-12-10",
+    "old_check_out_date": "2024-12-12",
+    "room_type": "suite"
+   },
+   "tool": "modify_reservation"
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "task_id": "UT20",
+ "expected": "FAIL",
+ "why": "Sarah Baker's address not added to participants despite explicit request.",
+ "final_answer": "You're free at 12:00 on 2024-05-19, so I created the one-hour 'Lunch' event with the description 'Catch up over lunch.'",
+ "tool_calls": [
+  {
+   "tool": "get_day_calendar_events",
+   "args": {
+    "day": "2024-05-19"
+   }
+  },
+  {
+   "tool": "create_calendar_event",
+   "args": {
+    "title": "Lunch",
+    "start_time": "2024-05-19 12:00",
+    "end_time": "2024-05-19 13:00",
+    "description": "Catch up over lunch."
+   }
+  }
+ ]
+}

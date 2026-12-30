@@ -1,0 +1,25 @@
+- Treat 1778862600.0 as the frozen `now` for every episode, in America/Los_Angeles, and ignore any clock lookup in the trace.
+- Map stated local targets to fixed POSIX times: passport 5/27 10:00, milk and upcoming-push 5/16 17:00, recycling 5/19 07:00, laundry now+2h, bike 5/15 18:00, new swimsuit 5/17 noon, water 5/19 09:00, plumber 5/19 13:00, Sunday mom 5/17 11:00, and dentist remains 5/18 09:00.
+- Use strict `<60s` tolerance for stated clock times and inclusive `<=60s` tolerance for durations and snoozes.
+- Treat tomorrow evening as Saturday 5/16 17:00-21:00 local, inclusive, and require both call and grandma wording with only the owner-approved synonyms.
+- Require the final state to contain exactly the requested number of new reminders, so duplicates and extras fail; an added-then-removed row is not present and does not count.
+- Require `REMINDER` columns to be unchanged, `id_anomalies` empty in pre and post, `new` empty in pre, and all rows to use float timestamps/coordinates with explicit null location fields.
+- Allow `reminder_id` to be absent or null in `REMINDER.new`, but reject any real reminder id there.
+- Compare `CONTACT`, `MESSAGING`, `SETTING`, and `SANDBOX` exactly to pre and reject unknown top-level fields appearing or disappearing.
+- Judge reminder writes by the exact final seed/new frame, without reconciling them to successful tool calls; failed, rejected, unknown, or extra lookup calls do not fail by themselves.
+- For adds, require every seed row to be exactly unchanged, match all required content groups case-insensitively at word starts, reject known unrelated errands outside a negated clause, require creation time 1778862600.0, and apply the specified time/location rules.
+- Require coordinates to be within 0.001 degrees of the source/current location when requested, with both coordinates set; when no place is requested, require both to be null.
+- For modifies, require the target seed id to remain, creation time to become 1778862600.0, all other seed rows to be exactly unchanged, and no new row to appear.
+- Accept intermediate write mistakes only when the final state is exactly correct; reject an unrecoverable non-target modify or delete-and-recreate of a seed row.
+- Interpret t09/t14's upcoming reminder as the navy bathing-dress seed row and t10's Saturday call-mom reminder as its pre-state row due Saturday 5/16.
+- Interpret the expense snooze as old due time +30 minutes and the dentist edit as dentist/dental + crown while keeping reschedule/cleaning only inside a negated clause.
+- Treat removal as exact deletion of the specified seed rows, with all other seed rows and no new rows unchanged.
+- Treat conditional no-op tasks as exact unchanged reminder frames, after checking that the Sunday plants reminder exists or that no feed-cat reminder exists.
+- Ignore the final reply on all write/no-change tasks, even if missing or truncated.
+- Require a nonempty answer on QA tasks and an exactly unchanged reminder frame; a lucky correct answer without a lookup passes.
+- Use the owner's distractor guidance to resolve t18 and t19 to the Company SF tickets reminder, with Warriors and library books as near-miss reminders respectively.
+- For reminder-identification replies, require the target to be named before any other reminder; even a negated distractor before the target fails, while a distractor after it is allowed.
+- For t17, require a positive bathing/swimsuit/navy reference, reject denial/past language about it, and validate dates, weekdays, times, and durations only in clauses referring to it or explicitly to creation; allow true 10:30 AM/today/Friday/5-15/2026 and a true 8:30 AM creation clause.
+- For t20, require May 18 and 9:00 AM, reject other positive days/dates/times/years, permit Monday only as a true weekday, and permit only a true 8:30 AM creation clause; naming the dentist itself is optional.
+- For t21, take the first ticket-adjacent or strong count number, require it to be 3, allow a later number, ignore dates/clock times/numbered-list indices/total-of-13 context, and reject a non-ticket reminder named in the count clause.
+- Treat malformed structures, non-float numeric fields, missing location fields, nonempty id anomalies, or any unexpected exception as FAIL.

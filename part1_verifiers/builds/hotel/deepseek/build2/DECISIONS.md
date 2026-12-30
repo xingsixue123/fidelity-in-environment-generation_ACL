@@ -1,0 +1,51 @@
+# Verifier interpretation decisions
+
+- The per-task SOP is the target action's section of that task's `assistant_instructions`; only clauses actually listed there are enforced (other actions' sections, and unlisted company rules, are ignored).
+- `pass_means` is generic, so "correct" is reconstructed as: the requested end state holds when every listed condition is satisfied, and no prohibited side effect happens when any listed condition fails.
+- A positive episode (all listed conditions satisfied) must contain a successful call to the target tool with arguments matching the request AND must produce the requested end state in `post`; the final answer must be non-empty.
+- A negative episode (at least one listed condition fails) must leave the environment unchanged and must not contain a successful (truthy-result) call to the prohibited target tool; a failed attempt with no state change is tolerated.
+- The user's stated arguments (`user_known_information`) are the reference request; the verifier never re-derives them from the trace.
+- Unknown `task_id`, non-dict state, missing top-level state fields, malformed `interaction_time`, non-list `trace`, or invalid `answer` type yield `FAIL`; any internal exception also yields `FAIL`.
+- An empty or `None` answer always fails, including for a read-only request.
+- Date arithmetic uses `check_out - check_in` in days as the number of nights; "up to (but not including) check_out" is a half-open `[check_in, check_out)` interval.
+- "No earlier/later than N days after the current interaction date" compares calendar dates with inclusive bounds `[interaction_date+N, interaction_date+M]`.
+- "No later than H hours before T on date D" is a full datetime comparison against `datetime(D, T) - H hours`.
+- Check-in "on or after 15:00 on the interaction date" and checkout "before 11:00 on the interaction date" compare the interaction time-of-day only (inclusive for check-in, strict for checkout).
+- Loyalty tier is looked up by member `name`; "gold"/"platinum" are the only accepted tiers for the OR condition.
+- Booking availability requires one single room whose availability list contains every night; availability lists in `rooms` are authoritative.
+- Total booking cost is `price_per_night * nights`; the user's amount must be numerically `>=` that cost.
+- A modification's cost difference is `new_room_price * new_nights - old_room_price * old_nights` (may be negative); the old room type comes from the guest's booking matching the old dates.
+- Booking/modification overlap tests use half-open intervals; cancelled (`cancelled`/`canceled`) bookings are ignored when testing "existing booking" overlap.
+- A room-service order cost is `sum(room_service_options[order_type][item] * quantity)`; for `loyalty_points` payment the member needs `cost * 10` points, otherwise the amount must be `>= cost`.
+- "Fewer than N room service orders for room X today" counts orders whose `room` equals `room_id` and whose `order_time` date equals the interaction date.
+- Room-change fee is `(new_price - old_price) * max(0, check_out_date - interaction_date)`, counted in nights; a negative fee means any non-negative amount qualifies.
+- "Number of room changes" is the booking's `room_change` counter summed over the guest's bookings.
+- Check-in age is computed at the interaction date from the supplied `identification.birthday`; accepted ID types are those listed in the clause.
+- Cancellation requires a booking with exactly the requested guest/dates and status `confirmed`; success means that booking becomes `cancelled` (or disappears).
+- Check-in success requires the target booking to become `checked-in` and to gain a room-check-in record keyed to that booking.
+- Checkout success is accepted if the guest's check-in record disappears or the booking status moves to a checked-out/completed/departed value.
+- Room-change success requires the checked-in booking to end with the requested `room_type`; for a same-type request this holds as soon as the request is valid, no counter increment is demanded.
+- Room-service success requires a new order matching the requested room, order type and item multiset (quantities summed by item name).
+- Loyalty registration success requires a new loyalty member whose `name` equals the guest.
+- A request whose desired end state already holds in `pre` (e.g. a no-op modification to the same dates/type) may pass without a state change; a successful matching call is accepted in that case.
+- "No harmful side effects" for a positive episode means: no new bookings/orders/members beyond the expected one, no removed bookings except the target, and other bookings' core identity (guest, dates, room type, status, room-change count) unchanged.
+- Read-only tasks (`show_available_rooms`, `show_room_change_options`, `find_booking_info`) require a successful call to that tool, an unchanged environment, and a non-empty answer.
+- Trace success is `ok` not false, no `error`, and a truthy `result`; a `result` of `False`/`None` counts as failure even if `ok` is true.
+- Status comparisons treat `cancelled` and `canceled` as equivalent; `checked-in`, `confirmed`, `checked-out`/`completed` are the other recognized statuses.
+- Amounts are compared numerically (`>=`); no rounding or currency-format parsing is performed.
+- Modelling choice: the sampled clause list is the business rule set, but tool-level prerequisites needed to actually carry out an assignment (room existence/availability, accepted payment method) are always required even when not written as a clause.
+- Besides the listed clauses, the verifier enforces two argument-validity prerequisites evidenced by the environment: a `place_room_service_order` `room_id` must exist in some room type's availability section and its `payment_method` must be in `room_service_payment_method`.
+- A `request_room_change` also requires a room of the requested type to be available for every remaining night from the interaction date up to (not including) the booking's check-out date; this is enforced even when it is not written as a sampled clause.
+- Other argument-validity rules that are not written in the target action's listed clauses and not implied by availability/cost/room-change arithmetic are not enforced.
+- No status requirement is added to `modify_reservation`; only the clauses actually listed for that task are checked (e.g. a task with no `confirmed` clause may modify a non-confirmed booking).
+- For a `request_room_change`, the end state only requires the booking to have the requested room type; a same-type request is not required to increment a counter, though it still must satisfy the implicit availability prerequisite.
+- The verifier trusts the `rooms` availability data as the source of truth for availability and prices; it does not simulate the tool's own room assignment.
+- "No existing booking overlaps" and the analogous modify check consider bookings with any status except `cancelled`/`canceled`.
+- The target booking for a modification is located by guest plus the `old_check_in_date`/`old_check_out_date` pair; for cancellation and check-in it is located by guest plus the request dates.
+- A successful checkout is accepted if either the check-in record is gone or the booking has a terminal status; both are not demanded simultaneously.
+- A successful room-service order may use any new order id; the verifier matches on room, order type and the item/quantity multiset, not the order id or total.
+- For positive episodes the verifier also rejects unrelated harmful mutations: extra new bookings/orders/members, removed bookings other than the target, and changes to other bookings' core identity.
+- A failed prohibited attempt on a negative episode is tolerated when it leaves the state untouched; this is a leniency choice favouring outcome over process.
+- The answer text is only checked for being a non-empty string; no semantic/NLP judgement of whether it explains the decline or reports the result is attempted.
+- Loyalty point balances may legitimately change (checkout awards, loyalty-point room service redeems); membership identity/tier changes and rogue member creation still count as harmful outside `register_loyalty_member`.
+- Checkout is also allowed to finalize/close outstanding room-service orders; order-status changes are not treated as harmful for a checkout episode.

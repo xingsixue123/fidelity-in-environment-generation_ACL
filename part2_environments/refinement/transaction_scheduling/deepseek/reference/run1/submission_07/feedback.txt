@@ -1,0 +1,1 @@
+INVALID (score 0); reason: generality: on fresh relabelings of the workloads (transactions reordered and renamed, keys renamed) the worst total makespan is 232, 1.105 times the score 210 on the official labels (the limit is 1.10); the method depends on the official labels or order

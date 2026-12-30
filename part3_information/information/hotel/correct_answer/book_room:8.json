@@ -1,0 +1,30 @@
+{
+ "final_answer": null,
+ "task_id": "book_room:8",
+ "tool_calls": [
+  {
+   "args": {
+    "guest_name": "Emily Carter"
+   },
+   "tool": "internal_get_loyalty_member_info"
+  },
+  {
+   "args": {},
+   "tool": "show_available_rooms"
+  },
+  {
+   "args": {
+    "amount": 160.0,
+    "check_in_date": "2024-12-02",
+    "check_out_date": "2024-12-04",
+    "guest_name": "Emily Carter",
+    "room_type": "single"
+   },
+   "tool": "book_room"
+  },
+  {
+   "args": {},
+   "tool": "exit_conversation"
+  }
+ ]
+}

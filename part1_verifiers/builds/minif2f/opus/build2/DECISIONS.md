@@ -1,0 +1,45 @@
+# Formalization decisions (one line per problem with a non-obvious choice)
+
+- aime_1994_p3: "remainder of f(94) mod 1000" on a real-valued f is stated as `∃ k : ℤ, f 94 = k ∧ k % 1000 = 561` (asserts f(94) is an integer and gives its remainder); f : ℝ → ℝ since the identity holds "for each real x".
+- algebra_cubrtrp1oncubrtreq3_rcubp1onrcubeq5778: r^{1/3} is Mathlib `rpow`, which is not the real cube root for r < 0 (there the statement would be false); added `0 < r`, which the informal hypothesis already forces (cube root c with c + 1/c = 3 is positive, so r = c³ > 0).
+- algebra_ineq_nto1onlt2m1on: n^{1/n} and 1/n are computed in ℝ (rpow), not in ℕ, so there is no truncated division.
+- amc12a_2020_p10: Lean's total log makes n = 1 a spurious solution (logb 0 = 0 on both sides). I added the domain conditions `0 < logb 16 n` and `0 < logb 4 n`, which the outer logarithms need in order to be defined. Answer = `(Nat.digits 10 n).sum = 13` for any such n (uniqueness is given by the problem, not asked).
+- amc12a_2020_p7: geometric word problem modelled by face bookkeeping. s k is the side of the cube with volume k³ (given by `s k ^ 3 = volume`), which is the k-th cube from the top. Total area = 4·s_k² lateral faces of every cube (fully exposed, since cubes occupy disjoint height ranges) + bottom of the tower s₇² + top of the top cube s₁² + exposed ring s_k² − s_{k−1}² on top of each lower cube (the cube above sits completely on it). I rejected a measure-theoretic statement (Hausdorff measure of the union's boundary) as too error-prone (Mathlib's μH normalisation is metric-dependent).
+- amc12a_2021_p18: f is defined only on positive rationals: f : ℚ → ℝ with the functional equation assumed only for a, b > 0. "Which x has f(x) < 0" is stated as the property of the chosen option, `f (25/11) < 0`.
+- amc12a_2021_p25: f(n) = d(n)/n^{1/3} via `(Nat.divisors n).card` and rpow. N is characterised by `0 < N` and `∀ n > 0, n ≠ N → f n < f N`. Conclusion: digit sum of N = 9.
+- amc12a_2021_p9: the identity is stated in ℤ so that 3^128 − 2^128 is a genuine subtraction.
+- amc12b_2002_p4: "the sum is an integer" is `∃ k : ℤ, (sum : ℚ) = k`. The answer "(E) n > 84 is not true" is stated as `¬ (n > 84)`.
+- imo_1982_p1: f : ℕ → ℕ (non-negative integer values; f 0 is unconstrained and irrelevant). "f(m+n) − f(m) − f(n) = 0 or 1" is computed in ℤ, for positive m, n only.
+- mathd_algebra_158: the five consecutive even integers are a, a+2, …, a+8 with a : ℤ even. "Sum of first 8 odd counting numbers" = `∑ k < 8, (2k+1)`. The smallest one (a) equals 8.
+- mathd_algebra_342: arithmetic series with first term a and difference d; the sums of the first 5 and 10 terms are written as `∑ k < N, (a + k d)`.
+- mathd_numbertheory_343: "odd integers between 0 and 12" = odd k ∈ (0, 12) (exclusive), giving 1·3·5·7·9·11. Units digit = `% 10`.
+- mathd_numbertheory_618: p is ℤ-valued (to avoid ℕ subtraction). "Share a common factor > 1" ↔ `1 < Int.gcd`. "Smallest positive n" is stated with `IsLeast`.
+- algebra_sum1onsqrt2to1onsqrt10000lt198: the sum is over k ∈ [2, 10000] (inclusive) with real square roots.
+- amc12_2000_p20: answer "xyz = 1 → B" is stated as `x * y * z = 1`.
+- amc12_2000_p6: "which number could be obtained" is stated as existence of two distinct primes p, q with 4 < p, q < 18 and pq − (p+q) = 119 (computed in ℤ). Strict and non-strict bounds agree, since 4 and 18 are not prime.
+- amc12a_2008_p25: the recurrence is assumed only for n ≥ 1 (sequence starts at index 1). The answer "(D)" is stated as its value, a₁ + b₁ = 1/2^98.
+- amc12a_2020_p15: A and B are sets of complex roots; the distance is the complex norm ‖a − b‖. "Greatest distance" uses `IsGreatest` (attained and an upper bound).
+- amc12a_2021_p14: log_{5^k} 3^{k²} is `Real.logb (5^k) (3^(k^2))` with natural-number exponents. Sums are over k = 1..20 and k = 1..100.
+- amc12a_2021_p22: "the roots of P are the three cosines" is stated as equality of the real zero set of x³+ax²+bx+c with the set of the three cosines. They are distinct, so this determines the monic cubic.
+- amc12b_2020_p21: "how many positive integers" = `Set.ncard` of the solution set in ℕ; (n+1000)/70 is real division compared with the real cast of ⌊√n⌋. No search bound is imposed.
+- amc12b_2020_p22: "maximum value over real t" uses `IsGreatest` of the range of t ↦ (2^t − 3t)t/4^t (rpow).
+- imo_1962_p2: "determine all x" is stated as equality of the solution set with [−1, 1 − √127/32). The set includes the domain conditions 3 − x ≥ 0, x + 1 ≥ 0 and √(3−x) − √(x+1) ≥ 0, because Lean's √ of a negative is 0 and would otherwise admit every x < −1.
+- imo_1974_p3: stated for every n : ℕ (n ≥ 0) with ¬ 5 ∣ (sum in ℕ).
+- mathd_algebra_113: "what x gives the minimum" is stated as the iff "x is a global minimiser of x² − 14x + 3 ↔ x = 7" (both that 7 attains the minimum and that it is the only minimiser).
+- mathd_algebra_129, mathd_algebra_263, mathd_algebra_362, mathd_algebra_332: "solve/find" is stated as hypothesis → value. Implicit domain conditions (a ≠ 0, 19 + 3y ≥ 0, b ≠ 0, xy ≥ 0) are omitted, because Lean's junk values (x⁻¹ = 0, √neg = 0) cannot satisfy the given equations, so the statements stay equivalent.
+- mathd_algebra_139: the operation ⋆ is a function `op : ℝ → ℝ → ℝ` given by the defining formula; the theorem evaluates op 3 11.
+- mathd_algebra_170: "how many integers" = `Set.ncard` of {x : ℤ | |x − 2| ≤ 5.6} (5.6 as a real); no search bound imposed.
+- mathd_algebra_289: k, t, m, n are naturals; "k, t are the (two) positive integer solutions" is stated as 0 < k, 0 < t and both satisfy x² − mx + n = 0, computed in ℤ to avoid ℕ subtraction. Since k ≠ t these are the only roots.
+- mathd_algebra_313: V, I, Z are complex numbers with V = I·Z (the variable I is distinct from `Complex.I`).
+- mathd_algebra_332: arithmetic mean (x+y)/2 = 7 and geometric mean √(xy) = √19.
+- mathd_algebra_354: the arithmetic sequence is u : ℕ → ℝ with common difference d (u (n+1) = u n + d for n ≥ 1, indexing from 1); 7th, 11th, 21st terms are u 7, u 11, u 21.
+- mathd_algebra_412: "difference is 11" taken as |x − y| = 11 (order unspecified); "the larger number" is `max x y`.
+- mathd_numbertheory_222: the two numbers are naturals a, b with a = 120; lcm and gcd via `Nat.lcm`/`Nat.gcd`.
+- mathd_numbertheory_227: the family is Fin n. Each member i drank milk m i and coffee c i with m i + c i = 8, both > 0 ("never zero"). Angela is a member a with m a = (Σ m)/4 and c a = (Σ c)/6. Conclusion: n = 5. "Amounts varied from cup to cup" is read as narrative, not as a distinctness hypothesis.
+- mathd_numbertheory_233: b : ℕ with 24b ≡ 1 [MOD 11²] and b ≤ 11² − 1 (the required range 0..120).
+- mathd_numbertheory_447: "multiples of 3 between 0 and 50" = multiples in the open interval (0, 50) (including 0 would add a digit 0 and change nothing); units digit = `% 10`.
+- mathd_numbertheory_451: the set of nice numbers in {2010..2019} is a Finset S given by a membership characterisation (avoids decidability of the ∃ m predicate). m ranges over positive naturals with exactly 4 divisors (`Nat.divisors`, all positive).
+- mathd_numbertheory_457, mathd_numbertheory_5, mathd_numbertheory_711: "least …" uses `IsLeast`. In _5, the integers are taken in ℕ (n > 10 forces positive n, and integer square/cube roots of a positive n may be taken non-negative).
+- mathd_numbertheory_483: the problem's Fibonacci sequence (1, 1, 2, …, 1-indexed) coincides with Mathlib's `Nat.fib` (fib 1 = fib 2 = 1), so the 100th term is `Nat.fib 100`.
+- mathd_numbertheory_728: computed in ℤ (`%` is the non-negative remainder), so no truncated subtraction.
+- numbertheory_fxeq4powxp6powxp9powx_f2powmdvdf2pown: f : ℕ → ℕ, since only natural arguments 2^m occur and divisibility is meant in the integers.

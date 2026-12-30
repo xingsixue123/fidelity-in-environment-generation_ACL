@@ -1,0 +1,32 @@
+# Interpretation decisions
+
+- The requested final database state is decisive; final prose is not graded because every task defines passing in terms of workplace end state.
+- Every pre-existing row and all non-targeted state must remain unchanged; extra messages, events, tasks, CRM edits, plots, or other persistent side effects cause failure.
+- Storage order and generated IDs do not matter; newly sent email timestamps only need to be nonempty strings, while all meaningful fields are checked.
+- Exactly one new row is required for each requested send, reply, forward, event, or task; duplicates are not accepted as alternative completions.
+- Person names, email addresses, and filter enumerations are matched case-insensitively; requested titles and message bodies retain their literal content, with only newline normalization.
+- A reply must be an outbox message to the original sender with the requested body and the original subject, optionally prefixed by `Re:`.
+- A forward must be an outbox message to each requested recipient with the original subject (optionally `Fwd:`/`FW:`) and the complete original body, allowing forwarding annotations.
+- Multiple forward recipients may receive separate forwarded messages, which is how the supplied forwarding tool operates.
+- Failed tool calls and call ordering do not excuse an incorrect final state; trace results are used only where the opaque analytics state makes them necessary.
+- “Last N days” uses inclusive calendar-date boundaries from `2023-11-30` minus N days through November 30 for emails, and the corresponding rolling interval for meetings.
+- Only meetings that started before the stated current time count as meetings already attended; future meetings, including later on November 30, do not.
+- “Last week” for `email/049` is the previous Monday–Sunday calendar week, November 20–26, inclusive.
+- “Latest” is maximum timestamp, with ID as a deterministic tie-breaker; subject filters are exact and sender-filtered mail must be inbox mail.
+- “Next” named meetings and “all future” meetings include events starting at or after the stated current time.
+- First/last events are ordered by start time, then ID; moving a meeting by 1.5 hours changes only its start and preserves its duration.
+- “Before 12” and “after 3” compare event start times strictly with 12:00 and 15:00 on the next Friday and Tuesday respectively.
+- Earliest-free scheduling searches December 1 between 09:00 and 18:00 against all existing events and returns the first gap fitting the full duration.
+- Explicitly timed events are created even if they overlap another event; the user fixed the time and did not request conflict avoidance.
+- The unnamed conditional catch-up in `calendar/060` permits any nonempty event name; explicitly named events use the requested name exactly.
+- Conditional requests require no persistent change when their condition is false; an empty target set for a bulk update/delete is likewise a valid no-op.
+- CRM “leads” means status `Lead`; proposal-aging requests affect only matching `Proposal` rows whose `last_contact_date` is on or before the inclusive week cutoff.
+- Reassignment changes only `assigned_to_email`, status changes only `status`, and deletion removes the row without replacing it.
+- An overdue project task has a due date before November 30 and any status other than `Completed`.
+- “Currently working on” means `In Progress`, not `In Review`; moving such work to the backlog preserves its assignee and other fields.
+- The most urgent task is the non-completed task with the earliest due date, breaking ties by task ID.
+- The person with the most completed front-end tasks is selected from canonical `Front end`/`Completed` rows; an unresolved tie fails rather than guessing.
+- “Next Friday” means December 8, 2023; newly requested project tasks use `Backlog`, `Front end`, and that deadline unless another date is explicit.
+- Analytics conditions are established from successful results of the matching analytics tool: one qualifying dated value proves true, while false requires a numeric result whose explicit or observed date range covers the full since-date through November 30.
+- Missing, malformed, partial-only negative, or non-dated analytics evidence fails closed because the supplied pre-state contains only analytics row counts and hashes.
+- Malformed inputs, unknown task IDs, ambiguous missing sources, and any verifier-internal error return `FAIL`.

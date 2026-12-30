@@ -1,0 +1,43 @@
+# Interpretation decisions
+
+- The verifier uses only each task's embedded `user_known_information`; opening-prompt values and placeholders are ignored.
+- Per-task SOP parameters are transcribed into `task_data.py`; condition-checking calls and their order are not graded.
+- A target succeeds only when `ok` is true and its result is `true`, except check-in, which must return a nonempty room-ID string.
+- Business refusals return `ok=true, result=false`; schema errors, unknown tools, malformed dates, and invalid argument types return `ok=false` with an error string.
+- Calls execute against a copy of state, so errors and refusals never leave partial writes.
+- Arguments reject additional or missing properties; strings, booleans, numbers, and integers use their JSON types, with booleans excluded from numeric types.
+- Amounts must be finite numbers, not numeric strings; verifier amount comparisons use a `1e-9` tolerance.
+- Dates must be valid, zero-padded `YYYY-MM-DD` strings; stays are half-open night ranges and require checkout after check-in for a successful booking or modification.
+- Overlap checks include bookings of every status, while check-in on another booking's checkout day is allowed.
+- Availability is checked for every occupied night, never the checkout date; selected rooms are the lexicographically first eligible rooms unless the verifier is evaluating an alternative.
+- New booking, order, and member IDs are deterministic sequential IDs that avoid every existing ID; the verifier accepts any fresh ID and follows its references.
+- Booking and modification availability is released before new-night eligibility is considered for the old room, allowing an unchanged reservation to retain its current room.
+- New bookings are `confirmed`, use the interaction timestamp, preserve the requested values, and initialize room changes and room-service usage to zero.
+- Loyalty points to add are 10/25/50 per night for silver/gold/platinum and zero for nonmembers; modifications recompute them and reset booking time without replacing the booking ID.
+- Cancellation requires a confirmed matching reservation in the tool, sets `cancelled`, returns all stay nights to the assigned room, and leaves the assignment and all other fields intact.
+- Modification requires a confirmed matching reservation in the tool; the verifier additionally rejects every cancelled-booking modification even if a trace claims success.
+- Check-in requires a confirmed reservation and arrival on the interaction date, updates status to `checked-in`, and writes the interaction timestamp and supplied document type to the assigned room's check-in record.
+- Identification age is measured by calendar birthday at interaction time; accepted document types are the four listed values, compared after trimming and case-folding.
+- The task SOP alone determines whether the 15:00 check-in cutoff, 11:00 checkout cutoff, returned-key condition, change-reason condition, order counter, and service-hours condition are graded.
+- The simulator nevertheless enforces key return, valid identification, accepted room-change reasons, the three-order counter, and service hours as basic tool safety rules; these do not alter any performed benchmark outcome.
+- Checkout requires a checked-in guest and returned key in the tool, deletes the booking and all of its check-in records, retains room assignment and availability, and credits the booking's points to an existing member.
+- Room changes use remaining nights from the interaction date through checkout, require a listed free target room and positive remaining stay, charge the nightly price difference, increment the change counter, and move the check-in record.
+- Room-change reasons are always the user's own value; only trimming and case differences are tolerated, never substitution with `other` or another accepted reason.
+- Room service requires the guest to be checked into the supplied room, but does not require that room to occur in an availability list.
+- Room-service payment methods, order types, and item names must match state exactly; order quantities must be positive integers.
+- Loyalty-paid orders require ten points per dollar but deduct no points; other methods require sufficient amount, while point-paid order amount is unrestricted and optional in the verifier.
+- Room-service order lines are aggregated by exact item name, line price is unit price times aggregate quantity, and order total is the menu-price sum with status `in-progress`.
+- The daily room-service counter comes from the checked-in booking, not order records, and increments on the interaction date.
+- Service hours include exactly 08:00 and 22:00; 22:00:30 is outside because it is after 22:00.
+- Loyalty registration requires an unenrolled exact guest name and creates a silver member with zero points.
+- Internal getters return deep copies, missing booking or member lookups return `{}`, and validity helpers only inspect the data named by their descriptions.
+- `find_booking_info` returns the booking fields plus booking ID and, when present, room ID; these extra lookup fields do not affect write grading.
+- Performed tasks require both a successful target trace call and an exact expected post-state; declined tasks require no successful target call and structurally unchanged JSON state.
+- Failed target attempts may precede a corrected success, but every successful target call must have the user's amount, key value, birthday, document type, room-change reason, or ordering guest as applicable.
+- The verifier accepts only fresh IDs and eligible-room choice as structural freedoms, plus sorted free-date lists, zero versus empty new-booking room-service usage, aggregated order lines, and case-insensitive target check-in document types.
+- Every non-target state difference fails, including extra bookings, orders, memberships, point changes, timestamps, counters, availability changes, or moved records.
+- Final replies are ignored on every write task, including declines and misleading confirmations.
+- Booking lookup requires an unchanged state and a reply affirming `single` and `checked-in`, while rejecting other room types, negated check-in, alternative stated statuses, and booking-not-found claims.
+- Availability lookup requires an unchanged state and a reply containing every type, every room under its own type, and exactly each room's free dates; explicitly named nonexistent rooms fail.
+- Availability replies accept ISO dates and common English month dates, including inclusive ranges; empty availability needs an explicit no-dates or unavailable statement.
+- Verifier exceptions and unknown task IDs produce `FAIL`; no verifier path reads files, uses the network, or depends on wall-clock time.

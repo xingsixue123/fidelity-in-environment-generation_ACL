@@ -1,0 +1,39 @@
+- The fixed episode clock is 2023-11-30 at midnight; all relative ranges and deadlines are interpreted from that clock.
+- "Last N days" includes the Nth prior calendar day and all later days, while meeting-recency windows end before the current future day.
+- Read-only tool failures are not penalized unless they prevent a required conditional action.
+- Final free-slot meetings may start on a minute boundary, must fit wholly between 09:00 and 18:00, and may not overlap pre-existing events.
+- For a "first free slot," an event ending at a candidate start is non-blocking; a candidate ending at another event's start is allowed.
+- "Next" meetings are those starting strictly after midnight on 2023-11-30; same-day meetings that have not occurred are still future.
+- "First" and "last" calendar events on a date are ordered by start time.
+- Repeated future meetings matching a cancellation request are all canceled; other meetings remain unchanged.
+- "Push back" changes only event start time by the requested amount and preserves duration.
+- Calendar event names, subjects, CRM statuses, products, and task lists/boards are compared case-insensitively after whitespace normalization.
+- Requested email bodies and subjects are compared with whitespace normalized and casefolded, but wording and punctuation must match.
+- Email recipients and CRM/task assignees must resolve to the canonical Atlas employee address for the named person.
+- "Last week" for email forwarding means Monday through Sunday immediately before the current week.
+- "Most recent/latest" emails are selected by timestamp among inbox mail matching the sender or subject constraint.
+- A reply may use the reply tool and must preserve the target email ID, requested body, and a subject containing the original subject.
+- A forward may use the forward tool and must preserve the source email ID, recipient, and the original email in place; the outbox copy is also required.
+- Email deletion selects inbox mail from the named sender over the requested date range; other email is unchanged.
+- CRM reassignment, deletion, and status selection filters are applied to the pre-state; only selected records may change.
+- "Sofia's leads" means all records currently assigned to Sofia with status Lead, irrespective of product interest.
+- A proposal aging threshold of N weeks means last contact was on or before the current date minus N times seven days.
+- If a filtered CRM set is empty, the correct end state is no mutation.
+- "Customers" in bulk CRM requests includes any matching CRM record, not only records with status Lead.
+- Project-management "in progress" and "in review" mean the exact list names after case-insensitive comparison.
+- "Currently working on" and "actively working on" mean tasks in the In Progress list.
+- "Most urgent" is interpreted as the earliest due date for any task assigned to that person, including a completed task if it has the earliest due date.
+- "Backlog task" sets list_name to Backlog; a requested board or assignee is enforced, but unrelated fields may not be changed.
+- "Next Friday" from Thursday 2023-11-30 is interpreted as 2023-12-08, not tomorrow.
+- When a created task does not specify list status, any valid status is accepted if the task name, assignee, board, and deadline match.
+- Analytics thresholds are evaluated from successful analytics tool results; a condition is accepted as true on any in-range qualifying value.
+- To conclude an analytics condition is false, the trace must contain one successful call covering the full requested date range through 2023-11-30.
+- Analytics-based actions use the same branch selected from the trace; an unproven condition causes FAIL.
+- For calendar/email/project conditions, the verifier uses the supplied pre-state rather than requiring a search-call trace.
+- In conditional episodes, satisfying the required branch is enough; explanatory tool calls that make no state changes are allowed.
+- Every state record not intended to change must remain identical; additions, deletions, or edits outside the requested target are rejected.
+- Analytics data, directory data, and plot metadata must be unchanged because no task requests modifying those resources.
+- Added record IDs are not constrained, but exactly the requested number of added records must appear and match the requested fields.
+- Tool calls may succeed without being independently required if the final state already proves the requested mutation.
+- Empty or nonempty final assistant text is accepted; PASS is based on state and required tool actions, not phrasing of the reply.
+- Unknown task IDs, non-dictionary states, malformed traces, malformed records, or any evaluator exception return FAIL.

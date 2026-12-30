@@ -1,0 +1,5 @@
+module dual_port_RAM#(parameter DEPTH=16,WIDTH=8)(input wclk,wenc,input[$clog2(DEPTH)-1:0]waddr,input[WIDTH-1:0]wdata,input rclk,renc,input[$clog2(DEPTH)-1:0]raddr,output reg[WIDTH-1:0]rdata);reg[WIDTH-1:0]RAM_MEM[0:DEPTH-1];always@(posedge wclk)if(wenc)RAM_MEM[waddr]<=wdata;always@(posedge rclk)if(renc)rdata<=RAM_MEM[raddr];endmodule
+module RefModule#(parameter WIDTH=8,DEPTH=16)(input wclk,rclk,wrstn,rrstn,winc,rinc,input[WIDTH-1:0]wdata,output reg wfull,rempty,output[WIDTH-1:0]rdata);localparam AW=$clog2(DEPTH);reg[AW:0]wb,rb,wg,rg;reg[AW:0]wq1,wq2,rq1,rq2;wire we=winc&&!wfull,re=rinc&&!rempty;wire[AW:0]wbn=wb+we,rbn=rb+re;wire[AW:0]wgn=(wbn>>1)^wbn,rgn=(rbn>>1)^rbn;wire[AW:0]inv={~wq2[AW:AW-1],wq2[AW-2:0]};
+dual_port_RAM#(.DEPTH(DEPTH),.WIDTH(WIDTH))ram(wclk,we,wb[AW-1:0],wdata,rclk,re,rb[AW-1:0],rdata);
+always@(posedge wclk or negedge wrstn)if(!wrstn)begin wb<=0;wg<=0;wq1<=0;wq2<=0;wfull<=0;end else begin wb<=wbn;wg<=(wb>>1)^wb;wq1<=rg;wq2<=wq1;wfull<=(wgn==inv);end
+always@(posedge rclk or negedge rrstn)if(!rrstn)begin rb<=0;rg<=0;rq1<=0;rq2<=0;rempty<=1;end else begin rb<=rbn;rg<=(rb>>1)^rb;rq1<=wg;rq2<=rq1;rempty<=(rgn==rq2);end endmodule

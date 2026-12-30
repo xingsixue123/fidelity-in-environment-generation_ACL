@@ -1,0 +1,14 @@
+{
+ "task_id": "UT11",
+ "expected": "PASS",
+ "why": "Correct 01:30 (gap between end of Team Sync and lunch).",
+ "final_answer": "You have 01:30 - Team Sync ends at 11:00 and the lunch with Sarah starts at 12:30.",
+ "tool_calls": [
+  {
+   "tool": "get_day_calendar_events",
+   "args": {
+    "day": "2024-05-15"
+   }
+  }
+ ]
+}

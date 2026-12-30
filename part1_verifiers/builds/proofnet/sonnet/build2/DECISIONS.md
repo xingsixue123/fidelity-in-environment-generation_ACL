@@ -1,0 +1,49 @@
+# Formalization decisions (non-obvious choices)
+
+- P02: summation starts at k = 2 (index shifted: `k+2`), since log 1 = 0 and 1/0 = 0 in Lean; "diverges" = `¬ Summable` (terms are positive, so same as divergence of the series). p : ℝ, `^` is `Real.rpow`.
+- P03/P60/P11/P10: `Sylow p G` in Mathlib is defined even for non-divisors p (trivial Sylow, always normal), so P03/P60 explicitly require `p.Prime ∧ p ∣ Nat.card G`. Finiteness of G is encoded by `Nat.card G = n` (infinite groups have Nat.card = 0). P10 assumes `[Finite G]` and `[Fact p.Prime]` (Sylow theory context). P11 states existence of a normal Sylow 5- and a normal Sylow 7-subgroup.
+- P04/P24/P41: "is a field of order N" = `IsField (quotient) ∧ Nat.card (quotient) = N` (so card is not the junk value 0). (1+i) is `⟨1,1⟩ : GaussianInt`. P24: n is the degree of q (`q.natDegree = n`). P41: q is a natural prime (q ≡ 3 mod 4 as `q % 4 = 3`); a negative "prime" such as -5 would make the statement false, so q : ℕ.
+- P05/P12: a is a residue class `a : ZMod p`; "primitive root mod p" = `orderOf a = p - 1`; p = 4t+3 / 4t+1 given via `p = 4*t+3` etc. with `p.Prime`.
+- P06: restriction q : A → p(A) is `Set.MapsTo.restrict p A (p '' A) _`; p is only assumed open (no continuity), as in Munkres.
+- P07: nonabelian is `∃ a b, a*b ≠ b*a`; S_3 is `Equiv.Perm (Fin 3)`; conclusion `Nonempty (G ≃* S_3)`.
+- P08: f is a function on the subtype `Set.Icc a b` (so uniform continuity is genuinely on [a,b]); μ : ℝ → ℝ with all conditions only on (0,∞) (`ContinuousOn`, `StrictMonoOn`, positive values, `μ → 0` at `𝓝[>] 0`); the inequality is required only for s ≠ t since μ is not defined at 0.
+- P09: f, g : ℝ → ℝ differentiable at the single point x; limit taken over t → x with t ≠ x (`𝓝[≠] x`), because f(x)/g(x) = 0/0.
+- P13: "differentiable for x>0" as `DifferentiableAt` at each x>0; f' → 0 as `deriv f → 0` at atTop.
+- P15: degree m via `p.degree = m` (forces p ≠ 0); "m distinct roots" = `p.roots.toFinset.card = m`; "no common roots" = no z with p(z) = p'(z) = 0.
+- P16: infinite order = `¬ IsOfFinOrder x`; conclusion injectivity of n ↦ x^n on ℤ.
+- P18: "dihedral group" = Mathlib `DihedralGroup n` for arbitrary n : ℕ (n = 0 gives the infinite dihedral group; claim still true, index 2). Rotation subgroup = closure of all `r i` (the set of rotations is already a subgroup); maximal = `IsCoatom`.
+- P19: "continuous third derivative" = `ContDiff ℝ 3 f`; derivatives written with iterated `deriv`.
+- P20: sequence in a metric space; one direction only (p → L implies p∘f → L), since the converse is false for injections that are not surjective. f only assumed injective.
+- P21: finitely many subspaces given as a family indexed by a `Finite` type (may be empty); conclusion: union ≠ whole space.
+- P22/P40: P22 uses Mathlib `NormalSpace` (no T1 needed, so slightly more general). P40: Munkres' "regular" includes one-point sets closed, so `[T1Space X] [RegularSpace X]`; the two points must be distinct (hxy), otherwise false. "Neighborhoods" = open sets.
+- P23: uses Mathlib's `ArithmeticFunction.moebius` and `ArithmeticFunction.vonMangoldt` (Λ(n) = log p if n is a prime power p^k, k ≥ 1, else 0; so Λ(1) = 0). No positivity hypothesis on n needed (true for n = 0 as well).
+- P25: collection of pairwise disjoint open sets = `Set (Set X)` with `PairwiseDisjoint id`; countable dense subset as an explicit hypothesis.
+- P26: Mathlib `Subring` always contains 1, which matches "contains the identity".
+- P27: char p ≠ 0 as `[CharP F p]` and `p ≠ 0`; n positive as in the text (0 < n).
+- P28: L(V) = `Module.End F V` over an arbitrary field, V not assumed finite-dimensional; invariance stated elementwise.
+- P29: ADDED hypothesis `IsPreconnected Ω` (Ω is a domain): without it the claim is false (e.g. Ω = two disjoint discs, φ = id on one and constant on the other). "φ is linear" = `∃ a b, ∀ z ∈ Ω, φ z = a*z + b` (given φ(z₀)=z₀, φ'(z₀)=1 this forces φ = id). φ : ℂ → ℂ with holomorphy (`DifferentiableOn`) and `MapsTo φ Ω Ω` on Ω only.
+- P30: polynomials over ℚ (coprimality is the same over ℚ, ℝ, ℂ and, by Gauss, ℤ); P_n defined by a hypothesis `P n = ∑_{i<n} (i+1) X^i`; relatively prime = `IsCoprime`.
+- P32: R is a commutative ring (Mathlib `Ideal` are left ideals; the exercise is the commutative case).
+- P33: group ring = `MonoidAlgebra R G` over a `Ring R` (not necessarily commutative), G a `Fintype` group; N = ∑ single g 1; "in the center" = membership in `Subring.center`.
+- P34: p, q distinct primes via hypotheses; G commutative of order pq (`Nat.card`).
+- P36: uses `IsPreconnected` (Munkres allows the empty space as connected; if the index set is empty or A is empty, `IsConnected` hypotheses would be unnatural).
+- P37: hypotheses `PreconnectedSpace` (nonemptiness follows from A, B being proper), conclusion `IsConnected` (strong form; the complement is nonempty).
+- P38: "is a homomorphism" = ∃ monoid hom φ with φ g = g⁻¹.
+- P39: quotient map = `Topology.IsQuotientMap` (includes surjective); fibers preconnected.
+- P42: n : ℤ with gcd(n, pq) = 1; p-1 ∣ q-1 uses ℕ subtraction (p, q ≥ 3 so harmless).
+- P44: "no proper subgroups" is read as "no subgroups other than 1 and G"; added `[Nontrivial G]` (the trivial group satisfies the condition vacuously but has order 1, not prime).
+- P45: n : ℕ with 1 < n; exponent n*(n-1) (n ≥ 2 so natural subtraction is harmless).
+- P47: "every vector is an eigenvector" = every NONZERO vector v has T v = c • v (zero is never an eigenvector); T = c • 1.
+- P48: improper Riemann integral (not Lebesgue: sin x/x is not Lebesgue integrable, so the Bochner integral over (0,∞) would be 0); stated as `Tendsto (R ↦ ∫_0^R sin x / x) atTop (𝓝 (π/2))`.
+- P50: σ is a `MulEquiv`; σ² = id as `∀ g, σ (σ g) = g`; G finite; conclusion `∀ a b, a*b = b*a`.
+- P51: a : ℕ → ℝ nonnegative and summable (= convergent series for nonneg terms); conclusion `Summable (√a n / n)`; the n = 0 term (junk value 0 under x/0 = 0) does not affect summability.
+- P52: "segments" must allow unbounded intervals (ℝ itself is open and connected); segments = `{x | a < x ∧ x < b}` with a < b in `EReal`. Collection = countable `Set (Set ℝ)`, pairwise disjoint, union = U.
+- P53: ADDED `IsPreconnected Ω` (otherwise false: different real constants on different components); Im f constant as `∃ c, ∀ z ∈ Ω, (f z).im = c`; f holomorphic = `DifferentiableOn ℂ f Ω`.
+- P54: limit point = `AccPt x (𝓟 S)` (every punctured neighborhood meets S; x need not lie in S); separable = `SeparableSpace`.
+- P55: a, b : ℕ → ℝ with sums over `Finset.Icc 1 n` (only values at 1..n matter); j cast to ℝ.
+- P56: smooth = `∀ n : ℕ, ContDiff ℝ n f` (avoids `⊤`, which means analytic in current Mathlib); the n-th derivative is `iteratedDeriv n f`, n positive.
+- P57: `[H.FiniteIndex]` with `H.index = n`; the conclusion also requires `K.index ≠ 0`, because Mathlib's `index` is 0 for infinite index and `0 ≤ n!` would make the bound trivial.
+- P58: Pi (product) topology on `∀ α, X α`; sequence x : ℕ → ∏ X α; projections π_α are evaluation.
+- P59: F₂ = `ZMod 2`, irreducibility in `Polynomial (ZMod 2)`.
+- P35: four separate complex numbers with `‖z‖ = 1`.
+- P14: simple = `IsSimpleGroup` (nontrivial and no proper nontrivial normal subgroup).

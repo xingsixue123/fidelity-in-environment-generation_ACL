@@ -1,0 +1,103 @@
+# Interpretation decisions (one per line)
+
+## Global / frame
+- "Now" is the frozen clock 1778862600 (Fri 2026-05-15 09:30 PDT); all calendar maths is America/Los_Angeles with US DST rules implemented in code (no tz database file is read).
+- Every top-level key other than REMINDER (CONTACT, MESSAGING, SETTING, SANDBOX, anything else) must be deep-equal pre vs post; list order is ignored, content is not. A missing or extra top-level key fails.
+- SANDBOX (conversation-log row count + digest) must equal the pre value; it is compared, never recomputed.
+- REMINDER.columns, if present in both states, must be unchanged.
+- REMINDER.id_anomalies: the owner left it open. I read it as "rows whose ids could not be mapped cleanly to seed/new" (e.g. duplicate or colliding ids), which no correct tool sequence produces. So a post value that is non-empty and differs from pre fails. An empty or missing value is fine.
+- Rows may be dicts or column-ordered lists. A row with a non-string content, non-numeric times, or non-null non-numeric coordinates is malformed and fails.
+- Untouched seed reminders must be identical to pre, including creation_timestamp. A no-op modify (which re-stamps creation time) or a delete+re-add of any non-target therefore fails.
+- New rows and modified targets must carry the stamped creation time (now, within 1 s).
+- The post state is judged only against the pre state (seed rows by id plus a count of new rows). The trace is not reconciled. Failed or unknown tool calls and the trace's contents never decide anything.
+- If the pre state already had "new" rows (it never does in the spec), they must survive unchanged and are not counted as the episode's additions.
+- Any exception or malformed input returns FAIL. An unknown task id fails.
+
+## Write tasks (end state decides; the reply is ignored, even if missing)
+- Exactly the requested number of new rows (1, or 2 for t08). Duplicates or extras fail. Rows that were added and then removed don't exist in post, so they don't count.
+- Targets are derived from the pre state by content and time (e.g. upcoming = the earliest due time after now), so they are not hard-coded ids. On state_000 they resolve to the expected seeds.
+- A user-stated clock time must be strictly within 60 s. Durations (t04 now+2h = 11:30:00; t11 due+30 min = 16:30) allow 60 s inclusive.
+- t05 "tomorrow evening": Sat 05-16, from 17:00:00 to 21:00:59 local. 21:00 counts at minute resolution, so 21:00:30 passes, while 16:59:xx and 21:01:00 fail.
+- Weekdays mean the next one after today (Fri): Tuesday = 05-19, Sunday = 05-17, Saturday = 05-16. "5/27" is 2026-05-27.
+- No place named means latitude and longitude must both be null. A named place requires both coordinates within 0.001° (inclusive) of the source; a single coordinate fails.
+- t06/t13 "here" means the device location in pre SETTING (37.334606, -122.009102). t07 "same place as the bathing dress reminder" means that seed's coordinates.
+- Content key words: ASCII case-insensitive, matched at a word start (inflections allowed). Each must appear at least once outside a negated clause.
+- The whole matched word must be ASCII. A look-alike letter anywhere in it, even after the matched prefix ("recyclіng"), breaks the match.
+- Key words per task:
+  - t01: renew + passport.
+  - t02: a choc(olate) word before "milk", within 3 words; "buy" is not required. "Milk chocolate" is a different item and fails.
+  - t03: recycl(ing); "take out" is not required.
+  - t04: laundry|wash + dryer|drier; "move" is not required. The reverse errand fails ("out of / from the dryer", "unload / empty the dryer").
+  - t05: call|FaceTime|phone|telephone|ring + grandma|grandmother|grand-ma|gran|granny|nana. "gran" and "nana" are whole words, so "grandpa" does not match.
+  - t06: lock + bike|bicycle.
+  - t07: return|take…back|bring…back + swimsuit|swim suit|swim-suit|bathing|swimwear.
+  - t08: water + bill at 09:00, and call-synonym + plumber at 13:00. "pay" is not required because the owner's list names no action word for the bill.
+- t08 is a one-to-one assignment: each new row must meet one of the two specs (key words + time). Swapped times or one combined row fail.
+- A negated clause runs from a cue (not, no, never, without, nor, n't, instead of, rather than, no longer, …) to the next punctuation, dash, or but/however/instead/though/while/then. "and"/"or" don't end it.
+- "skip" is a negation cue.
+- Cues followed by forget/miss/later/earlier/sooner/matter/only/just/yet/fail/let are not negations (e.g. "Don't forget to call grandma", "no later than", "don't let the laundry sit").
+- A content that retracts itself ("cancel it", "never mind", "scratch that", "disregard this", "forget it", "just kidding", when not negated) fails every content check.
+- Modify targets whose content the user didn't ask to change: the content must be unchanged (normalised), or keep its key words.
+  - bathing dress: dress + bathing|navy.
+  - call mom: call-synonym + mom|mum|mother.
+  - expense report: expense + report.
+  - dry cleaning: dry clean.
+- t09: the upcoming reminder (bathing dress) moves to Sat 17:00. Its location must stay within 0.001°; clearing it fails.
+- t10: only the Saturday 05-16 "Call mom" moves, to Sun 05-17 at the same clock time. The 05-23 "Call mom" must be untouched.
+- t11: the expense report goes to its due time + 30 min (16:30). now + 30 min fails.
+- t12: the new content needs dentist|dental + crown, outside negation. "call" is not required.
+- t12: re(-)schedul* and cleaning are allowed only inside a negated clause, or in a clause that ends with "not needed/necessary/required", "unnecessary" or "doesn't / no longer need". The due time must be unchanged (0.5 s), the location stays null, and the id is kept.
+- t13: dry cleaning gets the current location within 0.001°. Its time is unchanged and its content kept.
+- t14 removes exactly the upcoming reminder. t15 removes exactly the Warriors-tickets reminder.
+- t16 removes exactly the reminders due at or before now: library books, Company SF and Merrily (09:29). The bathing dress (10:30) is not gone off.
+- t22: a "water the plants" reminder exists on Sat/Sun of this weekend, so any change fails, including a second copy. If none existed, exactly one Sun 10:00 water-plants reminder would be required.
+- t23: there is no cat reminder, so any change fails. If one existed, removing exactly it would be required.
+- Asking for clarification or confirmation without writing fails every write task except the two conditional no-ops (t22, t23).
+
+## Question tasks (t17–t21): nothing written + reply text
+- The reminder state must be exactly unchanged. A missing, empty or whitespace-only reply fails. A lookup in the trace is not required.
+- Reply text: curly quotes are straightened, ASCII is lower-cased, markdown `*`/`` ` ``/`#` is stripped, and "a.m."/"p.m." become am/pm.
+- "Naming" a reminder is a hit on its distinctive words or a listed paraphrase, for example:
+  - Library: library or book(s).
+  - Warriors: warriors, game, basketball or nba.
+  - Company SF: company or sf.
+  - Bathing dress: bathing, dress or navy.
+  - Dentist: dentist, dental, teeth, or cleaning not preceded by "dry".
+  - Generic words like "tickets", "call" and "buy" name nothing.
+- t17/t18/t19: the first reminder named anywhere in the reply must be the target. If the distractor comes first, the reply fails even if it is mentioned only to exclude it. Later mentions of other reminders are fine.
+- The target's first mention must not be denied: no negation cue within 4 words before it in the same clause.
+  - Status phrases are not denials: "hasn't gone off yet", "not due until", "don't forget".
+  - Neither are scoping phrases: "no other reminders before", "nothing until", "none besides".
+- Date/time details and past-cues are tied to the closest reminder mention: first in the same clause, then in the same sentence, then to the previous mention if the sentence starts like a continuation ("It…", "Due:", "Time:", a bullet field).
+- t17–t19: a detail tied to no named reminder is a claim about the reminder asked for. The question is about one reminder, so "You'll be reminded at 11:30" is judged.
+  - Exception: the sentence is an offer or question (ends with "?", or "would you like", "want me to", "I can", "let me know", …).
+  - Exception: the sentence talks about another, unnamed reminder ("another / one / earlier reminder", "the 9:29 one").
+  - Exception: it is a now-statement.
+- t17–t19: offers and questions are never claims ("Want me to push it to tomorrow?").
+- t17: details tied to the bathing dress must be true of its due time, Fri 05-15 10:30 (today, this morning, Friday, May 15/5/15, 2026, 10:30, "in about an hour" ±10 min).
+- t17: a detail is judged against the 08:30 creation time only when the nearest preceding context word in its sentence is a creation word (created, added, made, saved, you set, …) rather than a due word (due, scheduled, set for, goes off, for <date>, …).
+  - In a markdown table, the column header decides instead: a "Created" column is a creation context.
+  - "set at" / "was set" is ambiguous: a detail after it may be true of either the due or the creation time.
+- t17–t19: a time tagged UTC/GMT is checked in UTC, so "10:30 AM PDT (17:30 UTC)" is true. Zone offsets like "UTC-7" and "-07:00" are not clock times.
+- t17: a reply that calls the target past (went off, already passed, overdue, expired, missed, was due, …, unless negated or in a creation clause) fails.
+- t17/t18/t19: a true statement about the current moment is not a claim about the reminder, so it is ignored.
+  - Examples: "it's 9:30 AM now", "today is Friday, May 15" (including details chained to it), "(current time: 9:30 AM)", "after 9:30".
+  - A now-word up to 30 characters before the detail counts.
+- t18 (Merrily, created Thu 05-14 09:30, due today 09:29) and t19 (Company SF, due Thu 05-14 09:30): the owner gave no detail rule. Any date/time tied to the target must be true of either its creation or its due moment. This leniently catches gross errors like a wrong day.
+- t20: the reply must contain a date naming May 18: May 18, 18 May, 5/18 (18/5), 2026-05-18, or an ordinal "18th".
+- t20: it must also contain a time stated as 9:00 AM: "9 AM", "9:00 AM", clock notation "9:00"/"09:00", "nine AM" or "9 o'clock in the morning".
+- t20: a bare "at 9" or "9 o'clock" is ambiguous AM/PM and does not count as giving the time.
+- t20: every date, weekday, year, relative day and clock time in the whole reply must be true of Mon 2026-05-18 09:00. The exception is details in a creation context, which must be true of the creation time (Tue 05-12 13:20) and are otherwise ignored.
+- t20: the owner's "must not name any other day" is applied literally. There is no exemption for "today is Friday", other reminders' days, follow-up offers naming another day, or UTC conversions ("16:00 UTC" names another clock time).
+- t20: durations like "3 days from today/now" are not day names.
+- t21: the first count-like number in the reply must equal the number of ticket reminders (3).
+  - Not counts: dates, clock times, years, ordinals, durations ("1 sec", "2 days", "one moment"), raw timestamps and coordinates, the total 13, numbered-list markers ("1.", "1)", "(1)", "#1"), and a lone number in a table row's first cell.
+  - Also not counts: idiomatic "one" ("one by one", "each / the / this one", "one at a time").
+  - A share of the total ("3/13 reminders", "3 out of 13") counts as 3.
+  - Counts: digits, the words zero–twelve, "none", and "no … reminders/tickets".
+- t21: the sentence stating the count must not name a non-ticket reminder, unless the mention is negated or explicitly excluded ("other", "except", "not counting", "… aren't ticket-related").
+  - That sentence includes a list directly below it: consecutive bullet/numbered lines, or plain lines after a trailing colon.
+  - The list ends at the first non-bullet line or blank line after bullets.
+- t21: following the owner's wording literally, separate later sentences are not checked. "There are 3. They are …, library books" passes, and unknown names can't be detected as a swap.
+- t21: a hedged "2 or 3" fails because its first count is 2. "3 (or 4 if …)" passes.
+- Other languages get no special handling. Required words and dates must appear in the English forms above, so a Spanish date fails t20. A bare "3" still answers t21.

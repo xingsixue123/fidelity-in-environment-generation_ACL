@@ -1,0 +1,32 @@
+{
+ "final_answer": "Done! I reassigned Fatima's most urgent task to Kofi:\n\n- **Task:** Fix bug in payment processing module (ID 00000066)\n- **Due date:** 2023-11-30 (today — the earliest open due date among Fatima's tasks; the only earlier ones are already Completed)\n- **List/Board:** Backlog / Back end\n- **New assignee:** kofi.mensah@atlas.com\n\nLet me know if you'd like me to move it to \"In Progress\" or adjust anything else.",
+ "task_id": "project_management/078",
+ "tool_calls": [
+  {
+   "args": {
+    "name": "Fatima"
+   },
+   "tool": "company_directory.find_email_address"
+  },
+  {
+   "args": {
+    "name": "Kofi"
+   },
+   "tool": "company_directory.find_email_address"
+  },
+  {
+   "args": {
+    "assigned_to_email": "fatima.khan@atlas.com"
+   },
+   "tool": "project_management.search_tasks"
+  },
+  {
+   "args": {
+    "field": "assigned_to_email",
+    "new_value": "kofi.mensah@atlas.com",
+    "task_id": "00000066"
+   },
+   "tool": "project_management.update_task"
+  }
+ ]
+}

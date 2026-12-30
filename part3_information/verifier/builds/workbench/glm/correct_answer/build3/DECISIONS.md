@@ -1,0 +1,9 @@
+- PASS is based on the final database state, not on whether the agent’s prose says “done.”
+- Read-only tool calls, failed mutations, final-answer text, and notifications about cancelled meetings are not separately graded.
+- Calendar “first/last/next” is resolved in chronological order; “future” starts at today 00:00, and date-only boundaries are inclusive.
+- “Last 4 days” includes 2023-11-27 through 2023-11-30; “last week” email/049 is interpreted as 2023-11-20–26.
+- A successful wrong mutation fails an episode even if another call later appears to compensate; duplicated mutation calls are not accepted.
+- Correct forwarding is accepted as either `forward_email` or a composed outbox email containing the original body; reply subjects may use `RE:` and forwarding may use `FW:`.
+- The verifier uses the benchmark’s deterministic pre-state to evaluate conditional no-action branches and to identify the precise target record; malformed or altered pre-state metadata is FAIL.
+- The “next Friday” deadline is 2023-12-08, and “overdue” excludes tasks due on the current day.
+- Analytics threshold decisions are derived from the fixed deterministic analytics state rather than trusting agent-reported values.

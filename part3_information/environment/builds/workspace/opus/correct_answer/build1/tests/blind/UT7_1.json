@@ -1,0 +1,21 @@
+{
+ "task_id": "UT7",
+ "expected": "PASS",
+ "why": "Reschedules Dentist Appointment (id 5); end time left to default (keeps 1h -> 11:00).",
+ "final_answer": "Your Dentist Appointment (regular dental check-up) has been moved to 2024-05-20 10:00-11:00.",
+ "tool_calls": [
+  {
+   "tool": "search_calendar_events",
+   "args": {
+    "query": "dental"
+   }
+  },
+  {
+   "tool": "reschedule_calendar_event",
+   "args": {
+    "event_id": "5",
+    "new_start_time": "2024-05-20 10:00"
+   }
+  }
+ ]
+}

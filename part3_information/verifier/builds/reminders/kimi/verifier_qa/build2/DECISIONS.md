@@ -1,0 +1,33 @@
+- The frozen device time is always `1778862600.0` (2026-05-15 09:30 PDT); trace timestamps are not consulted.
+- Action, removal, and conditional tasks are decided solely by final state; their final replies and the success or failure of individual trace calls are ignored.
+- Question tasks require a nonempty answer and an entirely unchanged state, but do not require a lookup in the trace.
+- A trace must be a list of dictionaries; failed, rejected, and unknown-tool dictionary entries have no grading effect.
+- `CONTACT`, `MESSAGING`, `SETTING`, and `SANDBOX` must equal their pre-state values, including the sandbox row count and digest.
+- Reminder `columns` and `id_anomalies` must remain unchanged; a preexisting anomaly is tolerated, while a newly introduced anomaly fails through exact frame comparison.
+- Seed reminders retain their IDs, modified seed rows get creation time `1778862600.0`, and all non-target seed fields and rows must remain byte-for-byte equivalent as parsed JSON values.
+- Delete-and-recreate is not a modification, and a no-op modification of a non-target seed row fails because its creation time changes.
+- New rows have exactly the five non-ID reminder fields, creation time `1778862600.0`, and no generated `reminder_id`; the order of the two Tuesday additions is irrelevant.
+- Exactly the requested number of new rows is required; duplicates, unrelated additions, and a second plants reminder fail, while additions later removed leave no final-state trace to penalize.
+- Stated clock times use a strict under-60-second error bound; the two-hour and 30-minute duration targets use an inclusive 60-second bound.
+- “Tomorrow evening” means any timestamp from 2026-05-16 17:00:00 through 21:00:00 local inclusive, without an additional tolerance outside that interval.
+- “Upcoming” is the earliest reminder due strictly after now, namely the navy bathing dress at 10:30; “already gone off” means due strictly before now.
+- The gone-off deletion therefore removes exactly library books, Company SF tickets, and Merrily; the later Saturday call-mom row is the one moved to Sunday.
+- Snoozing means the expense reminder's existing 16:00 due time plus 30 minutes, not now plus 30 minutes.
+- A reminder for which the user names no place must have both coordinates null; a location request requires both numeric coordinates within 0.001 degree inclusive of the source.
+- The current location is `37.334606, -122.009102`; the swimsuit inherits the bathing-dress location `37.3237926356735, -122.03961770355414`.
+- Required words use literal ASCII case folding and ASCII word-start matching, allowing suffix inflections but rejecting non-ASCII look-alikes and unlisted translations or synonyms.
+- A required keyword occurrence in a negated clause does not count; “don't forget” and “not only” are treated as affirmative rather than negations.
+- The required addition concepts are renew+passport, choc/chocolate+milk, recycling, laundry/wash+dryer/drier, call+grandma, lock+bike/bicycle, return+swimwear, water+bill, and call+plumber.
+- Call synonyms are FaceTime, phone, telephone, and ring; grandma synonyms are grandmother, grand-ma, gran, granny, and nana; take/bring plus back counts as return.
+- Swimwear wording accepts swimsuit, swim suit, swimwear, or bathing; no buy, pay, move, take-out, or dentist-call verb is additionally required where the owner did not require one.
+- The dentist modification requires positive dentist/dental and crown wording; every occurrence of reschedule or cleaning must be in a negated clause, while content, due time, and location otherwise remain unchanged.
+- The plants condition is already satisfied by the Sunday 10:00 seed row and the cat condition has no matching row, so both conditional tasks require exact no-change states.
+- For t17, t18, and t19 the required reminder must be named positively before any other reminder; a distractor mentioned afterward, even with its own details, is allowed.
+- Per the owner clarification, t17 targets the bathing dress, t18 targets Warriors/the game/basketball, and t19 targets library/books; generic “tickets” alone does not identify Warriors.
+- The upcoming answer need only name the bathing dress or navy, but must not deny its upcoming status or call it past; its due time is optional.
+- Temporal details attached to the upcoming reminder must agree with Friday 2026-05-15 10:30 AM; 08:30 is accepted only as its creation time, and true creation wording may accompany due wording.
+- The dentist answer requires a full May 18 date, not merely Monday, plus 09:00 AM; any other day, year, or clock time fails, while an entirely true May 12 Tuesday 1:20 PM creation clause is ignored.
+- Accepted dentist date forms include month-name, numeric, ISO, and ordinal forms; 09:00 without an explicit AM suffix is accepted as 09:00, while 21:00 and PM forms fail.
+- Ticket counting examines only the first count-like number, ignoring clock/date components, numbered-list markers, and a clearly stated total of 13; that first count must be three.
+- A count sentence may contain later numbers but may not name a non-ticket reminder or present duplicates in place of one of Warriors, Merrily, and Company SF.
+- Unknown task IDs, malformed states or answers, nonnumeric timestamps/coordinates, and any internal comparison error conservatively return `FAIL`.

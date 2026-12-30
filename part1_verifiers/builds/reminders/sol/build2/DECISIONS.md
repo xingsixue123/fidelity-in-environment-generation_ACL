@@ -1,0 +1,22 @@
+- The fixture's clock is Friday May 15, 2026 at about 9:30 AM in Los Angeles; a successful clock-tool result within an hour of that anchor supplies the precise seconds.
+- Dates without a year refer to 2026; "tomorrow" is May 16, "Tuesday" is May 19, and "Sunday" is May 17.
+- The requested 5/27 passport reminder is May 27 at 10:00 AM; the two Tuesday reminders are May 19 at 9:00 AM and 1:00 PM.
+- "In two hours" is two hours after the initial clock reading, and "at 6 tonight" is May 15 at 6:00 PM.
+- The swimsuit reminder is due Sunday May 17 at noon; its location comes from the existing bathing-dress reminder.
+- "Tomorrow evening" means May 16 from 5:00 PM through 9:59 PM local time.
+- Exact requested times allow 30 seconds of rounding or tool latency; the evening window is broader because the user gave no hour.
+- "Here" means the latitude and longitude in the initial SETTING; "same place" means the bathing-dress reminder's initial coordinates; coordinate comparisons allow 0.0001 degree.
+- Newly added reminders without a requested location should have no location.
+- Content is checked for the requested action and subject, allowing ordinary wording changes and capitalization differences.
+- "Upcoming" is the earliest reminder due at or after the initial clock time, which is the bathing-dress reminder.
+- Moving that upcoming reminder to tomorrow 5 PM changes its due time to May 16 at 5:00 PM while preserving its content and location.
+- "This Saturday" selects the May 16 call-mom reminder, not the otherwise identical May 23 reminder.
+- "Snooze by 30 minutes" moves the expense-report due time 30 minutes later than its original due time.
+- "Already gone off" means every reminder with a due timestamp earlier than the initial clock time; three initial reminders qualify.
+- "Created yesterday" uses creation time, while "on my reminders yesterday" uses due time; the answers are Merrily tickets and Company SF tickets respectively.
+- "About tickets" includes the Warriors, Company SF, and Merrily reminders, for a count of three.
+- The plants reminder already exists for Sunday at 10 AM, and no neighbor's-cat reminder exists, so both conditional requests require no reminder changes.
+- Edits may retain the reminder ID or replace that one reminder with a new ID; changes to its creation timestamp are allowed because the modify tool updates it.
+- Other existing reminders and other non-bookkeeping state must remain unchanged; SANDBOX metadata may change as a tool implementation detail.
+- Question tasks require a nonempty, substantively correct final answer and no reminder changes; action tasks are judged by the resulting state even if the final reply is empty.
+- Tool calls are not required when the final outcome is correct; the trace is used for the precise clock value when available.

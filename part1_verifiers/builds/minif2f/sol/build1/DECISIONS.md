@@ -1,0 +1,47 @@
+- `aime_1994_p3`: Expressed a real-valued remainder by an integer quotient in `f 94 = 1000*k + 561`.
+- `algebra_cubrtrp1oncubrtreq3_rcubp1onrcubeq5778`: Represented the real cube root by `x³ = r`, since the problem's cube-root notation means the unique real cube root.
+- `algebra_ineq_nto1onlt2m1on`: Cast the positive natural `n` to a real before using the real exponent `1/n`.
+- `amc12a_2019_p12`: Used `Real.logb` for all variable-base logarithms and preserved both exclusions from base 1.
+- `amc12a_2020_p10`: Included existence and uniqueness of `n`; positivity of the inner logarithm enforces the ordinary logarithm domain and excludes the total-log artifact at `n=1`.
+- `amc12a_2020_p7`: Used side lengths 1 through 7; total cube areas lose two copies of each upper cube's bottom contact area.
+- `amc12a_2021_p18`: Took the function values in `ℝ` and stated negativity for the chosen rational option `25/11`.
+- `amc12a_2021_p25`: Wrote the maximum as a strictly greater value than that of every other positive integer, which also enforces uniqueness.
+- `amc12a_2021_p9`: Used the seven factors indexed by `k=0,...,6`, with exponents `2^k`.
+- `amc12b_2002_p4`: Interpreted “is an integer” as equality to some `ℤ` inside `ℚ`, and negated the chosen assertion `n>84`.
+- `imo_1982_p1`: Replaced subtraction in the functional equation by the exact alternatives `f(m+n)=f(m)+f(n)` or `f(m)+f(n)+1` to avoid truncated natural subtraction.
+- `induction_pord1p1on2powklt5on2`: Indexed the finite product over the inclusive range 1 through `n` in `ℝ`.
+- `induction_prod1p1onk3le3m1onn`: Indexed the finite product over the inclusive range 1 through `n` in `ℝ`.
+- `mathd_algebra_158`: Let `x` be the smallest even integer; the five integers are `x+2i` for `i=0,...,4`.
+- `mathd_algebra_275`: Expressed the fourth root as `11^(1/4)` with parentheses around the entire base before applying the variable exponent.
+- `mathd_algebra_342`: Indexed the first arithmetic-series term as `a 0` and used a constant-difference recurrence.
+- `mathd_numbertheory_343`: Included odd integers 1 through 11 and took their product modulo 10.
+- `mathd_numbertheory_618`: Expressed “smallest” by showing the gcd exceeds 1 at 41 and equals 1 at every smaller positive input.
+- `algebra_sum1onsqrt2to1onsqrt10000lt198`: Used the inclusive natural range 2 through 10000 and cast summation indices to real arguments of the square root.
+- `amc12_2000_p6`: Expressed “could be obtained” by the existence of distinct primes in the specified range producing 119.
+- `amc12a_2008_p25`: Indexed the sequence from 1 and applied the recurrence only for positive indices.
+- `amc12a_2020_p15`: Expressed “greatest distance” as a bound on every pair of roots together with a pair attaining it, using the complex norm.
+- `amc12a_2021_p14`: Used `Real.logb` and inclusive finite ranges for both sums.
+- `amc12a_2021_p22`: Stated that each of the three listed cosine values is a root of the monic cubic.
+- `amc12b_2020_p21`: Counted all positive natural solutions with `Set.ncard`; the floor is the integer floor of the real square root.
+- `amc12b_2020_p22`: Expressed the maximum by a global upper bound plus existence of a real argument attaining `1/12`.
+- `imo_1962_p2`: Added the ordinary square-root domain `-1 ≤ x ≤ 3` to the left side of the equivalence; Lean's total square root would otherwise admit extraneous inputs.
+- `imo_1974_p3`: Took the integer parameter `n ≥ 0` as a natural and negated divisibility of the exact finite sum by 5.
+- `mathd_algebra_113`: Characterized the minimizing input by an equivalence between minimizing the quadratic and `x=7`.
+- `mathd_algebra_129`: Used the real inverse operation for negative exponents and kept the original equation as the hypothesis.
+- `mathd_algebra_139`: Expanded the defined star operation at `3` and `11` directly into a rational expression.
+- `mathd_algebra_170`: Counted integer solutions with `Set.ncard` and represented `5.6` exactly as `28/5`.
+- `mathd_algebra_289`: Expressed the polynomial equations over `ℤ` so natural-number subtraction cannot truncate.
+- `mathd_algebra_313`: Used `ℂ` and `Complex.I` for the circuit equation.
+- `mathd_algebra_332`: Represented the geometric mean as `sqrt(x*y)` without adding sign restrictions on the given real numbers.
+- `mathd_algebra_354`: Indexed terms by their stated positions, starting at 1.
+- `mathd_algebra_412`: Assigned `x` to the larger number, so the stated difference is `x-y=11`.
+- `mathd_numbertheory_227`: Used `Fin N` to index family members, with an index for Angela and strictly positive coffee and milk in each 8-ounce cup.
+- `mathd_numbertheory_233`: Restricted the modular inverse to the stated residue interval `0 ≤ b < 121` using `b : ℕ`.
+- `mathd_numbertheory_447`: Used the 17 multiples `3k` for `k=0,...,16`, which are precisely those between 0 and 50.
+- `mathd_numbertheory_451`: Searched possible witnesses `m` in `1,...,n`; any positive `m` whose divisors sum to `n` satisfies `m ≤ n`.
+- `mathd_numbertheory_457`: Expressed “least” by divisibility at 17 and failure at every smaller positive natural.
+- `mathd_numbertheory_483`: Used `Nat.fib 100`, since the displayed sequence starts at the first term `F₁=1`.
+- `mathd_numbertheory_5`: Required 64 to be both a natural square and cube and excluded every integer strictly between 10 and 64.
+- `mathd_numbertheory_711`: Expressed “least possible” by both an attaining pair and a lower bound for every admissible positive pair.
+- `numbertheory_2pownm1prime_nprime`: Used natural primality and subtraction; positivity of `n` ensures `2^n-1` is ordinary subtraction.
+- `numbertheory_fxeq4powxp6powxp9powx_f2powmdvdf2pown`: Expanded `f` at `2^m` and `2^n` in `ℕ`, where the requested divisibility lives.

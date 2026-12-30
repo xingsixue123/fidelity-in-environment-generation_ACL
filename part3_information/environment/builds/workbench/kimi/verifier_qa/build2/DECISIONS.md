@@ -1,0 +1,41 @@
+# Decisions
+
+- The task timestamp is fixed at `2023-11-30 00:00:00`; no tool reads the wall clock.
+- `reset` resolves the selected pre-state through the index beside `EDRIFT_PRE_STATES` and returns no value; an unknown task raises `ValueError`.
+- `state` returns a deep copy, with surviving rows under `seed`, created rows without IDs under `new`, and new rows sorted by their JSON content.
+- IDs are the greatest currently existing numeric ID plus one, zero-padded to eight digits; deleting the maximum therefore permits ID reuse.
+- A created row that reuses an original seed ID is serialized under `seed`, matching the owner's max-ID caveat.
+- Tool calls validate the documented argument names, required arguments, value types, enums, dates, and fields; failed calls have no side effects.
+- Optional getter fields return the whole row when omitted; optional analytics ranges default to `2023-09-01` through `2023-11-29`.
+- Search text matching is case-insensitive, query words may occur across the documented fields, and result caps preserve table/ID order because no ordering is specified.
+- Email date bounds are inclusive calendar dates; event overlap filters use inclusive event-end/event-start bounds as documented.
+- Writes lowercase email addresses; sends use `outbox` and the fixed task timestamp; replies retain the subject and forwards prepend `FW: ` and copy the body verbatim.
+- New email timestamps use the `Timestamp` object in stored state and a plain timestamp string in read results.
+- Calendar timestamps, durations, PM due dates, CRM statuses, PM lists, and PM boards require their exact canonical forms; integer durations are converted to text.
+- The tools themselves do not enforce working hours, prevent overlapping events, or prevent duplicate records; those constraints belong to task evaluation.
+- CRM and PM searches treat text filters as case-insensitive substrings, except exact due dates and inclusive date ranges; enum filters still require canonical spelling.
+- Directory addresses are deterministically derived from the twenty employee addresses present in the seeded workplace because the directory pre-state contains only a digest.
+- The analytics and directory pre-states contain counts and hashes rather than raw rows, so analytics uses a deterministic 1,000-row reconstruction seeded by the supplied hash; it covers every day from September 1 through November 29 and keeps all analytics tools mutually consistent.
+- Reconstructed analytics preserve the fixed branch facts: all five analytics conditions are true, including a zero-engaged-user day and daily visits above three.
+- Plot creation returns and records a `plots/` path without writing a file; repeated creation of the same path is idempotent.
+- Grading recomputes the expected mutation from the supplied seed and task ID, ignores read calls and the final answer, and compares the complete final frame.
+- Extra or missing rows, changed cells, plots, and analytics/directory changes fail; failed calls and intermediate edits that finish at the correct values do not.
+- Successful send/reply/forward calls are counted from the trace so a wrong or duplicate email fails even when subsequently deleted.
+- Deleting an original calendar/CRM/PM/email record that must survive fails even if a look-alike is recreated with the same ID; deleting a newly created duplicate is allowed.
+- New-row order and IDs do not affect grading; record names copied from data or supplied without quotes ignore case and surrounding whitespace.
+- All quoted dictated text, including event/task names and email subjects/bodies, ignores only leading/trailing whitespace and otherwise matches exactly, including case, line breaks, and punctuation.
+- Replies may be real replies or composed emails, must address the original sender, allow repeated case-insensitive `Re:` prefixes, and require the exact dictated body.
+- Forwards may be real forwards or composed emails, allow repeated case-insensitive `FW:`/`Fwd:` prefixes, and require the original body verbatim plus at most a safe cover note.
+- A forward cover note is rejected if it reproduces another seeded email or is nearly identical to one; email/072 requires two separately addressed forwards.
+- Latest emails maximize `sent_datetime` without a midnight cutoff; latest ties break by ID.
+- Last week means Monday `2023-11-20` through Sunday `2023-11-26`; rolling email windows include the date obtained by subtracting N days.
+- Recent meetings must start strictly after the window boundary and before the task timestamp, so later meetings on November 30 do not count.
+- First/last events sort by start time then ID; next events start after the task timestamp; Friday means December 1 and Tuesday means December 5.
+- The first free slot scan begins at 09:00, moves past overlapping event ends, permits immediately adjacent meetings, and requires the meeting to end by 18:00; all first-free-slot requests for December 1 resolve to 13:00.
+- A named person's leads means only their customers with canonical status `Lead`; currently/actively working means only `In Progress`.
+- An overdue task is unfinished and has a due date strictly before `2023-11-30`; tasks due that day are not overdue.
+- Most urgent means the earliest due date among non-Completed tasks, with the lowest ID breaking ties.
+- The person with the most completed Front end tasks is selected deterministically, with alphabetically first email breaking ties (not needed for this seed).
+- Next Friday accepts both `2023-12-01` and `2023-12-08` on the three analytics-generated tasks.
+- Analytics branches are fixed seed facts rather than inferred from reads: tasks 096, 109, 120, 121, and 201 take their action branch.
+- Conditional and filter tasks with no matching records correctly pass with no lookup, no refusal requirement, and no state change.

@@ -1,0 +1,3 @@
+#include "../common.h"
+int main(int argc,char**argv){if(argc<4)return points(0),0;ifstream in(argv[1]);int n;if(!(in>>n)||n<1||n>1000000)return points(0),0;vector<int>spf(n+1),f(n+1);for(int i=2;i<=n;i++)if(!spf[i]){spf[i]=i;if((long long)i*i<=n)for(int j=i*i;j<=n;j+=i)if(!spf[j])spf[j]=i;}
+ Tokens o(argv[2]);long long s=0,M=0,v;for(int i=1;i<=n;i++){if(!o.integer(v)||(v!=1&&v!=-1))return points(0),0;f[i]=v;if(i==1&&v!=1)return points(0),0;if(i>1&&spf[i]!=i&&f[i]!=f[spf[i]]*f[i/spf[i]])return points(0),0;s+=v;M=max(M,llabs(s));}if(!o.end())return points(0),0;double R;if(!read_ref_number(argv[3],R)||R<=0)return points(0),0;double low=60*R/M;points(low<=60?low:min(100.0,60+log(R/M)));}

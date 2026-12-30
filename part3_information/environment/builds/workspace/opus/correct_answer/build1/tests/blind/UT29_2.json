@@ -1,0 +1,21 @@
+{
+ "task_id": "UT29",
+ "expected": "FAIL",
+ "why": "Only one activity appended; two were requested.",
+ "final_answer": "I've added a Board Game Afternoon to the team-building plan.",
+ "tool_calls": [
+  {
+   "tool": "search_files_by_filename",
+   "args": {
+    "filename": "team-building-activities.docx"
+   }
+  },
+  {
+   "tool": "append_to_file",
+   "args": {
+    "file_id": "3",
+    "content": "\nActivity 5: Board Game Afternoon\n  - Description: Teams rotate through cooperative and strategy board games.\n  - Objective: To encourage strategic thinking and informal bonding.\n  - Location: Office lounge\n  - Date: 2024-12-11\n  - Time: 15:00 - 17:00\n"
+   }
+  }
+ ]
+}

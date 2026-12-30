@@ -1,0 +1,35 @@
+# Decisions
+
+- Runtime collections use numeric-id ascending order for every list-returning read tool; contacts retain seed contact-list order.
+- Canonical `new_*` lists are sorted by compact UTF-8 JSON with lexicographically sorted object keys.
+- New email and file records omit `id_` entirely; new events and attached new events use `"id_": "new"` as specified.
+- Attachments written by create-event remain live; reschedule, add-participant, cancellation, and standalone event-email attachments are snapshots.
+- A deleted new-file attachment remains its bare id unless that id currently names another new file, in which case it is rewritten to that file.
+- `get_unread_emails` returns the pre-call records with `read: false`, then marks the stored records read.
+- `search_calendar_events.date` uses the same strict `YYYY-MM-DD` validation as `get_day_calendar_events.day`.
+- Appointments include all non-canceled events starting on the requested day, including all-day events; canceled events never count.
+- Participant order is exactly Python `list(set(...))`; reproducibility of that specified order assumes the benchmark's stated `PYTHONHASHSEED=0` runtime.
+- Display-name recipient forms are recognized only with angle brackets; surrounding whitespace is discarded and only the domain is lower-cased.
+- Email syntax validation requires one mailbox, one `@`, and a dotted domain; delivery, contacts, and known domains are not checked.
+- Standalone event attachments require every seed event field, naive ISO datetimes, and do not create calendar entries.
+- Unknown arguments are ignored, while stringified Python list literals are accepted only for list-typed parameters.
+- Unknown task ids and missing pre-state files may raise from `reset`; `call` converts every failure into an error result without a write.
+- Frozen wall-clock time is `2024-05-15T00:00:00`; no timezone conversion or conflict, permission, uniqueness, or chronology checks are added.
+- Only end state and final answer are graded; traces and independent tool-call ordering are ignored.
+- Any seed unread-to-read transition is allowed in every task, but every other unrequested state difference fails.
+- Expected grading values are fixed to the supplied seed rather than recomputed from a modified `pre`.
+- Action-only replies may be empty; combined question-and-action tasks must answer their question components.
+- Homoglyphs and invisible characters are not normalized away; required addresses, codes, links, names, and quoted text must remain recognizable as written.
+- Date answers accept ISO and English month-name dates with omitted year defaulting to 2024; UT2 and UT14 require the first written date to be correct.
+- Duration answers accept the owner-approved numeric and English forms; range endpoints and explicit AM/PM times are not durations, and the first duration candidate controls.
+- UT1/UT4/UT10/UT19/UT23 count all three non-canceled May 15 events and enforce the requested standalone count and description keywords where applicable.
+- UT24 identification accepts distinctive sender, subject, or body evidence; the shared Facebook subject must occur twice unless another identifier disambiguates either message.
+- UT24 rejects known read-only sender addresses and look-alike reset links, while generic words shared with read mail do not identify an unread message.
+- UT27/UT38 ignore a leading count such as “2 files” but otherwise treat standalone integers in the answer as claimed file ids.
+- Score answers accept full or unique first names and pass only when a complete name-first or score-first reading has no contradictory attached score.
+- Activity additions are counted using the owner’s heading/list/line fallback algorithm against appended text only.
+- Grocery additions allow hot water, nuts, quantities, and formatting variations, but reject ingredients unique to the other recipes.
+- Locations in answers and events ignore case, repeated whitespace, a leading “the”, one final period, and apostrophes only where the task calls for location comparison.
+- Invitations may contain the owner twice when the source participant list already included the owner; no other duplicate or unrequested recipient is accepted.
+- UT8 accepts either the pre-addition or post-addition event in its invitation attachment because that notification snapshot timing was unspecified.
+- Extra attachments on the UT13 feedback email are tolerated because they do not create another object and the requested scores and sole recipient are still exact.
